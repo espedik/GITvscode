@@ -5120,6 +5120,16 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
   .qi-ed-f>input:first-child{grid-area:n}.qi-ed-f>input:nth-child(2){grid-area:d}.qi-ed-p{grid-area:p}.qi-ed-f>.ce-btn{grid-area:x}
   .qi-env{min-width:0;flex:1 1 calc(50% - 4px)}
 }
+/* Todas las ventanas a pantalla completa (Adán, 28-nov-2026: "a todas las ventanas que haga click y abren una ventana, hazlas
+   de tamaño completo, esto para abarcar toda la pantalla y no desperdiciar espacios"): la pantalla menos 8 px de orilla, como la
+   del alemán, en cualquier ancho. Va al final y con !important porque cada ventana traía su tamaño —de 760 a 2200 px de ancho y
+   del 90 al 94 % de alto— y habitos.js, examen-genai.js y ficha.css inyectan los suyos después. El panel de la brújula se agranda
+   en prompt-pagina.js, que lo pinta en todas las apps. El alto es el de la pantalla que de verdad se ve (`dvh`): con `vh` o 100 %,
+   Safari del iPad deja el pie de la ventana debajo de su barra. */
+.gbm-overlay,.meta-detail-overlay,.cal-overlay,.didi-overlay,.ejf-overlay,.hb2-ficha-ov,.pf-fondo,.xg-overlay{padding:8px!important}
+.gbm-overlay>.gbm-card,.meta-detail-card,.cal-card,.didi-card,.ejf-card,.hb2-ficha-card,.pf,.xg-card{width:100%!important;max-width:none!important;
+  height:calc(100vh - 16px)!important;height:calc(100dvh - 16px)!important;max-height:none!important;border-radius:14px!important}
+.cal-card::before{border-radius:14px!important}
 </style>
 <script>
 (function () {

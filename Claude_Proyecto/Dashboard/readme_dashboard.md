@@ -387,7 +387,7 @@ sigue: nada sale al azar.
   de foco, y el lunes entra el siguiente del orden.
 - **A medianoche** `tickClock()` repinta Mi Día (`renderDiaHero()`) aunque el Dashboard siga abierto.
 
-**«Cómo lo decide Coach»** (`#comoDecideOverlay`, `comoDecideHtml()`), ancho —hasta 1680 px, el 96 % de la ventana—: arriba, en tres columnas y con una foto en cada renglón, lo que manda y en qué
+**«Cómo lo decide Coach»** (`#comoDecideOverlay`, `comoDecideHtml()`), a pantalla completa: arriba, en tres columnas y con una foto en cada renglón, lo que manda y en qué
 orden —tus metas con fecha (`CD_METAS`: ids de tareas de la Fase 1, con su mes y tachadas si ya están en
 `coach_checks_v1`), el plan (la fase y el foco con su entregable) y las cinco habilidades con más
 retorno, sin la IA—; abajo, tarjeta por tarjeta con su foto, en tres partes con su etiqueta: **hoy**, **lo que sigue** y **cómo
@@ -417,8 +417,8 @@ elijas, al azar** (ver *De qué capítulo*, en su ventana). En la columna va en 
 líneas con *Responder*, o el resultado cuando ya la contestaste, y lo contestado en los últimos 7 días con el último
 simulacro (`istqbMarcador()`).
 
-Tocarla abre su ventana, `#istqbOverlay` (`abrirIstqb()`): hasta 1900 px, el 96 % del ancho y el 92 % del alto **que de
-verdad se ve** (`92dvh`), y opaca. **Para que el dedo desplace en el Safari del iPad** (Adán, 27-nov-2026: *"en examen
+Tocarla abre su ventana, `#istqbOverlay` (`abrirIstqb()`): a pantalla completa, con el alto **que de
+verdad se ve** (`dvh`), y opaca. **Para que el dedo desplace en el Safari del iPad** (Adán, 27-nov-2026: *"en examen
 istqb no puedo hacer scroll down"*): el alto va en `dvh` —con `vh` Safari cuenta la pantalla sin su barra y el pie de la
 ventana queda debajo de ella—, la tarjeta abierta va sin `transform` y las columnas piden el desplazamiento táctil
 (`-webkit-overflow-scrolling`); el simulacro (`#xg-overlay`) lleva lo mismo, más `overscroll-behavior: contain` para no
@@ -1742,13 +1742,26 @@ desplaza al mes de hoy solo cuando hay una columna.
 
 ---
 
+## Todas las ventanas, a pantalla completa
+
+Adán, 28-nov-2026: *"a todas las ventanas que haga click y abren una ventana, hazlas de tamaño completo, esto para abarcar
+toda la pantalla y no desperdiciar espacios"*. Cada una traía su tamaño —de 760 a 2200 px de ancho y del 90 al 94 % de
+alto—; ahora todas miden **la pantalla que de verdad se ve menos 8 px de orilla** (`calc(100dvh - 16px)`; con `vh` o 100 %,
+Safari del iPad deja el pie debajo de su barra), como la del alemán. Es una sola regla al final del CSS de `dashboard.html`,
+con `!important` porque `habitos.js`, `examen-genai.js` y `ficha.css` inyectan sus tamaños después: los medidores y demás
+paneles de `#kpiOverlay`, las fases, el ISTQB, el alemán, «Cómo lo decide Coach», Qué invertir hoy, el calendario, Qué
+escuchar, el detalle de una meta o habilidad, la ficha de un ejercicio, el cierre de Hábitos, la ficha de un producto y el
+simulacro del CT-GenAI. El panel de la brújula (`prompt-pagina.js`) mide igual en todas las apps. Medido con cada una abierta:
+2032×1024 a 2048×1040, 1178×818 a 1194×834 y 374×828 a 390 px, sin desplazamiento lateral. El inicio del simulacro va en dos
+columnas desde 1300 px para usar el ancho, y su resultado y su revisión llegan a 1700 px.
+
 ## Mis Metas — "panel de trayectoria"
 
 Los seis medidores del dinero no van aquí: viven en el Plan Maestro (ver *Los seis medidores*), y
 los paneles que abren, abajo.
 
-**Las ventanas de los seis medidores** están en *Las ventanas de los medidores* (Plan Maestro): `min(1900px, 96vw)` de ancho y
-hasta el 94 % del alto. Los demás paneles de `kpiOverlay` —tu año (`taDetalle`) y los del mes (`ctMesDetalle`)— escriben su
+**Las ventanas de los seis medidores** están en *Las ventanas de los medidores* (Plan Maestro): a pantalla completa, como
+todas (ver *Todas las ventanas, a pantalla completa*). Los demás paneles de `kpiOverlay` —tu año (`taDetalle`) y los del mes (`ctMesDetalle`)— escriben su
 HTML de corrido con `kpiSec`, `kpiBarra`, `kpiPaso` y `kpiNota`, y `kpiAcomodar()` lo reparte al abrir: `.kpi-cifra` y su sub
 arriba (`.kpi-hero`) y cada sección en un `.kpi-grupo` dentro de `.kpi-cols` —columnas CSS que no parten un grupo: de una a
 tres desde 1400 px (`.kpi-cols-3`); bajo 1024 px, una—.
@@ -2128,8 +2141,7 @@ El overlay que abre una ficha de Habilidades Base, una habilidad de En qué inve
 (`#metaDetailOverlay`; `pintarDetailOverlay()` → `mdPintar()`, **comparten los mismos ids**: al tocarlo se
 verifican todos). Tu año ya no va aquí: es un panel de los medidores (ver Mis Metas). Diseño de `diseno-ficha/`.
 
-**La tarjeta ocupa el 96 % del ancho y el 94 % del alto** (tope 1920 px): 1536×940 a 1600×1000,
-1311×722 a 1366×768.
+**La tarjeta ocupa toda la pantalla menos 8 px de orilla**, como todas las ventanas: 2032×1024 a 2048×1040.
 
 | Apartado | Ancho | Qué lleva |
 |---|---|---|
@@ -2253,10 +2265,9 @@ El panel que abren *Tu semana de estudio* en *En qué invertir tu tiempo*, el AH
 podcast* de Hoy aprendes (`abrirDidi()`). Lo gobierna el prompt `didi`; su armado —trayectos a la izquierda, *Esta
 semana* arriba— es la dirección Main de `diseno-escuchar/`, y el catálogo va por formato (Adán, 26-oct-2026: *"acomoda muchísimo mejor los podcast, las listas, se ve muy mal así"*).
 
-**A lo grande** (Adán: *"hazla en pantalla más grande que abarque más ancho y alto"*): hasta 2200 px
-de ancho y el 94 % del alto, como los paneles de los KPI; el cuerpo desplaza por dentro. A 2048×1040 (su
-pantalla) mide 1966×978 y el cuerpo, 878 px de alto con 3080 de contenido; en el teléfono va a pantalla completa
-y a una columna, con el título a todo lo ancho y las dos cifras debajo.
+**A lo grande** (Adán: *"hazla en pantalla más grande que abarque más ancho y alto"*): toda la
+pantalla menos 8 px de orilla, como todas las ventanas; el cuerpo desplaza por dentro. A 2048×1040 (su
+pantalla) mide 2032×1024; en el teléfono va a una columna, con el título a todo lo ancho y las dos cifras debajo.
 
 | Zona | Qué lleva |
 |---|---|
@@ -2485,7 +2496,7 @@ envuelve la tabla entera y el vertical solo las filas, así la fila de totales s
 | `rutina` (+ `sec`) | Las subtareas de ese bloque de `RUTINA_TASKS`, por sección | Leer, Rutina de la noche, Meditar |
 | `pasos` | Lista propia, una línea por paso; los marcadores los resuelve `CIFRAS.texto()` | El resto y cualquier hábito nuevo |
 
-  Mide 1040 px en dos columnas (lo que se lee a la izquierda, calendario y gráfica a la derecha;
+  Ocupa toda la pantalla, en dos columnas (lo que se lee a la izquierda, calendario y gráfica a la derecha;
   una columna bajo 900 px); el editor conserva 520 px. El consejo del perfil por día solo sale con
   3 días con datos y alguno bajo el 70 %.
 

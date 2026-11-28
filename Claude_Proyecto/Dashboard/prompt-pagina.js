@@ -27,8 +27,8 @@
    Nunca sale impreso ni en los PDF (`@media print`).
 
    LA VENTANA (Adán, 2026-09-30: "mejora su diseño y además que sea más ancha"; y el 2026-10-09:
-   "todas las ventanas de los prompts hazlas más anchas a los lados"). Hasta 1720 px de ancho
-   —en su pantalla de 2048 px deja ~160 px a cada lado—, y el prompt no va de corrido: cada
+   "todas las ventanas de los prompts hazlas más anchas a los lados"; y el 2026-11-28: "a todas las ventanas que haga click y
+   abren una ventana, hazlas de tamaño completo"). Toda la pantalla menos 8 px de orilla, y el prompt no va de corrido: cada
    `## sección` cae en su tarjeta — Quién eres, Tu misión y Cómo aconsejas a la izquierda; Cómo
    piensas, numerado, a la derecha; y Al modificar
    debajo, a todo lo ancho y resaltada, porque es la que gobierna los cambios. El plan que todos
@@ -92,11 +92,11 @@
 
     /* ── El velo y el panel ── */
     '.pp-ov{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;' +
-      'padding:24px;background:rgba(6,9,18,.62);-webkit-backdrop-filter:blur(8px) saturate(.9);backdrop-filter:blur(8px) saturate(.9)}' +
+      'padding:8px;background:rgba(6,9,18,.62);-webkit-backdrop-filter:blur(8px) saturate(.9);backdrop-filter:blur(8px) saturate(.9)}' +
     '.pp-ov.pp-abierto{display:flex}' +
     '.pp-panel{--pp-bg:#ffffff;--pp-sf:#f6f7fb;--pp-bd:#e5e8f0;--pp-tx:#131826;--pp-tx2:#434c63;--pp-mu:#687089;' +
       '--pp-ac:#4f46e5;--pp-ac2:#0369a1;--pp-ac-rgb:79,70,229;--pp-ac2-rgb:3,105,161;' +
-      'position:relative;width:min(1720px,100%);max-height:min(92vh,1060px);display:flex;flex-direction:column;' +
+      'position:relative;width:100%;height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:100%;display:flex;flex-direction:column;' +
       'border-radius:22px;background:var(--pp-bg);color:var(--pp-tx);border:1px solid var(--pp-bd);' +
       'box-shadow:0 30px 90px rgba(0,0,0,.38),0 2px 8px rgba(0,0,0,.12);overflow:hidden;' +
       'font:15px/1.6 ' + F_TXT + ';text-align:left;letter-spacing:normal;-webkit-font-smoothing:antialiased}' +

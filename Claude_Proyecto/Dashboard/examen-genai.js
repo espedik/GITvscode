@@ -1130,5 +1130,13 @@ body.xg-abierto{overflow:hidden}
   .xg-op-t{font-size:13.5px}
   .xg-acc{flex-direction:column;align-items:stretch}
   .xg-acc-nav{display:grid;grid-template-columns:1fr 1fr}
+}
+/* ── A todo lo ancho (Adán, 28-nov-2026: "todas las ventanas… de tamaño completo… no desperdiciar espacios"): la ventana ya
+   ocupa toda la pantalla; el inicio reparte sus bloques en dos columnas y el resultado y la revisión llegan a 1700 px. ── */
+@media(min-width:1300px){
+  .xg-inicio{max-width:none;columns:2;column-gap:32px}
+  .xg-inicio>*{break-inside:avoid}
+  .xg-inicio>.xg-bloque:first-of-type{margin-top:0}
+  .xg-fin,.xg-rev{max-width:1700px}
 }`;
 })();
