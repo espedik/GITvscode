@@ -822,7 +822,9 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // nueva del código desaparece contra él. Se normaliza después de leer, no se confía en el default.
 const load = () => {
   try { const d=localStorage.getItem(KEY); if(d) S={...S,...JSON.parse(d)}; } catch(e){}
-  S.sesiones = S.sesiones || {};
+  // `sesiones` es un objeto por fecha. Si quedó como lista (la forma de antes), lo que se anotaba por fecha se perdía al guardar:
+  // JSON.stringify de una lista no guarda las claves de texto.
+  S.sesiones = S.sesiones && typeof S.sesiones === 'object' && !Array.isArray(S.sesiones) ? S.sesiones : {};
   S.ejerciciosCustom = S.ejerciciosCustom || [];
 };
 // El miércoles cambió de "Espalda + Hombros + Cardio" a "Natación" en el código (2026-08-07),
@@ -1108,11 +1110,7 @@ const EJ_AVISO='Los abdominales <b>no queman la grasa del abdomen</b>. La reducc
   'no existe: el core te da fuerza y postura, pero la panza se va con el <b>d\u00e9ficit cal\u00f3rico</b> '+
   'y el cardio de mi\u00e9rcoles y viernes \u2014 eso se registra en '+
   '<a href="../CuidadoPersonal/cuidadopersonal.html?tab=salud">Cuidado de la Salud</a>.';
-const EJ_SUBIR=[
-  'Si completas <b>todas las series al tope de reps</b> con buena forma, la siguiente sesi\u00f3n sube.',
-  'Sube <b>2.5 kg en aislamiento</b> y 5 kg en compuestos. M\u00e1s de eso y pierdes la t\u00e9cnica.',
-  'Si no llegas a las reps dos sesiones seguidas, <b>bajas</b> y vuelves a subir. No es retroceder.',
-];
+// EJ_SUBIR —cuándo subir de peso— vive en ejercicios-datos.js: la lee también la ficha del Dashboard.
 
 // ─── El render ──────────────────────────────────────────────────────
 let ejDiaVisto = null;   // null = hoy; n\u00famero = otro d\u00eda que se abri\u00f3 desde la tira

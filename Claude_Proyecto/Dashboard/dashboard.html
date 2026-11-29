@@ -3065,6 +3065,63 @@ body.rail-on{--pad-rail:max(6vw,230px)}
 .ejf-nota.sola{border:none;margin:0;padding:0}
 .ejf-nota b{color:var(--text2)}
 .ejf-pie{display:flex;justify-content:flex-end;margin-top:14px}
+/* La ficha a pantalla completa: la foto en grande con tus cuatro cifras, y tres columnas —cómo se hace, tu registro de pesos y
+   el ritmo, cuánto hacer y las variantes—. */
+.ejx{display:flex;flex-direction:column;gap:16px}
+.ejx-hero{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:24px;align-items:stretch}
+.ejx-foto{position:relative;margin:0;min-height:340px;max-height:470px;border-radius:18px;overflow:hidden;background:#f3f5f8;display:flex;align-items:center;justify-content:center}
+.ejx-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.ejx-foto.sinfoto img{object-fit:contain;padding:18px;box-sizing:border-box}
+.ejx-foto figcaption{position:absolute;right:10px;bottom:8px;max-width:80%;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ejx-sin{font-size:64px}
+.ejx-info{display:flex;flex-direction:column;gap:6px;min-width:0;padding-right:40px}
+.ejx-para{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--text)}
+.ejx-claves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ejx-claves>div{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:12px;border-left:3px solid var(--cy);background:rgba(var(--ov),.035)}
+.ejx-claves span{font-size:11px;font-weight:700;color:var(--text3)}
+.ejx-claves b{font-size:14px;font-weight:600;line-height:1.45;color:var(--text)}
+.ejx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:14px}
+.ejx-k{display:flex;flex-direction:column;gap:3px;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(var(--ov),.1);background:rgba(var(--ov),.03)}
+.ejx-k span{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.ejx-k b{font-family:var(--mono);font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--text)}
+.ejx-k i{font-style:normal;font-size:12px;line-height:1.4;color:var(--text2)}
+.ejx-k.uno{border-color:color-mix(in srgb,var(--g) 45%,transparent);background:color-mix(in srgb,var(--g) 8%,transparent)}
+.ejx-k.uno b,.ejx-k.ok b{color:var(--g)}
+.ejx-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.ejx-c{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ejx-box{padding:14px 16px;border-radius:16px;border:1px solid rgba(var(--ov),.1);background:rgba(var(--ov),.03)}
+.ejx-box.reg{border-color:color-mix(in srgb,var(--g) 35%,transparent)}
+.ejx-p{margin:0;font-size:13px;line-height:1.55;color:var(--text2)}
+.ejx-dl{display:flex;flex-direction:column;gap:2px;padding:7px 0;border-bottom:1px solid rgba(var(--ov),.06)}
+.ejx-dl:last-child{border-bottom:0}
+.ejx-dl span{font-size:11px;font-weight:700;color:var(--text3)}
+.ejx-dl b{font-size:13.5px;font-weight:600;line-height:1.45;color:var(--text)}
+.ejx-diag{display:block;width:100%;max-height:230px;margin-top:10px;object-fit:contain;border-radius:10px;background:#f3f5f8}
+.ejx-g{display:block;width:100%;height:auto;margin:2px 0 8px}
+.ejx-gl{stroke:rgba(var(--ov),.14);stroke-dasharray:3 4}
+.ejx-gt{font-family:var(--mono);font-size:11px;fill:var(--text3)}
+.ejx-gp{fill:none;stroke:var(--g);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ejx-gc{fill:var(--g)}
+.ejx-gc.ult{stroke:var(--bg);stroke-width:2}
+.ejx-f{display:grid;grid-template-columns:1.35fr 1fr .8fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px;padding:10px;border-radius:12px;background:rgba(var(--ov),.04)}
+.ejx-f label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:10.5px;font-weight:700;color:var(--text3)}
+.ejx-f input{width:100%;box-sizing:border-box;padding:8px 9px;border-radius:9px;border:1px solid rgba(var(--ov),.18);background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+.ejx-b{height:37px;padding:0 16px;border:0;border-radius:10px;background:var(--g);color:var(--bg);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ejx-f .ef-error{grid-column:1/-1}
+.ejx-lista{display:flex;flex-direction:column}
+.ejx-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto 64px 26px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(var(--ov),.06)}
+.ejx-r .f b{display:block;font-size:12.5px;color:var(--text)}
+.ejx-r .f i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--text3)}
+.ejx-r .s{font-family:var(--mono);font-size:12px;color:var(--text2)}
+.ejx-r .v{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--text)}
+.ejx-r .d{font-family:var(--mono);font-size:12px;text-align:right;color:var(--text3)}
+.ejx-r .d.ok{color:var(--g)}
+.ejx-r .d.mal{color:var(--r)}
+.ejx-x{all:unset;width:24px;height:24px;border-radius:6px;text-align:center;line-height:24px;font-size:12px;color:var(--text3);cursor:pointer}
+.ejx-x:hover{background:rgba(var(--ov),.08);color:var(--r)}
+@media(max-width:1100px){.ejx-hero{grid-template-columns:minmax(0,1fr)}.ejx-foto{min-height:260px}.ejx-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ejx-cols{grid-template-columns:minmax(0,1fr)}.ejx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ejx-f{grid-template-columns:1fr 1fr}.ejx-b{grid-column:1/-1}.ejx-info{padding-right:0}}
 .ejf-pie a{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);text-decoration:none}
 @media(max-width:760px){
   .ejf-card{padding:18px 16px}
@@ -5130,6 +5187,20 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
 .gbm-overlay>.gbm-card,.meta-detail-card,.cal-card,.didi-card,.ejf-card,.hb2-ficha-card,.pf,.xg-card{width:100%!important;max-width:none!important;
   height:calc(100vh - 16px)!important;height:calc(100dvh - 16px)!important;max-height:none!important;border-radius:14px!important}
 .cal-card::before{border-radius:14px!important}
+/* Las flechas entre las ventanas de tus cifras, arriba a la derecha junto a ✕. */
+.kpi-nav{position:absolute;top:14px;right:66px;z-index:3;display:flex;align-items:center;gap:8px}
+.kpi-nav:empty{display:none}
+.kpi-fl{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;border:1px solid rgba(var(--ov),.16);
+  background:rgba(var(--ov),.05);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.kpi-fl:hover{background:rgba(var(--ov),.11);border-color:rgba(var(--ov),.28)}
+.kpi-fl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kpi-pos{font-family:var(--mono);font-size:11.5px;color:var(--text3);white-space:nowrap}
+#kpiOverlay .gbm-head.con-nav,#kpiOverlay.kv-on .gbm-head.con-nav{padding-right:520px}
+@media(max-width:1100px){
+  .kpi-nav{position:static;margin:0 0 8px;justify-content:flex-start}
+  #kpiOverlay .gbm-head.con-nav,#kpiOverlay.kv-on .gbm-head.con-nav{padding-right:60px}
+}
+@media(max-width:640px){.kpi-fl span{display:none}.kpi-fl{padding:0 11px}}
 </style>
 <script>
 (function () {
@@ -5451,6 +5522,7 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
   <div class="gbm-card kpi-card">
     <div class="gbm-head">
       <button class="gbm-close" onclick="cerrarKpi()" aria-label="Cerrar">✕</button>
+      <nav class="kpi-nav" id="kpiNav" aria-label="Tus cifras"></nav>
       <h2 id="kpiTitulo">—</h2>
       <p id="kpiSubtitulo"></p>
     </div>
@@ -7693,11 +7765,12 @@ function escucharHtml(t){
 // Tres sitios de Mi Día seguían haciendo .find/.some sobre él y tronaban en cuanto Ejercicio
 // había guardado algo ("find is not a function", 2026-09-16). Esto devuelve siempre la lista:
 // una fecha con al menos una serie marcada cuenta como entrenada, y lleva sus `series` ({ejercicio:[{ok,kg}]}).
-function gymSesiones(){
+// `todas`: también las fechas con kilos anotados y ninguna serie marcada (el registro de la ficha de un ejercicio).
+function gymSesiones(todas){
   const s=D.gym&&D.gym.sesiones;
   if(Array.isArray(s)) return s;
-  if(s&&typeof s==='object') return Object.keys(s).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&
-    Object.values(s[k]||{}).some(a=>Array.isArray(a)&&a.some(x=>x&&x.ok))).map(k=>({fecha:k,nombre:'',series:s[k]}));
+  if(s&&typeof s==='object') return Object.keys(s).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&(todas||
+    Object.values(s[k]||{}).some(a=>Array.isArray(a)&&a.some(x=>x&&x.ok)))).map(k=>({fecha:k,nombre:'',series:s[k]}));
   return [];
 }
 // Entrenas: el día que se mira —hoy, o el que tocaste en la tira— con sus ejercicios, y en una
@@ -9869,25 +9942,56 @@ function renderHeroAprender(){
 }
 
 
-// La ficha de un ejercicio — la misma que abre Ejercicio con verEjercicio(): imagen, tipo y
-// equipo, músculos, en qué día de tu rutina va y con cuántas series, cómo se hace paso a paso, el
-// error que se ve siempre, tu historial de pesos y tres alternativas del mismo músculo por si la
-// máquina está ocupada. Todo sale de EJ_DB (ejercicios-datos.js, compartido con Ejercicio) por
-// ejInfo(); "en tu rutina" prefiere el día que se mira en la tira; el historial sale de
-// gymSesiones() (fechas con alguna serie marcada; Ejercicio cuenta también un kg anotado sin marcar).
-function verFichaEjercicio(id){
+// La ficha de un ejercicio, a pantalla completa (Adán, 28-nov-2026: "cuando dé click en cada ejercicio, debes mostrarme una
+// imagen en HD del ejercicio que se va a hacer, pero solo en la ventana… pon más detalle a esas ventanas… debo llevar un registro
+// muy específico de cuánto voy aumentándole y cuánto cargo actualmente"). Arriba, la foto en grande (EJ_FOTOS, o el diagrama si
+// no hay foto), para qué sirve y tus cuatro cifras: cuánto cargas hoy, con cuánto empezaste, cuánto has subido y tu siguiente meta.
+// Abajo, en tres columnas: cómo se hace (pasos, el error y lo que cuida tu cuerpo); tu registro (la gráfica de tus kilos, anotar
+// una sesión y cada sesión con lo que cambió); y el ritmo, la respiración, cuánto hacer, cuándo subir, la versión más fácil y más
+// difícil y qué hacer si la máquina está ocupada. El contenido sale de ejercicios-datos.js (EJ_DB, EJ_MAS, EJ_DOSIS, EJ_SUBIR,
+// EJ_FOTOS), el mismo de Ejercicio; tu registro, de `mirutina_v1.sesiones`, el mismo donde Ejercicio guarda cada serie.
+function ejRegistro(id){
+  return gymSesiones(true).filter(x=>!Array.isArray(x.series)&&x.series).sort((a,b)=>a.fecha<b.fecha?-1:1).map(x=>{
+    const f=x.fecha, sets=(x.series[id]||[]).filter(z=>z&&(+z.kg>0||(z.ok&&+z.reps>0)));
+    if(!sets.length) return null;
+    const kgs=sets.map(x=>+x.kg||0), kg=Math.max(...kgs), reps=sets.map(x=>+x.reps||0).filter(Boolean);
+    return {fecha:f, kg, series:sets.length, reps:reps.length?Math.max(...reps):null};
+  }).filter(Boolean);
+}
+// Cuánto subir la siguiente vez: la regla de EJ_SUBIR, con mancuernas por mano al siguiente par.
+function ejSiguiente(b, kg){
+  if(!(kg>0)||b.tipo==='Cardio') return null;
+  if(b.porLado) return {kg:kg+2, txt:'el siguiente par de mancuernas (unos 2 kg más por mano)'};
+  const paso=b.tipo==='Compuesto'?5:2.5;
+  return {kg:kg+paso, txt:'+'+paso+' kg'};
+}
+function ejGrafica(reg){
+  if(reg.length<2) return '';
+  const usaKg=reg.some(r=>r.kg>0), v=reg.map(r=>usaKg?r.kg:(r.reps||0)), W=600, H=170, L=44, R=16, T=18, B=26;
+  const lo=Math.min(...v), hi=Math.max(...v), span=(hi-lo)||Math.max(1,hi*0.1), y0=lo-span*0.15, y1=hi+span*0.15;
+  const x=i=>L+(W-L-R)*(reg.length===1?0.5:i/(reg.length-1)), y=val=>T+(H-T-B)*(1-(val-y0)/(y1-y0));
+  const pts=v.map((val,i)=>x(i).toFixed(1)+','+y(val).toFixed(1)).join(' ');
+  const u=usaKg?' kg':' reps', fm=f=>{ const d=new Date(f+'T12:00:00'); return d.getDate()+' '+MES_LABEL_FULL[d.getMonth()].slice(0,3).toLowerCase(); };
+  return `<svg class="ejx-g" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tus ${usaKg?'kilos':'repeticiones'} sesión por sesión">
+    <line x1="${L}" x2="${W-R}" y1="${y(hi)}" y2="${y(hi)}" class="ejx-gl"/><line x1="${L}" x2="${W-R}" y1="${y(lo)}" y2="${y(lo)}" class="ejx-gl"/>
+    <text x="${L-6}" y="${y(hi)+4}" class="ejx-gt" text-anchor="end">${hi}${u}</text>${hi!==lo?`<text x="${L-6}" y="${y(lo)+4}" class="ejx-gt" text-anchor="end">${lo}${u}</text>`:''}
+    <polyline points="${pts}" class="ejx-gp"/>${v.map((val,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(val).toFixed(1)}" r="${i===v.length-1?5.5:3.8}" class="ejx-gc${i===v.length-1?' ult':''}"/>`).join('')}
+    <text x="${x(0)}" y="${H-6}" class="ejx-gt">${fm(reg[0].fecha)}</text><text x="${x(reg.length-1)}" y="${H-6}" class="ejx-gt" text-anchor="end">${fm(reg[reg.length-1].fecha)}</text></svg>`;
+}
+function verFichaEjercicio(id, mantener){
   const b=ejInfo(id), ov=document.getElementById('ejFichaOverlay'), cuerpo=document.getElementById('ejFichaBody');
   if(!b||!ov||!cuerpo) return;
+  const card=ov.querySelector('.ejf-card'), y=mantener&&card?card.scrollTop:0;
   const gymRutina=(D.gym.rutina&&Object.keys(D.gym.rutina).length)?D.gym.rutina:GYM_RUTINA_DEFAULT;
   const enDias=[1,2,3,4,5,6,0].filter(d=>((gymRutina[d]||{}).ejercicios||[]).some(e=>e.id===id));
   const visto=diaSemanaSel!==null?diaSemanaSel:new Date().getDay();
   const dia=enDias.includes(visto)?visto:enDias[0];
   const enRut=dia!=null?gymRutina[dia].ejercicios.find(e=>e.id===id):null;
   const pasos=(b.pasos&&b.pasos.length)?b.pasos:String(b.cue||'').split(/(?<=\.)\s+/).filter(x=>x.trim()).slice(0,4);
-  const hist=gymSesiones().map(s=>{
-      const k=((s.series||{})[id]||[]).filter(x=>x&&x.kg).map(x=>x.kg);
-      return k.length?{fecha:s.fecha,kg:Math.max(...k)}:null;
-    }).filter(Boolean).sort((x,y)=>x.fecha<y.fecha?-1:1).slice(-6).reverse();
+  const M=(typeof EJ_MAS!=='undefined'&&EJ_MAS[id])||{}, DO=(typeof EJ_DOSIS!=='undefined'&&EJ_DOSIS[b.tipo])||null;
+  const F=(typeof EJ_FOTOS!=='undefined'&&EJ_FOTOS[id])||null, cardio=b.tipo==='Cardio';
+  const reg=ejRegistro(id), ult=reg[reg.length-1], pri=reg[0], usaKg=reg.some(r=>r.kg>0);
+  let subio=null; for(let i=reg.length-1;i>0;i--){ if(reg[i].kg>reg[i-1].kg){ subio={fecha:reg[i].fecha, d:reg[i].kg-reg[i-1].kg}; break; } }
   const desde=iso=>{ const d=Math.round((new Date(today())-new Date(iso))/86400000); return d===0?'hoy':(d===1?'ayer':'hace '+d+' días'); };
   const img=x=>x&&x.img?`<img src="${x.img}" alt="${esc(x.nombre)}" loading="lazy">`:'<span>🏋️</span>';
   const alternativas=EJ_DB.filter(x=>x.id!==id&&x.musculo===b.musculo).slice(0,3);
@@ -9895,36 +9999,84 @@ function verFichaEjercicio(id){
     .concat((b.secundarios||[]).map(x=>`<span class="ejf-tag">${esc(x)}</span>`))
     .concat([b.equipo?`<span class="ejf-tag">${esc(b.equipo)}</span>`:'', b.tipo?`<span class="ejf-tag">${esc(b.tipo)}</span>`:''])
     .concat(enDias.map(d=>`<span class="ejf-tag dia">Tu ${DIAS_LARGO[d].toLowerCase()}</span>`)).join('');
-  const ini=pesoLabel(b);
+  const ini=pesoLabel(b), lado=b.porLado?' por mano':'', sig=ult?ejSiguiente(b, ult.kg):null;
+  const foto=F?`<img src="../CuidadoPersonal/fotos-ejercicios/${F[0]}.webp" alt="${esc(b.nombre)}"><figcaption>Foto: ${esc([F[1],F[2],F[3]].filter(Boolean).join(' · '))}</figcaption>`
+    :(b.img?`<img class="diag" src="${b.img.replace('/960px-','/1280px-')}" alt="${esc(b.nombre)}" onerror="if(this.src!=='${b.img}')this.src='${b.img}'">`:'<span class="ejx-sin">🏋️</span>');
+  const kpi=(t,v,s,cls)=>`<div class="ejx-k${cls?' '+cls:''}"><span>${t}</span><b>${v}</b><i>${s}</i></div>`;
+  const kpis=cardio?'':`<div class="ejx-kpis">`+
+    kpi('Cargas hoy', ult?(usaKg?ult.kg+' kg'+lado:ult.reps+' reps'):'—', ult?`${ult.series} × ${ult.reps||'?'} · ${desde(ult.fecha)}`:(ini&&ini!=='peso corporal'?'para empezar: '+ini:'anota tu primera sesión'), 'uno')+
+    kpi('Empezaste con', pri?(usaKg?pri.kg+' kg':pri.reps+' reps'):'—', pri?desde(pri.fecha)+' · '+pri.fecha:'aún sin registro')+
+    kpi('Has subido', reg.length>1?(usaKg?(ult.kg-pri.kg>=0?'+':'−')+Math.abs(Math.round((ult.kg-pri.kg)*10)/10)+' kg':(ult.reps-pri.reps>=0?'+':'−')+Math.abs(ult.reps-pri.reps)+' reps'):'—',
+      reg.length>1?(usaKg&&pri.kg>0?Math.round((ult.kg-pri.kg)/pri.kg*100)+' % en '+reg.length+' sesiones':reg.length+' sesiones')+(subio?' · último aumento +'+(Math.round(subio.d*10)/10)+' kg '+desde(subio.fecha):''):'necesitas dos sesiones', reg.length>1&&ult.kg>=pri.kg?'ok':'')+
+    kpi('Siguiente meta', sig?sig.kg+' kg'+lado:'—', sig?'cuando hagas todas las series al tope de reps: '+sig.txt:'con tu primer registro sale aquí')+`</div>`;
+  const hoyK=hoyLocal(), rep0=enRut&&(!enRut.unidad||enRut.unidad==='reps')?enRut.reps:(DO&&/^\d/.test(DO.reps)?parseInt(DO.reps.split('–')[1]||DO.reps):10);
+  const form=cardio?'':`<form class="ejx-f" onsubmit="ejAnotar(event,'${id}')">
+      <label><span>Día</span><input type="date" name="fe" value="${hoyK}" max="${hoyK}" required></label>
+      <label><span>Kilos${lado}${b.pesoIni==='corporal'?' (0 si es con tu cuerpo)':''}</span><input type="number" name="kg" min="0" step="0.5" inputmode="decimal" value="${ult&&ult.kg>0?ult.kg:(typeof b.pesoIni==='number'?b.pesoIni:'')}" required></label>
+      <label><span>Series</span><input type="number" name="se" min="1" max="10" step="1" value="${enRut?enRut.series:(ult?ult.series:3)}" required></label>
+      <label><span>Reps por serie</span><input type="number" name="re" min="1" max="100" step="1" value="${ult&&ult.reps?ult.reps:rep0}" required></label>
+      <button type="submit" class="ejx-b">Anotar</button></form>`;
+  const filas=reg.slice().reverse().map((r,i,a)=>{ const prev=a[i+1], d=prev?(usaKg?r.kg-prev.kg:(r.reps||0)-(prev.reps||0)):null;
+    return `<div class="ejx-r"><span class="f"><b>${desde(r.fecha)}</b><i>${r.fecha}</i></span><span class="s">${r.series} × ${r.reps||'?'}</span><span class="v">${usaKg?(r.kg>0?r.kg+' kg':'tu cuerpo'):r.reps+' reps'}</span>`+
+      `<span class="d ${d>0?'ok':d<0?'mal':''}">${d==null?'inicio':d===0?'igual':(d>0?'+':'−')+Math.abs(Math.round(d*10)/10)+(usaKg?' kg':'')}</span><button type="button" class="ejx-x" onclick="ejBorrarRegistro('${id}','${r.fecha}')" title="Borrar el registro del ${r.fecha}" aria-label="Borrar el registro del ${r.fecha}">✕</button></div>`; }).join('');
+  const caja=(t,der,html,cls)=>`<section class="ejx-box${cls?' '+cls:''}"><div class="ejf-bh"><span>${t}</span>${der?`<span>${der}</span>`:''}</div>${html}</section>`;
+  const tu=enRut?`<div class="ejx-dl"><span>Tu rutina del ${DIAS_LARGO[dia].toLowerCase()}</span><b>${enRut.series} × ${enRut.reps} ${enRut.unidad||'reps'}${enRut.descanso?' · '+enRut.descanso+' s de descanso':''}</b></div>`:'';
   cuerpo.innerHTML=`
-    <div class="ejf-hero">
-      <div class="ejf-img">${img(b)}</div>
-      <div style="flex:1;min-width:220px">
-        <div class="ejf-eyebrow"><i></i>${esc(b.tipo||'')}${b.equipo?' · '+esc(b.equipo):''}</div>
-        <h2 class="ejf-h" id="ejFichaTitulo">${esc(b.nombre)}</h2>
-        <div class="ejf-tags">${tags}</div>
-        ${enRut?`<div class="ejf-rut">En tu rutina del ${DIAS_LARGO[dia].toLowerCase()} va a <b>${enRut.series} × ${enRut.reps} ${enRut.unidad||'reps'}</b>${enRut.descanso?`, con <b>${enRut.descanso} s</b> de descanso entre series`:''}.</div>`:''}
-      </div>
-    </div>
-    <div class="ejf-grid">
-      <div class="ejf-col">
-        <div class="ejf-box"><div class="ejf-bh"><span>Cómo se hace</span><span>${pasos.length} paso${pasos.length===1?'':'s'}</span></div>
-          ${pasos.map((p,i)=>`<div class="ejf-paso"><i>${i+1}</i><span>${p}</span></div>`).join('')}</div>
-        ${b.error?`<div class="ejf-box"><div class="ejf-bh"><span>El error que se ve siempre</span></div><div class="ejf-err"><span>⚠</span><span>${b.error}</span></div></div>`:''}
-      </div>
-      <div class="ejf-col">
-        <div class="ejf-box"><div class="ejf-bh"><span>Tu historial</span>${hist.length?`<span>${hist.length} ${hist.length===1?'sesión':'sesiones'}</span>`:''}</div>
-          ${hist.length?hist.map(h=>`<div class="ejf-pr"><div><div class="ejf-pr-n">${desde(h.fecha)}</div><div class="ejf-pr-s">${h.fecha}</div></div><div class="ejf-pr-v">${h.kg} kg</div></div>`).join('')
-            :`<div class="ejf-nota sola">Todavía no has anotado ningún peso en este ejercicio.${ini&&ini!=='peso corporal'?` Para empezar: <b>${ini}</b>, y ajusta con lo que aguantes.`:''}</div>`}
+    <div class="ejx">
+      <section class="ejx-hero">
+        <figure class="ejx-foto${F?'':' sinfoto'}">${foto}</figure>
+        <div class="ejx-info">
+          <div class="ejf-eyebrow"><i></i>${esc(b.tipo||'')}${b.equipo?' · '+esc(b.equipo):''}</div>
+          <h2 class="ejf-h" id="ejFichaTitulo">${esc(b.nombre)}</h2>
+          <div class="ejf-tags">${tags}</div>
+          ${M.para?`<p class="ejx-para">${esc(M.para)}</p>`:''}
+          ${enRut?`<div class="ejf-rut">En tu rutina del ${DIAS_LARGO[dia].toLowerCase()} va a <b>${enRut.series} × ${enRut.reps} ${enRut.unidad||'reps'}</b>${enRut.descanso?`, con <b>${enRut.descanso} s</b> de descanso entre series`:''}.</div>`:''}
+          ${M.ritmo||M.respira?`<div class="ejx-claves">${M.ritmo?`<div><span>Ritmo</span><b>${esc(M.ritmo)}</b></div>`:''}${M.respira?`<div><span>Respira</span><b>${esc(M.respira)}</b></div>`:''}</div>`:''}
+          ${kpis}
         </div>
-        ${alternativas.length?`<div class="ejf-box"><div class="ejf-bh"><span>Si está ocupada</span><span>mismo músculo</span></div>
-          ${alternativas.map(x=>`<button class="ejf-alt" onclick="verFichaEjercicio('${x.id}')"><span class="ejf-alt-i">${img(x)}</span><span style="min-width:0"><span class="ejf-alt-n">${esc(x.nombre)}</span><span class="ejf-alt-s">${esc(x.equipo||'')} · ${esc(x.tipo||'')}</span></span></button>`).join('')}
-          <div class="ejf-nota">Un gimnasio lleno no es excusa para saltarte el ejercicio del día: <b>cambia de máquina, no de plan</b>.</div></div>`:''}
+      </section>
+      <div class="ejx-cols">
+        <div class="ejx-c">
+          ${caja('Cómo se hace', pasos.length+' paso'+(pasos.length===1?'':'s'), pasos.map((p,i)=>`<div class="ejf-paso"><i>${i+1}</i><span>${p}</span></div>`).join('')+(F&&b.img?`<img class="ejx-diag" src="${b.img}" alt="Diagrama de ${esc(b.nombre)}" loading="lazy">`:''))}
+          ${b.error?caja('El error que se ve siempre','',`<div class="ejf-err"><span>⚠</span><span>${b.error}</span></div>`):''}
+          ${M.seguro?caja('Cuida tu cuerpo','',`<p class="ejx-p">${esc(M.seguro)}</p>`):''}
+        </div>
+        <div class="ejx-c">
+          ${cardio?caja('Tu registro','',`<p class="ejx-p">Este se mide por tiempo, no por kilos: márcalo en Ejercicio con sus minutos.</p>`):
+            caja('Tu registro', reg.length?reg.length+' sesi'+(reg.length===1?'ón':'ones'):'', ejGrafica(reg)+form+(filas?`<div class="ejx-lista">${filas}</div>`:`<p class="ejx-p">Todavía no has anotado este ejercicio. Anota cada sesión al terminarla: los kilos, las series y las reps. Así ves cuánto cargas y cuánto has subido.</p>`), 'reg')}
+        </div>
+        <div class="ejx-c">
+          ${DO?caja('Cuánto hacer', b.tipo, tu+`<div class="ejx-dl"><span>Para ganar músculo</span><b>${DO.series} series · ${DO.reps} reps · ${DO.descanso}</b></div><p class="ejx-p">${esc(DO.nota)}</p>`):''}
+          ${!cardio&&typeof EJ_SUBIR!=='undefined'?caja('Cuándo subir de peso','',EJ_SUBIR.map((t,i)=>`<div class="ejf-paso"><i>${i+1}</i><span>${t}</span></div>`).join('')):''}
+          ${M.facil||M.dificil?caja('Más fácil o más difícil','',(M.facil?`<div class="ejx-dl"><span>Más fácil</span><b>${esc(M.facil)}</b></div>`:'')+(M.dificil?`<div class="ejx-dl"><span>Más difícil</span><b>${esc(M.dificil)}</b></div>`:'')):''}
+          ${alternativas.length?caja('Si está ocupada','mismo músculo',alternativas.map(x=>`<button class="ejf-alt" onclick="verFichaEjercicio('${x.id}')"><span class="ejf-alt-i">${img(x)}</span><span style="min-width:0"><span class="ejf-alt-n">${esc(x.nombre)}</span><span class="ejf-alt-s">${esc(x.equipo||'')} · ${esc(x.tipo||'')}</span></span></button>`).join('')+'<div class="ejf-nota">Un gimnasio lleno no es excusa para saltarte el ejercicio del día: <b>cambia de máquina, no de plan</b>.</div>'):''}
+        </div>
       </div>
-    </div>
-    <div class="ejf-pie"><a href="../CuidadoPersonal/ejercicio.html${dia!=null?'?dia='+dia:''}">Abrir en Ejercicio →</a></div>`;
+      <div class="ejf-pie"><a href="../CuidadoPersonal/ejercicio.html${dia!=null?'?dia='+dia:''}">Abrir en Ejercicio →</a></div>
+    </div>`;
   ov.classList.add('open');
-  ov.querySelector('.ejf-card').scrollTop=0;
+  if(card) card.scrollTop=y;
+}
+// Anotar una sesión desde la ficha: escribe en `mirutina_v1.sesiones[día][id]` una serie por renglón, hecha (`ok`), con sus kilos y
+// sus reps —la forma de Ejercicio—; un día que ya tenía ese ejercicio se reemplaza. Lo ven Ejercicio, Entrenas y esta ficha.
+function ejGymGuardar(fn){
+  const gym=rawGet('mirutina_v1', null)||{rutina:{},sesiones:{},ejerciciosCustom:[],metas:{frecuencia:6}};
+  if(!gym.sesiones||Array.isArray(gym.sesiones)||typeof gym.sesiones!=='object') gym.sesiones={};
+  fn(gym);
+  rawSet('mirutina_v1', gym); D.gym=gym;
+  renderDiaEntrena();
+}
+function ejAnotar(ev, id){
+  ev.preventDefault();
+  const f=ev.target, kg=parseFloat(String(f.kg.value).replace(',','.')), se=parseInt(f.se.value,10), re=parseInt(f.re.value,10), fe=f.fe.value||hoyLocal();
+  if(!(kg>=0)||!(se>=1&&se<=10)||!(re>=1&&re<=100)||!/^\d{4}-\d{2}-\d{2}$/.test(fe)){ tiAviso(f, 'Revisa los kilos, las series y las reps'); return; }
+  ejGymGuardar(g=>{ g.sesiones[fe]=g.sesiones[fe]||{}; g.sesiones[fe][id]=Array.from({length:se},()=>({ok:true,kg:kg>0?kg:null,reps:re})); });
+  verFichaEjercicio(id, true);
+}
+function ejBorrarRegistro(id, fe){
+  if(!confirm('¿Borrar lo que anotaste de este ejercicio el '+fe+'?')) return;
+  ejGymGuardar(g=>{ if(g.sesiones[fe]){ delete g.sesiones[fe][id]; if(!Object.keys(g.sesiones[fe]).length) delete g.sesiones[fe]; } });
+  verFichaEjercicio(id, true);
 }
 function cerrarFichaEjercicio(){
   document.getElementById('ejFichaOverlay')?.classList.remove('open');
@@ -15496,12 +15648,32 @@ function abrirKpi(id){
   if(!info.kv) kpiAcomodar(body);
   ov.classList.toggle('kv-on', !!info.kv);
   ov.dataset.kpi=id;
+  kpiNavPintar(id);
   if(id==='invertido') tiPedirPrecios();
   ov.classList.add('open');
   if(info.listo) info.listo();
   clearInterval(timer);
 }
 function cerrarKpi(){ _tiEdit = null; _efEdit = null; _prEdit = null; document.getElementById('kpiOverlay')?.classList.remove('open'); }
+/* De una ventana de tus cifras a la otra (Adán, 28-nov-2026: "en la ventana arriba pon 2 botones de flechas de siguiente o atrás,
+   eso me llevará a las diferentes pantallas de mis cifras"): las seis del Plan Maestro, en el orden de sus medidores, en vuelta
+   completa. Cada flecha dice a cuál va; ← y → del teclado hacen lo mismo. Lo que estabas editando se suelta, como al cerrar. */
+const KPI_ORDEN = [['fondo','Fondo de emergencia'],['maestria','Fondo Maestría'],['patrimonio','Patrimonio'],['intereses','Intereses'],['invertido','Total invertido'],['deudatotal','Deuda total']];
+function kpiNavPintar(id){
+  const nav = document.getElementById('kpiNav'); if(!nav) return;
+  const i = KPI_ORDEN.findIndex(x => x[0] === id), head = nav.parentElement;
+  if(head) head.classList.toggle('con-nav', i >= 0);
+  if(i < 0){ nav.innerHTML = ''; return; }
+  const n = KPI_ORDEN.length, a = KPI_ORDEN[(i + n - 1) % n], b = KPI_ORDEN[(i + 1) % n];
+  nav.innerHTML = `<button type="button" class="kpi-fl" onclick="kpiIr(-1)" title="Anterior: ${a[1]} (←)" aria-label="Anterior: ${a[1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${a[1]}</span></button>`+
+    `<span class="kpi-pos">${i + 1} de ${n}</span>`+
+    `<button type="button" class="kpi-fl" onclick="kpiIr(1)" title="Siguiente: ${b[1]} (→)" aria-label="Siguiente: ${b[1]}"><span>${b[1]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+}
+function kpiIr(d){
+  const ov = document.getElementById('kpiOverlay'), i = KPI_ORDEN.findIndex(x => x[0] === (ov && ov.dataset.kpi)); if(i < 0) return;
+  _tiEdit = null; _efEdit = null; _prEdit = null;
+  abrirKpi(KPI_ORDEN[(i + d + KPI_ORDEN.length) % KPI_ORDEN.length][0]);
+}
 /* Deuda total: un crédito a plazo, completo (Adán, 19-nov-2026: "falta cuánto pagaría de intereses en 7 años que es mi
    crédito… no puedo actualizar si doy aportaciones extra… si hago aportaciones debes ver cuánto se reducen intereses…
    debes tener mucha más info ahí"). Las cuentas son las del maestro —CIFRAS.prestamoResumen, prestamoAbono,
@@ -17435,7 +17607,7 @@ document.addEventListener('keydown',e=>{
   if(document.getElementById('alemanOverlay').classList.contains('open')){ if(e.key==='Escape') cerrarAleman(); else alemanTecla(e); return; }
   if(e.key==='Escape'&&document.getElementById('comoDecideOverlay').classList.contains('open')){ cerrarComoDecide(); return; }
   // Con una ventana de medidor abierta, Escape la cierra y las teclas no mueven la pantalla de atrás.
-  if(document.getElementById('kpiOverlay').classList.contains('open')){ if(e.key==='Escape') cerrarKpi(); return; }
+  if(document.getElementById('kpiOverlay').classList.contains('open')){ if(e.key==='Escape') cerrarKpi(); else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); kpiIr(e.key==='ArrowRight'?1:-1); } return; }
   if(e.key==='ArrowRight') nextSlide();
   if(e.key==='ArrowLeft') prevSlide();
   if(e.key===' '){e.preventDefault();togglePlay();}

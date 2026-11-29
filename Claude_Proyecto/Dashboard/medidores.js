@@ -651,11 +651,22 @@
       '<div class="kn-pie"><p>El pago de <b>' + MESL[x.fecha.getMonth()] + ' de ' + x.fecha.getFullYear() + '</b> es de <b>' + money(pagoDe(x)) + '</b>: <b class="mal">' + money(x.interes) + '</b> de interés' + (x.cargos > 0 ? ', ' + money(x.cargos) + ' de IVA y seguros' : '') + ' y <b class="az">' + money(x.capital + ab) + '</b> bajan tu deuda' + (ab >= 1 ? ', ' + money(ab) + ' de ellos abonados por tu plan' : '') + '. ' + (x.saldo < 1 ? 'Con ese pago ya no debes nada.' : 'Después debes <b>' + money(x.saldo) + '</b>.') + '</p>' +
         leyenda([['Interés', V.b]].concat(x.cargos > 0 ? [['IVA y seguros', V.g]] : [], [['Baja tu deuda', 'color-mix(in srgb,var(--kv-1) 45%,var(--kv-caja))']], hechos ? [['Pagado', 'rgba(var(--ov),.14)']] : [], ahorra >= 1 ? [['Te lo ahorras', 'var(--g)']] : [])) + '</div>';
   }
-  const pagosChips = () => { const base = sumaInt(pagos.p.R.tabla); return PAGO_MAS.map(v => { const T = C().prestamoTabla(pagos.p.d, opPago(v)), i = sumaInt(T), n = T.length, todo = T.reduce((z, q) => z + pagoDe(q), 0);
-    return '<button type="button" class="kn-c' + (pagos.e === v ? ' sel' : '') + '" aria-pressed="' + (pagos.e === v) + '" onclick="MEDIDORES.pagoMas(' + (v === 'plan' ? '\'plan\'' : v) + ')">' +
-      '<span class="n">' + (v === 'plan' ? 'Tu plan' : v ? 'Mensualidad +' + money(v) : 'Solo la mensualidad') + '</span>' +
-      '<span class="m"><strong>' + (n ? alMes(T) : '—') + '</strong> al mes</span>' +
-      '<span class="d">' + (n ? plural(n, 'pago', 'pagos') + ' · acabas ' + mesTxt(mesDe(T[n - 1].fecha)) + ' · ' : '') + '<b>' + (v ? 'ahorras ' + money(base - i) : money(i) + ' de interés') + '</b> · ' + money(todo) + ' en total</span></button>'; }).join(''); };
+  // Adán, 28-nov-2026: "las cifras de aquí no son nada claras, pon las cifras que son importantes y ponlas en tipo de barra
+  // translúcida de diferentes colores y pequeña de ancho cada una". Cada opción dice cuánto pagas al mes y, en cuatro barras chicas
+  // comparadas entre las cinco opciones, en cuántos pagos acabas, cuánto interés pagas, cuánto te ahorras y cuánto pagas en total.
+  const KN_BAR = [['n', 'Acabas', 'var(--kv-1)'], ['i', 'Interés', 'var(--kv-2)'], ['ah', 'Te ahorras', 'var(--g)'], ['todo', 'Pagas en total', 'var(--p)']];
+  const pagosChips = () => {
+    const base = sumaInt(pagos.p.R.tabla);
+    const L = PAGO_MAS.map(v => { const T = C().prestamoTabla(pagos.p.d, opPago(v)), i = sumaInt(T), n = T.length;
+      return { v, T, i, n, ah: Math.max(0, base - i), todo: T.reduce((z, q) => z + pagoDe(q), 0) }; });
+    const mx = k => Math.max(1, ...L.map(o => o[k]));
+    const txt = (o, k) => k === 'n' ? (o.n ? mesTxt(mesDe(o.T[o.n - 1].fecha)) : '—') : k === 'ah' && !o.v ? '—' : money(o[k]);
+    const et = (o, b) => b[0] === 'n' && o.n ? b[1] + ' · ' + plural(o.n, 'pago', 'pagos') : b[1];
+    return L.map(o => '<button type="button" class="kn-c' + (pagos.e === o.v ? ' sel' : '') + '" aria-pressed="' + (pagos.e === o.v) + '" onclick="MEDIDORES.pagoMas(' + (o.v === 'plan' ? '\'plan\'' : o.v) + ')">' +
+      '<span class="n">' + (o.v === 'plan' ? 'Tu plan' : o.v ? 'Mensualidad +' + money(o.v) : 'Solo la mensualidad') + '</span>' +
+      '<span class="m"><strong>' + (o.n ? alMes(o.T) : '—') + '</strong> al mes</span>' +
+      '<span class="kn-bs">' + KN_BAR.map(b => '<span class="kn-b1" style="--c:' + b[2] + '"><i>' + et(o, b) + '</i><b>' + txt(o, b[0]) + '</b><u><s style="width:' + (o[b[0]] > 0 ? Math.max(3, o[b[0]] / mx(b[0]) * 100) : 0).toFixed(1) + '%"></s></u></span>').join('') + '</span></button>').join('');
+  };
   function pintaPagos() {
     const a = document.getElementById('knPagos'), b = document.getElementById('knChips'); if (a) a.innerHTML = pagosHtml(); if (b) b.innerHTML = pagosChips();
   }

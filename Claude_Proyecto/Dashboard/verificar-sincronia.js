@@ -752,7 +752,7 @@ const DOCS_DEUDA = ['Dashboard/DATOS-MAESTROS.md', 'Dashboard/readme_dashboard.m
   const dash = leer('Dashboard/dashboard.html'), ej = leer('CuidadoPersonal/ejercicio.html');
   const malos = [];
   const usos = (sinComentarios(dash).match(/D\.gym\.sesiones/g) || []).length;
-  if (dash.indexOf('function gymSesiones()') < 0) malos.push('     dashboard.html ya no tiene gymSesiones()');
+  if (dash.indexOf('function gymSesiones(') < 0) malos.push('     dashboard.html ya no tiene gymSesiones()');
   else if (usos > 1) malos.push('     dashboard.html lee D.gym.sesiones en ' + usos + ' sitios; solo gymSesiones() debe tocarlo');
   if (!/sesiones:\s*\{\}/.test(ej)) malos.push('     ejercicio.html ya no siembra `sesiones: {}` — si cambió de forma, hay que revisar gymSesiones()');
   if (malos.length) problemas.push('El contrato de mirutina_v1.sesiones entre Ejercicio y el Dashboard se rompió:\n' + malos.join('\n'));
@@ -3705,6 +3705,44 @@ function promptsDeLoTocado() {
   });
   if (malos.length) { problemas.push('El plan 2028:\n     ' + malos.slice(0, 14).join('\n     ')); return; }
   ok.push('El plan 2028: el colchón, el BYD en cero el ' + A.cero + ' y a invertir; la salida, el ' + P.maestriaInicio + '; fases, interés y escenarios van con él');
+})();
+
+/* ── 67. La ficha de un ejercicio: foto, detalle y tu registro de pesos ──────────────────────────────────────────────
+   Adán, 28-nov-2026: "debes mostrarme una imagen en HD del ejercicio… pon más detalle a esas ventanas… debo llevar un registro
+   muy específico de cuánto voy aumentándole y cuánto cargo actualmente". Cada ejercicio de EJ_DB trae su detalle en EJ_MAS (para
+   qué sirve, cómo respirar, el ritmo, más fácil, más difícil y lo que cuida tu cuerpo); cada foto de EJ_FOTOS está en
+   CuidadoPersonal/fotos-ejercicios/ con su crédito y una licencia que deja usarla, y no sobra ninguna; EJ_SUBIR vive una sola vez;
+   la ficha anota en mirutina_v1 por gymSesiones; y Ejercicio ya no guarda `sesiones` como lista (así se perdían los kilos). */
+(function fichaEjercicio() {
+  const malos = [];
+  let datos = '';
+  try { datos = leer('CuidadoPersonal/ejercicios-datos.js'); } catch (e) { malos.push('no se puede leer ejercicios-datos.js'); }
+  const DB = evaluar(literal(datos, 'const EJ_DB = ', '[')) || [], MAS = evaluar(literal(datos, 'const EJ_MAS = ', '{')), FO = evaluar(literal(datos, 'const EJ_FOTOS = ', '{'));
+  if (!MAS) malos.push('ejercicios-datos.js ya no declara EJ_MAS');
+  else {
+    const CAMPOS = ['para', 'respira', 'ritmo', 'facil', 'dificil', 'seguro'];
+    const sin = DB.filter(e => !MAS[e.id] || CAMPOS.some(c => !String(MAS[e.id][c] || '').trim())).map(e => e.id);
+    if (sin.length) malos.push('ejercicios sin todo su detalle en EJ_MAS: ' + sin.slice(0, 8).join(', '));
+    const sobran = Object.keys(MAS).filter(id => !DB.some(e => e.id === id));
+    if (sobran.length) malos.push('EJ_MAS trae ejercicios que ya no existen: ' + sobran.join(', '));
+  }
+  if (!FO) malos.push('ejercicios-datos.js ya no declara EJ_FOTOS');
+  else {
+    const dir = path.join(RAIZ, 'CuidadoPersonal', 'fotos-ejercicios'), usados = {};
+    Object.keys(FO).forEach(id => {
+      const x = FO[id]; usados[x[0] + '.webp'] = 1;
+      if (!DB.some(e => e.id === id)) malos.push('EJ_FOTOS: ' + id + ' no está en EJ_DB');
+      if (!fs.existsSync(path.join(dir, x[0] + '.webp'))) malos.push('falta fotos-ejercicios/' + x[0] + '.webp');
+      if (!x[2] || !x[3] || /\b(NC|ND)\b/.test(x[3])) malos.push('la foto de ' + id + ' no trae su fuente o tiene una licencia que no deja usarla (' + x[3] + ')');
+    });
+    const sobran = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => !usados[f]) : [];
+    if (sobran.length) malos.push('fotos-ejercicios/ tiene fotos que nadie usa: ' + sobran.join(', '));
+  }
+  if ((datos.match(/const EJ_SUBIR\s*=/g) || []).length !== 1 || /const\s+EJ_SUBIR\s*=/.test(sinComentarios(ejer))) malos.push('EJ_SUBIR debe vivir una sola vez, en ejercicios-datos.js');
+  if (dash.indexOf('function ejAnotar(') < 0 || dash.indexOf("rawSet('mirutina_v1', gym)") < 0 || dash.indexOf('gymSesiones(true)') < 0) malos.push('la ficha del Dashboard ya no anota tus kilos en mirutina_v1 ni los lee con gymSesiones(true)');
+  if (ejer.indexOf('!Array.isArray(S.sesiones)') < 0) malos.push('Ejercicio volvió a aceptar `sesiones` como lista: lo anotado por fecha se pierde al guardar');
+  if (malos.length) { problemas.push('La ficha de un ejercicio:\n     ' + malos.join('\n     ')); return; }
+  ok.push('La ficha de un ejercicio: los ' + DB.length + ' con su detalle, ' + Object.keys(FO).length + ' fotos con crédito, y tu registro de pesos en mirutina_v1');
 })();
 
 /* ── 66. Tu dinero y lo que debes del BYD, editables en sus ventanas ─────────────────────────────────────────────────

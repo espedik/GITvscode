@@ -642,16 +642,26 @@ practicando a diario, 10 repasos al día la primera semana, 20 la segunda y 30 d
 ### La ficha de un ejercicio
 
 Tocar un ejercicio —su nombre en **Entrenas**, o su nombre o su foto en la rutina de gym del **AHORA** (`gymBloqueHtml`)— abre
-`verFichaEjercicio(id)`: **la misma ficha que Ejercicio** (`verEjercicio`). Imagen, tipo y equipo, músculo y secundarios, en qué
-días de tu rutina va (y *En tu rutina del jueves va a 4 × 12 reps, con 60 s de descanso*, prefiriendo el día que se mira en la
-tira), **cómo se hace** paso a paso, **el error que se ve siempre**, **tu historial** de pesos (las 6 sesiones más recientes, de
-`gymSesiones()`) y **si está ocupada**: tres alternativas del mismo músculo, que abren su propia ficha. Sin historial, sugiere
-el peso de arranque. *Abrir en Ejercicio →* lleva al día con `?dia=N`. Se cierra con click fuera, Escape o ✕.
+`verFichaEjercicio(id)` a pantalla completa (Adán, 28-nov-2026: *"cuando dé click en cada ejercicio, debes mostrarme una imagen en
+HD del ejercicio que se va a hacer, pero solo en la ventana… pon más detalle a esas ventanas… debo llevar un registro muy específico
+de cuánto voy aumentándole y cuánto cargo actualmente"*):
 
-**El contenido no vive aquí**: sale de `EJ_DB`, la biblioteca de `CuidadoPersonal/ejercicios-datos.js`, el mismo archivo que
-carga Ejercicio. `ejInfo(id)` la combina con `EJ_PESO_INI` —lo único que es del Dashboard: el peso inicial sugerido— y con los
-ejercicios propios de `mirutina_v1`. El control *biblioteca de ejercicios* del verificador impide que `EJ_DB` vuelva a
-copiarse en un HTML o que `EJ_PESO_INI` vuelva a llevar nombre, imagen o técnica.
+- **Arriba**, la foto en grande (`EJ_FOTOS`, con su crédito; 31 de los 62) o, si no la tiene, su diagrama a 1280 px; el nombre, sus
+  músculos y en qué días de tu rutina va, para qué sirve, el ritmo y cómo respirar (`.ejx-claves`), y **tus cuatro cifras**: cuánto
+  cargas hoy, con cuánto empezaste, cuánto has subido (y el último aumento) y tu siguiente meta (`ejSiguiente`: la regla de `EJ_SUBIR`,
+  con mancuernas al siguiente par).
+- **Cómo se hace**: los pasos, el diagrama si arriba va la foto, el error que se ve siempre y lo que cuida tu cuerpo.
+- **Tu registro** (`ejRegistro`, que lee con `gymSesiones(true)`): la gráfica de tus kilos sesión por sesión, el formulario para
+  **anotar** el día, los kilos (por mano si son mancuernas), las series y las reps (`ejAnotar`), y cada sesión con lo que cambió contra
+  la anterior y su ✕ para borrarla (`ejBorrarRegistro`). Escribe en `mirutina_v1.sesiones[día][id]` una serie hecha por renglón con
+  sus kilos y reps, la forma de Ejercicio: lo ven Ejercicio, Entrenas (su último peso) y esta ficha. El cardio no lleva registro de kilos.
+- **Ritmo, cuánto hacer y variantes**: tu rutina contra la guía de su tipo (`EJ_DOSIS`), cuándo subir de peso, la versión más fácil y
+  la más difícil, y tres alternativas del mismo músculo por si la máquina está ocupada. *Abrir en Ejercicio →* lleva al día con `?dia=N`.
+
+**El contenido no vive aquí**: sale de `CuidadoPersonal/ejercicios-datos.js` —`EJ_DB`, `EJ_MAS`, `EJ_DOSIS`, `EJ_SUBIR` y
+`EJ_FOTOS`—, el mismo archivo que carga Ejercicio. `ejInfo(id)` lo combina con `EJ_PESO_INI` —lo único que es del Dashboard: el
+peso inicial sugerido— y con los ejercicios propios de `mirutina_v1`. El control *biblioteca de ejercicios* impide que `EJ_DB`
+vuelva a copiarse en un HTML y el **control 67** vigila el detalle, las fotos y el registro.
 
 ### La rutina
 
@@ -1109,7 +1119,10 @@ visualmente cómo se ve, debe ser claro y moderno… debe ser contenido relevant
 `kpiDetalle(id)` devuelve `MEDIDORES[id](D.fin)` —`{kv, titulo, sub, html, listo}`—, `abrirKpi` las pinta con
 `MEDIDORES.pinta` y llama a `listo`, que dibuja las gráficas cuando la ventana ya tiene tamaño. **Ninguna cuenta vive
 ahí**: salen del maestro y de las funciones del Dashboard. El fondo es opaco (translúcido, se veía el Dashboard detrás) y
-las seis llevan el mismo orden: **la cifra y lo que significa** (`.kv-hero`), **cuatro datos** (`.kv-tiles`), **lo de hoy
+las seis llevan el mismo orden —y **flechas arriba para pasar a la anterior o a la siguiente** (`kpiNavPintar`, `kpiIr`, `KPI_ORDEN`;
+Adán, 28-nov-2026: *"en la ventana arriba pon 2 botones de flechas de siguiente o atrás, eso me llevará a las diferentes pantallas de
+mis cifras"*): cada una dice a cuál va y cuál vas viendo (*4 de 6*), en vuelta completa, y ← y → del teclado hacen lo mismo—:
+**la cifra y lo que significa** (`.kv-hero`), **cuatro datos** (`.kv-tiles`), **lo de hoy
 con su botón** (`.kv-hoy`; naranja si algo pide revisarse), **una gráfica** (`.kv-g`) y **el detalle**, con lo largo plegado
 (`.kv-d`, que recuerda si lo abriste).
 
@@ -1227,8 +1240,10 @@ Adán, 24-nov-2026: *"dame opciones para mejorar esta pantalla"* y *"me gusta la
 - **La dona**: cuánto de tu próximo pago es interés, en pesos y en porcentaje, y cuánto es al día.
 - **Tu plan contra otros pagos** (`MEDIDORES.pagoMas`): tu plan (`CIFRAS.abonosPlan`), solo la mensualidad y la mensualidad con tres
   montos de más. Cada opción dice, grande, **cuánto pagas al mes** (`alMes`: un monto, o *de … a …* si cambia, como tu plan, que va de
-  $6,700 a $48,181) y abajo cuántos pagos, cuándo acabas, lo que ahorras —o el interés, en la mensualidad sola— y cuánto pagas en total
-  (Adán, 25-nov-2026: *"no está claro cuánto se paga cada mes, según los diferentes planes"*).
+  $6,700 a $48,181) y abajo, **en cuatro barras chicas y translúcidas, cada una de su color** (`KN_BAR`, `.kn-b1`; Adán, 28-nov-2026: *"las
+  cifras de aquí no son nada claras, pon las cifras que son importantes y ponlas en tipo de barra translúcida de diferentes colores"*),
+  cuándo acabas con cuántos pagos (azul), el interés (naranja), lo que te ahorras (verde) y cuánto pagas en total (morado), cada barra
+  medida contra las cinco opciones. Desde 1600 px la columna mide 500 px para que quepan.
 - **Los pagos** (`pagosHtml`): una fila por año y un cuadro por mes. Lo naranja es interés, lo gris IVA y seguros (si los hay) y lo azul
   baja tu deuda, con los abonos del plan; los ya pagados van apagados. Los que te ahorras se vuelven verdes con borde punteado. **Cada
   cuadro lleva lo que pagas ese mes** (`pagoDe`: interés, IVA y seguros, capital y abono) en una pastilla oscura, en miles (`milK`:

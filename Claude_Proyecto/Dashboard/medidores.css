@@ -503,6 +503,17 @@ button.km-li[aria-expanded="true"]>b::after{transform:rotate(-135deg);margin-bot
 .kn-c .d b{font-family:var(--mono);font-weight:700;color:var(--text)}
 .kn-c.sel{border-color:var(--kv-2);background:color-mix(in srgb,var(--kv-2) 16%,var(--kv-sup))}
 .kn-c.sel .d b{color:var(--g)}
+/* Las cuatro cifras de cada opción: barras chicas y translúcidas, cada una de su color y medida contra las cinco opciones. */
+.kn-c{grid-template-areas:"n m" "b b"}
+.kn-bs{grid-area:b;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;margin-top:5px}
+.kn-b1{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kn-b1 i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--kv-t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn-b1 b{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn-b1 u{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--c) 14%,transparent);overflow:hidden}
+.kn-b1 s{display:block;height:100%;border-radius:3px;background:color-mix(in srgb,var(--c) 60%,transparent);text-decoration:none}
+.kn-c.sel .kn-b1 s{background:color-mix(in srgb,var(--c) 80%,transparent)}
+@media(max-width:640px){.kn-bs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1600px){#kpiOverlay.kv-on .kn-b{grid-template-columns:minmax(0,500px) minmax(0,1fr)}}
 .kn-mas .kv-p{margin-top:auto}
 .kn-p{gap:12px;padding:18px 26px}
 .kn-d{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-bottom:12px;border-bottom:1px solid var(--kv-linea)}
