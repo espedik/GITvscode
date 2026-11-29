@@ -1,7 +1,7 @@
 /* Las noticias de inversión de Qué invertir hoy, de Google Noticias. Las escribe el hook de pre-commit
    (Dashboard/noticias-actualizar.js): no se edita a mano. */
 window.NOTICIAS_INVERSION = {
- "generado": "2026-11-29T17:31:27.708Z",
+ "generado": "2026-11-29T22:02:57.328Z",
  "temas": [
   {
    "id": "recomendaciones",
@@ -35,7 +35,43 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-11-26T16:55:00.000Z",
    "fuente": "El Economista",
    "dominio": "eleconomista.com.mx",
-   "tema": "cetes",
+   "tema": "recomendaciones",
+   "rec": true
+  },
+  {
+   "t": "Morgan Stanley ve en la caída del S&P 500 la oportunidad de compra que esperaba y revela dónde invertir",
+   "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQeWJJVVZPQ3gtTXJzWlE2VkUyVFJXUUxIVzlJRVlpMGRyTmVfek9DWmdSMDM0Q3lzYlhDd0lTSktvOGluSG1MLUtmbU1yeU9jVi1XZWdnc0lFWWxqYVcwcUJNVEdYMFVVWWhDQWhRT20wR2ZBUHZyMVlkS0cxbGJBb3NYNW1SeEhZXzN4dDBOcFR0WXdBWGNILTdrUlFqMmw2UHZfVzJ5djVfVG9KWTU5QlE3U2lqTHRlblNCYTRIa21qN2JMY29aRkVUMHVtRGhRX2Y4Z0xFcURmVk3SAe8BQVVfeXFMT3BZdXlpWkYtRy1saU82Q1RRNkRPbGZCWHdYVkJ4V0hvNmNFRXNKM3BMRzliRTgyU3QtRWhjYWRZX0NSeHl5emtBUjBfaEg4ZjJpQkZQejVmb3E5SHA4UHJYd0dkS1I5MzM4cC1QRkdreHpFaktHc01fTWpYbFlLZHhqMHl0eWhqTzhHRk9vMUI1cnQ5M1NOQ3FwLVVUVjZBWHlWSDNfM0JLZTJZaUlFSllONHd2ZUVfZ1lnZlllYm9PX2poX05QTWlrbnNuOVRmYjlMSWl4SVZsYnpfdTZRYURkNFNIekdROC00ZlBsUDg?oc=5",
+   "f": "2026-11-23T20:34:52.000Z",
+   "fuente": "Bloomberg Línea",
+   "dominio": "bloomberglinea.com",
+   "tema": "recomendaciones",
+   "rec": true
+  },
+  {
+   "t": "Las 7 mejores inversiones en México",
+   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNd0lqUzV1U05lTVM4Q1ROVXppOFcyZUNESTNRTW41djd0SUZpZEg2Mmw3NVAxaml3VzBXYzRZMXVnZWhGTHg5ZWVJM2JneEdkY0hIN3llZFgtTlVJekRBRHJhWVZObkR6NzM0UUZUS2NRR0RFdUFUcXNrX2ZmcUpzUEFoRi00QQ?oc=5",
+   "f": "2026-11-20T08:00:00.000Z",
+   "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+   "dominio": "mx.investing.com",
+   "tema": "recomendaciones",
+   "rec": true
+  },
+  {
+   "t": "AMD, Broadcom y TSMC: dónde invertir ante la crisis de Nvidia",
+   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZmswUGtSczZuWllEZUlISXEyZHRMZ3Nia2xkMUc1Y2YwOWhOTkZPV1A4WWdWWXhXNlRkUEY0UHAzQ3pheFEzSVg1RU1IaGlxYWNCNklYdlZIQlpWSWppX282SXV3YkxyOHlGZmkwS25mSkhDYUh0OE1xNnVvb1l5aHdqYTYtbzlGeWwzVl82SWUwXzJneXMxak9jZ1hVbTBYam5JaHlJc0ROTy1MeC1YbVkwcUFhZw?oc=5",
+   "f": "2026-11-13T08:00:00.000Z",
+   "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+   "dominio": "mx.investing.com",
+   "tema": "recomendaciones",
+   "rec": true
+  },
+  {
+   "t": "¿Dónde invertir tus ahorros? Estas cuentas digitales prometen rendimientos de hasta 15% anual",
+   "u": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUC1sUDdlN09mYjFuem0zNlJERVZZUHNsZUtldW9FUHRhN0c0T2NIZDVFeDJQelByUi02d1d2V2hXa3ZPTmVPS2JxVWx1czJkMWl0YWhiOW4xbjdMay15dE45UkZYUmp1RThFR3FmNlBVMkR1dG5UMXV5aVlONGd6el9wWno0MGl2TDVGUy0tbmZiUW1Td1VCTG9YdlRQcDU1YnVIYnhvSmxzN0VuYkpsVTFLYnJZZFo1WmExWE1oY1ZCZkhJZHUzRnRTZThUM0dCc3o3ZNIB6AFBVV95cUxONEJKVHBrWTFkcTZFSzBsekxsT3RGcXNTb2U3bGZzOWNoaEtzdktPUHQwSE0zMnYyZTYzemMyVXZfUXVDelFGX3pMU3RDd241REMzSkFRc2NoWmtmTnFMem1jaWwwdTI4bDJyVkI3R2d0ZUxHZmJKRWs4eUlpZTE3NTdsdFJKdXNCQXRsVVJLT1hhNjRGalV1elFTUzFsUUJmTU1ReUVDaWxPaEhPbUJicVNRRC1Vc2lVS2VCNklsekYtOXZCUEJtaW1PYi1jdEctSnFRZGV6dmo0aXdVVF9mdHZRa3N3Y3Zf?oc=5",
+   "f": "2026-11-10T08:00:00.000Z",
+   "fuente": "DeDinero",
+   "dominio": "dedinero.com.mx",
+   "tema": "recomendaciones",
    "rec": true
   },
   {
@@ -80,6 +116,15 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-11-24T20:01:48.000Z",
    "fuente": "Mundo Ejecutivo",
    "dominio": "mundoejecutivo.com.mx",
+   "tema": "cetes",
+   "rec": false
+  },
+  {
+   "t": "Se publica la inflación de la primera quincena de noviembre",
+   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE50cE8tS2s5Zkkwd040cFdnR2Q3TnNFT3hsakpqUkpSZnlzRHdnclFPR1dTTUl2WFJCWkV3Nm5HdmdfRWxxY0N2U0c5TEUyX0Zoc0kteE9BX25KeXZIRC1aSllWVDRtckFValdXU29yOTFZOFlnelE?oc=5",
+   "f": "2026-11-24T16:19:00.000Z",
+   "fuente": "Jointly News",
+   "dominio": "news.jointly.mx",
    "tema": "cetes",
    "rec": false
   },
@@ -129,6 +174,15 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
+   "t": "Bimbo gana 7.6% en bolsa en el primer año de Alejandro Rodríguez Bas, pero aplaza inversiones",
+   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxORldCVVhGaF9WVXBDbUpURXBCWDFKZzhiR2xXeXB1R3c3WS0xWkljU2hKTlJ0YWlpRk9qUGU2WFVoNmtTUWtIWlFYV2NLaHlVa2ExM2Nfa3FCanhHS2tqd3dJQ3RpTzRtTEJldHlqSkdzTWF1TXBEZEs2UkNTR0t6V1lSZHI2UVJWa1Z4WG9MSVE3YS1zdEQzMWVCU0FKMkdxRnBTdzJiLWV3SnpwWU5aLU42WTdKLVFKREVJ?oc=5",
+   "f": "2026-11-27T17:02:18.000Z",
+   "fuente": "EL CEO",
+   "dominio": "elceo.com",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
    "t": "La IA gana terreno: 8 de cada 10 mexicanos aceptan su ayuda al comprar",
    "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQlZWMXJBR2pHZVhEQ3dWNnhpek5rQnZLT0JTaE1YZ09hM05UdTItaVBDWS1oVDItWG9KQzlnOGRfTWoxcjE5STJFcmVib0lBQnhTT2lBYlRZUjZRR21lMEhhRkJxWkJGckIybWxhc2s1OVZUVTc3SG5GNHJWS204U0xmUTlJMkxaRGFVSXVKRVdkWEhVNk9wcXBiNnNYaTBGSUs2a1Q5LXBtM2laRUJfVll3?oc=5",
    "f": "2026-11-27T16:20:08.000Z",
@@ -156,6 +210,15 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
+   "t": "FEMSA se 'dispara' 33.5% en bolsa en el primer año de José Antonio Fernández Garza-Lagüera",
+   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRk5qWnlVcFRsVzlPSUdFYWo4UnpPejdnYXZvR3N4bHFIcnFETGtnYkM3dXRtdVp5SHdTLTlkb1IyZ094QmFJeXlnWE1uNW1OWXZpRzRZQjlqS0pCRjhHbXEwXy1Kc3B3YXhWVjlCbGVldVdFQVdjcDROajI5ZVdzTkw2Nl9fSENhNVFWQVJXX0lOVTVtUkQ5YmJiOHRvZw?oc=5",
+   "f": "2026-11-27T14:03:36.000Z",
+   "fuente": "EL CEO",
+   "dominio": "elceo.com",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
    "t": "Del oro al cobre: BofA revela pronósticos para 2027 y sus acciones favoritas en América Latina",
    "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSUd0SXJvMnJxNEpGWFlla3lxSUVCSzdIa2hTeWdzT2ZKY0pac3FEZHN4Y0REVTBOS0N1M3FGelh5dWlaR1FyenE2RzJsbDNxWG9mUVQyNTF6YTJHMnlwQUVobGNXeU8yMzh2cnByaVJRRXJrOHlsYWxPaW1mbGN6cktIQ254MEV3N3RxaGwycFktTGlFMVY5QVFLXy04QkhYTHNYSmI4bXFqUVltbHZGUTJvVkl2ZHlCd0Zib0pOSVpjRlVZLWx0SkZDLWhocmPSAeMBQVVfeXFMUHhneUw3V0RZbDRRaktHVDRrZTVROE1xT21yM05udS14ME5NS0tZUXpiYmV1NldwTnE5VVV4a2Z6VjFHVGxlSmJ4eHd4aHd4eE85ZE9PaW1EUEt3TlBUZ3N1ajMxNXdSZi05dk8ySjJxNUdkN2otbGZaX0RRXzhpSklmXy1LY0ZqYXJNTVA4U0hSeGxtM1hmTUdtYVNrWVh5U2d6MGE0S3hDa3Z4SF9PREYtVDZRWUJwUXRKNHg3OHVubDF1VnhLeHdwSFZEVHB4Z2NId0FWNjBFTmY3Yk5wZTBGU28?oc=5",
    "f": "2026-11-27T09:00:00.000Z",
@@ -174,30 +237,120 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
-   "t": "Anthropic llega a la BMV: inversionistas mexicanos podrán comprar sus acciones",
-   "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNm0xM2RCYnVjUGl0MDRBZWNrb2V6X3d2cUVYY29sYTBLUVZIUTk5dS1ScHB2U1FSQlN1TlR3SUs2NkJSc0R1N3BnaWM5ajc1bm1aNHBkTHUxcmVvNzI3aXpzZFdHLUI1bXBTendqRUc1aEx3LUZFajR2cGpKbVZYMUNZejhIem9fZl9WamRaQ0JDcHY0eW9mRVNHXzkwTzBQWFRFZ3RXNkY?oc=5",
-   "f": "2026-11-27T01:03:25.000Z",
-   "fuente": "EL CEO",
-   "dominio": "elceo.com",
+   "t": "Bolsas mexicanas pierden 1.4% en jornada de feriado en EU",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcHNRNGFVeExOMzI2TTkyeXJiMjNxNTZrQUdNVlEzdFZHSzRVTTdjb3hkNTNVQUlxQUlWMWhYNEhsa1ZhVUNPMHRSV3YxUVRBeGxYalAzQ2xhQlYyQ2lRYXJBbFlWTVVkSmhKazlrVzRpWkx1OVZyLXM4UXhDYUF2V3A4bjJyMGs2YzlYdktadmRQSUxPS3NjNEh3VGxhUVZ5dXdtLWFSeVZHemxCWWhpREdIQdIBswFBVV95cUxQcHNRNGFVeExOMzI2TTkyeXJiMjNxNTZrQUdNVlEzdFZHSzRVTTdjb3hkNTNVQUlxQUlWMWhYNEhsa1ZhVUNPMHRSV3YxUVRBeGxYalAzQ2xhQlYyQ2lRYXJBbFlWTVVkSmhKazlrVzRpWkx1OVZyLXM4UXhDYUF2V3A4bjJyMGs2YzlYdktadmRQSUxPS3NjNEh3VGxhUVZ5dXdtLWFSeVZHemxCWWhpREdIQQ?oc=5",
+   "f": "2026-11-27T02:43:44.000Z",
+   "fuente": "El Economista",
+   "dominio": "eleconomista.com.mx",
    "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "Peso mexicano, la moneda emergente más golpeada frente al dólar por la pérdida de atractivo del carry trade",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQdUYwVEdFYVMxZTFGRWV5VUZlQlBUUUpBTlE1WmVTQU9HczZ4SUQ2NGVoTnR2ZnRSdElMYTNUaV84NmJ2UWNIY2NuQXJJbkd5bE5pSVVydVNCSENWUld4UzJ0VnFTazdxck04dnpoVnFTdzNEUVVBMlhIVUs2aUdTcEdRSQ?oc=5",
-   "f": "2026-11-26T23:03:24.000Z",
-   "fuente": "EL CEO",
-   "dominio": "elceo.com",
-   "tema": "bolsa",
+   "t": "¿Comprar Monad (MON)? Análisis tras el mínimo histórico",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE55SFpTbmpsWmFzbHN4TVlzRWdGYVc2OXV5M2FhdVBhcXZNVzFfU1p5cE94b0dvYlJGS3FndlN5U0pwaUFqa2ItWmFWOU1FN0dHLUE5UU5WejlCTWF3MUNZR2c3VVgya1RhVDRud3JIampvUQ?oc=5",
+   "f": "2026-11-29T01:19:30.000Z",
+   "fuente": "CryptoTicker.io",
+   "dominio": "cryptoticker.io",
+   "tema": "cripto",
+   "rec": true
+  },
+  {
+   "t": "Precio de Bitcoin hoy: BTC cotiza a USD 59.421 con un leve avance del 0,36% en las últimas 24 horas",
+   "u": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRlJEbmNhMU15ekEyY1lSQzFYQUtmd0l0WGg5MXFINkxLeUs2RmxidnI4cC1DQmRFQUJnWTA1aTdvemROU3NSTzdzei1NVjNKQWdCbGQ1cTF0MlBYcUlqNjBGYlg3YTEzQ1FyMmZzbnUwU0JuYy1rMElhc0Y4N2s4bjNVam9nZnhuSkVJQ1BMdkp5NzVQcjJDT0owM0FhOWhJeHpER21KbVJlQUFZX1NIX0wyck9yRXZ0SGFCNmhHR1cxNzlnSWdqS3MxekEtRnRobkE?oc=5",
+   "f": "2026-11-29T21:44:35.000Z",
+   "fuente": "Cripto247",
+   "dominio": "cripto247.com",
+   "tema": "cripto",
    "rec": false
   },
   {
-   "t": "Dos analistas de la misma firma chocan por Anthropic: uno ve sus acciones en US$92 y el otro en US$59",
-   "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQd1VMbmlJaUxfbm9ic1B5UTlqNlFhS1BhSmFLOWxTTGM2aFN3dnE2V190LUZ0dHVhSUZxeFN3ZHpJUUtNLU1SRmR0bVJ6M1N3UXdVQ2swYlBWZkR5NWFPeTQ2cFFpV2Y2NGdfaWRfUnp3S1MxVXBySDUxc2drX0JaMmhGTGZDTUd5c04ta2V4Tnh4MXpNd1dHT01DaTNhakNLa0J1RE5MMHNjTk9qX05VWEJ1Sl81YnV3SFp4cG0xMllJc0E0V2lrY3RhRzFoSk0wVW5lTnFB0gHqAUFVX3lxTE8xMDhwd0M0QUNtcjAzR1ZxSHJhcHFyY3FUY3BiY2x1VzkyR1YtdkdGV3RFRndkWVlIZDVpMFJCLUF0bEJ5cTFQNzh3MERpdHR2LWxuUnhteGdsVlFfT3B3T1Y1MER0QWhKRDRWUnd3b1JCcEZKSTdscjRSZzVmcWNtTjBkb3ZfS1ZLWjNJaWxiZU12amdTbUdaaGZGTjl5Q2hlS09Qd1pBOG9Nc0l3NlhtRkdRVW94blJLckVUNVBBaE95YmpZeXV6eTNmMDFzbkVUY1FYR2g0dFhUbVZNRUN5bGh3MXdpOE5idw?oc=5",
-   "f": "2026-11-26T22:47:23.000Z",
-   "fuente": "Bloomberg Línea",
-   "dominio": "bloomberglinea.com",
-   "tema": "bolsa",
+   "t": "Piso de bitcoin: BTC ronda los 59.000 dólares y se intensifica el debate sobre el suelo del mercado",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DY0s3Y0lpWnBlcmtwOTlsQW43Umx0MUJTSlVzNDlvQjItbGlBNGw2b3FveTR3NjBHRjBvd1VjRDI2YmpRbUdUX25mQTc2SFhnWWJQTnVKSWp6aXZfYmtkbERVRTluazBO?oc=5",
+   "f": "2026-11-29T18:01:27.000Z",
+   "fuente": "Criptotendencias",
+   "dominio": "criptotendencias.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Precios en vivo de oro, plata y criptomonedas",
+   "u": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBrS1JaRzV5elJZUDFDUFNFYnZ2aUtRVmhRX1pWN3FWVmNXcVhCVHFCM05BaEhwTGt5SFdfOXJaVE5NWko2?oc=5",
+   "f": "2026-11-29T18:00:05.000Z",
+   "fuente": "Kitco",
+   "dominio": "kitco.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Análisis técnico de bitcoin: prueba US$59.915 (29 nov)",
+   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWGZWWG1uVm02ZjdrZWJ6ZGwtaHZsaC1FOTVmVzUwcEhmdUZwYlBFSXNIYlhTa3JJcGVHajJlQVk4MzZ4STFTNTBab0VkS2RpbGI4emx6OW9xeTVnUzBjSjhKUXJyMEYxYUliZDBVWWMyWmhUcmZObXNxLU9wX2UtODFEOA?oc=5",
+   "f": "2026-11-29T17:00:00.000Z",
+   "fuente": "Criptoinforme",
+   "dominio": "criptoinforme.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "7 acontecimientos que podrían sacudir el precio de bitcoin esta semana",
+   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOREUxVFNjUk1pYTNna1hZMm9WdGJDM0hnam0yTFp1Q0ZRb0pGeE1JRkZnUWJySHhwYTk5UHpfMGp4Z0M0SE5hRk93Q0lsVWEtYkJPVjF5RXJSR24yc3JyVEJIbW1MOUNWUkpJeU9UdTFTTGFPN2RRT0xLRzd2aHk0MUN4RzhoLXUwOU1sWVNFWjhiOXUwa2VFQUZhSQ?oc=5",
+   "f": "2026-11-29T16:27:00.000Z",
+   "fuente": "CriptoNoticias",
+   "dominio": "criptonoticias.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "El precio de Bitcoin para este día",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQTUhHejVKQkpzSUhYeWVtVU9zQndKb2MzQmJVb1VzRWNvNk5LeEtTTGRoSENWU19HeW1vSTZoWi1vclZpb3RNOVFFcTJJQzhNZkE1cDNBOEFrbUtaMDJ0T3MtWTUzTjNoWUFoZW5nVFlJRFk0UEkyUXBrWnVBSXdoVy130gGcAUFVX3lxTFBtVHg2c0NFaWpCTldncUItYWQ1T04xa05sZXVZSDhtbWNTcmRkdmxWMlNVMkJOOWtMSm5aN090OVY4T1h0R08zeG1WQTBKbWR0WUlVN19TMW1wQzhiX096THdEdmhSdGdRUFNVdlg1bXlXUjB4WkV6SjNfSU5zMk1CM29tUy1NX3VNOTZtQUFpX0RWeXlGNWVkRGpibA?oc=5",
+   "f": "2026-11-29T14:16:00.000Z",
+   "fuente": "Infobae",
+   "dominio": "infobae.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Predicción de precios de Fractal Bitcoin (FB) | Pronóstico para 2026, 2027, 2028, 2030 y más allá｜MEXC",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4wU0lqREtvUkczMnJMV3lkeVJJcWZYNzlnYk9UbVAwMEtnZU9xcG54dm9FT3JUcjRTQTVYQlh6Qk5FY3V3R3JNN0NlYW8ycXBlaUxEd1NCNUZlRXU1a3VqNWY3WWpycTg?oc=5",
+   "f": "2026-11-29T12:00:00.000Z",
+   "fuente": "MEXC",
+   "dominio": "mexc.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Predicción Ethereum: ¿se desplomará el precio de ETH a 1.000 $?",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5BbW9tVy1BMG5fOUdNbGtHSUJVU3NtT0xJM0g4cmx4emRNNUM4cmhnd1pHS091OVlFLUpWVDlnTUVmUTJiUWNwZEdmVTJNb2JmYlNEanN1Y3FxTjVNRXhUbTdkb1k5dk9lc2dDOFdR?oc=5",
+   "f": "2026-11-29T11:47:57.000Z",
+   "fuente": "CryptoTicker.io",
+   "dominio": "cryptoticker.io",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Bitcoin SV cae un 3,3 % en medio del débil sentimiento del mercado cripto",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5iUWtteEYxRHQyRDhvSFBmUE5Dc012SGJXdVRoaGVlNWVEQi1RdVZDbGlWSnlZSDNVLUVZRjY4OS1TY1dUc0ViSzNzWFkycG5DclR6b1pjTFctSi1yblVRYmYxOFBlc25MY2N5SFM2MmpmcFlM?oc=5",
+   "f": "2026-11-29T11:05:04.000Z",
+   "fuente": "CoinMarketCap",
+   "dominio": "coinmarketcap.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Subida de tipos de la Fed al 95 %: ¿Precio de Bitcoin rumbo a un desplome en diciembre?",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB2RDFVSXJkcGVFNVZJX3NnWjBqRm85SmN1UUkyT3djRUFUYnp1U0lQdDdIb0FlTFNGb3MwTzk2Vm1MV1VkbFBmSWJ1WG8tRzFIbmRZTUk4UVhDNnpRWHVudW1NQ0N4VTJnZTRaTWdDci1aNGp6OHctYQ?oc=5",
+   "f": "2026-11-29T10:53:28.000Z",
+   "fuente": "CryptoTicker.io",
+   "dominio": "cryptoticker.io",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "La electricidad ya cuesta más que el Bitcoin que producen algunos mineros",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTDVzbG53d3FJWV9FWDB0Wl9XenRCVjdjempQNHVzejE5OWRxTGE4d1dEcWhxbVRWM0E1SUVVUEJ0dzVlUWt3NkFsUnlYM2lPazlHaWstZWtTNzV4VDZzVFZRUkNOWFVpR0VleXl5SnBONGktNXRCN1NTNlA3X2FXLUpFRGJfYW9hMTZBM1NabExWVDJBU3pwa1NjbUdhaTFjT1BpV0dfVUVuanhUdnF1QnNn?oc=5",
+   "f": "2026-11-29T10:34:39.000Z",
+   "fuente": "DiarioBitcoin",
+   "dominio": "diariobitcoin.com",
+   "tema": "cripto",
    "rec": false
   }
  ]

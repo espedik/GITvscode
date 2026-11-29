@@ -187,4 +187,6 @@
     '<section class="cs-panel" data-tab="practica" style="--c:#1a1a1a"><div class="cs-cab"><h2>Practica</h2><p>' + RONDA + ' frases al azar de ' + T.practica.length +
     ': elige la forma correcta y lee el porqué. Cada ronda cambia.</p></div><div class="cs-pr" id="csPractica"></div></section>';
   ver((location.hash || '').slice(1), true);
+  // Un # que cambia sin recargar (un enlace dentro de la página, la barra de direcciones) también cambia la pestaña.
+  window.addEventListener('hashchange', function () { ver((location.hash || '').slice(1), true); });
 })();

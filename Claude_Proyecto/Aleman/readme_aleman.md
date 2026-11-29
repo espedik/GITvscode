@@ -171,7 +171,7 @@ foto con crédito, las dos columnas y, si tiene práctica, `leccion.js` después
 
 Adán, 21-oct-2026: *"crea otro subtab, pero para el dativ, akkusativ, nominativ, y todas sus reglas, y ejemplos"*. Una
 página para los cuatro casos, que también se abre en la pestaña **Casos** de la ventana «Alemán de hoy» del Dashboard
-(con `leccion.js`, en modo ventana). Seis pestañas, una a la vez —el ancla abre la suya: `casos.html#dativ`—:
+(con `leccion.js`, en modo ventana). Seis pestañas, una a la vez —el ancla abre la suya: `casos.html#dativ`, también si cambia sin recargar—:
 
 | Pestaña | Lleva |
 |---|---|
@@ -195,7 +195,7 @@ Adán, 26-nov-2026: *"en alemán de hoy añade las preposiciones en otro subtab,
 también de otros temas que sean genéricos como este tipo, en otras subtabs, así como el subtab de casos"*. Cuatro páginas
 con el diseño de `casos.html` que también se abren en su pestaña de la ventana «Alemán de hoy» del Dashboard (con
 `leccion.js`, en modo ventana y en el tema del Dashboard). Cada una es solo su contenido, `window.TEMA`; `temas.js` arma
-el encabezado, las pestañas (una a la vez; el ancla abre la suya: `verbos.html#modal`), cada panel y la práctica, con el
+el encabezado, las pestañas (una a la vez; el ancla abre la suya: `verbos.html#modal`, también si cambia sin recargar), cada panel y la práctica, con el
 diseño de `temas.css`:
 
 | Página | Pestañas | Trae |
