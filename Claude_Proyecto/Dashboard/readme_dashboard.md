@@ -1314,7 +1314,10 @@ cero, cuántos meses antes que pagando solo la mensualidad, lo que te ahorras de
 
 **El ahorro es una sola cifra**: el de tu plan es el del maestro (`autoAhorra`, el de las demás pantallas) y cada opción le
 suma lo que ahorra de más con la misma tabla del crédito (`dtCalc()`, `CIFRAS.prestamoTabla` con `abonosPlan`); *Sin ninguna
-deuda* sale de todas juntas (`CIFRAS.deudaCamino`). Bajo 1100 px el titular y lo que debes se apilan y las tarjetas van de
+deuda* sale de todas juntas (`CIFRAS.deudaCamino`). **La fecha también es una**: *Solo tu plan* termina el día del calendario
+(`planAhorro().cero`, el `{{autoCero}}` de Intereses, Total invertido, Coach y Finanzas); la tabla del crédito aplica el abono del
+mes de un golpe el día de la mensualidad y la adelantaba unos días (decía el 15 de agosto contra el 23). Las opciones con abonos de
+más sí salen de la tabla. El control 68 lo vigila. Bajo 1100 px el titular y lo que debes se apilan y las tarjetas van de
 dos en dos; bajo 640, una columna. Medido: la primera vista termina en 817 de 834 px en el iPad de 1194×834 y en 817 de 820
 en el de 1180, y en 988 de 1040 a 2048 con los formularios de la PC; a 1024, 834 y 390 px, sin desbordes; sin errores en
 claro ni en oscuro.

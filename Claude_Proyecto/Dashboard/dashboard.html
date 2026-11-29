@@ -11359,14 +11359,6 @@ function renderCoachTablero(){
     '</div>';
 }
 
-function renderCoach(){}
-
-function renderCoach(){}
-
-function renderCoach(){}
-
-function renderCoach(){}
-
 function renderCoach(){
   // La ruta de las fases y, debajo, la fase que se ve —la de hoy, o la que se tocó en la ruta—: todo cambia aquí
   // mismo (`cfbFase`, `pmVer`, `pmAuditar`). El párrafo de `explica` va en el título de cada fase.
@@ -12872,6 +12864,7 @@ function guardarPrecioBtc(usd, mxn){
   fin.btcLastFetch=new Date().toISOString();
   try{ rawSet('finanzasmx_v2', fin); }catch(e){ return; }
   D.fin=fin;
+  if(window.CIFRAS) CIFRAS.refrescar();   // sin esto el maestro seguía con el precio de antes: {{maestria}} decía otra cifra que las tarjetas
   renderMedidores(); renderMetasSlide();
 }
 

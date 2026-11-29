@@ -846,7 +846,10 @@
   function dtCalc(F, p, extra, mes) {
     const L = C().prestamoTabla(p.d, { abonos: C().abonosPlan(), extra: extra, extraMes: mes }), u = L[L.length - 1];
     const todas = caminoDeuda(F, { plan: true, extra: extra, extraMes: mes }), k = todas.v.findIndex((v, i) => i > 0 && v < 1);
-    return { L, fin: u ? C().fechaLocal(u.fecha) : null, int: sumaInt(L), libre: k > 0 ? todas.et[k] : null };
+    // Solo tu plan termina el día del calendario (planAhorro: el último envío, con lo de Didi), el mismo de las demás pantallas; la
+    // tabla del crédito aplica el abono del mes de un golpe el día de la mensualidad y adelantaba la fecha unos días.
+    const cero = !extra && !mes ? C().planAhorro().cero : null;
+    return { L, fin: cero || (u ? C().fechaLocal(u.fecha) : null), int: sumaInt(L), libre: k > 0 ? todas.et[k] : null };
   }
   // Pinta la opción elegida: la barra del plan, su fecha, el titular y el botón encendido.
   function dtPintar() {

@@ -1855,7 +1855,6 @@ function impactoDelCambio() {
 (function docsSinBasura() {
   const EXCEPCIONES = {
     addInitScript: 'API de Playwright: se cita en "Verificar un cambio", no es código del proyecto',
-    finanzasmx_v2_v: "la bandera del seed se construye como KEY+'_v', nunca aparece literal",
     ReferenceError: 'error nativo de JavaScript: se cita en "Trampas conocidas", no es código del proyecto',
   };
   const DIARIO = [
@@ -3705,6 +3704,22 @@ function promptsDeLoTocado() {
   });
   if (malos.length) { problemas.push('El plan 2028:\n     ' + malos.slice(0, 14).join('\n     ')); return; }
   ok.push('El plan 2028: el colchón, el BYD en cero el ' + A.cero + ' y a invertir; la salida, el ' + P.maestriaInicio + '; fases, interés y escenarios van con él');
+})();
+
+/* ── 68. Una sola fecha del BYD en cero y una sola cifra de la maestría ──────────────────────────────────────────────
+   Adán, 29-nov-2026: "revisa todos los html en busca de errores… cifras, planes… no coherencia". Deuda total decía que con tu plan
+   el BYD quedaba en cero el 15 de agosto y las demás pantallas el 23: la tabla del crédito aplicaba el abono del mes de un golpe.
+   Y {{maestria}} decía $80 menos que las tarjetas: el precio nuevo del Bitcoin se guardaba sin avisarle al maestro. Aquí se vigila
+   que «Solo tu plan» use la fecha del calendario y que guardar el precio del Bitcoin refresque el maestro. */
+(function unaFechaUnaCifra() {
+  const malos = [], m = leer('Dashboard/medidores.js');
+  if (!/const cero = !extra && !mes \? C\(\)\.planAhorro\(\)\.cero/.test(m)) malos.push('Deuda total ya no usa la fecha del calendario (planAhorro().cero) para «Solo tu plan»');
+  const g = dash.indexOf('function guardarPrecioBtc('), cuerpo = g >= 0 ? dash.slice(g, dash.indexOf('\n}', g)) : '';
+  if (!cuerpo) malos.push('dashboard.html ya no tiene guardarPrecioBtc');
+  else if (cuerpo.indexOf('CIFRAS.refrescar()') < 0) malos.push('guardarPrecioBtc guarda el precio del Bitcoin sin refrescar el maestro: {{maestria}} se queda con el de antes');
+  if ((sinComentarios(dash).match(/^function renderCoach\(\)/gm) || []).length !== 1) malos.push('renderCoach está declarada más de una vez en dashboard.html');
+  if (malos.length) { problemas.push('Una fecha, una cifra:\n     ' + malos.join('\n     ')); return; }
+  ok.push('Una fecha, una cifra: el BYD en cero con tu plan es el mismo día en todas las pantallas y {{maestria}} sigue al precio del Bitcoin');
 })();
 
 /* ── 67. La ficha de un ejercicio: foto, detalle y tu registro de pesos ──────────────────────────────────────────────
