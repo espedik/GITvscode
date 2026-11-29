@@ -4531,6 +4531,10 @@ body:has(#comoDecideOverlay.open) .pp-btn{visibility:hidden}
 /* minmax(0,…) y no 1fr: con 1fr la columna crecía hasta lo que mide el ancla más larga de un hábito
    (sin cortes de línea) y los módulos se salían de la pantalla, recortados a la derecha. */
 @media(max-width:600px){.dia-mods,#miDiaSecundarios{grid-template-columns:minmax(0,1fr)}}
+/* En el celular, lo que sigue del día va hasta el final (Adán, 29-nov-2026: "en la pantalla de mi celular, no me muestres lo que
+   sigue del día, eso ponlo hasta el final"): primero el bloque de ahora, tu entrenamiento, tus hábitos y Hoy aprendes; la agenda
+   con la fecha, el reloj y Mañana, Tarde y Noche, después. */
+@media(max-width:600px){.dia-b>.dia-agenda{order:2}}
 
 /* ─── CALENDARIO DEL AÑO — rediseño "de presión" (2026-08-26) ─────────────────
    Pedido de Adán: "dame un diseño que me aporte mucho más a la fecha de mis metas y
@@ -7747,7 +7751,8 @@ function pintarAgendaDia(tareas, anchor, done, esHoy){
   if(act){
     const body=act.closest('.ag-fr-body');
     if(body&&body.scrollHeight>body.clientHeight+1) body.scrollTop+=act.getBoundingClientRect().top-body.getBoundingClientRect().top-4;
-    else if(act.scrollIntoView) act.scrollIntoView({block:'nearest'});
+    // En el celular la agenda va al final de la pantalla: traerla movería toda la página hasta abajo.
+    else if(act.scrollIntoView&&!matchMedia('(max-width:600px)').matches) act.scrollIntoView({block:'nearest'});
   }
 }
 // La agenda plegada: la hora, un punto por bloque en sus tres franjas y el ✓ del bloque actual. Tocar un

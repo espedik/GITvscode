@@ -178,7 +178,7 @@ aprendes: con la agenda plegada, `#miDiaSecundarios` pasa de 1:2 a 1:3 (Adán: *
 invertir hoy se hagan más pequeños a lo ancho, para que hoy aprendes sea más largo"*). A 2048×1040 con el rail y la
 agenda plegados, Entrenas/Hábitos/Qué invertir miden 464 px y Hoy aprendes 1391; con
 la tarjeta de Entrenas bajo 400 px, el icono de cada día de la tira baja bajo su nombre. Se queda como la dejaste (`dash-agenda-oculta`) y, al
-cambiar de ancho, el AHORA, los hábitos y Hoy aprendes se vuelven a medir. En el teléfono no se pliega.
+cambiar de ancho, el AHORA, los hábitos y Hoy aprendes se vuelven a medir. En el teléfono no se pliega. **En el celular (600 px o menos) va hasta el final** (Adán, 29-nov-2026: *"en la pantalla de mi celular, no me muestres lo que sigue del día, eso ponlo hasta el final"*): primero el bloque de ahora, Ejercicio, Hábitos y Hoy aprendes, y al final la agenda con la fecha, el reloj y Mañana, Tarde y Noche (`.dia-b>.dia-agenda{order:2}`); ahí la fila activa ya no se trae a la vista, porque movería toda la página hasta abajo. En el iPad y en la PC no cambia.
 
 ### La frase del día
 
