@@ -646,7 +646,11 @@ Tocar un ejercicio —su nombre en **Entrenas**, o su nombre o su foto en la rut
 HD del ejercicio que se va a hacer, pero solo en la ventana… pon más detalle a esas ventanas… debo llevar un registro muy específico
 de cuánto voy aumentándole y cuánto cargo actualmente"*):
 
-- **Arriba**, la foto en grande (`EJ_FOTOS`, con su crédito; 31 de los 62) o, si no la tiene, su diagrama a 1280 px; el nombre, sus
+- **Arriba, el anterior y el siguiente de tu rutina del día** (`ejNavHtml`, `ejIr`, `_ejNav`; Adán, 29-nov-2026: *"pon botones para
+  ver los siguientes ejercicios que me tocan"*): cada botón dice a cuál va, en medio la lista del día para saltar a cualquiera (✓ los
+  que ya anotaste hoy) y ← → del teclado hacen lo mismo; en el último dice *Terminaste el día*. La ficha se queda en el día en que la
+  abriste.
+- **Debajo**, la foto en grande (`EJ_FOTOS`, con su crédito; 37 de los 62, fotos profesionales de hasta 2000 px) o, si no la tiene, su diagrama a 1280 px; el nombre, sus
   músculos y en qué días de tu rutina va, para qué sirve, el ritmo y cómo respirar (`.ejx-claves`), y **tus cuatro cifras**: cuánto
   cargas hoy, con cuánto empezaste, cuánto has subido (y el último aumento) y tu siguiente meta (`ejSiguiente`: la regla de `EJ_SUBIR`,
   con mancuernas al siguiente par).

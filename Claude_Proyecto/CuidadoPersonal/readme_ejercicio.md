@@ -60,7 +60,7 @@ Los propios van en `S.ejerciciosCustom` y `getAllEj()` los combina con `EJ_DB` e
 En el mismo archivo viven lo que lee también la ficha del Dashboard: **`EJ_MAS`** —por ejercicio, para qué sirve, cómo respirar, el
 ritmo, la versión más fácil y la más difícil, y lo que cuida tu cuerpo; los 62 completos—, **`EJ_DOSIS`** —series, reps y descanso
 para ganar músculo según el `tipo`—, **`EJ_SUBIR`** —cuándo subir de peso; esta app lo pinta en su carril— y **`EJ_FOTOS`** —una foto
-real del ejercicio en `fotos-ejercicios/`, WebP de hasta 1600 px, con su crédito; 31 de los 62, solo donde la foto muestra el ejercicio
+real del ejercicio en `fotos-ejercicios/`, WebP de hasta 2000 px —profesionales y nítidas también en pantallas de doble densidad—, con su crédito; 37 de los 62, solo donde la foto muestra el ejercicio
 de verdad—. Lo vigila el control 67.
 
 ## La rutina por defecto
