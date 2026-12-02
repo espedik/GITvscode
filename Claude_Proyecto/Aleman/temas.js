@@ -115,46 +115,78 @@
   }
 
   /* ── Para memorizar (Adán, 2-dic-2026: "me gustó lo que hiciste en forma de tabla para memorizarlo, hazlo similar en los
-     demás"): las tablas de lo que se aprende de memoria. Con «Tapar …» la columna queda cubierta; tocar una celda la
-     destapa (y otra vez la tapa), así se repasa recordando antes de mirar; «Barajar» cambia el orden de los renglones
-     para no aprenderse la secuencia; «Ver todo» destapa. ── */
-  var nMemo = 0;
-  function memoTabla(t) {
-    var id = 'tmM' + (++nMemo), tap = t.tapar || [];
-    var ctl = tap.length ? '<div class="tm-memo-ctl"><span>Tapar:</span>' + tap.map(function (j) {
+     demás" y "eso debe tener un formato visualmente agradable"). Dos vistas, según la tabla:
+     · fichas —las listas largas (más de 9 renglones o `vista:'fichas'`)—: una tarjeta por renglón con lo que se pregunta
+       arriba (la primera columna), cada respuesta en su recuadro de color y lo demás abajo, en chico;
+     · mosaico —las tablas cortas de formas (conjugaciones, terminaciones)—: cada celda una casilla redondeada, con los
+       encabezados en el color de su género.
+     «Tapar …» cubre esa respuesta con un «?»; tocarla la destapa (y otra vez la tapa); el contador dice cuántas faltan;
+     «Barajar» cambia el orden; «Ver todo» destapa. Cada bloque lleva su color. ── */
+  var nMemo = 0, MEMO_COL = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2'];
+  function memoTabla(t, i) {
+    var id = 'tmM' + (++nMemo), tap = t.tapar || [], col = MEMO_COL[i % MEMO_COL.length];
+    var fichas = t.vista === 'fichas' || (t.vista !== 'mosaico' && !t.colores && t.filas.filter(function (f) { return typeof f !== 'string'; }).length > 9);
+    var n = t.filas.filter(function (f) { return typeof f !== 'string'; }).length;
+    var ctl = tap.length ? '<div class="tm-memo-ctl"><span class="tm-memo-et">Tapar</span>' + tap.map(function (j) {
       return '<button type="button" class="tm-memo-b" aria-pressed="false" onclick="TEMA_tapar(\'' + id + '\',' + j + ',this)">' + esc(t.cab[j] || 'columna') + '</button>'; }).join('') +
-      '<button type="button" class="tm-memo-b sec" onclick="TEMA_barajar(\'' + id + '\')">Barajar</button>' +
+      '<span class="tm-memo-sep"></span><button type="button" class="tm-memo-b sec" onclick="TEMA_barajar(\'' + id + '\')">↻ Barajar</button>' +
       '<button type="button" class="tm-memo-b sec" onclick="TEMA_verTodo(\'' + id + '\')">Ver todo</button></div>' : '';
-    var filas = t.filas.map(function (f) {
-      if (typeof f === 'string') return '<tr class="sep"><td colspan="' + t.cab.length + '">' + esc(f) + '</td></tr>';
-      return '<tr>' + f.map(function (x, j) {
-        var d = t.de && t.de.indexOf(j) >= 0, c = t.colores && t.colores[j];
-        return '<td data-c="' + j + '"' + (d ? ' class="de" lang="de"' : '') + (c ? ' style="--c:' + c + '"' : '') + '>' + (d ? marca(x) : txt(x)) + '</td>';
-      }).join('') + '</tr>';
-    }).join('');
-    return '<div class="tm-tabla tm-memo"><div class="tm-tabla-cab"><div class="cs-lbl">' + esc(t.lbl || '') + '</div>' + ctl + '</div>' +
-      '<div class="tm-wrap"><table class="tm-t tm-memo-t" id="' + id + '" onclick="TEMA_destapa(event)">' + cabecera(t.cab, t.colores) + '<tbody>' + filas + '</tbody></table></div>' +
-      (t.nota ? '<div class="cs-nota">' + txt(t.nota) + '</div>' : '') + '</div>';
+    var valor = function (x, j) { var d = t.de && t.de.indexOf(j) >= 0; return d ? '<span lang="de">' + marca(x) + '</span>' : txt(x); };
+    var cuerpo;
+    if (fichas) {
+      cuerpo = '<div class="tm-mf" id="' + id + '" onclick="TEMA_destapa(event)">' + t.filas.map(function (f) {
+        if (typeof f === 'string') return '<div class="tm-mf-sep">' + esc(f.replace(/^—\s*|\s*—$/g, '')) + '</div>';
+        var otros = f.map(function (x, j) { return j && tap.indexOf(j) < 0 && x ? '<div class="tm-mf-x"><small>' + esc(t.cab[j] || '') + '</small> ' + valor(x, j) + '</div>' : ''; }).join('');
+        return '<div class="tm-mf-c"><div class="tm-mf-q">' + valor(f[0], 0) + '</div>' + tap.map(function (j) {
+          return '<div class="tm-mf-a" data-c="' + j + '"><small>' + esc(t.cab[j] || '') + '</small><b>' + valor(f[j], j) + '</b></div>'; }).join('') + otros + '</div>';
+      }).join('') + '</div>';
+    } else {
+      cuerpo = '<div class="tm-wrap"><table class="tm-mz" id="' + id + '" onclick="TEMA_destapa(event)"><thead><tr>' + t.cab.map(function (c, j) {
+        return '<th' + (t.colores && t.colores[j] ? ' style="--g:' + t.colores[j] + '"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        t.filas.map(function (f) {
+          if (typeof f === 'string') return '<tr class="sep"><td colspan="' + t.cab.length + '">' + esc(f) + '</td></tr>';
+          return '<tr>' + f.map(function (x, j) {
+            var g = t.colores && t.colores[j];
+            return j === 0 && !(t.de && t.de.indexOf(0) >= 0) ? '<th scope="row">' + txt(x) + '</th>'
+              : '<td data-c="' + j + '"' + (g ? ' style="--g:' + g + '"' : '') + '><span>' + valor(x, j) + '</span></td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    return '<div class="tm-memo' + (fichas ? ' fichas' : ' mosaico') + '" style="--m:' + col + '"><div class="tm-memo-cab"><div class="tm-memo-tit"><h3>' + esc(t.lbl || '') + '</h3>' +
+      '<span class="tm-memo-n">' + n + (fichas ? ' fichas' : ' renglones') + '</span><span class="tm-memo-cuenta" id="' + id + 'c"></span></div>' + ctl + '</div>' +
+      cuerpo + (t.nota ? '<div class="cs-nota">' + txt(t.nota) + '</div>' : '') + '</div>';
+  }
+  function memoCuenta(id) {
+    var t = document.getElementById(id), c = document.getElementById(id + 'c'); if (!t || !c) return;
+    var tapadas = t.querySelectorAll('[data-c]').length ? [].filter.call(t.querySelectorAll('[data-c]'), function (x) { return t.classList.contains('tapa-' + x.dataset.c); }) : [];
+    var ver = tapadas.filter(function (x) { return x.classList.contains('ver'); }).length;
+    c.textContent = tapadas.length ? (ver === tapadas.length ? '✓ Las ' + tapadas.length + ' vistas' : 'Te faltan ' + (tapadas.length - ver) + ' de ' + tapadas.length) : '';
+    c.classList.toggle('listo', !!tapadas.length && ver === tapadas.length);
   }
   window.TEMA_tapar = function (id, j, b) {
     var t = document.getElementById(id); if (!t) return;
     var on = t.classList.toggle('tapa-' + j); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on);
-    [].forEach.call(t.querySelectorAll('td[data-c="' + j + '"].ver'), function (td) { td.classList.remove('ver'); });
+    [].forEach.call(t.querySelectorAll('[data-c="' + j + '"].ver'), function (x) { x.classList.remove('ver'); });
+    memoCuenta(id);
   };
   window.TEMA_destapa = function (e) {
-    var td = e.target.closest && e.target.closest('td[data-c]'); if (!td) return;
-    var t = td.closest('table'); if (t.classList.contains('tapa-' + td.dataset.c)) td.classList.toggle('ver');
+    var x = e.target.closest && e.target.closest('[data-c]'); if (!x) return;
+    var t = x.closest('.tm-mz, .tm-mf'); if (!t || !t.classList.contains('tapa-' + x.dataset.c)) return;
+    x.classList.toggle('ver'); memoCuenta(t.id);
   };
   window.TEMA_verTodo = function (id) {
     var t = document.getElementById(id); if (!t) return;
-    t.className = t.className.replace(/\btapa-\d+\b/g, '').trim();
-    [].forEach.call(t.parentNode.parentNode.querySelectorAll('.tm-memo-b.on'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    t.className = t.className.replace(/\btapa-\d+\b/g, '').replace(/\s+/g, ' ').trim();
+    [].forEach.call(t.querySelectorAll('.ver'), function (x) { x.classList.remove('ver'); });
+    [].forEach.call(t.closest('.tm-memo').querySelectorAll('.tm-memo-b.on'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    memoCuenta(id);
   };
   window.TEMA_barajar = function (id) {
     var t = document.getElementById(id); if (!t) return;
-    var tb = t.tBodies[0], filas = [].filter.call(tb.rows, function (r) { return !r.classList.contains('sep'); });
-    [].forEach.call(tb.querySelectorAll('tr.sep'), function (r) { r.remove(); });
-    barajar(filas).forEach(function (r) { tb.appendChild(r); });
+    var caja = t.tBodies ? t.tBodies[0] : t, filas = [].filter.call(caja.children, function (r) { return !r.classList.contains('sep') && !r.classList.contains('tm-mf-sep'); });
+    [].forEach.call(caja.querySelectorAll('.sep, .tm-mf-sep'), function (r) { r.remove(); });
+    barajar(filas).forEach(function (r) { r.classList.remove('ver'); [].forEach.call(r.querySelectorAll('.ver'), function (x) { x.classList.remove('ver'); }); caja.appendChild(r); });
+    memoCuenta(id);
   };
 
   /* ── La práctica ── */
@@ -232,9 +264,9 @@
     return '<button type="button" class="cs-tab" role="tab" data-tab="' + t.k + '" style="--c:' + t.c + '"' + (t.sub ? ' title="' + esc(t.sub) + '"' : '') + ' onclick="TEMA_ver(\'' + t.k + '\')"><i></i>' + esc(t.t) + '</button>';
   }).join('');
   document.getElementById('csMain').innerHTML = T.tabs.map(panel).join('') + (MEMO.length ?
-    '<section class="cs-panel" data-tab="memoriza" style="--c:#0f172a"><div class="cs-cab"><h2>Para memorizar</h2><p>Las tablas que se aprenden de memoria. ' +
-    'Tapa una columna, di la respuesta en voz alta y toca la celda para comprobar; <b>Barajar</b> cambia el orden.</p></div><div class="cs-col">' +
-    T.memoriza.map(memoTabla).join('') + '</div></section>' : '') +
+    '<section class="cs-panel" data-tab="memoriza" style="--c:#0f172a"><div class="cs-cab"><h2>Para memorizar</h2><p>Lo que se aprende de memoria, en fichas y tablas.</p></div>' +
+    '<ol class="tm-memo-pasos"><li><b>Tapa</b> una columna</li><li><b>Dilo</b> en voz alta</li><li><b>Toca</b> el «?» para comprobar</li><li><b>Baraja</b> y repite</li></ol>' +
+    '<div class="tm-memos">' + T.memoriza.map(memoTabla).join('') + '</div></section>' : '') +
     '<section class="cs-panel" data-tab="practica" style="--c:#1a1a1a"><div class="cs-cab"><h2>Practica</h2><p>' + RONDA + ' frases al azar de ' + T.practica.length +
     ': elige la forma correcta y lee el porqué. Cada ronda cambia.</p></div><div class="cs-pr" id="csPractica"></div></section>';
   ver((location.hash || '').slice(1), true);

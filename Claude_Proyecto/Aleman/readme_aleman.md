@@ -228,9 +228,15 @@ de terminaciones del adjetivo, sus comparativos irregulares y 20 contrarios; dó
 relativos y TeKaMoLo; las palabras interrogativas del español al alemán, wo(r)-/da(r)- y de directa a indirecta; la
 terminación y su género, 30 palabras con artículo y plural y la n-Deklination; los personales, los posesivos y los
 reflexivos; los números, la hora de la calle, los ordinales y las palabras del tiempo; y las palabras pequeñas del español
-al alemán. Para estudiar con ellas: **Tapar** cubre una columna con una franja rayada (`TEMA_tapar`), **tocar** una celda
-tapada la destapa en verde y otra vez la tapa (`TEMA_destapa`), **Barajar** cambia el orden de los renglones para no
-aprenderse la secuencia (`TEMA_barajar`) y **Ver todo** quita lo tapado (`TEMA_verTodo`).
+al alemán. **Con un diseño para estudiar** (Adán: *"eso debe tener un formato visualmente agradable"*): arriba, los cuatro
+pasos —tapa, dilo, toca, baraja—; cada bloque en su tarjeta con su color, su título en Playfair y cuántos renglones trae.
+Las **listas largas** (más de 9 renglones, o `vista: 'fichas'`) van en **fichas** (`.tm-mf`): una por renglón, con lo que
+se pregunta arriba, cada respuesta en su recuadro con el filete del color del bloque y lo demás abajo, en chico; en el
+teléfono, dos por fila. Las **tablas de formas** (conjugaciones, terminaciones, o `vista: 'mosaico'`) van en **mosaico**
+(`.tm-mz`): cada celda una casilla redondeada con su filete arriba en el color de su género. **Tapar** cubre esa respuesta
+con una casilla punteada y un «?» (`TEMA_tapar`); **tocarla** la destapa en verde y otra vez la tapa (`TEMA_destapa`); el
+contador dice *Te faltan 5 de 6* y, al terminar, *✓ Las 6 vistas* (`memoCuenta`); **↻ Barajar** cambia el orden
+(`TEMA_barajar`) y **Ver todo** quita lo tapado (`TEMA_verTodo`).
 
 **Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
 `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y `aleman_particulas_v1`, que la pestaña del Dashboard enseña.
