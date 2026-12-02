@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las preguntas — sí o no, W-Fragen, con preposición, indirectas y responder | Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="temas.css">
+</head>
+<body>
+
+<nav class="nav ini-barra" aria-label="Alemán">
+  <a href="index.html" class="ini-marca" aria-label="Deutsch, inicio"><span class="ini-bandera" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch</a>
+  <div class="ini-nav">
+    <a href="index.html#hoy">Hoy</a>
+    <a href="vocabulario.html">Vocabulario</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="casos.html">Casos</a>
+    <a href="preposiciones.html">Preposiciones</a>
+    <a href="verbos.html">Verbos</a>
+    <a href="adjetivos.html">Adjetivos</a>
+    <a href="frase.html">La frase</a>
+    <a href="preguntas.html" class="on" aria-current="page">Preguntas</a>
+  </div>
+  <a href="../Dashboard/dashboard.html" class="ini-dash" id="btnVolverDash" title="Volver al Dashboard">Dashboard</a>
+</nav>
+
+<header class="cs-hero" id="csHero"></header>
+<div class="cs-tabs"><div class="cs-in" id="csTabs" role="tablist" aria-label="Temas"></div></div>
+<main class="cs-main" id="csMain"></main>
+
+<footer class="footer" style="margin-top:0">
+  <p>Preguntar en alemán — sí o no, las palabras interrogativas, con preposición, indirectas y amables, responder y las preguntas de cada situación · A1–B1</p>
+  <div class="footer-flag"><span style="background:#1a1a1a;width:20px;height:5px"></span><span style="background:var(--red);width:20px;height:5px"></span><span style="background:#FFCE00;width:20px;height:5px"></span></div>
+</footer>
+
+<script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
+<script src="../Dashboard/datos-pc.js"></script>
+<script>
+/* ── Preguntar en alemán: todo el contenido. Lo pinta temas.js. ──────────────────────────────────────────────
+   En los ejemplos, lo que va entre [corchetes] es la palabra interrogativa o el verbo que se mueve: sale subrayado.
+   Todo alemán revisado. */
+window.TEMA = {
+  clave: 'aleman_preguntas_v1', ronda: 12,
+  hero: {
+    k: 'Gramática · A1–B1 · preguntar y responder',
+    h1: 'Las <em>preguntas</em>: cómo preguntar todo',
+    lead: 'Preguntar bien te abre todas las puertas en Alemania: la oficina, el casero, el médico, la universidad y la entrevista. Aquí están los **cuatro tipos de pregunta**, **todas las palabras interrogativas** con su caso, las preguntas **con preposición** (worauf, mit wem), las **indirectas y amables** para una oficina o un correo, cómo **responder** (ja, nein, doch) y **las preguntas listas** para cada situación.',
+    frase: ['Entschuldigung, [können] Sie mir sagen, [wo] das Bürgeramt [ist]? — [Wann] [hat] es geöffnet?', 'Disculpe, ¿me puede decir dónde está la oficina de registro? — ¿Cuándo abre?']
+  },
+  tabs: [
+    { k: 'mapa', t: 'Los tipos de pregunta', sub: 'sí o no · W- · indirecta', c: '#0f766e', alias: ['inicio', 'tipos'],
+      h2: 'Los cuatro tipos de pregunta', p: 'Todo depende de **dónde va el verbo conjugado**: primero en la de sí o no, segundo con palabra interrogativa y al final en la indirecta. La cuarta es una afirmación con una coletilla para confirmar.',
+      grupos: [
+        { t: 'Sí o no · verbo primero', c: '#d97706', p: 'Se contesta con ja, nein o doch.', chips: [['Hast du Zeit?', '¿tienes tiempo?'], ['Kann ich hier parken?', '¿me puedo estacionar aquí?'], ['Bist du schon da?', '¿ya llegaste?']] },
+        { t: 'Con W- · verbo segundo', c: '#2563eb', p: 'Pide un dato: quién, qué, dónde, cuándo, cuánto.', chips: [['Wo wohnst du?', '¿dónde vives?'], ['Wann beginnt der Kurs?', '¿cuándo empieza el curso?'], ['Was kostet das?', '¿cuánto cuesta?']] },
+        { t: 'Indirecta · verbo al final', c: '#be185d', p: 'La pregunta va dentro de otra frase: la forma cortés.', chips: [['Wissen Sie, wo der Bahnhof ist?', '¿sabe dónde está la estación?'], ['Ich frage, ob er kommt.', 'pregunto si viene'], ['Können Sie mir sagen, wann er kommt?', '¿me puede decir cuándo viene?']] },
+        { t: 'Para confirmar · coletilla', c: '#059669', p: 'Una afirmación normal y, al final, oder?, ja? o nicht wahr?', chips: [['Du kommst morgen, oder?', 'vienes mañana, ¿verdad?'], ['Das ist teuer, nicht wahr?', 'es caro, ¿no?'], ['Sie sind Frau Weber, ja?', 'usted es la señora Weber, ¿sí?']] }
+      ],
+      pasos: [
+        ['¿Sí o no, o un dato?', 'Si la respuesta es **ja** o **nein**, empieza con el verbo. Si quieres un dato, empieza con la **palabra interrogativa**.'],
+        ['Pon el verbo conjugado en su lugar', 'Sí o no → **posición 1**: **Hast** du…? Con W- → **posición 2**: Wann **hast** du…? El sujeto va **detrás** del verbo.'],
+        ['Lo demás del verbo, al final', 'Participio, infinitivo y prefijo separable cierran la pregunta: Wann **kommt** der Zug **an**?'],
+        ['La voz', 'La de sí o no **sube** al final; la de W- **baja**. La coletilla (oder?) sube.']
+      ],
+      ficha: [
+        { lbl: 'Dónde va el verbo', tabla: { cab: ['tipo', 'el verbo', 'ejemplo'], de: [2], filas: [['sí o no', 'primero', 'Arbeitest du heute?'], ['con W-', 'segundo', 'Wann arbeitest du heute?'], ['indirecta', 'al final', 'Weißt du, wann du heute arbeitest?'], ['para confirmar', 'segundo, y la coletilla', 'Du arbeitest heute, oder?']] } },
+        { lbl: 'La voz', tabla: { cab: ['tipo', 'la voz', 'ejemplo'], de: [2], filas: [['sí o no', 'sube al final ↗', 'Hast du Zeit? ↗'], ['con W-', 'baja al final ↘', 'Wo wohnst du? ↘'], ['para confirmar', 'sube en la coletilla ↗', 'Das stimmt, oder? ↗']] },
+          nota: 'Una W-Frage que sube suena a sorpresa o a que no oíste bien: **Wo** wohnst du? ↗ = ¿dónde dijiste que vives?' }
+      ],
+      reglas: [
+        { t: 'El sujeto va detrás del verbo', d: 'Afirmación → pregunta: se invierten sujeto y verbo. Con **du**, el verbo conserva su -st.', ej: [['Du arbeitest hier. → [Arbeitest du] hier?', 'Trabajas aquí. → ¿Trabajas aquí?'], ['Er spricht Deutsch. → [Spricht er] Deutsch?', 'Habla alemán. → ¿Habla alemán?'], ['Sie haben einen Termin. → [Haben Sie] einen Termin?', 'Tiene cita. → ¿Tiene cita?']] },
+        { t: 'El verbo conjugado no se mueve; lo demás, al final', d: 'Con Perfekt, modal o separable, la pregunta tiene su **corchete**: el conjugado arriba y lo demás cerrando.', ej: [['[Hast] du die E-Mail schon [gelesen]?', '¿Ya leíste el correo?'], ['Wann [kannst] du [anfangen]?', '¿Cuándo puedes empezar?'], ['Um wie viel Uhr [kommt] der Zug [an]?', '¿A qué hora llega el tren?'], ['[Wirst] du in Esslingen [wohnen]?', '¿Vas a vivir en Esslingen?']] },
+        { t: 'La misma pregunta, en sus cuatro formas', d: 'Mira cómo se mueve el verbo **hat** según el tipo.', ej: [['[Hat] der Supermarkt sonntags geöffnet?', '¿El súper abre los domingos?'], ['Wann [hat] der Supermarkt geöffnet?', '¿A qué hora abre el súper?'], ['Weißt du, ob der Supermarkt sonntags geöffnet [hat]?', '¿Sabes si el súper abre los domingos?'], ['Der Supermarkt [hat] sonntags zu, oder?', 'El súper cierra los domingos, ¿verdad?']] }
+      ],
+      ojo: [['Du hast Zeit?', 'Hast du Zeit?', 'Sin invertir suena a sorpresa; la pregunta normal lleva el **verbo primero**.'],
+            ['Wo du wohnst?', 'Wo wohnst du?', 'Con palabra interrogativa, el verbo **segundo** y el sujeto detrás.'],
+            ['Wann kannst du anfangen morgen?', 'Wann kannst du morgen anfangen?', 'El infinitivo, **al final**.'],
+            ['Wann kommt an der Zug?', 'Wann kommt der Zug an?', 'El prefijo separable cierra la pregunta.']]
+    },
+    { k: 'janein', t: 'Sí o no', sub: 'verbo primero · doch', c: '#d97706', alias: ['ja-nein', 'sino'],
+      h2: 'Las preguntas de sí o no', p: 'El verbo conjugado va **primero** y el sujeto justo después. Sirven en todos los tiempos, con modales para pedir y ofrecer, y se contestan con **ja**, **nein** o **doch**.',
+      ficha: [
+        { lbl: 'En cada tiempo', tabla: { cab: ['tiempo', 'pregunta', 'en español'], de: [1], filas: [
+          ['presente', 'Arbeitest du heute?', '¿Trabajas hoy?'], ['Perfekt con haben', 'Hast du schon gegessen?', '¿Ya comiste?'], ['Perfekt con sein', 'Bist du gut angekommen?', '¿Llegaste bien?'],
+          ['Präteritum', 'Warst du schon mal in Deutschland?', '¿Ya habías estado en Alemania?'], ['modal', 'Kannst du mir helfen?', '¿Me puedes ayudar?'], ['separable', 'Rufst du mich heute an?', '¿Me llamas hoy?'],
+          ['futuro', 'Wirst du dort arbeiten?', '¿Vas a trabajar allá?'], ['Konjunktiv II', 'Hättest du morgen Zeit?', '¿Tendrías tiempo mañana?']] } },
+        { lbl: 'ja, nein, doch', tabla: { cab: ['la pregunta', 'sí', 'no'], de: [0, 1, 2], filas: [['Kommst du?', 'Ja, ich komme.', 'Nein, ich komme nicht.'], ['Kommst du nicht?', 'Doch, ich komme!', 'Nein, ich komme nicht.'], ['Hast du keine Zeit?', 'Doch, ich habe Zeit.', 'Nein, leider nicht.']] },
+          nota: '**doch** es el sí que contradice una pregunta negativa: «claro que sí».' }
+      ],
+      reglas: [
+        { t: 'doch: el sí contra una pregunta negativa', d: 'Si la pregunta lleva **nicht** o **kein** y tu respuesta es afirmativa, no se dice ja: se dice **doch**.', ej: [['Hast du keinen Hunger? — [Doch], ich habe großen Hunger.', '¿No tienes hambre? — Sí, tengo mucha hambre.'], ['Bist du nicht müde? — [Doch], ein bisschen.', '¿No estás cansado? — Sí, un poco.'], ['Gefällt dir die Wohnung nicht? — [Doch], sehr!', '¿No te gusta el departamento? — ¡Sí, mucho!']] },
+        { t: 'Respuestas cortas', d: 'En la plática basta ja, nein o doch con una palabra: **gern**, **leider nicht**, **natürlich**, **klar**, **ich glaube schon**.', ej: [['Möchten Sie einen Kaffee? — [Ja, gern].', '¿Quiere un café? — Sí, con gusto.'], ['Kannst du morgen? — [Leider nicht].', '¿Puedes mañana? — Desgraciadamente no.'], ['Ist das richtig? — [Ich glaube schon].', '¿Está bien? — Creo que sí.'], ['Kommt er auch? — [Ich glaube nicht].', '¿Él también viene? — Creo que no.']] },
+        { t: 'Modales para pedir, ofrecer y proponer', d: '**Kannst / Könnten** para pedir, **Darf** para pedir permiso, **Soll** para ofrecerte o preguntar qué hacer, **Wollen** para proponer.', ej: [['[Könnten] Sie das bitte wiederholen?', '¿Podría repetirlo, por favor?'], ['[Darf] ich kurz Ihr Telefon benutzen?', '¿Puedo usar un momento su teléfono?'], ['[Soll] ich das Fenster zumachen?', '¿Cierro la ventana?'], ['[Wollen] wir zusammen essen gehen?', '¿Vamos a comer juntos?']] },
+        { t: 'Gibt es…? Darf man…? Ist … frei?', d: 'Tres preguntas de sí o no que vas a usar a diario.', ej: [['[Gibt es] hier in der Nähe eine Apotheke?', '¿Hay una farmacia por aquí cerca?'], ['[Darf man] hier rauchen?', '¿Se puede fumar aquí?'], ['[Ist] dieser Platz noch frei?', '¿Está libre este lugar?']] }
+      ],
+      ojo: [['Kommst du nicht? — Ja, ich komme.', 'Kommst du nicht? — Doch, ich komme.', 'A una pregunta negativa se contesta que sí con **doch**.'],
+            ['Hast du gegessen schon?', 'Hast du schon gegessen?', 'El participio, **al final**.'],
+            ['Kannst du mir helfen bitte?', 'Kannst du mir bitte helfen?', '**bitte** va en medio, antes del infinitivo.'],
+            ['Hast du keine Zeit? — Nein, ich habe Zeit.', 'Hast du keine Zeit? — Doch, ich habe Zeit.', 'nein confirmaría que no tienes: para decir que sí, **doch**.']]
+    },
+    { k: 'w', t: 'Las W-Fragen', sub: 'wer · was · wo · wann…', c: '#2563eb', alias: ['wfragen', 'w-fragen', 'palabras'],
+      h2: 'Las palabras interrogativas', p: 'La palabra interrogativa va **primero** y el verbo **segundo**. Aquí están todas, con lo que preguntan, un ejemplo y **cómo se contestan**.',
+      grupos: [
+        { t: 'Personas', c: '#2563eb', p: 'wer cambia con el caso.', chips: [['wer', 'quién'], ['wen', 'a quién (Akk)'], ['wem', 'a quién (Dat)'], ['wessen', 'de quién']] },
+        { t: 'Cosas y tipos', c: '#7c3aed', chips: [['was', 'qué'], ['welcher', 'cuál'], ['was für ein', 'qué tipo de']] },
+        { t: 'Lugar y tiempo', c: '#0f766e', chips: [['wo · wohin · woher', 'dónde · adónde · de dónde'], ['wann', 'cuándo'], ['seit wann · bis wann', 'desde / hasta cuándo'], ['wie lange · wie oft', 'cuánto tiempo · cada cuánto']] },
+        { t: 'Modo, cantidad y razón', c: '#d97706', chips: [['wie', 'cómo'], ['wie viel · wie viele', 'cuánto · cuántos'], ['warum', 'por qué'], ['wozu', 'para qué']] }
+      ],
+      ficha: [
+        { lbl: 'wer en sus cuatro casos', tabla: { cab: ['caso', 'forma', 'ejemplo'], de: [1, 2], filas: [['Nominativ', 'wer', 'Wer kommt mit?'], ['Akkusativ', 'wen', 'Wen besuchst du?'], ['Dativ', 'wem', 'Wem gehört das?'], ['Genitiv', 'wessen', 'Wessen Tasche ist das?']] },
+          nota: '**was** no cambia en Nominativ ni en Akkusativ: Was ist das? · Was suchst du?' },
+        { lbl: 'welch- se declina como der', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: ['', '#3b82f6', '#ec4899', '#10b981', '#f97316'], filas: [['Nom', 'welcher', 'welche', 'welches', 'welche'], ['Akk', 'welchen', 'welche', 'welches', 'welche'], ['Dat', 'welchem', 'welcher', 'welchem', 'welchen']] },
+          nota: '**Welchen** Bus nimmst du? · Mit **welcher** Linie fahre ich?' }
+      ],
+      tablas: [
+        { lbl: 'Todas las palabras interrogativas', cab: ['Palabra', 'Pregunta por', 'Ejemplo', 'En español', 'Se contesta'], de: [0, 2, 4], buscar: true, filas: [
+          '— Personas —',
+          ['wer', 'quién (el sujeto)', 'Wer ist dein Chef?', '¿Quién es tu jefe?', 'Herr Weber ist mein Chef.'],
+          ['wen', 'a quién (Akkusativ)', 'Wen hast du eingeladen?', '¿A quién invitaste?', 'Meine Kollegen.'],
+          ['wem', 'a quién (Dativ)', 'Wem hast du das Geschenk gegeben?', '¿A quién le diste el regalo?', 'Meiner Mutter.'],
+          ['wessen', 'de quién (Genitiv)', 'Wessen Laptop ist das?', '¿De quién es esta laptop?', 'Das ist Annas Laptop.'],
+          '— Cosas y tipos —',
+          ['was', 'qué', 'Was machst du beruflich?', '¿A qué te dedicas?', 'Ich bin Softwaretester.'],
+          ['welcher, welche, welches', 'cuál, de varias cosas concretas', 'Welche Linie fährt zum Bahnhof?', '¿Qué línea va a la estación?', 'Die U2.'],
+          ['was für ein', 'qué tipo de', 'Was für eine Wohnung suchst du?', '¿Qué tipo de departamento buscas?', 'Eine kleine Wohnung mit Balkon.'],
+          '— Lugar —',
+          ['wo', 'dónde (estar)', 'Wo ist die nächste Haltestelle?', '¿Dónde está la parada más cercana?', 'Gleich um die Ecke.'],
+          ['wohin', 'adónde (ir)', 'Wohin ziehst du?', '¿A dónde te mudas?', 'Nach Esslingen.'],
+          ['woher', 'de dónde (venir)', 'Woher kommen Sie?', '¿De dónde es usted?', 'Aus Mexiko.'],
+          '— Tiempo —',
+          ['wann', 'cuándo', 'Wann hast du Geburtstag?', '¿Cuándo es tu cumpleaños?', 'Im Mai.'],
+          ['um wie viel Uhr', 'a qué hora', 'Um wie viel Uhr fängt die Arbeit an?', '¿A qué hora empieza el trabajo?', 'Um acht Uhr.'],
+          ['seit wann', 'desde cuándo', 'Seit wann wohnst du hier?', '¿Desde cuándo vives aquí?', 'Seit zwei Jahren.'],
+          ['bis wann', 'hasta cuándo', 'Bis wann muss ich das Formular abgeben?', '¿Hasta cuándo tengo que entregar el formulario?', 'Bis Freitag.'],
+          ['ab wann', 'a partir de cuándo', 'Ab wann ist die Wohnung frei?', '¿A partir de cuándo está libre el departamento?', 'Ab dem ersten März.'],
+          ['wie lange', 'cuánto tiempo', 'Wie lange dauert der Kurs?', '¿Cuánto dura el curso?', 'Drei Monate.'],
+          ['wie oft', 'cada cuánto', 'Wie oft fährt der Bus?', '¿Cada cuánto pasa el camión?', 'Alle zehn Minuten.'],
+          ['wie spät', 'qué hora es', 'Wie spät ist es?', '¿Qué hora es?', 'Es ist halb neun.'],
+          '— Modo, cantidad y medida —',
+          ['wie', 'cómo', 'Wie komme ich zum Rathaus?', '¿Cómo llego al ayuntamiento?', 'Mit der S-Bahn.'],
+          ['wie viel', 'cuánto (lo que no se cuenta)', 'Wie viel Zeit brauchst du?', '¿Cuánto tiempo necesitas?', 'Zehn Minuten.'],
+          ['wie viele', 'cuántos (lo que se cuenta)', 'Wie viele Zimmer hat die Wohnung?', '¿Cuántas habitaciones tiene el departamento?', 'Zwei Zimmer.'],
+          ['wie hoch', 'de cuánto (renta, depósito, costos)', 'Wie hoch ist die Kaution?', '¿De cuánto es el depósito?', 'Drei Monatsmieten.'],
+          ['wie alt', 'qué edad', 'Wie alt ist das Haus?', '¿Qué edad tiene la casa?', 'Etwa fünfzig Jahre.'],
+          ['wie weit', 'qué tan lejos', 'Wie weit ist es bis zur Uni?', '¿Qué tan lejos está la universidad?', 'Etwa zwei Kilometer.'],
+          ['wie groß', 'qué tan grande', 'Wie groß ist die Wohnung?', '¿Qué tan grande es el departamento?', 'Sechzig Quadratmeter.'],
+          '— Razón y finalidad —',
+          ['warum, wieso, weshalb', 'por qué (la causa)', 'Warum willst du in Deutschland studieren?', '¿Por qué quieres estudiar en Alemania?', 'Weil das Programm sehr gut ist.'],
+          ['wozu', 'para qué (el fin)', 'Wozu brauchen Sie diese Unterlagen?', '¿Para qué necesita estos documentos?', 'Für die Anmeldung.'],
+          '— Con preposición (ver su pestaña) —',
+          ['mit wem', 'con quién', 'Mit wem wohnst du zusammen?', '¿Con quién vives?', 'Mit zwei Studenten.'],
+          ['womit', 'con qué', 'Womit fährst du zur Arbeit?', '¿En qué te vas al trabajo?', 'Mit dem Fahrrad.']],
+          nota: 'Fíjate en la última columna: la respuesta lleva el **caso que pide la pregunta** (wem → Meiner Mutter, Dativ).' }
+      ],
+      reglas: [
+        { de: 'wie viel · wie viele', t: '— lo que no se cuenta / lo que sí', d: '**wie viel** con dinero, tiempo y cosas sin plural; **wie viele** con un plural que se cuenta.', ej: [['[Wie viel] Geld brauche ich für das Sperrkonto?', '¿Cuánto dinero necesito para la cuenta bloqueada?'], ['[Wie viele] Semester dauert der Master?', '¿Cuántos semestres dura la maestría?']] },
+        { de: 'welch- · was für ein', t: '— cuál de estos / qué clase de', d: '**welch-** elige entre cosas concretas y se declina como **der**; **was für ein** pregunta por el tipo y se declina como **ein** (für no cambia el caso).', ej: [['[Welchen] Kurs empfehlen Sie mir?', '¿Qué curso me recomienda?'], ['[Was für einen] Job suchst du?', '¿Qué tipo de trabajo buscas?'], ['In [was für einer] Wohnung wohnst du?', '¿En qué tipo de departamento vives?']] },
+        { de: 'wo · wohin · woher', t: '— estar, ir, venir', d: '**wo** con verbos de estar (sein, wohnen, arbeiten); **wohin** con movimiento (gehen, fahren, ziehen); **woher** para el origen. Hablando se parten: **Wo** gehst du **hin**? · **Wo** kommst du **her**?', ej: [['[Wo] arbeitest du?', '¿Dónde trabajas?'], ['[Wohin] fährst du am Wochenende?', '¿A dónde vas el fin de semana?'], ['[Wo] kommst du [her]?', '¿De dónde eres?']] },
+        { de: 'wann · um wie viel Uhr · wie spät', t: '— el tiempo', d: '**wann** pregunta en general; **um wie viel Uhr**, la hora exacta de algo; **wie spät ist es** (o wie viel Uhr ist es), la hora de ahora.', ej: [['[Wann] hast du Urlaub?', '¿Cuándo tienes vacaciones?'], ['[Um wie viel Uhr] beginnt die Vorlesung?', '¿A qué hora empieza la clase?'], ['[Wie spät] ist es?', '¿Qué hora es?']] },
+        { de: 'warum · wozu', t: '— la causa / el fin', d: '**warum** pregunta la causa y se contesta con **weil**; **wozu** pregunta para qué y se contesta con **um … zu** o **für**.', ej: [['[Warum] lernst du Deutsch? — Weil ich in Deutschland studieren will.', '¿Por qué estudias alemán? — Porque quiero estudiar en Alemania.'], ['[Wozu] brauchst du das Visum? — Um in Deutschland zu studieren.', '¿Para qué necesitas la visa? — Para estudiar en Alemania.']] },
+        { de: 'wie + adjetivo', t: '— la medida', d: 'Con **wie** y un adjetivo preguntas cualquier medida: wie alt, wie groß, wie weit, wie lange, wie hoch, wie teuer, wie schwer.', ej: [['[Wie teuer] ist ein Monatsticket?', '¿Qué tan caro es un abono mensual?'], ['[Wie schwer] ist der Koffer?', '¿Cuánto pesa la maleta?'], ['[Wie gut] sprichst du Deutsch?', '¿Qué tan bien hablas alemán?']] }
+      ],
+      ojo: [['Wer hast du gesehen?', 'Wen hast du gesehen?', 'Lo que ves es el objeto: **wen**.'],
+            ['Wen gehört das Auto?', 'Wem gehört das Auto?', 'gehören pide Dativ: **wem**.'],
+            ['Wie viel Zimmer hat die Wohnung?', 'Wie viele Zimmer hat die Wohnung?', 'Se cuentan: **wie viele**.'],
+            ['Wo fährst du?', 'Wohin fährst du?', 'Movimiento: **wohin**.'],
+            ['Welche Bus nimmst du?', 'Welchen Bus nimmst du?', 'der Bus, en Akkusativ: **welchen**.'],
+            ['Wie alt hast du?', 'Wie alt bist du?', 'La edad va con **sein**.'],
+            ['Wann Uhr beginnt der Kurs?', 'Um wie viel Uhr beginnt der Kurs?', 'La hora exacta: **um wie viel Uhr**.']]
+    },
+    { k: 'prep', t: 'Con preposición', sub: 'mit wem · worauf', c: '#7c3aed', alias: ['praeposition', 'wor'],
+      h2: 'Preguntas con preposición', p: 'Si el verbo lleva preposición (warten **auf**, sprechen **über**), la pregunta la conserva. Por una **persona**: preposición + **wen** o **wem**. Por una **cosa**: **wo(r)- + preposición**.',
+      pasos: [
+        ['¿El verbo lleva preposición?', 'warten auf, denken an, sich freuen auf, sich interessieren für, sprechen über, helfen bei…'],
+        ['¿Persona o cosa?', 'Persona: la preposición y **wen** o **wem** según su caso. Cosa: **wo-** pegado a la preposición.'],
+        ['¿La preposición empieza con vocal?', 'Se mete una **r**: wo**r**auf, wo**r**über, wo**r**an, wo**r**um.'],
+        ['Contesta sin repetir', 'Cosa: **da(r)-** + preposición (darauf). Persona: preposición + pronombre (auf ihn).']
+      ],
+      tablas: [
+        { lbl: 'Las formas con wo(r)-, y su respuesta con da(r)-', cab: ['Pregunta', 'Preposición', 'Verbo típico', 'Ejemplo', 'En español', 'Respuesta'], de: [0, 1, 2, 3, 5], buscar: true, filas: [
+          '— Preposición con consonante: wo- —',
+          ['wofür', 'für', 'sich interessieren für', 'Wofür interessierst du dich?', '¿Qué te interesa?', 'dafür'],
+          ['womit', 'mit', 'anfangen mit', 'Womit fangen wir an?', '¿Con qué empezamos?', 'damit'],
+          ['wovon', 'von', 'träumen von', 'Wovon träumst du?', '¿Con qué sueñas?', 'davon'],
+          ['wozu', 'zu', 'gratulieren zu', 'Wozu gratulierst du ihm?', '¿Por qué lo felicitas?', 'dazu'],
+          ['wonach', 'nach', 'fragen nach', 'Wonach hat er gefragt?', '¿Por qué cosa preguntó?', 'danach'],
+          ['wobei', 'bei', 'helfen bei', 'Wobei kann ich dir helfen?', '¿En qué te puedo ayudar?', 'dabei'],
+          ['wodurch', 'durch', 'entstehen durch', 'Wodurch ist der Fehler entstanden?', '¿Por qué se produjo el error?', 'dadurch'],
+          ['wogegen', 'gegen', 'protestieren gegen', 'Wogegen protestieren die Leute?', '¿Contra qué protesta la gente?', 'dagegen'],
+          '— Preposición con vocal: wor- —',
+          ['worauf', 'auf', 'warten auf · sich freuen auf', 'Worauf wartest du?', '¿Qué estás esperando?', 'darauf'],
+          ['woran', 'an', 'denken an · teilnehmen an', 'Woran denkst du?', '¿En qué piensas?', 'daran'],
+          ['worüber', 'über', 'sprechen über · sich ärgern über', 'Worüber habt ihr gesprochen?', '¿De qué hablaron?', 'darüber'],
+          ['worum', 'um', 'sich kümmern um · es geht um', 'Worum geht es in dem Brief?', '¿De qué se trata la carta?', 'darum'],
+          ['woraus', 'aus', 'bestehen aus', 'Woraus besteht das Team?', '¿De qué se compone el equipo?', 'daraus'],
+          ['worin', 'in', 'bestehen in', 'Worin besteht das Problem?', '¿En qué consiste el problema?', 'darin'],
+          ['worunter', 'unter', 'leiden unter', 'Worunter leidest du?', '¿De qué sufres?', 'darunter']] },
+        { lbl: 'Por una persona: preposición + wen o wem', cab: ['Pregunta', 'Caso', 'Ejemplo', 'En español'], de: [0, 2], filas: [
+          ['auf wen', 'Akkusativ', 'Auf wen wartest du?', '¿A quién esperas?'], ['für wen', 'Akkusativ', 'Für wen ist das Paket?', '¿Para quién es el paquete?'],
+          ['an wen', 'Akkusativ', 'An wen soll ich die E-Mail schicken?', '¿A quién le mando el correo?'], ['über wen', 'Akkusativ', 'Über wen sprecht ihr?', '¿De quién hablan?'],
+          ['mit wem', 'Dativ', 'Mit wem hast du telefoniert?', '¿Con quién hablaste por teléfono?'], ['von wem', 'Dativ', 'Von wem ist die Nachricht?', '¿De quién es el mensaje?'],
+          ['bei wem', 'Dativ', 'Bei wem wohnst du?', '¿Con quién vives? (en casa de quién)'], ['zu wem', 'Dativ', 'Zu wem gehst du?', '¿A casa de quién vas?']] }
+      ],
+      reglas: [
+        { t: 'Persona: preposición + wen o wem', d: 'La preposición se queda delante y elige el caso: **auf, für, an, über** (con estos verbos) → **wen**; **mit, von, bei, zu, nach** → **wem**.', ej: [['[Auf wen] wartest du? — Auf meinen Bruder.', '¿A quién esperas? — A mi hermano.'], ['[Mit wem] hast du telefoniert? — Mit der Vermieterin.', '¿Con quién hablaste por teléfono? — Con la casera.'], ['[Von wem] ist die Nachricht? — Von meinem Chef.', '¿De quién es el mensaje? — De mi jefe.']] },
+        { t: 'Cosa: wo(r)- + preposición', d: 'Antes de vocal se mete una **r**: wo + auf = **worauf**. «Auf was» se oye en la calle, pero lo correcto —y lo del examen— es **worauf**.', ej: [['[Worauf] freust du dich? — Auf den Urlaub.', '¿Qué te ilusiona? — Las vacaciones.'], ['[Worüber] ärgerst du dich? — Über den Stau.', '¿Qué te molesta? — El tráfico.'], ['[Wofür] brauchst du das Geld? — Für die Kaution.', '¿Para qué necesitas el dinero? — Para el depósito.']] },
+        { t: 'Contestar sin repetir: da(r)- y el pronombre', d: 'Para la cosa, **da(r)- + preposición**; para la persona, **preposición + pronombre**.', ej: [['Denkst du an den Termin? — Ja, ich denke [daran].', '¿Te acuerdas de la cita? — Sí, me acuerdo.'], ['Denkst du an deine Mutter? — Ja, ich denke oft [an sie].', '¿Piensas en tu mamá? — Sí, pienso mucho en ella.'], ['Kümmerst du dich um die Versicherung? — Ja, ich kümmere mich [darum].', '¿Te encargas del seguro? — Sí, yo me encargo.']] },
+        { t: 'Lugar y tiempo no llevan wo(r)-', d: 'Para lugar: **wo, wohin, woher**. Para tiempo, la preposición se queda con **wann**: **seit wann, bis wann, ab wann**.', ej: [['[Seit wann] arbeitest du als Tester?', '¿Desde cuándo trabajas como tester?'], ['[Bis wann] ist die Bibliothek geöffnet?', '¿Hasta qué hora abre la biblioteca?'], ['[Ab wann] gilt das Ticket?', '¿Desde cuándo vale el boleto?']] }
+      ],
+      ojo: [['Auf was wartest du?', 'Worauf wartest du?', 'Por una cosa: **wo(r)- + preposición**; lo otro es coloquial.'],
+            ['Woauf freust du dich?', 'Worauf freust du dich?', 'Antes de vocal se mete una **r**.'],
+            ['Worauf wartest du? (por una persona)', 'Auf wen wartest du?', 'wo(r)- es solo para **cosas**.'],
+            ['Mit wen sprichst du?', 'Mit wem sprichst du?', 'mit pide Dativ: **wem**.'],
+            ['Ja, ich denke an es.', 'Ja, ich denke daran.', 'Una cosa no se retoma con pronombre: **daran**.'],
+            ['Seit was arbeitest du hier?', 'Seit wann arbeitest du hier?', 'El tiempo: **seit wann**.']]
+    },
+    { k: 'indirecta', t: 'Indirectas y amables', sub: 'ob · Können Sie mir sagen…', c: '#be185d', alias: ['indirekt', 'cortesia'],
+      h2: 'Preguntas indirectas y amables', p: 'Para preguntar con cortesía —en una oficina, a un desconocido o por correo— la pregunta se mete en otra frase: **Können Sie mir sagen, wo…** y el verbo se va **al final**. Si no hay palabra interrogativa, se usa **ob**.',
+      grupos: [
+        { t: 'Para empezar', c: '#be185d', p: 'Después, coma y la pregunta con el verbo al final.', chips: [['Können Sie mir sagen, …?', '¿me puede decir…?'], ['Wissen Sie, …?', '¿sabe…?'], ['Darf ich fragen, …?', '¿puedo preguntar…?'], ['Ich möchte wissen, …', 'quisiera saber…'], ['Ich hätte gern gewusst, …', 'me gustaría saber…'], ['Ich frage mich, …', 'me pregunto…']] },
+        { t: 'Para pedir con Konjunktiv II', c: '#7c3aed', p: 'Más corteses que el presente.', chips: [['Könnten Sie …?', '¿podría…?'], ['Würden Sie …?', '¿sería tan amable de…?'], ['Wäre es möglich, …?', '¿sería posible…?'], ['Hätten Sie kurz Zeit?', '¿tendría un momento?']] }
+      ],
+      pasos: [
+        ['Escoge la frase de entrada', 'Können Sie mir sagen, … · Wissen Sie, … · Ich möchte wissen, …'],
+        ['¿La pregunta tenía palabra W-?', 'Sí: la palabra se queda (wo, wann, wie viel). No (era de sí o no): pon **ob**.'],
+        ['Manda el verbo conjugado al final', 'Wo **ist** der Bahnhof? → …, wo der Bahnhof **ist**? El separable se junta: …, wann der Zug **abfährt**.'],
+        ['Coma y signo', 'Coma antes de la palabra W- o de ob. Signo de pregunta si la entrada pregunta (Können Sie…?); punto si afirma (Ich möchte wissen, …).']
+      ],
+      ficha: [
+        { lbl: 'De directa a indirecta', tabla: { cab: ['directa', 'indirecta'], de: [0, 1], filas: [
+          ['Wo ist das Bürgeramt?', 'Können Sie mir sagen, wo das Bürgeramt ist?'], ['Wann fährt der Zug ab?', 'Wissen Sie, wann der Zug abfährt?'],
+          ['Hat die Wohnung einen Balkon?', 'Ich möchte wissen, ob die Wohnung einen Balkon hat.'], ['Muss ich einen Termin machen?', 'Können Sie mir sagen, ob ich einen Termin machen muss?'],
+          ['Wie viel kostet das Semesterticket?', 'Darf ich fragen, wie viel das Semesterticket kostet?']] } },
+        { lbl: 'ob o wenn', tabla: { cab: ['', 'significa', 'ejemplo'], de: [0, 2], filas: [['ob', 'si (duda: sí o no)', 'Ich weiß nicht, ob er kommt.'], ['wenn', 'si (condición) · cuando', 'Wenn er kommt, essen wir.']] },
+          nota: 'Si puedes decir «si … **o no**», es **ob**.' }
+      ],
+      reglas: [
+        { t: 'El verbo conjugado, al último', d: 'También el modal y el auxiliar; el prefijo separable se vuelve a juntar con su verbo.', ej: [['Können Sie mir sagen, wann der Kurs [anfängt]?', '¿Me puede decir cuándo empieza el curso?'], ['Wissen Sie, ob ich hier parken [darf]?', '¿Sabe si me puedo estacionar aquí?'], ['Ich möchte wissen, wann ich die Antwort bekommen [werde].', 'Quisiera saber cuándo voy a recibir la respuesta.'], ['Darf ich fragen, ob Sie meine Unterlagen schon bekommen [haben]?', '¿Puedo preguntar si ya recibió mis documentos?']] },
+        { t: 'ob: la pregunta de sí o no, metida en otra', ej: [['Weißt du, [ob] der Supermarkt sonntags offen ist?', '¿Sabes si el súper abre los domingos?'], ['Ich bin nicht sicher, [ob] ich das richtig verstanden habe.', 'No estoy seguro de haberlo entendido bien.'], ['Fragen Sie bitte, [ob] noch Plätze frei sind.', 'Pregunte, por favor, si todavía hay lugares.']] },
+        { t: 'Konjunktiv II: la forma más cortés', d: '**könnten, würden, hätten, wäre**: en la oficina, el banco y la universidad suenan mucho mejor que el presente.', ej: [['[Könnten] Sie mir bitte helfen?', '¿Me podría ayudar, por favor?'], ['[Würden] Sie mir das Formular schicken?', '¿Me enviaría el formulario?'], ['[Hätten] Sie morgen um zehn Uhr einen Termin frei?', '¿Tendría una cita libre mañana a las diez?'], ['[Wäre] es möglich, den Termin zu verschieben?', '¿Sería posible cambiar la cita?']] },
+        { t: 'Por correo: la pregunta formal completa', d: 'En un correo a la universidad o al casero, la pregunta va indirecta y con Konjunktiv II.', ej: [['Ich [würde] gern wissen, ob für das Masterprogramm Deutschkenntnisse erforderlich sind.', 'Me gustaría saber si para la maestría se piden conocimientos de alemán.'], ['[Könnten] Sie mir bitte mitteilen, bis wann ich die Unterlagen einreichen muss?', '¿Podría informarme hasta cuándo tengo que entregar los documentos?'], ['Ich [wäre] Ihnen dankbar, wenn Sie mir sagen könnten, ob die Wohnung noch frei ist.', 'Le agradecería que me dijera si el departamento sigue disponible.']] }
+      ],
+      ojo: [['Können Sie mir sagen, wo ist der Bahnhof?', 'Können Sie mir sagen, wo der Bahnhof ist?', 'Indirecta: el verbo **al final**.'],
+            ['Ich weiß nicht, wenn er kommt.', 'Ich weiß nicht, ob er kommt.', 'Duda de sí o no: **ob**, no wenn.'],
+            ['Wissen Sie, ob wo das Amt ist?', 'Wissen Sie, wo das Amt ist?', 'Con palabra interrogativa no va **ob**.'],
+            ['Ich möchte wissen, wann fängt der Kurs an.', 'Ich möchte wissen, wann der Kurs anfängt.', 'El separable se junta **al final**.'],
+            ['Kannst du mir sagen, …? (a la funcionaria)', 'Können Sie mir sagen, …?', 'Con desconocidos y en oficinas: **Sie**.']]
+    },
+    { k: 'responder', t: 'Responder', sub: 'ja · nein · doch · Wie bitte?', c: '#059669', alias: ['antworten', 'no-entiendo'],
+      h2: 'Responder, y qué decir cuando no entiendes', p: 'La otra mitad de preguntar es contestar: **ja, nein, doch**, la respuesta corta con su caso, y las frases para pedir que repitan o expliquen. En el examen oral y en la oficina, saber pedir que repitan te salva.',
+      ficha: [
+        { lbl: 'Cuando no entiendes', chips: [['Wie bitte?', '¿perdón? ¿cómo?'], ['Können Sie das bitte wiederholen?', '¿puede repetirlo?'], ['Könnten Sie bitte langsamer sprechen?', '¿podría hablar más despacio?'], ['Was bedeutet …?', '¿qué significa…?'], ['Wie sagt man … auf Deutsch?', '¿cómo se dice… en alemán?'], ['Wie schreibt man das?', '¿cómo se escribe?'], ['Habe ich richtig verstanden, dass …?', '¿entendí bien que…?'], ['Meinen Sie …?', '¿se refiere a…?']] },
+        { lbl: 'Para ganar tiempo', chips: [['Gute Frage!', '¡buena pregunta!'], ['Moment, ich überlege kurz.', 'un momento, lo pienso'], ['Wie soll ich sagen …', 'cómo decirlo…'], ['Also, …', 'bueno…']] },
+        { lbl: 'Para seguir la plática', chips: [['Und du? · Und Sie?', '¿y tú? · ¿y usted?'], ['Und dir? · Und Ihnen?', '(a «Wie geht es…?»)'], ['Wirklich?', '¿en serio?'], ['Und dann?', '¿y luego?']] }
+      ],
+      reglas: [
+        { t: 'ja, nein, doch', d: '**ja** confirma, **nein** niega y **doch** contradice una pregunta o frase negativa.', ej: [['Wohnst du in Esslingen? — [Ja], seit Oktober.', '¿Vives en Esslingen? — Sí, desde octubre.'], ['Hast du den Vertrag unterschrieben? — [Nein], noch nicht.', '¿Firmaste el contrato? — No, todavía no.'], ['Du hast das Formular nicht dabei, oder? — [Doch], hier ist es.', 'No traes el formulario, ¿verdad? — Sí, aquí está.']] },
+        { t: 'A la W-Frage, el dato con su caso', d: 'No hace falta repetir toda la frase: basta el dato, **en el caso que pide la pregunta**.', ej: [['Wem gehört der Schlüssel? — [Dem Hausmeister].', '¿De quién es la llave? — Del conserje.'], ['Wen hast du gefragt? — [Den Professor].', '¿A quién le preguntaste? — Al profesor.'], ['Womit bezahlst du? — [Mit Karte].', '¿Con qué pagas? — Con tarjeta.'], ['Seit wann bist du hier? — [Seit einer Woche].', '¿Desde cuándo estás aquí? — Desde hace una semana.']] },
+        { t: 'Responder a la pregunta con nicht o kein', d: 'Para decir que no: **nicht** niega el verbo o un adjetivo; **kein** niega un sustantivo con ein o sin artículo.', ej: [['Hast du ein Auto? — Nein, ich habe [kein] Auto.', '¿Tienes coche? — No, no tengo coche.'], ['Ist die Wohnung teuer? — Nein, sie ist [nicht] teuer.', '¿Es caro el departamento? — No, no es caro.'], ['Kommst du heute? — Nein, heute komme ich [nicht].', '¿Vienes hoy? — No, hoy no vengo.']] },
+        { t: 'Devolver la pregunta', d: 'Para seguir hablando, la pregunta de vuelta en el mismo trato: **du** con du, **Sie** con Sie.', ej: [['Mir geht es gut, danke. [Und Ihnen]?', 'Estoy bien, gracias. ¿Y usted?'], ['Ich komme aus Mexiko. [Und du]?', 'Soy de México. ¿Y tú?']] }
+      ],
+      ojo: [['Kommst du nicht? — Ja!', 'Kommst du nicht? — Doch!', 'Contra una negativa: **doch**.'],
+            ['Wem hilfst du? — Der Kollege.', 'Wem hilfst du? — Dem Kollegen.', 'wem pide Dativ: **dem Kollegen**.'],
+            ['Hast du ein Auto? — Nein, ich habe nicht ein Auto.', 'Hast du ein Auto? — Nein, ich habe kein Auto.', 'Con ein + sustantivo: **kein**.'],
+            ['Mir geht es gut. Und dir? (a tu jefe de Sie)', 'Mir geht es gut. Und Ihnen?', 'Con Sie: **Und Ihnen?**']]
+    },
+    { k: 'vida', t: 'En la vida real', sub: 'oficina · piso · médico · uni · entrevista', c: '#b45309', alias: ['alltag', 'situaciones'],
+      h2: 'Las preguntas que vas a necesitar', p: 'Listas para cada lugar al que vas a llegar en Alemania, y **las que te van a hacer**: en el Bürgeramt, al buscar piso, en el banco, en el médico, en la universidad, en la calle y en una entrevista de trabajo.',
+      tablas: [
+        { lbl: 'Para cada situación', cab: ['Pregunta', 'En español', 'Dónde'], de: [0], buscar: true, filas: [
+          '— En el Bürgeramt y las oficinas —',
+          ['Ich möchte mich anmelden. Brauche ich dafür einen Termin?', 'Quiero registrar mi domicilio. ¿Necesito cita para eso?', 'Bürgeramt'],
+          ['Welche Unterlagen muss ich mitbringen?', '¿Qué documentos tengo que traer?', 'Bürgeramt'],
+          ['Wo bekomme ich die Wohnungsgeberbestätigung?', '¿Dónde consigo la constancia del arrendador?', 'Bürgeramt'],
+          ['Wie lange dauert es, bis ich den Aufenthaltstitel bekomme?', '¿Cuánto tarda en llegar el permiso de residencia?', 'Ausländerbehörde'],
+          ['Muss ich das Formular auf Deutsch ausfüllen?', '¿Tengo que llenar el formulario en alemán?', 'oficina'],
+          ['Wo muss ich unterschreiben?', '¿Dónde tengo que firmar?', 'oficina'],
+          '— Buscar piso —',
+          ['Ist die Wohnung noch frei?', '¿Todavía está disponible el departamento?', 'anuncio'],
+          ['Ist das die Warmmiete oder die Kaltmiete?', '¿Es la renta con gastos o sin gastos?', 'anuncio'],
+          ['Wie hoch sind die Nebenkosten?', '¿De cuánto son los gastos adicionales?', 'visita'],
+          ['Wie hoch ist die Kaution?', '¿De cuánto es el depósito?', 'visita'],
+          ['Ab wann kann ich einziehen?', '¿A partir de cuándo me puedo mudar?', 'visita'],
+          ['Wann kann ich die Wohnung besichtigen?', '¿Cuándo puedo ver el departamento?', 'correo'],
+          ['Ist Internet im Preis inklusive?', '¿El internet está incluido en el precio?', 'WG'],
+          '— En el banco —',
+          ['Kann ich bei Ihnen ein Sperrkonto eröffnen?', '¿Puedo abrir con ustedes una cuenta bloqueada?', 'banco'],
+          ['Kostet das Girokonto etwas?', '¿La cuenta de cheques tiene costo?', 'banco'],
+          ['Wie kann ich Geld aus Mexiko überweisen?', '¿Cómo puedo transferir dinero desde México?', 'banco'],
+          '— En el médico y la farmacia —',
+          ['Kann ich einen Termin bei Frau Dr. Weber bekommen?', '¿Me puede dar una cita con la doctora Weber?', 'consultorio'],
+          ['Haben Sie heute noch einen Termin frei?', '¿Tiene todavía una cita libre hoy?', 'consultorio'],
+          ['Wie oft muss ich die Tabletten nehmen?', '¿Cada cuánto tengo que tomar las pastillas?', 'farmacia'],
+          ['Brauche ich dafür ein Rezept?', '¿Necesito receta para esto?', 'farmacia'],
+          ['Wo tut es weh? · Seit wann haben Sie die Schmerzen?', '¿Dónde le duele? · ¿Desde cuándo tiene el dolor?', 'te preguntan'],
+          '— En la universidad —',
+          ['Wo finde ich das International Office?', '¿Dónde encuentro la oficina internacional?', 'campus'],
+          ['Bis wann muss ich mich für die Prüfung anmelden?', '¿Hasta cuándo tengo que inscribirme al examen?', 'campus'],
+          ['Welche Kurse muss ich im ersten Semester belegen?', '¿Qué cursos tengo que tomar en el primer semestre?', 'asesoría'],
+          ['Könnten Sie das bitte noch einmal erklären?', '¿Podría explicarlo otra vez, por favor?', 'clase'],
+          ['Gibt es die Folien auch online?', '¿Las diapositivas también están en línea?', 'clase'],
+          '— En la calle y el transporte —',
+          ['Entschuldigung, wie komme ich zum Hauptbahnhof?', 'Disculpe, ¿cómo llego a la estación central?', 'calle'],
+          ['Welche Linie fährt nach Stuttgart?', '¿Qué línea va a Stuttgart?', 'estación'],
+          ['Muss ich umsteigen?', '¿Tengo que transbordar?', 'estación'],
+          ['Gilt das Deutschlandticket auch in diesem Zug?', '¿El Deutschlandticket también vale en este tren?', 'tren'],
+          '— En una entrevista: lo que te preguntan —',
+          ['Erzählen Sie bitte etwas über sich.', 'Cuéntenos un poco sobre usted.', 'te preguntan'],
+          ['Warum möchten Sie bei uns arbeiten?', '¿Por qué quiere trabajar con nosotros?', 'te preguntan'],
+          ['Welche Erfahrungen haben Sie im Bereich Softwaretest?', '¿Qué experiencia tiene en pruebas de software?', 'te preguntan'],
+          ['Was sind Ihre Stärken und Schwächen?', '¿Cuáles son sus fortalezas y debilidades?', 'te preguntan'],
+          ['Wo sehen Sie sich in fünf Jahren?', '¿Dónde se ve en cinco años?', 'te preguntan'],
+          ['Haben Sie noch Fragen an uns?', '¿Tiene alguna pregunta para nosotros?', 'te preguntan'],
+          '— En una entrevista: lo que tú preguntas —',
+          ['Wie sieht ein typischer Arbeitstag aus?', '¿Cómo es un día normal de trabajo?', 'tú preguntas'],
+          ['Wie groß ist das Team?', '¿De qué tamaño es el equipo?', 'tú preguntas'],
+          ['Gibt es die Möglichkeit, im Homeoffice zu arbeiten?', '¿Existe la posibilidad de trabajar desde casa?', 'tú preguntas'],
+          ['Wie geht es nach dem Gespräch weiter?', '¿Cuál es el siguiente paso después de la entrevista?', 'tú preguntas']] }
+      ],
+      ojo: [['Wie viel ist die Miete?', 'Wie hoch ist die Miete?', 'Se entiende, pero con renta, depósito y costos se dice **wie hoch**.'],
+            ['Was ist Ihr Name?', 'Wie heißen Sie? · Wie ist Ihr Name?', 'El nombre se pregunta con **wie**.'],
+            ['Wo ist der Bahnhof? (a un desconocido, de golpe)', 'Entschuldigung, wissen Sie, wo der Bahnhof ist?', 'A un desconocido: **Entschuldigung** y pregunta indirecta.'],
+            ['Haben Sie Fragen? — Nein. (en la entrevista)', 'Ja, ich hätte noch eine Frage: …', 'Tener preguntas listas muestra interés: lleva dos.']]
+    }
+  ],
+  practica: [
+    ['___ du heute Zeit?', ['Hast', 'Du hast', 'Hat'], 'Sí o no: el **verbo primero**.', '¿Tienes tiempo hoy?'],
+    ['Wo ___ du?', ['wohnst', 'du wohnst', 'wohnen'], 'Con W-: el **verbo segundo** y el sujeto detrás.', '¿Dónde vives?'],
+    ['___ hast du angerufen?', ['Wen', 'Wer', 'Wem'], 'anrufen pide Akkusativ: **wen**.', '¿A quién llamaste?'],
+    ['___ gehört das Fahrrad?', ['Wem', 'Wen', 'Wer'], 'gehören pide Dativ: **wem**.', '¿De quién es la bici?'],
+    ['___ hat das gesagt?', ['Wer', 'Wen', 'Wem'], 'El sujeto: **wer**.', '¿Quién dijo eso?'],
+    ['___ Zimmer hat die Wohnung?', ['Wie viele', 'Wie viel', 'Wie oft'], 'Se cuentan: **wie viele**.', '¿Cuántas habitaciones tiene el departamento?'],
+    ['___ kostet das Ticket?', ['Wie viel', 'Wie viele', 'Wie lange'], 'Dinero: **wie viel**.', '¿Cuánto cuesta el boleto?'],
+    ['___ fährst du im Sommer?', ['Wohin', 'Wo', 'Woher'], 'Movimiento: **wohin**.', '¿A dónde vas en el verano?'],
+    ['___ kommen Sie?', ['Woher', 'Wohin', 'Wo'], 'El origen: **woher**.', '¿De dónde es usted?'],
+    ['___ lernst du schon Deutsch?', ['Seit wann', 'Wann', 'Bis wann'], 'Desde cuándo: **seit wann**.', '¿Desde cuándo estudias alemán?'],
+    ['___ fährt die S-Bahn? — Alle zehn Minuten.', ['Wie oft', 'Wann', 'Wie lange'], 'Frecuencia: **wie oft**.', '¿Cada cuánto pasa el tren?'],
+    ['___ dauert die Fahrt? — Eine Stunde.', ['Wie lange', 'Wie oft', 'Wann'], 'Duración: **wie lange**.', '¿Cuánto dura el viaje?'],
+    ['___ Bus fährt zur Uni?', ['Welcher', 'Welchen', 'Welches'], 'der Bus, de sujeto: **welcher**.', '¿Qué camión va a la universidad?'],
+    ['___ Bus nimmst du?', ['Welchen', 'Welcher', 'Welchem'], 'der Bus, de objeto (Akkusativ): **welchen**.', '¿Qué camión tomas?'],
+    ['Mit ___ Linie fahre ich zum Flughafen?', ['welcher', 'welche', 'welchem'], 'die Linie con mit (Dativ): **welcher**.', '¿Con qué línea llego al aeropuerto?'],
+    ['___ Auto hast du? — Ein Elektroauto.', ['Was für ein', 'Welches', 'Was'], 'El tipo de cosa: **was für ein**.', '¿Qué tipo de coche tienes?'],
+    ['___ wartest du? — Auf den Bus.', ['Worauf', 'Auf wen', 'Woauf'], 'Una cosa con warten auf: **worauf**.', '¿Qué estás esperando?'],
+    ['___ wartest du? — Auf meine Freundin.', ['Auf wen', 'Worauf', 'Auf wem'], 'Una persona con auf (Akkusativ): **auf wen**.', '¿A quién esperas?'],
+    ['___ sprichst du? — Mit dem Vermieter.', ['Mit wem', 'Womit', 'Mit wen'], 'Una persona con mit (Dativ): **mit wem**.', '¿Con quién hablas?'],
+    ['___ habt ihr gesprochen? — Über die Prüfung.', ['Worüber', 'Woüber', 'Über wem'], 'Una cosa: **wo + r + über**.', '¿De qué hablaron?'],
+    ['___ interessierst du dich? — Für Autos.', ['Wofür', 'Für wen', 'Worfür'], 'sich interessieren für + cosa: **wofür**.', '¿Qué te interesa?'],
+    ['Denkst du an den Termin? — Ja, ich denke ___.', ['daran', 'an ihn', 'darin'], 'Una cosa se retoma con **da(r) + an**.', '¿Te acuerdas de la cita? — Sí, me acuerdo.'],
+    ['___ geht es in dem Brief? — Um die Miete.', ['Worum', 'Wo', 'Woum'], 'es geht um + cosa: **worum**.', '¿De qué se trata la carta?'],
+    ['Können Sie mir sagen, wo der Bahnhof ___?', ['ist', 'sind', 'sein'], 'Indirecta: el verbo conjugado **al final**.', '¿Me puede decir dónde está la estación?'],
+    ['Wissen Sie, ___ der Zug Verspätung hat?', ['ob', 'wenn', 'dass'], 'Pregunta de sí o no dentro de otra: **ob**.', '¿Sabe si el tren trae retraso?'],
+    ['Ich möchte wissen, wann der Kurs ___.', ['anfängt', 'fängt an', 'anfangen'], 'Indirecta: el separable **junto, al final**.', 'Quisiera saber cuándo empieza el curso.'],
+    ['Weißt du, ___ das Museum am Montag geöffnet ist?', ['ob', 'wenn', 'was'], 'Sin palabra interrogativa: **ob**.', '¿Sabes si el museo abre el lunes?'],
+    ['Darf ich fragen, ___ Sie verdienen?', ['wie viel', 'wie viele', 'was für'], 'Dinero: **wie viel**, y el verbo al final.', '¿Puedo preguntar cuánto gana?'],
+    ['Hast du keinen Hunger? — ___, ich habe großen Hunger.', ['Doch', 'Ja', 'Nein'], 'Sí contra una pregunta negativa: **doch**.', '¿No tienes hambre? — Sí, tengo mucha hambre.'],
+    ['Kommst du nicht mit? — ___, ich habe keine Zeit.', ['Nein', 'Doch', 'Ja'], 'Confirmas que no vienes: **nein**.', '¿No vienes? — No, no tengo tiempo.'],
+    ['___ Sie das bitte wiederholen?', ['Könnten', 'Konnten', 'Kannst'], 'Cortesía con Sie: Konjunktiv II, **könnten**.', '¿Podría repetirlo, por favor?'],
+    ['___ es möglich, den Termin zu verschieben?', ['Wäre', 'Würde', 'Hätte'], 'Con es möglich: **wäre** (de sein).', '¿Sería posible cambiar la cita?'],
+    ['___ Sie morgen einen Termin frei?', ['Hätten', 'Wären', 'Würden'], 'einen Termin haben: **hätten**.', '¿Tendría una cita libre mañana?'],
+    ['Um ___ Uhr beginnt die Vorlesung?', ['wie viel', 'wann', 'welche'], 'La hora exacta: **um wie viel Uhr**.', '¿A qué hora empieza la clase?'],
+    ['___ alt bist du?', ['Wie', 'Was', 'Wann'], 'La edad: **wie alt**.', '¿Cuántos años tienes?'],
+    ['___ lernst du Deutsch? — Weil ich in Deutschland studieren will.', ['Warum', 'Wozu', 'Wann'], 'Se contesta con weil: **warum**.', '¿Por qué estudias alemán?'],
+    ['Wie ___ ist die Kaution?', ['hoch', 'viele', 'lange'], 'Renta, depósito y costos: **wie hoch**.', '¿De cuánto es el depósito?'],
+    ['Wann ___ du gestern nach Hause gekommen?', ['bist', 'hast', 'warst'], 'kommen hace el Perfekt con **sein**.', '¿A qué hora llegaste ayer a casa?'],
+    ['Was ___ du am Wochenende gemacht?', ['hast', 'bist', 'hat'], 'machen hace el Perfekt con **haben**.', '¿Qué hiciste el fin de semana?'],
+    ['Wann kannst du ___?', ['anfangen', 'anfängst', 'fängst an'], 'Con modal, el otro verbo en **infinitivo al final**.', '¿Cuándo puedes empezar?'],
+    ['Seit wann ___ Sie in Esslingen?', ['wohnen', 'wohnt', 'Sie wohnen'], 'Con W-: el verbo **segundo**; con Sie, **wohnen**.', '¿Desde cuándo vive en Esslingen?'],
+    ['Du kommst morgen auch, ___?', ['oder', 'ob', 'doch'], 'Para confirmar: la coletilla **oder?**', 'Mañana también vienes, ¿verdad?'],
+    ['___ machst du beruflich? — Ich bin Softwaretester.', ['Was', 'Wie', 'Wer'], 'Pregunta por la cosa: **was**.', '¿A qué te dedicas? — Soy tester de software.']
+  ]
+};
+</script>
+<script src="temas.js"></script>
+<script src="leccion.js"></script>
+<script src="../Dashboard/prompt-pagina.js" data-pagina="aleman" data-host="nav.nav"></script>
+</body>
+</html>

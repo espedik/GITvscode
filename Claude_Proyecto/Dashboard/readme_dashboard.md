@@ -513,10 +513,10 @@ también agrega lecciones de alemán"*, y el 15: *"no me das suficiente vocabula
 ventana"*. Tocar la tarjeta abre `#alemanOverlay` (`abrirAleman()`) en el vocabulario, y tocar la lección de la
 tarjeta, en la lección. Ocupa **toda la pantalla menos 8 px de orilla**, en cualquier ancho (Adán, 27-nov-2026: *"quiero que
 esa ventana ocupe el mayor posible tamaño cuando se abra"*), con la brújula escondida mientras está abierta; opaca (es para
-leer: con vidrio se veían las fotos de Mi Día detrás de cada tarjeta) y con **siete pestañas a todo lo ancho** que
+leer: con vidrio se veían las fotos de Mi Día detrás de cada tarjeta) y con **ocho pestañas a todo lo ancho** que
 dicen lo que hay en cada una: *Vocabulario · Trámites · 10 nuevas · 5 de repaso*, *Lección · K10 · 06 · Partizip I & II ·
-0 de 5*, *Casos · Nominativ · Akkusativ · Dativ · tu mejor: 9 de 12* y las cuatro de gramática a fondo, *Preposiciones*,
-*Verbos*, *Adjetivos* y *La frase*, con de qué van o tu mejor ronda (`alemanTabsTxt()`). Las siete con su detalle caben
+0 de 5*, *Casos · Nominativ · Akkusativ · Dativ · tu mejor: 9 de 12* y las cinco de gramática a fondo, *Preposiciones*,
+*Verbos*, *Adjetivos*, *La frase* y *Preguntas*, con de qué van o tu mejor ronda (`alemanTabsTxt()`). Las ocho con su detalle caben
 desde unos 1860 px (a 2048, su pantalla); más angosto, las de gramática se quedan con su nombre, bajo 1400 también Casos y
 bajo 1200 todas; si aun así no caben, la fila se desliza de lado.
 
@@ -607,16 +607,17 @@ Medido: a 1600×1000 la tabla mide 400×776; a 390, 368×338, sin desplazamiento
 
 **Los temas a fondo** (Adán, 26-nov-2026: *"en alemán de hoy añade las preposiciones en otro subtab, todas y toda la info
 completísima, también de otros temas que sean genéricos como este tipo, en otras subtabs, así como el subtab de casos"*):
-*Preposiciones*, *Verbos*, *Adjetivos* y *La frase* son `preposiciones.html`, `verbos.html`, `adjetivos.html` y `frase.html`
-de la app de Alemán, cada una en su iframe (`.alv-tem[data-tem]`: `#alemanTemPrep`, `#alemanTemVerbos`, `#alemanTemAdj`,
-`#alemanTemFrase`) y, como en Casos, **con su tabla de consulta siempre a la vista** a la izquierda (`#alemanTabla-prep`…,
+*Preposiciones*, *Verbos*, *Adjetivos*, *La frase* y *Preguntas* son `preposiciones.html`, `verbos.html`, `adjetivos.html`,
+`frase.html` y `preguntas.html` de la app de Alemán (*Preguntas*, Adán, 2-dic-2026: *"agrega lo de preguntas en alemán, la
+lección súper completa"*), cada una en su iframe (`.alv-tem[data-tem]`: `#alemanTemPrep`, `#alemanTemVerbos`, `#alemanTemAdj`,
+`#alemanTemFrase`, `#alemanTemPreguntas`) y, como en Casos, **con su tabla de consulta siempre a la vista** a la izquierda (`#alemanTabla-prep`…,
 `alemanTemaTablaHtml()`; Adán: *"lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab de
 casos"*): el contenido lo trae `ALEMAN_TABLAS`, de `../Aleman/temas-tablas.js`, y aquí solo se pinta, con el mismo
 diseño (`.alv-tab`), los mismos 400 px y el mismo comportamiento bajo 1100 px que la de los casos. Dentro, las páginas
 llevan sus reglas y sus errores típicos en tablas.
 Igual que los casos, se cargan la primera vez que se abre su pestaña (`AL_TEMAS` en `alemanTab()`), `leccion.js` las pone
-en modo ventana y en el tema del Dashboard, y su práctica se guarda en `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`
-y `aleman_frase_v1`, que la pestaña cuenta al momento. Los mensajes de cualquiera de los iframes de la ventana (Escape,
+en modo ventana y en el tema del Dashboard, y su práctica se guarda en `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`,
+`aleman_frase_v1` y `aleman_preguntas_v1`, que la pestaña cuenta al momento. Los mensajes de cualquiera de los iframes de la ventana (Escape,
 abrir otra página) los atiende el mismo receptor. Medido: a 2048×1040 la tabla mide 400×813 y la página 1422×813; a
 1600×1000, 400×776 y 1010×776; a 390, la tabla 368×338 encima de la página, 368×506 —las mismas medidas que Casos—, sin
 desplazamiento horizontal ni tablas que se salgan de su panel.

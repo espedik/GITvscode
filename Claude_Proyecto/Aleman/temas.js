@@ -1,6 +1,6 @@
 /* ══ temas.js — pinta un tema de gramática a fondo desde su contenido (window.TEMA) ══
 
-   Lo usan preposiciones.html, verbos.html, adjetivos.html y frase.html: cada una trae su TEMA y este archivo arma el
+   Lo usan preposiciones.html, verbos.html, adjetivos.html, frase.html y preguntas.html: cada una trae su TEMA y este archivo arma el
    encabezado, las pestañas, cada panel y la práctica, con el diseño de temas.css. Una pestaña a la vez; el ancla abre la
    suya (preposiciones.html#dativ). La práctica guarda la última y la mejor ronda en `TEMA.clave` —el Dashboard la lee
    para decirlo en su pestaña—.
@@ -189,4 +189,14 @@
   ver((location.hash || '').slice(1), true);
   // Un # que cambia sin recargar (un enlace dentro de la página, la barra de direcciones) también cambia la pestaña.
   window.addEventListener('hashchange', function () { ver((location.hash || '').slice(1), true); });
+  // La barra de la familia se desliza de lado cuando no cabe (a 1194 px, con los cinco temas): que abra con la página en
+  // la que estás a la vista, sin mover la página. Al terminar de cargar: la brújula y las fuentes cambian los anchos.
+  function navALaVista() {
+    var nav = document.querySelector('.ini-nav'), on = nav && nav.querySelector('a.on');
+    if (!on || nav.scrollWidth <= nav.clientWidth) return;
+    var a = on.getBoundingClientRect(), c = nav.getBoundingClientRect();
+    if (a.right > c.right) nav.scrollLeft += a.right - c.right + 16;
+  }
+  if (document.readyState === 'complete') navALaVista(); else window.addEventListener('load', navALaVista);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(navALaVista);
 })();

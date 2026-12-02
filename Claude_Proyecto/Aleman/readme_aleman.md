@@ -22,7 +22,7 @@ la ventana del Dashboard*).
 | A1 | `a1-01`…`a1-15` | Base: saludos, números, artículos, hora, profesiones… |
 | A2 | `a2-01`…`a2-47` | Gramática (de los modales y el Perfekt al Konjunktiv II, el Passiv, las oraciones de relativo, los pronombres, los conectores y lassen) y los temas de vivir en Alemania: trámites, correos, teléfono, banco, entrevista, universidad, clima, la ciudad, fiestas, opinar, reclamar, la basura y las emergencias; cierra con el examen A2 (`a2-47`) |
 | Apoyo | `index.html`, `principiantes.html`, `gramatica.html`, `casos.html`, `vocabulario.html` | El inicio (ver abajo), lo básico para principiantes, la referencia transversal y los casos a fondo (ver abajo). La barra de apps del Dashboard enlaza al inicio, principiantes, la gramática y el vocabulario |
-| **Gramática a fondo** | `preposiciones.html`, `verbos.html`, `adjetivos.html`, `frase.html`, `temas.js`, `temas.css`, `temas-tablas.js` | Un tema por página, con su contenido en `window.TEMA`; `temas.js` y `temas.css` los pintan igual, y `temas-tablas.js` trae la tabla de consulta de cada uno para la ventana del Dashboard (ver abajo) |
+| **Gramática a fondo** | `preposiciones.html`, `verbos.html`, `adjetivos.html`, `frase.html`, `preguntas.html`, `temas.js`, `temas.css`, `temas-tablas.js` | Un tema por página, con su contenido en `window.TEMA`; `temas.js` y `temas.css` los pintan igual, y `temas-tablas.js` trae la tabla de consulta de cada uno para la ventana del Dashboard (ver abajo) |
 | Fotos | `fotos/` | Una por lección y por caja de consulta del inicio, con su crédito; la misma va en el encabezado de su lección |
 | Compartido | `styles.css`, `leccion.js`, `flashcards.js`, `k10.css`, `partizip.css`, `k10-interactivo.js`, `oscuro.js` | La plantilla de las lecciones (ver abajo), estilos y motores; `oscuro.js`, el modo oscuro dentro del Dashboard (lleva calculadas las capas de `styles.css`, `k10.css`, `partizip.css` y `temas.css`) |
 | **Lecciones** | `lecciones-datos.js` | El catálogo de todas: título, foto con su crédito, ejercicios del Kapitel y la regla de qué lección toca. Lo leen el inicio y Mi Día — ver abajo |
@@ -189,10 +189,11 @@ Vocabulario, Gramática, Casos y los cuatro temas a fondo.
 
 ---
 
-## Los temas a fondo — preposiciones, verbos, adjetivos y la frase
+## Los temas a fondo — preposiciones, verbos, adjetivos, la frase y las preguntas
 
 Adán, 26-nov-2026: *"en alemán de hoy añade las preposiciones en otro subtab, todas y toda la info completísima,
-también de otros temas que sean genéricos como este tipo, en otras subtabs, así como el subtab de casos"*. Cuatro páginas
+también de otros temas que sean genéricos como este tipo, en otras subtabs, así como el subtab de casos"*; y el 2-dic-2026:
+*"agrega lo de preguntas en alemán, la lección súper completa"*. Cinco páginas
 con el diseño de `casos.html` que también se abren en su pestaña de la ventana «Alemán de hoy» del Dashboard (con
 `leccion.js`, en modo ventana y en el tema del Dashboard). Cada una es solo su contenido, `window.TEMA`; `temas.js` arma
 el encabezado, las pestañas (una a la vez; el ancla abre la suya: `verbos.html#modal`, también si cambia sin recargar), cada panel y la práctica, con el
@@ -204,6 +205,7 @@ diseño de `temas.css`:
 | `verbos.html` | Cómo funciona · Presente · Perfekt · Präteritum · Los irregulares · Modales · Separables · Reflexivos · Imperativo · Konjunktiv II · werden y la pasiva | 88 irregulares por familias de vocal (infinitivo, presente, Präteritum y Perfekt con su auxiliar), 38 separables y 37 reflexivos con buscador; haben o sein; würde, hätte, wäre para cortesía, deseos y lo hipotético |
 | `adjetivos.html` | Cómo elegir · Con der, die, das · Con ein, kein, mein · Sin artículo · Comparar · Usos especiales · Los más usados | Las tres tablas de terminaciones con el truco para no memorizarlas, el comparativo y el superlativo con sus irregulares, etwas Neues, der Deutsche, los participios como adjetivo y 54 pares de contrarios |
 | `frase.html` | Las tres reglas · El orden en medio · Sin cambiar el orden · El verbo justo después · El verbo al final · De dos partes · Relativas · zu + infinitivo · nicht y kein · Preguntar | Dónde va el verbo, TeKaMoLo y dónde va nicht; cada conector con lo que le hace al verbo (22 subordinantes con buscador); los relativos con denen, dessen y deren; zu + infinitivo; doch; las palabras interrogativas |
+| `preguntas.html` | Los tipos de pregunta · Sí o no · Las W-Fragen · Con preposición · Indirectas y amables · Responder · En la vida real | Los cuatro tipos por el lugar del verbo y la voz; sí o no en cada tiempo y doch; 29 palabras interrogativas con su caso, ejemplo y cómo se contesta (wer/wen/wem/wessen, welch- declinado, was für ein, wie + adjetivo); las 15 formas wo(r)- con su verbo y su respuesta da(r)-, y preposición + wen/wem; indirectas con ob y Konjunktiv II para oficinas y correos; responder y qué decir si no entiendes; 40 preguntas listas para el Bürgeramt, el piso, el banco, el médico, la universidad, la calle y la entrevista de trabajo. 79 ejemplos, 34 errores típicos y 43 frases de práctica |
 
 Cada pestaña lleva, según el tema, un mapa de grupos, los pasos para decidir y las tarjetas de consulta arriba, lado a
 lado. Después, **todo en tablas** (Adán: *"lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab
@@ -214,7 +216,7 @@ grupos que tienen resultado; las de artículos y terminaciones, con el color de 
 también en tabla: así no · así sí · por qué. En el teléfono, cada celda baja a su renglón. En total: 452 ejemplos y
 145 errores típicos. **Practica** es la última
 pestaña de cada página: 12 frases al azar de 40 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
-`aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1` y `aleman_frase_v1`, que la pestaña del Dashboard enseña.
+`aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1` y `aleman_preguntas_v1`, que la pestaña del Dashboard enseña.
 
 Un tema nuevo es una página con su `TEMA` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día
 (`AL_TEMAS` y `alemanTabsTxt()` del Dashboard) y su enlace en la barra de la familia. En oscuro, `temas.css` tiene su capa
@@ -225,13 +227,17 @@ ni errores. El inicio las enlaza en la caja de Gramática y `gramatica.html`, de
 verbos, comparativo y orden de palabras.
 
 **La tabla de consulta** de cada tema —la que la ventana del Dashboard pone a su izquierda, como la de los casos— vive en
-`temas-tablas.js` (`ALEMAN_TABLAS`, por la clave de su pestaña: `prep`, `verbos`, `adj`, `frase`): bloques con su título y
+`temas-tablas.js` (`ALEMAN_TABLAS`, por la clave de su pestaña: `prep`, `verbos`, `adj`, `frase`, `preguntas`): bloques con su título y
 una tabla, una lista o un párrafo. Preposiciones: el caso de cada una, ¿wo?/¿wohin?, el artículo, dónde/adónde/de dónde, el
 tiempo, las contracciones y los verbos con preposición; Verbos: el presente, los tiempos, el participio, haben o sein, los
 modales, los irregulares que más se usan, Konjunktiv II e imperativo; Adjetivos: las tres tablas de terminaciones con el
 color del género, el truco, comparar y los usos especiales; La frase: el lugar del verbo, los conectores, «cuando» y «si»,
-los relativos, el orden en medio, nicht o kein, zu + infinitivo y las palabras para preguntar. Un tema nuevo llega con su
-entrada ahí.
+los relativos, el orden en medio, nicht o kein, zu + infinitivo y las palabras para preguntar; Preguntas: dónde va el verbo
+en cada tipo, wer en sus cuatro casos, las palabras interrogativas, welch- declinado, con preposición, indirectas y responder.
+Un tema nuevo llega con su entrada ahí.
+
+La barra de la familia se desliza de lado cuando no cabe (a 1194 px, con los cinco temas): `temas.js` la abre con la página
+en la que estás a la vista (`navALaVista`), al terminar de cargar.
 
 ## `vocabulario.html` — donde se trabaja el vocabulario
 

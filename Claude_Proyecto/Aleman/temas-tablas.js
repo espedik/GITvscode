@@ -1,7 +1,7 @@
 /* ══ temas-tablas.js — la tabla de consulta de cada tema a fondo, para tenerla siempre a la vista ══
 
    Adán, 26-nov-2026: "lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab de casos". En la
-   ventana «Alemán de hoy» del Dashboard, cada tema (Preposiciones, Verbos, Adjetivos, La frase) lleva a su izquierda su
+   ventana «Alemán de hoy» del Dashboard, cada tema (Preposiciones, Verbos, Adjetivos, La frase, Preguntas) lleva a su izquierda su
    tabla —lo que se consulta mientras se practica—, igual que Casos lleva la de los casos. El Dashboard la pinta con
    `alemanTemaTablaHtml()`; las páginas de los temas traen todo esto desarrollado, con ejemplos y práctica.
 
@@ -137,6 +137,32 @@
         ['wer · wen · wem · wessen', 'quién · a quién (Akk · Dat) · de quién'], ['wo · wohin · woher', 'dónde · adónde · de dónde'],
         ['wann · warum · wie', 'cuándo · por qué · cómo'], ['wie viel · wie viele · wie lange', 'cuánto · cuántos · cuánto tiempo'],
         ['worauf, woran, worüber…', 'por cosas, con verbos de preposición']] } }
+    ] },
+    preguntas: { titulo: 'La tabla de las preguntas', bloques: [
+      { h: 'Dónde va el verbo', tabla: { cab: ['Tipo', 'Posición 1', 'Verbo', 'Al final'], de: [1, 2, 3], colores: ['', '', '#CC0000', '#CC0000'], filas: [
+        ['sí o no', '—', 'Hast', 'du heute Zeit?'], ['con W-', 'Wann', 'hast', 'du heute Zeit?'], ['indirecta', 'Weißt du, wann', '—', 'du heute Zeit hast?'], ['confirmar', 'Du', 'hast', 'heute Zeit, oder?']] } },
+      { h: 'Quién: wer cambia con el caso', tabla: { cab: ['Caso', 'Forma', 'Ejemplo'], de: [1, 2], filas: [
+        ['Nominativ', 'wer', 'Wer kommt mit?'], ['Akkusativ', 'wen', 'Wen besuchst du?'], ['Dativ', 'wem', 'Wem gehört das?'], ['Genitiv', 'wessen', 'Wessen Tasche ist das?']] } },
+      { h: 'Las palabras interrogativas', tabla: { cab: ['Palabra', 'Qué pregunta'], de: [0], filas: [
+        ['was · welcher · was für ein', 'qué · cuál · qué tipo de'], ['wo · wohin · woher', 'dónde · adónde · de dónde'],
+        ['wann · um wie viel Uhr', 'cuándo · a qué hora'], ['seit wann · bis wann · ab wann', 'desde · hasta · a partir de cuándo'],
+        ['wie lange · wie oft', 'cuánto tiempo · cada cuánto'], ['wie · wie viel · wie viele', 'cómo · cuánto · cuántos'],
+        ['wie hoch · wie alt · wie weit', 'de cuánto · qué edad · qué tan lejos'], ['warum · wozu', 'por qué (weil) · para qué (um … zu)']] } },
+      { h: 'welch- se declina como der', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: GEN, filas: [
+        ['Nom.', 'welcher', 'welche', 'welches', 'welche'], ['Akk.', '**welchen**', 'welche', 'welches', 'welche'], ['Dat.', '**welchem**', '**welcher**', '**welchem**', '**welchen**']] } },
+      { h: 'Con preposición', lista: [
+        '**Persona**: preposición + wen o wem — [Auf wen wartest du?] [Mit wem sprichst du?]',
+        '**Cosa**: wo(r)- + preposición — [Worauf wartest du?] [Womit fährst du?]',
+        'Con vocal, una **r**: [worauf, woran, worüber, worum].',
+        'Se contesta con **da(r)-**: [Ich denke daran.] Persona: [Ich denke an sie.]'] },
+      { h: 'Indirectas y amables', lista: [
+        'Verbo **al final**: [Können Sie mir sagen, wo der Bahnhof ist?]',
+        'Sin palabra W-, **ob**: [Wissen Sie, ob der Zug Verspätung hat?]',
+        'Más cortés con Konjunktiv II: [Könnten Sie …? Würden Sie …? Wäre es möglich, …?]'] },
+      { h: 'Responder', lista: [
+        '**ja** · **nein** · **doch** contra una pregunta negativa: [Hast du keine Zeit? — Doch!]',
+        'El dato en su caso: [Wem gehört das? — Dem Chef.]',
+        'Si no entiendes: [Wie bitte? Können Sie das bitte wiederholen?]'] }
     ] }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
