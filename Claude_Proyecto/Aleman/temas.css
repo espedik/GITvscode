@@ -181,3 +181,27 @@ mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px 
 .cs-pr-fin li b{color:var(--text)}
 .cs-pr-mejor{font-size:13px;color:var(--text3);margin-top:12px}
 @media(max-width:640px){.cs-hero{padding:18px 16px 12px}.cs-tabs .cs-in{padding:8px 16px}.cs-main{padding:16px 16px 50px}.cs-pr-card{padding:18px 16px}.tm-tabla{padding:12px}}
+
+/* Para memorizar (temas.js, memoTabla): la columna tapada se cubre con una franja rayada; la celda que tocas se destapa. */
+.tm-memo .tm-tabla-cab{flex-wrap:wrap;gap:8px 12px}
+.tm-memo-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
+.tm-memo-ctl>span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.tm-memo-b{padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:var(--text2);cursor:pointer}
+.tm-memo-b:hover{border-color:rgba(0,0,0,.25);color:var(--text)}
+.tm-memo-b.on{background:var(--c,#1a1a1a);border-color:var(--c,#1a1a1a);color:#fff}
+.tm-memo-b.sec{background:transparent}
+.tm-memo-t td{transition:color .15s,background .15s}
+.tm-memo-t.tapa-0 td[data-c="0"]:not(.ver),
+.tm-memo-t.tapa-1 td[data-c="1"]:not(.ver),
+.tm-memo-t.tapa-2 td[data-c="2"]:not(.ver),
+.tm-memo-t.tapa-3 td[data-c="3"]:not(.ver),
+.tm-memo-t.tapa-4 td[data-c="4"]:not(.ver),
+.tm-memo-t.tapa-5 td[data-c="5"]:not(.ver){color:transparent;cursor:pointer;user-select:none;
+  background:repeating-linear-gradient(135deg,rgba(0,0,0,.06) 0 6px,rgba(0,0,0,.02) 6px 12px)}
+.tm-memo-t.tapa-0 td[data-c="0"]:not(.ver) *,
+.tm-memo-t.tapa-1 td[data-c="1"]:not(.ver) *,
+.tm-memo-t.tapa-2 td[data-c="2"]:not(.ver) *,
+.tm-memo-t.tapa-3 td[data-c="3"]:not(.ver) *,
+.tm-memo-t.tapa-4 td[data-c="4"]:not(.ver) *,
+.tm-memo-t.tapa-5 td[data-c="5"]:not(.ver) *{color:transparent;border-color:transparent;text-decoration-color:transparent}
+.tm-memo-t td.ver{background:rgba(5,150,105,.08)}

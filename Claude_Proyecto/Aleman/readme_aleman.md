@@ -217,9 +217,22 @@ de casos"*): las reglas en una sola tabla —la palabra o la regla (*Preposició
 la izquierda, abarcando una fila por ejemplo con su traducción; lo que va entre corchetes sale subrayado en el color de
 la pestaña y cada regla es su bloque—, las tablas grandes (con buscador sin acentos, que deja los separadores de los
 grupos que tienen resultado; las de artículos y terminaciones, con el color de cada género) y *Los errores típicos*,
-también en tabla: así no · así sí · por qué. En el teléfono, cada celda baja a su renglón. En total: 452 ejemplos y
-145 errores típicos. **Practica** es la última
-pestaña de cada página: 12 frases al azar de 40 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
+también en tabla: así no · así sí · por qué. En el teléfono, cada celda baja a su renglón. En total, en los nueve temas:
+677 ejemplos y 263 errores típicos.
+
+**Para memorizar** (`TEMA.memoriza`, `memoTabla()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo que hiciste en forma de
+tabla para memorizarlo, hazlo similar en los demás"*) es la penúltima pestaña de cada tema: las tablas que se aprenden de
+memoria —31 en los nueve temas, 406 renglones—: el caso de cada preposición, las contracciones y 21 verbos con su
+preposición; sein/haben/werden/können y los modales en presente y 30 irregulares con Präteritum y Perfekt; las tres tablas
+de terminaciones del adjetivo, sus comparativos irregulares y 20 contrarios; dónde va el verbo, cada conector, los
+relativos y TeKaMoLo; las palabras interrogativas del español al alemán, wo(r)-/da(r)- y de directa a indirecta; la
+terminación y su género, 30 palabras con artículo y plural y la n-Deklination; los personales, los posesivos y los
+reflexivos; los números, la hora de la calle, los ordinales y las palabras del tiempo; y las palabras pequeñas del español
+al alemán. Para estudiar con ellas: **Tapar** cubre una columna con una franja rayada (`TEMA_tapar`), **tocar** una celda
+tapada la destapa en verde y otra vez la tapa (`TEMA_destapa`), **Barajar** cambia el orden de los renglones para no
+aprenderse la secuencia (`TEMA_barajar`) y **Ver todo** quita lo tapado (`TEMA_verTodo`).
+
+**Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
 `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y `aleman_particulas_v1`, que la pestaña del Dashboard enseña.
 
 Un tema nuevo es una página con su `TEMA` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día

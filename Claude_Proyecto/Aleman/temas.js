@@ -18,6 +18,10 @@
                                                       por ejemplo; `col` nombra la primera columna (Preposición, Verbo…)
               tablas: [{ lbl, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], buscar:true, nota }],
               ojo: [[mal, bien, porqué]] }],             los errores típicos, en tabla: así no · así sí · por qué
+     memoriza: [{ lbl, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], tapar:[cols], nota }],
+                                                      las tablas para aprender de memoria: su pestaña «Para memorizar», antes de
+                                                      la práctica; cada columna de `tapar` se tapa con su botón y cada celda
+                                                      tapada se destapa al tocarla; «Barajar» cambia el orden de los renglones
      practica: [[frase con ___, [opciones; la primera es la correcta], porqué, español]]
    }
    En cualquier texto en alemán, lo que va entre [corchetes] sale subrayado en el color de su pestaña. */
@@ -110,6 +114,49 @@
     return '<section class="cs-panel" data-tab="' + P.k + '" style="--c:' + P.c + '"><div class="cs-cab"><h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</div>' + arriba + todo + '</section>';
   }
 
+  /* ── Para memorizar (Adán, 2-dic-2026: "me gustó lo que hiciste en forma de tabla para memorizarlo, hazlo similar en los
+     demás"): las tablas de lo que se aprende de memoria. Con «Tapar …» la columna queda cubierta; tocar una celda la
+     destapa (y otra vez la tapa), así se repasa recordando antes de mirar; «Barajar» cambia el orden de los renglones
+     para no aprenderse la secuencia; «Ver todo» destapa. ── */
+  var nMemo = 0;
+  function memoTabla(t) {
+    var id = 'tmM' + (++nMemo), tap = t.tapar || [];
+    var ctl = tap.length ? '<div class="tm-memo-ctl"><span>Tapar:</span>' + tap.map(function (j) {
+      return '<button type="button" class="tm-memo-b" aria-pressed="false" onclick="TEMA_tapar(\'' + id + '\',' + j + ',this)">' + esc(t.cab[j] || 'columna') + '</button>'; }).join('') +
+      '<button type="button" class="tm-memo-b sec" onclick="TEMA_barajar(\'' + id + '\')">Barajar</button>' +
+      '<button type="button" class="tm-memo-b sec" onclick="TEMA_verTodo(\'' + id + '\')">Ver todo</button></div>' : '';
+    var filas = t.filas.map(function (f) {
+      if (typeof f === 'string') return '<tr class="sep"><td colspan="' + t.cab.length + '">' + esc(f) + '</td></tr>';
+      return '<tr>' + f.map(function (x, j) {
+        var d = t.de && t.de.indexOf(j) >= 0, c = t.colores && t.colores[j];
+        return '<td data-c="' + j + '"' + (d ? ' class="de" lang="de"' : '') + (c ? ' style="--c:' + c + '"' : '') + '>' + (d ? marca(x) : txt(x)) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<div class="tm-tabla tm-memo"><div class="tm-tabla-cab"><div class="cs-lbl">' + esc(t.lbl || '') + '</div>' + ctl + '</div>' +
+      '<div class="tm-wrap"><table class="tm-t tm-memo-t" id="' + id + '" onclick="TEMA_destapa(event)">' + cabecera(t.cab, t.colores) + '<tbody>' + filas + '</tbody></table></div>' +
+      (t.nota ? '<div class="cs-nota">' + txt(t.nota) + '</div>' : '') + '</div>';
+  }
+  window.TEMA_tapar = function (id, j, b) {
+    var t = document.getElementById(id); if (!t) return;
+    var on = t.classList.toggle('tapa-' + j); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on);
+    [].forEach.call(t.querySelectorAll('td[data-c="' + j + '"].ver'), function (td) { td.classList.remove('ver'); });
+  };
+  window.TEMA_destapa = function (e) {
+    var td = e.target.closest && e.target.closest('td[data-c]'); if (!td) return;
+    var t = td.closest('table'); if (t.classList.contains('tapa-' + td.dataset.c)) td.classList.toggle('ver');
+  };
+  window.TEMA_verTodo = function (id) {
+    var t = document.getElementById(id); if (!t) return;
+    t.className = t.className.replace(/\btapa-\d+\b/g, '').trim();
+    [].forEach.call(t.parentNode.parentNode.querySelectorAll('.tm-memo-b.on'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+  };
+  window.TEMA_barajar = function (id) {
+    var t = document.getElementById(id); if (!t) return;
+    var tb = t.tBodies[0], filas = [].filter.call(tb.rows, function (r) { return !r.classList.contains('sep'); });
+    [].forEach.call(tb.querySelectorAll('tr.sep'), function (r) { r.remove(); });
+    barajar(filas).forEach(function (r) { tb.appendChild(r); });
+  };
+
   /* ── La práctica ── */
   var PR = null;
   function barajar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -164,7 +211,8 @@
   });
 
   /* ── Las pestañas ── */
-  var TABS = T.tabs.concat([{ k: 'practica', t: 'Practica', sub: RONDA + ' frases', c: '#1a1a1a' }]);
+  var MEMO = T.memoriza && T.memoriza.length ? [{ k: 'memoriza', t: 'Para memorizar', sub: 'tapa y recuerda', c: '#0f172a', alias: ['memorizar', 'tablas'] }] : [];
+  var TABS = T.tabs.concat(MEMO, [{ k: 'practica', t: 'Practica', sub: RONDA + ' frases', c: '#1a1a1a' }]);
   function ver(k, sinAncla) {
     k = String(k || '').toLowerCase();
     var t = TABS.filter(function (x) { return x.k === k || (x.alias || []).indexOf(k) >= 0; })[0] || TABS[0];
@@ -183,7 +231,10 @@
     // Solo el nombre: con su detalle, once pestañas ocupaban tres filas fijas a 1600 px. El detalle va al pasar el cursor.
     return '<button type="button" class="cs-tab" role="tab" data-tab="' + t.k + '" style="--c:' + t.c + '"' + (t.sub ? ' title="' + esc(t.sub) + '"' : '') + ' onclick="TEMA_ver(\'' + t.k + '\')"><i></i>' + esc(t.t) + '</button>';
   }).join('');
-  document.getElementById('csMain').innerHTML = T.tabs.map(panel).join('') +
+  document.getElementById('csMain').innerHTML = T.tabs.map(panel).join('') + (MEMO.length ?
+    '<section class="cs-panel" data-tab="memoriza" style="--c:#0f172a"><div class="cs-cab"><h2>Para memorizar</h2><p>Las tablas que se aprenden de memoria. ' +
+    'Tapa una columna, di la respuesta en voz alta y toca la celda para comprobar; <b>Barajar</b> cambia el orden.</p></div><div class="cs-col">' +
+    T.memoriza.map(memoTabla).join('') + '</div></section>' : '') +
     '<section class="cs-panel" data-tab="practica" style="--c:#1a1a1a"><div class="cs-cab"><h2>Practica</h2><p>' + RONDA + ' frases al azar de ' + T.practica.length +
     ': elige la forma correcta y lee el porqué. Cada ronda cambia.</p></div><div class="cs-pr" id="csPractica"></div></section>';
   ver((location.hash || '').slice(1), true);
