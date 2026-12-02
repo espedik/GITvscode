@@ -221,20 +221,24 @@ también en tabla: así no · así sí · por qué. En el teléfono, cada celda 
 677 ejemplos y 263 errores típicos.
 
 **La tabla maestra** (`TEMA.memoriza`, `maestraHtml()` y `TEMA_maestra()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo
-que hiciste en forma de tabla para memorizarlo, hazlo similar en los demás… de tablas me refería a esto"*, la de
-`casos.html`) va en la **primera pestaña** de cada tema, después de sus pasos y sus grupos, igual que en Casos: botones para
-elegir la tabla (`corto`) y la tabla en casillas grandes (`.tm-mt`), cada columna en su color —el del género cuando la tabla
-lo trae—. Con `resalta`, lo que cambia respecto al primer renglón (`'fila'`: las terminaciones del adjetivo, del posesivo y
-de los relativos) o a la primera columna (`'col'`: los pronombres, como en Casos) va en color fuerte y lo demás en gris;
-sin él, cada columna lleva su color suave. **Tapar para repasar** (`TEMA_tapar`) cubre las respuestas con un «?» y tocar
-una casilla la destapa (`TEMA_destapa`). Son 31 tablas en los nueve temas, 406 renglones: el caso de cada preposición, las
-contracciones y 21 verbos con su preposición; sein/haben/werden/können, los modales y 30 irregulares con Präteritum y
-Perfekt; las tres tablas de terminaciones del adjetivo, sus comparativos irregulares y 20 contrarios; dónde va el verbo,
-cada conector, los relativos y TeKaMoLo; las palabras interrogativas del español al alemán, wo(r)-/da(r)- y de directa a
-indirecta; la terminación y su género, 30 palabras con artículo y plural y la n-Deklination; los personales, los posesivos
-y los reflexivos; los números, la hora de la calle, los ordinales y las palabras del tiempo; y las palabras pequeñas. En el
-teléfono las columnas siguen parejas (`styles.css` vuelve bloque toda tabla ahí; esta vuelve a ser tabla) y la de seis
-columnas se desliza de lado.
+que hiciste en forma de tabla para memorizarlo, hazlo similar en los demás"* y, con la de der · die · das de `casos.html`,
+*"tabla me refería a esta, no a la otra"*) va en la **primera pestaña** de cada tema, después de sus pasos y sus grupos,
+con el formato de la de Casos: botones para elegir la tabla (`corto`) y la tabla en casillas grandes (`.tm-mt`) con **cada
+caso un renglón**, su nombre en su color y su pregunta debajo —Nominativ azul (*Wer? · Was?*), Akkusativ rojo, Dativ verde,
+Genitiv morado y los de dos casos en ámbar— (`mtCaso`, `MT_CASO`). Con `resalta: 'fila'` el Nominativ va en gris y de los
+demás renglones solo lo que cambia va en el color de su caso; sin él, el renglón con caso va entero en su color. Un renglón
+también toma color por su género (`genero: true`: der, die, das, plural) o por el caso que dice una columna
+(`colorCaso: j`: los verbos con preposición, cada preposición una por una). Lo demás va en casillas grises. **Tapar para
+repasar** (`TEMA_tapar`) cubre las respuestas con un «?» y tocar una casilla la destapa (`TEMA_destapa`).
+
+Lo que trae cada tema: las preposiciones por caso, una por una, las contracciones y 21 verbos con su preposición; sein,
+haben, werden y können, los modales y 30 irregulares; der neue, ein neuer y guter Kaffee en los cuatro casos, los
+comparativos y 20 contrarios; el lugar del verbo, los conectores, los relativos en los cuatro casos y TeKaMoLo; wer, was y
+welch- en los cuatro casos, las palabras interrogativas, wo(r)-/da(r)- y las indirectas; el plural según el género, la
+terminación y su género, artículo y plural de 30 palabras y la n-Deklination en los cuatro casos; los personales (yo a
+ello; nosotros a usted), los posesivos con sus terminaciones y los reflexivos; los números, la hora de la calle, los
+ordinales y las palabras del tiempo; y las palabras pequeñas. En el teléfono las columnas siguen parejas (`styles.css`
+vuelve bloque toda tabla ahí; esta vuelve a ser tabla), con los encabezados más chicos.
 
 **Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
 `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y `aleman_particulas_v1`, que la pestaña del Dashboard enseña.

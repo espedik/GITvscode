@@ -162,16 +162,18 @@ window.TEMA = {
     }
   ],
   memoriza: [
-    { lbl: 'Los personales', corto: 'ich · mich · mir', resalta: 'col', cab: ['', 'Nominativ', 'Akkusativ', 'Dativ'], de: [1, 2, 3], tapar: [1, 2, 3], filas: [
-      ['yo', 'ich', 'mich', 'mir'], ['tú', 'du', 'dich', 'dir'], ['él', 'er', 'ihn', 'ihm'], ['ella', 'sie', 'sie', 'ihr'], ['ello', 'es', 'es', 'ihm'],
-      ['nosotros', 'wir', 'uns', 'uns'], ['ustedes (de tú)', 'ihr', 'euch', 'euch'], ['ellos', 'sie', 'sie', 'ihnen'], ['usted', 'Sie', 'Sie', 'Ihnen']],
-      nota: 'Lo que más se confunde: **ihn** (a él, Akk) · **ihm** (a él, Dat) · **ihr** (a ella, Dat, y «ustedes» en Nom).' },
+    { lbl: 'Los personales: yo, tú, él, ella', corto: 'ich · mich · mir', resalta: 'fila', cab: ['', 'yo', 'tú', 'él', 'ella', 'ello'], de: [1, 2, 3, 4, 5], filas: [
+      ['Nom', 'ich', 'du', 'er', 'sie', 'es'], ['Akk', 'mich', 'dich', 'ihn', 'sie', 'es'], ['Dat', 'mir', 'dir', 'ihm', 'ihr', 'ihm']],
+      nota: 'Lo que más se confunde: **ihn** (a él, Akk) · **ihm** (a él, Dat) · **ihr** (a ella, Dat).' },
+    { lbl: 'Los personales: nosotros, ustedes, ellos, usted', corto: 'wir · uns · euch', resalta: 'fila', cab: ['', 'nosotros', 'ustedes (de tú)', 'ellos', 'usted'], de: [1, 2, 3, 4], filas: [
+      ['Nom', 'wir', 'ihr', 'sie', 'Sie'], ['Akk', 'uns', 'euch', 'sie', 'Sie'], ['Dat', 'uns', 'euch', 'ihnen', 'Ihnen']] },
     { lbl: 'De quién: el posesivo', corto: 'mein · sein · ihr', cab: ['De', 'Posesivo'], de: [1], tapar: [1], filas: [
       ['mí', 'mein'], ['ti', 'dein'], ['él', 'sein'], ['ella', 'ihr'], ['nosotros', 'unser'], ['ustedes (de tú)', 'euer'], ['ellos', 'ihr'], ['usted', 'Ihr']] },
-    { lbl: 'Las terminaciones del posesivo', corto: 'meinen · meinem', resalta: 'fila', cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: ['', '#3b82f6', '#ec4899', '#10b981', '#f97316'], tapar: [1, 2, 3, 4], filas: [
+    { lbl: 'Las terminaciones del posesivo', corto: 'meinen · meinem', resalta: 'fila', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], filas: [
       ['Nom', 'mein', 'meine', 'mein', 'meine'], ['Akk', 'meinen', 'meine', 'mein', 'meine'], ['Dat', 'meinem', 'meiner', 'meinem', 'meinen'], ['Gen', 'meines', 'meiner', 'meines', 'meiner']] },
-    { lbl: 'Los reflexivos', corto: 'mich · sich', cab: ['', 'Akkusativ', 'Dativ'], de: [1, 2], tapar: [1, 2], filas: [
-      ['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er · sie · es', 'sich', 'sich'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie · Sie', 'sich', 'sich']] }
+    { lbl: 'Los reflexivos', corto: 'mich · sich', cab: ['', 'ich', 'du', 'er · sie · es', 'wir', 'ihr', 'sie · Sie'], de: [1, 2, 3, 4, 5, 6], filas: [
+      ['Akk', 'mich', 'dich', 'sich', 'uns', 'euch', 'sich'], ['Dat', 'mir', 'dir', 'sich', 'uns', 'euch', 'sich']],
+      nota: 'Sin otro objeto, Akkusativ: Ich wasche **mich**. Con otro objeto, Dativ: Ich wasche **mir** die Hände.' }
   ],
   practica: [
     ['Kannst du ___ helfen?', ['mir', 'mich', 'ich'], 'helfen pide Dativ: **mir**.', '¿Me puedes ayudar?'],

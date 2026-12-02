@@ -1,7 +1,7 @@
 /* Las noticias de inversión de Qué invertir hoy, de Google Noticias. Las escribe el hook de pre-commit
    (Dashboard/noticias-actualizar.js): no se edita a mano. */
 window.NOTICIAS_INVERSION = {
- "generado": "2026-12-02T18:10:02.711Z",
+ "generado": "2026-12-02T20:29:50.479Z",
  "temas": [
   {
    "id": "recomendaciones",
@@ -73,6 +73,15 @@ window.NOTICIAS_INVERSION = {
    "dominio": "news.jointly.mx",
    "tema": "cetes",
    "rec": true
+  },
+  {
+   "t": "Especialista invita a diversificar ingresos e invertir desde montos accesibles",
+   "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbEZfVVBCdFVxak9ETEQ0aHJsYVAyelNseTIzZ3dFUUl0QWxhc0tFaUs3b2IzQlBJWnBXcXVLWUkwOGlsbkJIVko3NDduMkVQcWpnX0RYTWRhUzlybTZXbXNWZTY5MWJDbFpKaFBETGF0SmJhNmpZLXFjTmowY2h5YnNqTFU5SFZNWF96OXdxZWNSN3hUWjRWYUx2X0lkY0R1dW5kOG42REtTcDNLVG1nbHQ1T0F4WGxIVzlXZXBIZzRfX3Jyei1McnhZaWxjZ9IB0wFBVV95cUxNaE5DMklLdk9zbG1tS0VMcnJ6QmxteGtKWjAzaDlHcjFXZ0NqZVdKT0tZWndBTGV0U2VtV2NjVGVzQW5sejVwT005a1hHbjRoQ0M5SkNlV0RnaTF5bU8yYWo2dHQwUDVETGlOQ3hvRjN2WWs2QXBCdldOWUVsS1BPbmNoRFNOVzNuU3M1VVd2OHF0NFRSaHdiMW1fMmZacEwxbW9FX3pLakdkS2p6ZUJfSi1aTnpFdzBoX29LTll2SXBmeHFUSjVmSEpEOGhHckx4RHFJ?oc=5",
+   "f": "2026-12-02T19:36:46.000Z",
+   "fuente": "Imagen Radio",
+   "dominio": "imagenradio.com.mx",
+   "tema": "cetes",
+   "rec": false
   },
   {
    "t": "Refinancia México deuda por 195 mil 862 mdp",
@@ -165,11 +174,29 @@ window.NOTICIAS_INVERSION = {
    "rec": true
   },
   {
+   "t": "¿Cómo se hizo millonario Warren Buffett? El secreto para tener una fortuna",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZzViQTU3SjY4aUNwbG9xaDJrbFFFaFBqWDZJYm9TMFh3LVdrc3FDWThfaXJmQVg0a1JIRDBWNG9KdG1rV0ljRUkzb1BWSmlzdm1IN3oxaWE2OGM1YmN1RTE4MmdYREFkdjdUMDg4SnlxYThIWHlra0J0ekJxajFDcW9QMmXSAYQBQVVfeXFMTkZVZnpjNGR0bTc3TXlETHBwZFRHbDMwb1FrU18ybElUODhDeHdnTnoxZy02cEEwOXFTeG15SzZBNnA1WDlsaGo4QTRkV0lMMnFkQU5FR2txcHZUVldUVG5nLWk1bEYzSGJPWE96bkd4Uk0tV1VWblhpbjlwREtoZUF1eEsz?oc=5",
+   "f": "2026-12-02T17:46:00.000Z",
+   "fuente": "Telediario",
+   "dominio": "telediario.mx",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
    "t": "Carlos Slim divide Inbursa y crea INCA: ¿por qué es importante?",
    "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQY2FuMzBmRzMtdkR3aUNfUENTZXNVMzZ1WTdqbHB0dmpZVGV5YWkyNGswVzhlZlhRNWNTOUN6R1lGUmNjNUd0STlnN2RRcFp0S0stdW0wNWdsV1NNY080WF9wU3dQQW1ZZThqT2ZDd1lqVGd2Q0p3eG03dXI5TUtNUXk5LU5HcVpndVV4dHZlQmJUX1pnWWxKY0hnMEQxc285UHYxa2ZHb2V2VUk0aGJOS1ZPNnBoZGduWGpUTtIBwgFBVV95cUxPRmFxeVZDbUV0ZXZIY3V2UDNKUzJQRnJ3amo4SE1CTnh3SnprLWpocHdXZEZfeUp2QkFaeHVTaGFVbWk2UzJETHcxNmtWUFVsc0liUDBHQnJLOXZ2c1pfSFY0aDBmWDdKajl4QWtYWlRacUFuaXlyZTM1LTdkbGtGRGZXaWlVWUV3bjdrRDZieW84N1M2YzNXNjh3NjQtVTN6NlZaUXhZNnA2bGdXYjQwNjhHaGtxSHYxRHN0WERDTVMzZw?oc=5",
    "f": "2026-12-02T16:52:51.000Z",
    "fuente": "Radio Fórmula",
    "dominio": "radioformula.com.mx",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
+   "t": "Wall Street abre mixto tras comparecencia del director ejecutivo de Nvidia: ¿Cómo opera HOY?",
+   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNQjZ2VklWSlAtNkhZdkEyVUdEaUFwV1BqWHRpa3o4UHYtdHhVblJtd2dySXZtTFFQV081Y1lJem0zbTNSNlhXTnM3Z3FTVXY2TkdPOUE5ekhtNG8zWjdsd2JwT2JhRHluYVBxVTI0TFkzTVphQzJ6ZWFjX24zQUFHc3Q4bTVMckVIaUQ3eW4xZ1hLVW5PSVljcEhUTQ?oc=5",
+   "f": "2026-12-02T16:51:33.000Z",
+   "fuente": "El Financiero",
+   "dominio": "elfinanciero.com.mx",
    "tema": "bolsa",
    "rec": false
   },
@@ -192,6 +219,15 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
+   "t": "⁠Buffett vs. S&P 500: ¿cuánto tendría hoy si hubiera invertido US$1.000 en Berkshire desde 1965?",
+   "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNU001OUR6Z1NuUWFBbjU1R1l1UmEwNUZNc25NTDZBSXV4YklBbWxjblMzMnpmeld1RzJLMUZubkdTWDh6MjN0enpaRnJLdHdjaE1QMnIyV3ZGdldrMnBnSXhjWHVLZ0FhTmxWSEE4U21CWVU0Zjl1Y2dVaFNnQWt5WmJlTFdlM2t0Nkhyc1loRlZQdHdfRTJqaEloXzlZcmhWWnE3NEVpRlU2VzVMbWtpa25YZTJkV0NKenN0NldyMGMtclcwSFRqMdIB3AFBVV95cUxPc1ZRUlMySk9IR0k0TW5yYV9HRHRFbkdNR2F6WkUtNTBDQ3lEc3QzWmdhQzAtTVREY2Y3b25KTnB2RUNNOS1hRFl3NGpZWFZvZmxjbm9RWjVXd1lVanE2XzBWQXlzNXZsUTU5d1NFSU4wRFI0NHo0NlNZTGQzSDVlamJxLUgwSDdXWlBuc1BvS3dWanR0X3V3V0lTSVd5dFVsNWotNVlnTnFYNHZxamp3MERFelBITjZRZWlDd0g1ZGdWazJ0TGh6dHF3Q3pDNlpFQWhpVkhUZE9aZnhl?oc=5",
+   "f": "2026-12-02T13:50:08.000Z",
+   "fuente": "Bloomberg Línea",
+   "dominio": "bloomberglinea.com",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
    "t": "Peso mexicano inicia diciembre al alza; analistas ahora esperan un dólar más caro",
    "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZF9seHh6MTVxTWJrZW5ZWmtweVJEVWtaOEN0VkYzaklzdi12d3Nvc3ZWdGkwVUxVejNVcDd1QUdwaXMtVlo3bzRuOTBkWmZLbkJmMnhJN3laZXRmTjM1djJBWDVMQmd2aTlRV0VhRzZ5Z0FBRzdsRGZtRjJtbUgweFZoUjJmS3cwblktUjViVVhRaXNKX1VYUDd2VnVZcERVbFhVLXRjRjFKaVJmWWtrNmxXNVdPQU5FMmd6VUcwOFVjT1U3aFVjcVV3?oc=5",
    "f": "2026-12-02T00:57:31.000Z",
@@ -201,66 +237,57 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
-   "t": "Warren Buffett, el 'Oráculo de Omaha', murió a los 96 años",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQT05OdFJzUlhIU2tGM3BDYUU1QXlXd3F4bDZWWWZkbnpxNjFGNmhrZ1k1ZkZaT3g4UGhNOUdhazNScjVFOUhoUVBNdmQ2cVBxT2E5S1c2cG5teEZ2YWMxZU9PYUd2a1k1dkZQSzJwT0ZRMGlzV25zVEtaQm5QY3dkTU5ZQmhTdDJLWHBYZkZoaFE4bzJsaGdpRHVsczh3RXfSAaQBQVVfeXFMT3B1cDVwY1dpa3dhVHJja3o5S3FRN2MtcXBBeDk3cF9zek9fUUtMTElIc0ZWNWY2Vlg2Vjl0NDdoQ2RSc3JPOHV2UldFLVpmT280TEZBWjhsLXp4RnBtRS1KMm1CUHRIcWp5Q3FHX2FaZmRnM092d1UtRWhzM29NRVZRQndBSWZOR01Ob2ExSldtWGxDS1ZZa3NnQURZUEU0cTNvS0Y?oc=5",
-   "f": "2026-12-02T00:56:00.000Z",
-   "fuente": "CódigoQro",
-   "dominio": "codigoqro.mx",
+   "t": "Cómo Omaha supera a Wall Street: el primer artículo de Forbes en 1969 sobre Warren Buffett",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ0NxWWxrYlRWNzZHcUZ4cDk3eHhMbnJrWnJjMGt5cXA5T1JDMTZOZ2I5a3k5c0I3bFpGNXdzSWRQaVdBSHNuaXcyOVlPbXhrYm1nTmw5WER2WGpLUTFsWm5SMk0xTnk5T1RXS3ZOT0toWlVYVk00a1VUUDdwUnZmR1BJOGFPMEZObk11S2NreVREcUt3SEJZT05XNURlM0llTzBmTmN1QXFWamNWZVBzTFZn?oc=5",
+   "f": "2026-12-02T00:54:00.000Z",
+   "fuente": "Forbes México",
+   "dominio": "forbes.com.mx",
    "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "Las 8 lecciones de inversión que Warren Buffett dejó al mundo",
-   "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPa04tcWZjNE45dC1KYzRhM2Q0R1lELU5ETnVuVVU1UWx2REVSTVUyeFhzWG5Zem81emhHNmRPMF9pZFN1bXRWUEhrQnNPWnp4NUxyalRGbXAybVc1SWhqQU5STGZSRHIyOGl6b2luR3gwUFdJY3U3R21qWTl6clZWdy1oV3d1M2hWZllKMWg3V3RhYTdlOVZqUWxuRUZwb3V1dHVRdFJ5Unc5WW05c0N5bDREOHozV3FDb1VteHdMNFBEQVh3OXFWM2VXWGlNQdIB0wFBVV95cUxObE1OY1hibzlsZFpQeWlrbzA2dTZYME9QQ0R5SUxLeWhaTDdGM1NSMVRTeWNYbUEtd1V2NnBVTk1ueW9jbGJHd3U4OE9uNHBiRW5IUXFDUHJiMlZXLU5SaVF4S1dSa3FMSmFnaXdmZWgxZEJmUVJ5b1VZM0ZUXzF2amlWSU9lS0ZRZnZscmVfMnZCcFZMTjNVdXlBVndBZnlLQkFmV243RGsxNnlXeUM2bjRvYi1MUXdUWGctZ0Nhc0otQ0ZaUmwyUEV2Yjlfa0l3SDI4?oc=5",
-   "f": "2026-12-02T00:33:19.000Z",
+   "t": "Warren Buffett hizo una fortuna de miles de millones con inversiones icónicas: ¿cuánto dinero dejó de herencia?",
+   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMFpIVzM3dmUzUFFCcVV6RFlISGltanJvdC1GbGFVTUJJOVZCNlRSTU03YUhGdmFXZ3Y3aElwYnBIaC11R01XUzVUYjdHWFJtQlFkYTdNUTE3bzF5a3hVMHpwaGNKUWdEeVVRekwtVlpfR19MMUN4YXhUZWdfOEstY9IBjgFBVV95cUxOdnNqOUFWZ1lIaW51U2ppRUlfclV5anotSy0zVkI3MTJnUkJoNHpkZEUwQjBGdXFTQjc4NzItQjhLQnFTLUlvaGMtaDczUlNCc3c1bHVsM2Y2cHVGbXc4VVpXZkFGb21zWlJaazFybDE5QTBLZnd6SG8xNUJmeEM4cnBveURfMHlpUW10RG5R?oc=5",
+   "f": "2026-12-02T00:20:00.000Z",
+   "fuente": "Expansión",
+   "dominio": "expansion.mx",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
+   "t": "Bolsa mexicana cae levemente; acciones de Coca-Cola FEMSA lideraron los descensos",
+   "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPb2Uyd2xiMl83S2NnUmVMemttYnZMSjNEMmtWVU4yTmlvSXI2RVpLMW9tOFotckRHVTBxR09Qb25jcEhvUWZ4NEVqRDJRck5XMjhzTXd5NmZ0Y3hOM05aY1ZmTGlJcENOR0FvLVNqNE5qNWgzOU9YcS1CZ254T1V6ME1NaktoSmJsV1R2YzZpYlJfcVNRUmdPenBPMFJaVVNqN25SbllLTTl2bGYybFhLd2VCYktsN2xDWUdsTi1IZDlEUFV1YkVmUFJOOWtwOTBF0gHWAUFVX3lxTE56Y09reUR3ejE4REVwUUVDUVVWc1VIOHVLR2FETWlkcXdvSTh1RFNMLVdOakVBeHhuUFhvSVN5NDFRTzdnNHFlbDlfSGl4RXIwMjVqMENnWXJId1hpRmJqTU1ub0pvekNjcVhxVlR5V3pMRWN5Y0tDN0k3bXF1TG1UcmNZQ0ZxYkdLekF0VWxOWUpCakZZQ01CaFAxTXM0d0daeGRaNExYa0ZYMGV3OGx6ZDlyQlVOM3ZXaktWMGx6Mmw2SzVlZEdWTHVXb09TdXNGYXRJb3c?oc=5",
+   "f": "2026-12-01T22:25:07.000Z",
    "fuente": "El Economista",
    "dominio": "eleconomista.com.mx",
    "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "Warren Buffett muere a los 96 años: así convirtió sus inversiones en un imperio mundial",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNWs5YzRNekotUVh0dDhJVFMxaDR6aDRtYXNlblJ3b09KMGVEeGs2VTg0T1RaSGthZmdGMm4zUWVCZkk4anlHS0FiVE8tT0FoVzF2c3lyZVhDSUJxNWMtdEhTMEY0a2JHMnZYclQ0SFNjc3YxcnlpZzlaZHlYNUVkaWtFNVZXTDRId21XSVBacV9lcmsza1RuZk00YmdLM01fT3VQYWJ5bFdhTUFMUG9jWndfZ3RBaWlocnZpQtIB0AFBVV95cUxQeTFUZ2JsendYSnVxeks2UnhHTkVSMEc0YXl3OTNqWWFzdDFjcVE5UFpfcDBfaGVJRnF1RkRPZ0tFbFliSWg4UXdtRGZDX1JMQl9pM3F5UDhFTVQzQnVpRlNjSllGMHZfYkNaaEEyYTIteS04aVBleXR6LU5GcVkyOFFKR0xhMUZiVnNIMm52Y3pVZHlSR2hFMmJwQzQzSTRCbU9KUC0tdXZYaW5XcXgxQUZwamJhNUFVbHFtd0JQS09iTm1aYjZjclpYcldxdjY4?oc=5",
-   "f": "2026-12-02T00:04:36.000Z",
-   "fuente": "W Radio",
-   "dominio": "wradio.com.mx",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
    "t": "Peso mexicano se aprecia tras un descenso mensual de alrededor del 4.8%: ¿Cómo cerró la cotización HOY 1 de di",
-   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTWdzQTZYdVZRZER2cVZmM3BwMWJIUDllUzExeEJuSjNGSGRMV0FaT2RrLW5Sb2kzV0Z3dmdMZjRFeDBOYk5vS2dnYUdubGNqbEhVOXhKSTk2ZkU0WF9vZl9lNlFUTGt5Wkk1V3NYa2RsbGdaLV9VOFZxWmdnakwxcjB4b1JCTHFsSWQ2Q2tfcHVoV0xYQVdYWURVQdIBmwFBVV95cUxPTWdzQTZYdVZRZER2cVZmM3BwMWJIUDllUzExeEJuSjNGSGRMV0FaT2RrLW5Sb2kzV0Z3dmdMZjRFeDBOYk5vS2dnYUdubGNqbEhVOXhKSTk2ZkU0WF9vZl9lNlFUTGt5Wkk1V3NYa2RsbGdaLV9VOFZxWmdnakwxcjB4b1JCTHFsSWQ2Q2tfcHVoV0xYQVdYWURVQQ?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbUhYZ0FiVGtPMVExRk9FeGI0bmltbEZIeElHU0lwVE5CQTV0QU5aSFRZbi05STk4a3VfR2hxYVpJU1JTWWJGM2l1c1hWcmhwSXlmcWxzZXhIWE54eDFyaFRXUGpwNjJBNFVSdDlmb1ZaQUNCSzJoMXZxcjVlWnV4OGhQNnNkUU15TUdNT3d2cTlpZGNLVy1xd1BqSdIBmwFBVV95cUxPTWdzQTZYdVZRZER2cVZmM3BwMWJIUDllUzExeEJuSjNGSGRMV0FaT2RrLW5Sb2kzV0Z3dmdMZjRFeDBOYk5vS2dnYUdubGNqbEhVOXhKSTk2ZkU0WF9vZl9lNlFUTGt5Wkk1V3NYa2RsbGdaLV9VOFZxWmdnakwxcjB4b1JCTHFsSWQ2Q2tfcHVoV0xYQVdYWURVQQ?oc=5",
    "f": "2026-12-01T21:39:22.000Z",
-   "fuente": "MILENIO",
-   "dominio": "amp.milenio.com",
+   "fuente": "Milenio",
+   "dominio": "milenio.com",
    "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "VinFast acuerda comprar la planta COMPAS en Aguascalientes",
-   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdkJFNU5zYVhxeThvd3ZUdEt3M3c4Nkw4TlFWS254YlNOekRIOURNV20wTnpxOVFuRkZoaFVRakxJazgwa1UyZUJGLXNGVDM4cG1ub3kxNWp6bDdHWFQ1WGxSREJBUnNsYW1PZUFvc1FWWVNmZDdpOWJpNV96dGpwVU5PSGt5MVdMYW9Nd0NVdGxkQWlrTzNJUXRUZTlWN2l2TkRQVEtDT3VvRnVJcjM1SHdxT3VFa0JKVkd4UkhvaUJwbHM?oc=5",
-   "f": "2026-12-01T21:32:40.000Z",
-   "fuente": "El Universal",
-   "dominio": "eluniversal.com.mx",
-   "tema": "bolsa",
+   "t": "ETF de bitcoin en Malasia: el primer fondo spot apto para la sharía sube 2,4% en su debut, con poco volumen",
+   "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kRkI4V2xCY1FSUHFvS0lQa0xxOW1QTHhnMWJscVVjd1Q1YkF4dlJEUUVRbUYyX0VXU20xbnBRYW1lSldjUEFvV0lPZ29xeWgzVnlaNWE1OW5GNjItS2N6LTB1VEZmY1p6Y0NEM3gxTV9WZw?oc=5",
+   "f": "2026-12-02T19:01:34.000Z",
+   "fuente": "Criptotendencias",
+   "dominio": "criptotendencias.com",
+   "tema": "cripto",
    "rec": false
   },
   {
-   "t": "Wall Street estrenará nuevo horario: índices de Nueva York operarán 23 horas al día",
-   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNcVlpUWRRTWZ1Y3JxTDAtWWJSMWxLVEw0cWduakh4MUF5eDZoSHJjbVRqb0xVZVBJTjJmQm5ZQ2RNSFQxcUVhY1I2Q0dhRjItcGRka2JQbFYtSkNmTTB3aTJrZGpKSzBsZVlkbEdKSUxORVVsTjdpOTNLcVBEU0UtckczRlY?oc=5",
-   "f": "2026-12-01T15:02:44.000Z",
-   "fuente": "EL CEO",
-   "dominio": "elceo.com",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
-   "t": "BMV y BIVA quieren listar empresas como Banamex y un incentivo fiscal sería la clave",
-   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeG9PS1pZb3l1REhYeTFTT3VkTURTc25EUlcweHVIdG9VVExyaXo4YWk3aHlySkxMbzNNeEpDNG5HODZzMnBRazFrdDBEcHA4Zkh6eWFRNHh1SU9kTXo0TGI3bGdlUk52VlJBSWhIZE44dEJpMXdQLUQ3d1JWX1dnS0NHVHhjNkdyZElQY2pXVGFxS2JETlUtUG11YWZGRVg2LVkzRA?oc=5",
-   "f": "2026-12-01T08:02:42.000Z",
-   "fuente": "EL CEO",
-   "dominio": "elceo.com",
-   "tema": "bolsa",
+   "t": "MSTR sube 7,3% tras exclusión de los índices MSCI y Saylor reivindica las compras de Bitcoin",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNT2NsY0NKTmx6VkZ3TENnZW9udVU0ZHpWQXo2d3AyUTNwbHk3d29jZXFid3ZIOWxRc2t2UDZ1OUVubExWdVhWWXJsMjI1VC1UM3lGTXQ4aVFIWW56S1owOHRRQTE0Z0J6U0FrQURYU3NxLWhYcnpNZjl0VVBMZnRDejNnTUQ1VzQyakJ5MzJlUzNSUldoTmlwbUlQYi1WdE5WaTcwTnBVeVZiSjdWVTk4YU9wWkZudlVDNEVXSkVUUVZqekJqeEdHT013?oc=5",
+   "f": "2026-12-02T17:07:16.000Z",
+   "fuente": "DiarioBitcoin",
+   "dominio": "diariobitcoin.com",
+   "tema": "cripto",
    "rec": false
   },
   {
@@ -318,6 +345,15 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
+   "t": "Bitcoin sin rumbo; analistas fijan objetivos entre 49.000 y 66.000 dólares",
+   "u": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdjRoa19oenVReGhhNjlOTWQ2TExoRG5rcVl0MDlTdXBSb29CNHAxUy1XMWN1N2M2RS1PaUFDOF9Rai0zVFdGNjUyLVVHZkRLOEhsa0R6dTRnc2Jkb3poY1NObHYyMFpLcUYyYXNBRWZvRGRFU1pnZG01LW1laTk1Q0w2TElVaHdSOVFBUndyMjRpdTlyNkl1TTI1d3dQWVQ0N3ZpbUViaXlFekpBdnRzRFdITnhEdw?oc=5",
+   "f": "2026-12-02T15:00:20.000Z",
+   "fuente": "Bitcoin News",
+   "dominio": "news.bitcoin.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
    "t": "El patrón navideño de Bitcoin ha precedido rallies del 150 %, y está apareciendo de nuevo",
    "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQ1pJWFFUWkw5Z21kMkNKN29SX196R1hINVpOa1RzZ3ptXzFwU0NoMkdYR2lDZnhSLWZSR1JITU5LTEsxUzg2TXR6Tkh1ZnJER09sY3ZRR25hem41SGdZZngxTFNacGJabk5fZnRGdXM3bTdHS2V4RkxKdmFlUzZkVlh0RHJkc0ZUcTVqVlpReXZZY2wwOWRNTXlBT241dXNYekFIQkZMWQ?oc=5",
    "f": "2026-12-02T15:00:00.000Z",
@@ -341,33 +377,6 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-12-02T14:56:12.000Z",
    "fuente": "Cryptonews.net",
    "dominio": "cryptonews.net",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "Predicción del precio de iShares Bitcoin Trust Tokenized bStocks (IBITB) para 2026-2030",
-   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPdWZsek8xTWFTdU9JX0xQOUhMZFpLVkx6S3ZLZk9Mdl9PUEpkNHRKUnRjcE8xbkxXWFZ2YUpPVXgwRG8tNVF3UU5TLW5MVEg0ZnpUczhyMjhyTnRDTi1wN0FPQ0ZBY1kxenlDWnNqRTdJY0R0N1NPYjZRZi1uSllfS0VVUi02bVU?oc=5",
-   "f": "2026-12-02T14:18:05.000Z",
-   "fuente": "WEEX",
-   "dominio": "weex.com",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "Predicción del precio de Bitcoin Hyper (bitcoinhyper.com) (HYPER) para 2026-2030",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQRWZGaU5jSEV6VFdPTWFsUDJNOU42dFlmY3k0eTBac1M5cVI5NjNMSGRyUERqV2hvRnFUQmtCM3FwNmZDRHBUdFp5cGlHUFkwN2xUWUhUa1ZQaktGcENLWnBnRkJsYnpaU3c?oc=5",
-   "f": "2026-12-02T14:18:04.000Z",
-   "fuente": "WEEX",
-   "dominio": "weex.com",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "Predicción del precio de Franklin US Equity Bitcoin DRIP Index Tokenized ETF (Ondo) (FBEQon) para 2026-2030",
-   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdFE0eDlGbkF5ZHlkbTZNVFdwUVVZdklqNGxrWV9YaVpuRi0xeHBTZDNLbGlEOVg5MWZaYzY0dkNaY1I3MXJyUTBtcjZrN0xWcng1RVd2bzZOVEd6WGZlaUJRbzluS2FjNWhtcWtRUDhiMFJOekNSLVgyV29zNXNJbHNyRGMtdEU2bjh6aWZuTkxjNENEZ0dVQXQwakE5Zw?oc=5",
-   "f": "2026-12-02T14:18:04.000Z",
-   "fuente": "WEEX",
-   "dominio": "weex.com",
    "tema": "cripto",
    "rec": false
   }

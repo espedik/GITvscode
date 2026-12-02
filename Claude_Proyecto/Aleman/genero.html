@@ -232,6 +232,11 @@ window.TEMA = {
     }
   ],
   memoriza: [
+    { lbl: 'El plural según el género', corto: 'El plural', genero: true, cab: ['', 'Casi siempre', 'Ejemplos', 'Ojo con'], de: [2, 3], filas: [
+      ['der', '-e (a veces con Umlaut)', 'der Tag → die Tage · der Zug → die Züge', 'der Lehrer → die Lehrer'],
+      ['die', '-(e)n', 'die Frau → die Frauen · die Lampe → die Lampen', 'die Stadt → die Städte'],
+      ['das', '-e o -er (con Umlaut)', 'das Jahr → die Jahre · das Haus → die Häuser', 'das Auto → die Autos'],
+      ['plural', 'el artículo siempre es die', 'die Tische · die Kinder · die Frauen', 'Dativ: den Kindern (+n)']] },
     { lbl: 'La terminación y su género', corto: '-ung · -chen', cab: ['Terminación', 'Género', 'Ejemplo'], de: [2], tapar: [1], filas: [
       ['-ung', 'die', 'die Wohnung'], ['-heit · -keit', 'die', 'die Möglichkeit'], ['-schaft', 'die', 'die Freundschaft'], ['-ion', 'die', 'die Information'],
       ['-tät', 'die', 'die Universität'], ['-ik', 'die', 'die Musik'], ['-ie', 'die', 'die Familie'], ['-ei', 'die', 'die Bäckerei'], ['-ur', 'die', 'die Natur'],
@@ -246,9 +251,10 @@ window.TEMA = {
       ['Zug', 'der', 'Züge', 'tren'], ['Auto', 'das', 'Autos', 'coche'], ['Fahrrad', 'das', 'Fahrräder', 'bici'], ['Termin', 'der', 'Termine', 'cita'],
       ['Rechnung', 'die', 'Rechnungen', 'factura'], ['Vertrag', 'der', 'Verträge', 'contrato'], ['Prüfung', 'die', 'Prüfungen', 'examen'], ['Mann', 'der', 'Männer', 'hombre'],
       ['Frau', 'die', 'Frauen', 'mujer'], ['Kind', 'das', 'Kinder', 'niño'], ['Mädchen', 'das', 'Mädchen', 'niña'], ['Hand', 'die', 'Hände', 'mano'], ['Kopf', 'der', 'Köpfe', 'cabeza']] },
-    { lbl: 'La n-Deklination', corto: 'den Kollegen', cab: ['Nominativ', 'Akk · Dat'], de: [0, 1], tapar: [1], filas: [
-      ['der Kollege', 'den / dem Kollegen'], ['der Kunde', 'den / dem Kunden'], ['der Junge', 'den / dem Jungen'], ['der Name', 'den / dem Namen'], ['der Student', 'den / dem Studenten'],
-      ['der Praktikant', 'den / dem Praktikanten'], ['der Polizist', 'den / dem Polizisten'], ['der Mensch', 'den / dem Menschen'], ['der Herr', 'den / dem Herrn'], ['der Nachbar', 'den / dem Nachbarn']] }
+    { lbl: 'La n-Deklination', corto: 'den Kollegen', resalta: 'fila', cab: ['', 'el colega', 'el estudiante', 'el señor', 'el nombre'], de: [1, 2, 3, 4], filas: [
+      ['Nom', 'der Kollege', 'der Student', 'der Herr', 'der Name'], ['Akk', 'den Kollegen', 'den Studenten', 'den Herrn', 'den Namen'],
+      ['Dat', 'dem Kollegen', 'dem Studenten', 'dem Herrn', 'dem Namen'], ['Gen', 'des Kollegen', 'des Studenten', 'des Herrn', 'des Namens']],
+      nota: 'Igual van der Kunde, der Junge, der Praktikant, der Polizist, der Mensch y der Nachbar: **-(e)n** fuera del Nominativ.' }
   ],
   practica: [
     ['___ Wohnung ist schön.', ['Die', 'Der', 'Das'], '-ung: siempre **die**.', 'El departamento es bonito.'],
