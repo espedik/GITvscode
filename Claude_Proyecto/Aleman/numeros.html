@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Números, hora y fechas — zählen, Uhrzeit, Datum, Geld | Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="temas.css">
+</head>
+<body>
+
+<nav class="nav ini-barra" aria-label="Alemán">
+  <a href="index.html" class="ini-marca" aria-label="Deutsch, inicio"><span class="ini-bandera" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch</a>
+  <div class="ini-nav">
+    <a href="index.html#hoy">Hoy</a>
+    <a href="vocabulario.html">Vocabulario</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="casos.html">Casos</a>
+    <a href="preposiciones.html">Preposiciones</a>
+    <a href="verbos.html">Verbos</a>
+    <a href="adjetivos.html">Adjetivos</a>
+    <a href="frase.html">La frase</a>
+    <a href="preguntas.html">Preguntas</a>
+    <a href="genero.html">Género y plural</a>
+    <a href="pronombres.html">Pronombres</a>
+    <a href="numeros.html" class="on" aria-current="page">Números y hora</a>
+    <a href="particulas.html">Palabras pequeñas</a>
+  </div>
+  <a href="../Dashboard/dashboard.html" class="ini-dash" id="btnVolverDash" title="Volver al Dashboard">Dashboard</a>
+</nav>
+
+<header class="cs-hero" id="csHero"></header>
+<div class="cs-tabs"><div class="cs-in" id="csTabs" role="tablist" aria-label="Temas"></div></div>
+<main class="cs-main" id="csMain"></main>
+
+<footer class="footer" style="margin-top:0">
+  <p>Números, hora y fechas — del cero al millón, los ordinales, la hora oficial y la de la calle, am · im · um, el dinero y las medidas · A1–A2</p>
+  <div class="footer-flag"><span style="background:#1a1a1a;width:20px;height:5px"></span><span style="background:var(--red);width:20px;height:5px"></span><span style="background:#FFCE00;width:20px;height:5px"></span></div>
+</footer>
+
+<script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
+<script src="../Dashboard/datos-pc.js"></script>
+<script>
+/* ── Números, hora y fechas: todo el contenido. Lo pinta temas.js. ──────────────────────────────────────────
+   En los ejemplos, lo que va entre [corchetes] es el número, la hora o la preposición del tiempo: sale subrayado.
+   Todo alemán revisado. */
+window.TEMA = {
+  clave: 'aleman_numeros_v1', ronda: 12,
+  hero: {
+    k: 'Gramática · A1–A2 · zählen, Uhrzeit, Datum',
+    h1: 'Los <em>números</em>, la hora y las fechas',
+    lead: 'Precios, rentas, citas, horarios de tren y fechas de entrega: los números están en todo. En alemán las decenas van **al revés** (veintiuno = **einundzwanzig**), la hora tiene su forma **oficial** y la **de la calle** (halb drei son las 2:30), y las fechas llevan **am**, **im** y **um**.',
+    frase: ['Der Termin ist [am dritten Mai] [um halb neun]; die Miete kostet [sechshundertfünfzig] Euro.', 'La cita es el 3 de mayo a las 8:30; la renta cuesta 650 euros.']
+  },
+  tabs: [
+    { k: 'mapa', t: 'Los números', sub: 'eins · zwanzig · tausend', c: '#2563eb', alias: ['inicio', 'zahlen'],
+      h2: 'Los números, del cero al millón', p: 'Hasta el doce se aprenden de memoria; del 13 al 19 son el número + **zehn**; las decenas terminan en **-zig**, y de ahí en adelante **las unidades van primero**: 21 = **ein-und-zwanzig** («uno y veinte»). Todo número se escribe en una sola palabra.',
+      ficha: [
+        { lbl: 'Del 0 al 20', tabla: { de: [0, 1, 2, 3], filas: [['0 null', '1 eins', '2 zwei', '3 drei'], ['4 vier', '5 fünf', '6 sechs', '7 sieben'], ['8 acht', '9 neun', '10 zehn', '11 elf'], ['12 zwölf', '13 dreizehn', '16 sechzehn', '17 siebzehn'], ['14 vierzehn', '15 fünfzehn', '18 achtzehn', '19 neunzehn'], ['20 zwanzig', '', '', '']] },
+          nota: 'Ojo: **sech**zehn y **sieb**zehn pierden letras; también **sech**zig y **sieb**zig.' },
+        { lbl: 'Las decenas', tabla: { de: [0, 1, 2, 3], filas: [['10 zehn', '20 zwanzig', '30 dreißig', '40 vierzig'], ['50 fünfzig', '60 sechzig', '70 siebzig', '80 achtzig'], ['90 neunzig', '100 hundert', '1000 tausend', '1 000 000 eine Million']] },
+          nota: '**dreißig** con ß, no -zig.' }
+      ],
+      reglas: [
+        { t: 'Del 21 al 99: la unidad primero, con und', d: 'Se dice como «uno y veinte»: unidad + **und** + decena, todo junto. El 1 pierde la s: **ein**undzwanzig.', ej: [['[einundzwanzig]', '21'], ['[siebenunddreißig]', '37'], ['[neunundneunzig]', '99']] },
+        { t: 'Cientos y miles: de izquierda a derecha, pero con la vuelta', d: 'Los cientos y los miles van en orden normal; solo las dos últimas cifras se dan la vuelta.', ej: [['[hundertfünfundzwanzig]', '125'], ['[sechshundertfünfzig]', '650'], ['[zweitausendachtundzwanzig]', '2028'], ['[neunzehnhundertneunzig]', '1990 (los años antes del 2000 se dicen por cientos)']] },
+        { t: 'Punto para miles, coma para decimales', d: 'Al revés que en México: **1.500** son mil quinientos y **2,5** es dos punto cinco.', ej: [['[1.500] Euro — tausendfünfhundert Euro', '1,500 euros'], ['[2,5] Kilo — zwei Komma fünf Kilo', '2.5 kilos'], ['[0,3] Prozent — null Komma drei Prozent', '0.3 por ciento']] },
+        { t: 'Al teléfono: zwo y de dos en dos', d: 'Para no confundir **zwei** con **drei**, al teléfono se dice **zwo**. Los números se dictan cifra por cifra o de dos en dos.', ej: [['null – eins – sieben – [zwo] – …', '0 1 7 2 … (cifra por cifra)'], ['[einundzwanzig] – [vierunddreißig] – …', '21 34 … (de dos en dos)']] }
+      ],
+      ojo: [['zwanzigeins', 'einundzwanzig', 'La unidad **primero**, con und.'], ['einsundzwanzig', 'einundzwanzig', 'El 1 pierde la **s** delante de und.'], ['dreizig', 'dreißig', '30 se escribe con **ß**.'], ['sechszehn', 'sechzehn', '16 y 60 pierden la **s**: sechzehn, sechzig.'], ['1,500 Euro (mil quinientos)', '1.500 Euro', 'Los miles con **punto**; la coma es decimal.']]
+    },
+    { k: 'ordinales', t: 'Ordinales y fechas', sub: 'der erste · am 3. Mai', c: '#ec4899', alias: ['datum', 'fechas'],
+      h2: 'Los ordinales y cómo se dice la fecha', p: 'Los ordinales se forman con **-te** hasta el 19 y **-ste** desde el 20, con cuatro irregulares: **erste, dritte, siebte, achte**. Escritos, llevan **punto**: der 3. Mai = der dritte Mai. Y se declinan como adjetivos: **am** dritt**en** Mai.',
+      ficha: [
+        { lbl: 'Cómo se forman', tabla: { cab: ['número', 'ordinal', 'fecha con am'], de: [1, 2], filas: [['1.', 'der erste', 'am ersten'], ['2.', 'der zweite', 'am zweiten'], ['3.', 'der dritte', 'am dritten'], ['4.', 'der vierte', 'am vierten'], ['7.', 'der siebte', 'am siebten'], ['8.', 'der achte', 'am achten'], ['19.', 'der neunzehnte', 'am neunzehnten'], ['20.', 'der zwanzigste', 'am zwanzigsten'], ['31.', 'der einunddreißigste', 'am einunddreißigsten']] } },
+        { lbl: 'Escribir la fecha', tabla: { cab: ['forma', 'ejemplo'], de: [1], filas: [['número', '03.05.2027'], ['con el mes', '3. Mai 2027'], ['en una carta', 'Esslingen, 3. Mai 2027'], ['al hablar', 'der dritte Mai zweitausendsiebenundzwanzig']] },
+          nota: 'Orden **día.mes.año**, como en México, pero con puntos.' }
+      ],
+      reglas: [
+        { t: '¿Qué fecha es? Der … / ¿Cuándo? Am …', d: 'Para decir qué día es: **der** + ordinal en **-te**. Para decir cuándo pasa algo: **am** + ordinal en **-ten**.', ej: [['Heute ist [der zweite] Dezember.', 'Hoy es 2 de diciembre.'], ['Der Kurs beginnt [am ersten] Oktober.', 'El curso empieza el 1 de octubre.'], ['Ich habe [am vierzehnten] Mai Geburtstag.', 'Mi cumpleaños es el 14 de mayo.']] },
+        { t: 'vom … bis zum …: de una fecha a otra', ej: [['Das Semester geht [vom ersten] Oktober [bis zum einunddreißigsten] März.', 'El semestre va del 1 de octubre al 31 de marzo.'], ['Ich bin [vom dritten bis zum zehnten] Juli im Urlaub.', 'Estoy de vacaciones del 3 al 10 de julio.']] },
+        { t: 'Los años: sin preposición, o im Jahr', d: 'El año se dice solo o con **im Jahr**; nunca «in 2028» en buen alemán.', ej: [['Ich ziehe [2028] nach Deutschland.', 'Me mudo a Alemania en 2028.'], ['[Im Jahr 2028] beginne ich den Master.', 'En el año 2028 empiezo la maestría.']] }
+      ],
+      ojo: [['am drei Mai', 'am dritten Mai', 'La fecha lleva **ordinal**: dritten.'], ['der dreite', 'der dritte', 'Irregular: **dritte**.'], ['am siebenten', 'am siebten', 'Lo usual: **siebten**.'], ['in 2028', '2028 / im Jahr 2028', 'El año, **sin preposición** o con im Jahr.']]
+    },
+    { k: 'hora', t: 'La hora', sub: 'halb drei · Viertel nach', c: '#d97706', alias: ['uhrzeit', 'uhr'],
+      h2: 'La hora: la oficial y la de la calle', p: 'La **oficial** (horarios, citas, trenes) va de 0 a 24 y se lee tal cual: 14:30 = **vierzehn Uhr dreißig**. La **de la calle** va de 1 a 12 y usa **nach, vor, Viertel** y **halb**. Ojo con halb: **halb drei** son las **2:30** (media hora antes de las tres).',
+      ficha: [
+        { lbl: 'Oficial y de la calle', tabla: { cab: ['hora', 'oficial', 'de la calle'], de: [1, 2], filas: [
+          ['8:00', 'acht Uhr', 'acht'], ['8:05', 'acht Uhr fünf', 'fünf nach acht'], ['8:15', 'acht Uhr fünfzehn', 'Viertel nach acht'], ['8:20', 'acht Uhr zwanzig', 'zwanzig nach acht'],
+          ['8:25', 'acht Uhr fünfundzwanzig', 'fünf vor halb neun'], ['8:30', 'acht Uhr dreißig', 'halb neun'], ['8:35', 'acht Uhr fünfunddreißig', 'fünf nach halb neun'],
+          ['8:45', 'acht Uhr fünfundvierzig', 'Viertel vor neun'], ['8:50', 'acht Uhr fünfzig', 'zehn vor neun'], ['20:30', 'zwanzig Uhr dreißig', 'halb neun (abends)']] },
+          nota: '**halb** mira a la hora que **viene**: halb neun = 8:30.' }
+      ],
+      reglas: [
+        { t: 'Wie spät ist es? · Um wie viel Uhr …?', d: 'La hora de ahora: **Es ist …**. La hora de algo: **um …**.', ej: [['Wie spät ist es? — Es ist [Viertel nach drei].', '¿Qué hora es? — Son las tres y cuarto.'], ['Der Zug fährt [um 17:42] ab — um siebzehn Uhr zweiundvierzig.', 'El tren sale a las 17:42.'], ['Wir treffen uns [um halb acht].', 'Nos vemos a las siete y media.']] },
+        { t: 'Partes del día', d: 'Con **am**: am Morgen, am Vormittag, am Mittag, am Nachmittag, am Abend; pero **in der Nacht**. Detrás de la hora: morgens, abends.', ej: [['Ich arbeite [am Vormittag].', 'Trabajo en la mañana.'], ['Der Kurs ist [um sieben Uhr abends].', 'La clase es a las siete de la noche.'], ['[In der Nacht] ist es ruhig.', 'En la noche está tranquilo.']] },
+        { t: 'Duración: Stunde y Minute', d: 'La hora del reloj es **die Uhr**; una hora de duración es **die Stunde**.', ej: [['Der Kurs dauert [zwei Stunden].', 'La clase dura dos horas.'], ['Es ist [zwei Uhr].', 'Son las dos.'], ['Ich brauche [eine halbe Stunde].', 'Necesito media hora.'], ['Ich bin in [zehn Minuten] da.', 'Llego en diez minutos.']] }
+      ],
+      ojo: [['halb drei (= 3:30)', 'halb vier', 'halb mira a la hora **siguiente**: 3:30 = halb vier.'], ['Ich habe zwei Uhr Unterricht. (duración)', 'Ich habe zwei Stunden Unterricht.', 'Duración: **Stunden**; hora del reloj: **Uhr**.'], ['Wir treffen uns an acht.', 'Wir treffen uns um acht.', 'La hora: **um**.'], ['Es ist dreiviertel neun. (en todo el país)', 'Es ist Viertel vor neun.', 'dreiviertel se usa en el sur, pero **Viertel vor** se entiende en todas partes.']]
+    },
+    { k: 'tiempo', t: 'Días, meses y el tiempo', sub: 'am · im · um · seit · vor', c: '#059669', alias: ['zeit', 'praeposiciones-tiempo'],
+      h2: 'Días, meses, estaciones y las preposiciones del tiempo', p: 'Tres preposiciones se reparten casi todo: **um** para la hora, **am** para días y fechas, **im** para meses y estaciones. Y para lo que dura o pasó: **seit**, **vor**, **in**, **ab**, **bis**.',
+      ficha: [
+        { lbl: 'um · am · im', tabla: { cab: ['preposición', 'para', 'ejemplo'], de: [0, 2], filas: [['um', 'la hora', 'um acht Uhr'], ['am', 'días, fechas, partes del día', 'am Montag, am 3. Mai, am Abend'], ['im', 'meses y estaciones', 'im Mai, im Sommer'], ['—', 'años', '2028'], ['in der', 'la semana, la noche', 'in der Woche, in der Nacht']] } },
+        { lbl: 'Días y meses (todos der)', chips: [['Montag', 'lunes'], ['Dienstag', 'martes'], ['Mittwoch', 'miércoles'], ['Donnerstag', 'jueves'], ['Freitag', 'viernes'], ['Samstag', 'sábado'], ['Sonntag', 'domingo'], ['Januar · Februar · März', 'ene · feb · mar'], ['April · Mai · Juni', 'abr · may · jun'], ['Juli · August · September', 'jul · ago · sep'], ['Oktober · November · Dezember', 'oct · nov · dic']] }
+      ],
+      tablas: [
+        { lbl: 'Las preposiciones del tiempo', cab: ['Palabra', 'Significa', 'Ejemplo', 'En español'], de: [0, 2], buscar: true, filas: [
+          ['seit + Dativ', 'desde (y sigue)', 'Ich lerne seit zwei Jahren Deutsch.', 'Estudio alemán desde hace dos años.'],
+          ['vor + Dativ', 'hace (pasado)', 'Ich bin vor einem Monat umgezogen.', 'Me mudé hace un mes.'],
+          ['in + Dativ', 'dentro de (futuro)', 'Der Kurs beginnt in drei Wochen.', 'El curso empieza dentro de tres semanas.'],
+          ['ab', 'a partir de', 'Ab Montag arbeite ich von zu Hause.', 'A partir del lunes trabajo desde casa.'],
+          ['bis', 'hasta', 'Die Bibliothek ist bis 20 Uhr geöffnet.', 'La biblioteca abre hasta las 20 h.'],
+          ['von … bis', 'de … a', 'Ich arbeite von neun bis fünf.', 'Trabajo de nueve a cinco.'],
+          ['für + Akkusativ', 'por (plan, duración prevista)', 'Ich fahre für zwei Wochen nach Berlin.', 'Voy dos semanas a Berlín.'],
+          ['nach + Dativ', 'después de', 'Nach der Arbeit gehe ich ins Fitnessstudio.', 'Después del trabajo voy al gimnasio.'],
+          ['während + Genitiv', 'durante', 'Während des Semesters habe ich wenig Zeit.', 'Durante el semestre tengo poco tiempo.'],
+          ['montags, abends…', 'los lunes, en las noches (cada vez)', 'Montags habe ich Deutschkurs.', 'Los lunes tengo clase de alemán.'],
+          ['jeden Tag, jede Woche', 'cada día, cada semana (Akkusativ)', 'Ich lerne jeden Tag zwanzig Minuten.', 'Estudio veinte minutos cada día.'],
+          ['heute, morgen, gestern', 'hoy, mañana, ayer', 'Morgen früh habe ich einen Termin.', 'Mañana temprano tengo una cita.'],
+          ['übermorgen, vorgestern', 'pasado mañana, anteayer', 'Übermorgen fliege ich.', 'Pasado mañana vuelo.']] }
+      ],
+      ojo: [['Ich lerne Deutsch für zwei Jahre.', 'Ich lerne seit zwei Jahren Deutsch.', 'Desde hace y sigue: **seit** + Dativ.'], ['vor zwei Jahre', 'vor zwei Jahren', 'vor pide Dativ plural: **Jahren**.'], ['in Montag', 'am Montag', 'Los días: **am**.'], ['am Mai', 'im Mai', 'Los meses: **im**.'], ['Ich habe am Montags Kurs.', 'Ich habe montags Kurs.', 'Cada lunes: **montags**, sin am.']]
+    },
+    { k: 'dinero', t: 'Dinero y medidas', sub: 'Euro · Kilo · Quadratmeter', c: '#b45309', alias: ['geld', 'medidas'],
+      h2: 'El dinero, las medidas y los porcentajes', p: 'Para rentar, comprar y leer un contrato: cómo se dicen los **precios**, las **medidas** de un departamento, el **peso** en el súper y los **porcentajes**.',
+      tablas: [
+        { lbl: 'Cómo se dice', cab: ['Escrito', 'Se dice', 'En español'], de: [0, 1], buscar: true, filas: [
+          '— Dinero —',
+          ['2,50 €', 'zwei Euro fünfzig', 'dos euros cincuenta'], ['0,99 €', 'neunundneunzig Cent', 'noventa y nueve centavos'], ['650 € warm', 'sechshundertfünfzig Euro warm', '650 euros con gastos'],
+          ['1.200 € brutto', 'tausendzweihundert Euro brutto', '1,200 euros antes de impuestos'], ['3.450 €', 'dreitausendvierhundertfünfzig Euro', 'tres mil cuatrocientos cincuenta euros'],
+          '— Medidas —',
+          ['60 m²', 'sechzig Quadratmeter', '60 metros cuadrados'], ['3 km', 'drei Kilometer', '3 kilómetros'], ['1,80 m', 'ein Meter achtzig', 'un metro ochenta'], ['20 °C', 'zwanzig Grad', '20 grados'],
+          '— En el súper —',
+          ['500 g', 'fünfhundert Gramm', '500 gramos'], ['1 kg', 'ein Kilo', 'un kilo'], ['1,5 l', 'eineinhalb Liter', 'litro y medio'], ['ein Pfund', 'fünfhundert Gramm', 'medio kilo'],
+          '— Porcentajes y fracciones —',
+          ['19 %', 'neunzehn Prozent', '19 por ciento (el IVA normal)'], ['½', 'ein halb · die Hälfte', 'un medio · la mitad'], ['¼', 'ein Viertel', 'un cuarto'], ['1½', 'eineinhalb · anderthalb', 'uno y medio']],
+          nota: 'Las medidas no llevan plural: **zwei Kilo**, **drei Liter**, **fünf Euro** (no Euros).' }
+      ],
+      reglas: [
+        { t: 'Preguntar y decir el precio', ej: [['Was [kostet] das? — Das kostet [3,49 €].', '¿Cuánto cuesta? — Cuesta 3.49 €.'], ['Wie hoch ist die Miete? — [650 Euro warm].', '¿De cuánto es la renta? — 650 euros con gastos.'], ['Das macht [zwölf Euro achtzig], bitte.', 'Son doce euros con ochenta, por favor.']] },
+        { t: 'Medidas sin plural, y lo que se pide', d: 'Tras un número, **Euro, Kilo, Gramm, Liter, Meter** no cambian. Lo que se pide va sin artículo.', ej: [['Ich hätte gern [zwei Kilo] Kartoffeln.', 'Quisiera dos kilos de papas.'], ['[Drei Liter] Milch, bitte.', 'Tres litros de leche, por favor.'], ['Die Wohnung hat [fünfundfünfzig Quadratmeter].', 'El departamento tiene 55 metros cuadrados.']] }
+      ],
+      ojo: [['fünf Euros', 'fünf Euro', 'Tras un número, **Euro** sin plural.'], ['zwei Kilos Tomaten', 'zwei Kilo Tomaten', 'Las medidas **no** llevan plural.'], ['2.50 € (dos cincuenta)', '2,50 €', 'Decimales con **coma**.'], ['ein und halb Liter', 'eineinhalb Liter', 'Uno y medio: **eineinhalb** o anderthalb.']]
+    }
+  ],
+  practica: [
+    ['21 = ___', ['einundzwanzig', 'zwanzigeins', 'einsundzwanzig'], 'La unidad primero y el 1 sin s: **einundzwanzig**.', 'veintiuno'],
+    ['37 = ___', ['siebenunddreißig', 'dreißigsieben', 'siebenunddreizig'], 'Unidad + und + decena, y 30 con ß.', 'treinta y siete'],
+    ['16 = ___', ['sechzehn', 'sechszehn', 'sechzig'], '16 pierde la s: **sechzehn**.', 'dieciséis'],
+    ['70 = ___', ['siebzig', 'siebenzig', 'siebzehn'], '70: **siebzig**.', 'setenta'],
+    ['650 = ___', ['sechshundertfünfzig', 'sechzigfünfzig', 'fünfzigsechshundert'], 'Cientos en orden: **sechshundertfünfzig**.', 'seiscientos cincuenta'],
+    ['1.500 € = ___ Euro', ['tausendfünfhundert', 'eins Komma fünf', 'hundertfünfzig'], 'El punto separa miles: **tausendfünfhundert**.', 'mil quinientos euros'],
+    ['2,5 kg = zwei ___ fünf Kilo', ['Komma', 'Punkt', 'und'], 'Los decimales: **Komma**.', 'dos punto cinco kilos'],
+    ['Heute ist ___ dritte Mai.', ['der', 'am', 'im'], '¿Qué día es? **der** + ordinal.', 'Hoy es 3 de mayo.'],
+    ['Der Kurs beginnt ___ ersten Oktober.', ['am', 'im', 'um'], 'Cuándo, con fecha: **am**.', 'El curso empieza el 1 de octubre.'],
+    ['Ich habe am ___ Juni Geburtstag. (7.)', ['siebten', 'siebte', 'sieben'], 'Ordinal de 7: **siebten**.', 'Mi cumpleaños es el 7 de junio.'],
+    ['Am ___ März ziehe ich um. (3.)', ['dritten', 'dreiten', 'drei'], 'Irregular: **dritten**.', 'El 3 de marzo me mudo.'],
+    ['Ich fliege ___ September.', ['im', 'am', 'um'], 'Los meses: **im**.', 'Vuelo en septiembre.'],
+    ['Wir treffen uns ___ acht Uhr.', ['um', 'am', 'im'], 'La hora: **um**.', 'Nos vemos a las ocho.'],
+    ['___ Montag habe ich frei.', ['Am', 'Im', 'Um'], 'Los días: **am**.', 'El lunes tengo libre.'],
+    ['___ Sommer ist es heiß.', ['Im', 'Am', 'Um'], 'Las estaciones: **im**.', 'En verano hace calor.'],
+    ['Ich ziehe ___ nach Deutschland.', ['2028', 'in 2028', 'am 2028'], 'El año, **sin preposición**.', 'Me mudo a Alemania en 2028.'],
+    ['8:30 = ___ neun', ['halb', 'Viertel vor', 'nach'], 'halb mira a la siguiente: **halb neun**.', 'las ocho y media'],
+    ['3:30 = halb ___', ['vier', 'drei', 'zwei'], 'halb **vier** = 3:30.', 'las tres y media'],
+    ['8:15 = ___ nach acht', ['Viertel', 'halb', 'zehn'], 'Un cuarto: **Viertel** nach acht.', 'las ocho y cuarto'],
+    ['8:45 = Viertel ___ neun', ['vor', 'nach', 'halb'], 'Un cuarto antes de las nueve: **vor**.', 'cuarto para las nueve'],
+    ['8:50 = zehn ___ neun', ['vor', 'nach', 'bis'], 'Diez para las nueve: **vor**.', 'diez para las nueve'],
+    ['8:25 = fünf vor ___ neun', ['halb', 'Viertel', 'nach'], 'Cinco antes de las 8:30: **fünf vor halb neun**.', 'las ocho veinticinco'],
+    ['17:42 (oficial) = siebzehn ___ zweiundvierzig', ['Uhr', 'Stunde', 'und'], 'Oficial: hora + **Uhr** + minutos.', 'las 17:42'],
+    ['Der Kurs dauert zwei ___.', ['Stunden', 'Uhr', 'Uhren'], 'Duración: **Stunden**.', 'La clase dura dos horas.'],
+    ['Ich lerne ___ zwei Jahren Deutsch.', ['seit', 'vor', 'für'], 'Desde hace y sigue: **seit**.', 'Estudio alemán desde hace dos años.'],
+    ['Ich bin ___ einem Monat umgezogen.', ['vor', 'seit', 'in'], 'Hace (pasado): **vor**.', 'Me mudé hace un mes.'],
+    ['Der Kurs beginnt ___ drei Wochen.', ['in', 'vor', 'seit'], 'Dentro de (futuro): **in**.', 'El curso empieza en tres semanas.'],
+    ['___ Montag arbeite ich von zu Hause.', ['Ab', 'Seit', 'Vor'], 'A partir de: **ab**.', 'A partir del lunes trabajo desde casa.'],
+    ['Ich arbeite ___ neun bis fünf.', ['von', 'ab', 'seit'], 'De … a: **von … bis**.', 'Trabajo de nueve a cinco.'],
+    ['___ habe ich Deutschkurs. (cada lunes)', ['Montags', 'Am Montags', 'Im Montag'], 'Cada lunes: **montags**.', 'Los lunes tengo clase de alemán.'],
+    ['Ich lerne ___ Tag zwanzig Minuten.', ['jeden', 'jede', 'jedem'], 'der Tag, Akkusativ: **jeden** Tag.', 'Estudio veinte minutos cada día.'],
+    ['Das kostet fünf ___.', ['Euro', 'Euros', 'Euren'], 'Tras un número, **Euro** sin plural.', 'Cuesta cinco euros.'],
+    ['Ich hätte gern zwei ___ Tomaten.', ['Kilo', 'Kilos', 'Kilogramme'], 'Medidas sin plural: **zwei Kilo**.', 'Quisiera dos kilos de jitomates.'],
+    ['Die Wohnung hat sechzig ___.', ['Quadratmeter', 'Quadratmetern', 'Meter Quadrat'], 'Metros cuadrados: **Quadratmeter**.', 'El departamento tiene 60 metros cuadrados.'],
+    ['1,5 Liter = ___ Liter', ['eineinhalb', 'ein und halb', 'einhalb'], 'Uno y medio: **eineinhalb**.', 'litro y medio'],
+    ['Bei der Telefonnummer sagt man oft ___ statt zwei.', ['zwo', 'zwai', 'zweite'], 'Al teléfono: **zwo**.', 'Al dictar teléfonos se dice «zwo» en vez de «zwei».'],
+    ['Die Bibliothek ist ___ 20 Uhr geöffnet.', ['bis', 'seit', 'vor'], 'Hasta: **bis**.', 'La biblioteca abre hasta las 20 h.'],
+    ['Wie ___ ist es? — Es ist halb drei.', ['spät', 'lange', 'oft'], 'La hora de ahora: **Wie spät ist es?**', '¿Qué hora es? — Son las dos y media.']
+  ]
+};
+</script>
+<script src="temas.js"></script>
+<script src="leccion.js"></script>
+<script src="../Dashboard/prompt-pagina.js" data-pagina="aleman" data-host="nav.nav"></script>
+</body>
+</html>

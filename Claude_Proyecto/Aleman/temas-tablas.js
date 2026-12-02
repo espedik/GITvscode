@@ -1,7 +1,7 @@
 /* ══ temas-tablas.js — la tabla de consulta de cada tema a fondo, para tenerla siempre a la vista ══
 
    Adán, 26-nov-2026: "lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab de casos". En la
-   ventana «Alemán de hoy» del Dashboard, cada tema (Preposiciones, Verbos, Adjetivos, La frase, Preguntas) lleva a su izquierda su
+   ventana «Alemán de hoy» del Dashboard, cada tema (Preposiciones, Verbos, Adjetivos, La frase, Preguntas, Género y plural, Pronombres, Números y hora, Palabras pequeñas) lleva a su izquierda su
    tabla —lo que se consulta mientras se practica—, igual que Casos lleva la de los casos. El Dashboard la pinta con
    `alemanTemaTablaHtml()`; las páginas de los temas traen todo esto desarrollado, con ejemplos y práctica.
 
@@ -163,6 +163,44 @@
         '**ja** · **nein** · **doch** contra una pregunta negativa: [Hast du keine Zeit? — Doch!]',
         'El dato en su caso: [Wem gehört das? — Dem Chef.]',
         'Si no entiendes: [Wie bitte? Können Sie das bitte wiederholen?]'] }
+    ] },
+    genero: { titulo: 'La tabla del género y el plural', bloques: [
+      { h: 'El género por la terminación', tabla: { cab: ['Género', 'Terminaciones'], de: [1], filaColor: [GEN[1], GEN[2], GEN[3]], filas: [
+        ['der', '-er (persona, aparato), -ling, -ismus, -or, -ig; días, meses, estaciones'],
+        ['die', '-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ie, -ei, -ur, -in; casi todas en -e'],
+        ['das', '-chen, -lein, -ment, -um, -o; infinitivos (das Essen); Ge- (das Gemüse)']] } },
+      { h: 'Lo compuesto', lista: ['Manda **la última** palabra: [das Haus + die Tür = die Haustür].'] },
+      { h: 'Los plurales', tabla: { cab: ['Patrón', 'Ejemplo'], de: [1], filas: [
+        ['-e (¨-e)', 'der Tag → Tage · der Zug → Züge'], ['-er (¨-er)', 'das Kind → Kinder · das Haus → Häuser'], ['-(e)n', 'die Frau → Frauen · die Lampe → Lampen'],
+        ['-nen', 'die Lehrerin → Lehrerinnen'], ['-s', 'das Auto → Autos'], ['igual / ¨', 'der Lehrer → Lehrer · der Vater → Väter']] } },
+      { h: 'Para no fallar', lista: ['El plural siempre es **die**; en Dativ, el sustantivo suma **-n**: [mit den Kindern].',
+        '**n-Deklination**: [der Kollege → den / dem Kollegen], [der Student → den Studenten], [der Herr → den Herrn].',
+        'Profesión con sein, **sin artículo**: [Ich bin Ingenieur.] Mujer: **-in**, a veces con Umlaut: [die Ärztin].'] }
+    ] },
+    pronombres: { titulo: 'La tabla de los pronombres', bloques: [
+      { h: 'Personales', tabla: { cab: ['Nom', 'Akk', 'Dat'], de: [0, 1, 2], filas: [
+        ['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er', '**ihn**', '**ihm**'], ['sie', 'sie', '**ihr**'], ['es', 'es', 'ihm'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie / Sie', 'sie / Sie', 'ihnen / Ihnen']] } },
+      { h: 'Posesivos (terminación de ein)', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: GEN, filas: [
+        ['Nom', 'mein', 'meine', 'mein', 'meine'], ['Akk', '**meinen**', 'meine', 'mein', 'meine'], ['Dat', '**meinem**', '**meiner**', '**meinem**', '**meinen**']] } },
+      { h: 'De quién', lista: ['mein · dein · **sein** (de él) · **ihr** (de ella, de ellos) · unser · euer · **Ihr** (de usted)'] },
+      { h: 'Reflexivos', lista: ['Como los personales, pero **sich** para er, sie, es, sie y Sie: [Er meldet sich an.]', 'Con otro objeto, Dativ: [Ich wasche mir die Hände.]'] },
+      { h: 'es, man y el orden', lista: ['**es**: el clima, la hora, es gibt — [Es regnet. Es gibt ein Problem.]', '**man** = se, uno (verbo como er) — [Hier darf man nicht parken.]', 'Dos pronombres: **Akk antes que Dat** — [Ich gebe es dir.]'] }
+    ] },
+    numeros: { titulo: 'La tabla de números, hora y fechas', bloques: [
+      { h: 'Los números', lista: ['13–19: número + zehn — [dreizehn, sechzehn, siebzehn].', 'Decenas en -zig, y **dreißig**: [zwanzig, dreißig, vierzig…].',
+        '21–99: **la unidad primero**, con und — [einundzwanzig, siebenunddreißig].', 'Miles con **punto**, decimales con **coma**: [1.500 € · 2,5 kg].'] },
+      { h: 'Ordinales y fechas', tabla: { cab: ['', 'qué día', 'cuándo'], de: [1, 2], filas: [['1.', 'der erste', 'am ersten'], ['3.', 'der dritte', 'am dritten'], ['7.', 'der siebte', 'am siebten'], ['20.', 'der zwanzigste', 'am zwanzigsten']] } },
+      { h: 'La hora', tabla: { cab: ['', 'de la calle'], de: [1], filas: [['8:15', 'Viertel nach acht'], ['8:30', '**halb neun**'], ['8:45', 'Viertel vor neun'], ['8:50', 'zehn vor neun']] } },
+      { h: 'um · am · im', lista: ['**um** la hora — [um acht Uhr]', '**am** días, fechas — [am Montag, am 3. Mai]', '**im** meses, estaciones — [im Mai, im Sommer]', 'Años sin preposición — [2028]'] },
+      { h: 'Desde, hace, dentro de', lista: ['**seit** (y sigue) — [seit zwei Jahren]', '**vor** (hace) — [vor einem Monat]', '**in** (dentro de) — [in drei Wochen]', '**ab** (a partir de) · **bis** (hasta)'] }
+    ] },
+    particulas: { titulo: 'La tabla de las palabras pequeñas', bloques: [
+      { h: 'Ya y todavía', tabla: { cab: ['', 'sí', 'no'], de: [1, 2], filas: [['ya', 'schon', 'nicht mehr'], ['todavía', 'noch', 'noch nicht'], ['alguna vez', 'schon einmal', 'noch nie']] } },
+      { h: 'erst o nur', lista: ['**erst**: apenas, no antes, y va a cambiar — [erst um neun]', '**nur**: solo, y nada más — [nur fünf Euro]'] },
+      { h: 'Gustar', lista: ['Hacer algo: verbo + **gern** — [Ich koche gern.]', 'Preferir: **lieber … als** · lo que más: **am liebsten**', 'Una cosa en general: **mögen** — [Ich mag Kaffee.]'] },
+      { h: 'Pero, sino, sí', lista: ['**aber**: pero · **sondern**: sino, tras nicht/kein · **doch**: sí, contra una negación', '**auch**: también · **auch nicht**: tampoco · **sogar**: incluso'] },
+      { h: 'El tono', lista: ['**mal**: petición amable — [Kannst du mal kommen?]', '**denn**: pregunta con interés — [Was ist denn los?]', '**doch**: anima — [Komm doch mit!]', '**ja**: obvio o sorpresa — [Das ist ja super!]'] },
+      { h: 'Cuánto', lista: ['ein bisschen · ziemlich · sehr · so · **zu** (demasiado: no sirve)'] }
     ] }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los pronombres — personales, du o Sie, posesivos, reflexivos, es y man | Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="temas.css">
+</head>
+<body>
+
+<nav class="nav ini-barra" aria-label="Alemán">
+  <a href="index.html" class="ini-marca" aria-label="Deutsch, inicio"><span class="ini-bandera" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch</a>
+  <div class="ini-nav">
+    <a href="index.html#hoy">Hoy</a>
+    <a href="vocabulario.html">Vocabulario</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="casos.html">Casos</a>
+    <a href="preposiciones.html">Preposiciones</a>
+    <a href="verbos.html">Verbos</a>
+    <a href="adjetivos.html">Adjetivos</a>
+    <a href="frase.html">La frase</a>
+    <a href="preguntas.html">Preguntas</a>
+    <a href="genero.html">Género y plural</a>
+    <a href="pronombres.html" class="on" aria-current="page">Pronombres</a>
+    <a href="numeros.html">Números y hora</a>
+    <a href="particulas.html">Palabras pequeñas</a>
+  </div>
+  <a href="../Dashboard/dashboard.html" class="ini-dash" id="btnVolverDash" title="Volver al Dashboard">Dashboard</a>
+</nav>
+
+<header class="cs-hero" id="csHero"></header>
+<div class="cs-tabs"><div class="cs-in" id="csTabs" role="tablist" aria-label="Temas"></div></div>
+<main class="cs-main" id="csMain"></main>
+
+<footer class="footer" style="margin-top:0">
+  <p>Los pronombres — ich, mich, mir; du o Sie; mein, dein, sein; mich y sich; es y man; jemand, nichts; y su orden · A1–B1</p>
+  <div class="footer-flag"><span style="background:#1a1a1a;width:20px;height:5px"></span><span style="background:var(--red);width:20px;height:5px"></span><span style="background:#FFCE00;width:20px;height:5px"></span></div>
+</footer>
+
+<script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
+<script src="../Dashboard/datos-pc.js"></script>
+<script>
+/* ── Los pronombres: todo el contenido. Lo pinta temas.js. ───────────────────────────────────────────────────
+   En los ejemplos, lo que va entre [corchetes] es el pronombre: sale subrayado. Todo alemán revisado. */
+window.TEMA = {
+  clave: 'aleman_pronombres_v1', ronda: 12,
+  hero: {
+    k: 'Gramática · A1–B1 · ich, mich, mir',
+    h1: 'Los <em>pronombres</em>: ich, mich, mir y los demás',
+    lead: 'Los pronombres cambian con el caso igual que los artículos: **ich** hace, **mich** recibe y **mir** es a quien le llega. Aquí están los **personales**, **du o Sie**, los **posesivos** con sus terminaciones, los **reflexivos**, **es** y **man**, los demostrativos e indefinidos, y **el orden** cuando hay dos.',
+    frase: ['[Ich] gebe [es] [dir] morgen, weil [mein] Chef [mich] heute braucht.', 'Te lo doy mañana, porque hoy mi jefe me necesita.']
+  },
+  tabs: [
+    { k: 'mapa', t: 'Los personales', sub: 'ich · mich · mir', c: '#2563eb', alias: ['inicio', 'personales'],
+      h2: 'Los pronombres personales en sus tres casos', p: 'El **Nominativ** es quien hace (el sujeto), el **Akkusativ** lo que recibe directamente y el **Dativ** a quién le llega. Las tres columnas se aprenden juntas: es la tabla que más vas a usar.',
+      ficha: [
+        { lbl: 'La tabla de los personales', tabla: { cab: ['', 'Nominativ', 'Akkusativ', 'Dativ'], de: [1, 2, 3], filas: [
+          ['yo', 'ich', 'mich', 'mir'], ['tú', 'du', 'dich', 'dir'], ['él', 'er', 'ihn', 'ihm'], ['ella', 'sie', 'sie', 'ihr'], ['ello', 'es', 'es', 'ihm'],
+          ['nosotros', 'wir', 'uns', 'uns'], ['ustedes (de tú)', 'ihr', 'euch', 'euch'], ['ellos', 'sie', 'sie', 'ihnen'], ['usted, ustedes', 'Sie', 'Sie', 'Ihnen']] },
+          nota: 'Lo que más se confunde: **ihn** (a él, Akk) · **ihm** (a él, Dat) · **ihr** (a ella, Dat, y «ustedes» en Nom).' },
+        { lbl: 'Cómo saber el caso', tabla: { cab: ['pregunta', 'caso', 'ejemplo'], de: [2], filas: [['¿quién?', 'Nominativ', 'Er kommt.'], ['¿a quién? / ¿qué? (directo)', 'Akkusativ', 'Ich sehe ihn.'], ['¿a quién? (le llega)', 'Dativ', 'Ich helfe ihm.']] } }
+      ],
+      reglas: [
+        { t: 'er, sie, es también para cosas', d: 'El pronombre sigue al **género de la palabra**, no al sexo: der Tisch → **er**, die Lampe → **sie**, das Auto → **es**.', ej: [['Wo ist der Schlüssel? — [Er] liegt auf dem Tisch.', '¿Dónde está la llave? — Está en la mesa.'], ['Wie ist die Wohnung? — [Sie] ist sehr hell.', '¿Cómo es el departamento? — Es muy luminoso.'], ['Ich habe den Vertrag. Ich unterschreibe [ihn] morgen.', 'Tengo el contrato. Lo firmo mañana.']] },
+        { t: 'Verbos y preposiciones que piden Dativ', d: 'helfen, danken, gefallen, gehören, schmecken, passen, antworten y **mit, bei, von, zu, nach, aus, seit** llevan **mir, dir, ihm…**', ej: [['Kannst du [mir] helfen?', '¿Me puedes ayudar?'], ['Das Essen schmeckt [mir].', 'Me gusta la comida.'], ['Ich wohne bei [ihr].', 'Vivo en su casa (de ella).'], ['Kommst du mit [uns]?', '¿Vienes con nosotros?']] },
+        { t: 'Me gusta: el que gusta es el sujeto', d: 'Como en español: **la cosa** es el sujeto y **a quien le gusta** va en Dativ.', ej: [['Die Stadt gefällt [mir].', 'Me gusta la ciudad.'], ['Gefallen [dir] die Schuhe?', '¿Te gustan los zapatos?'], ['Wie geht es [Ihnen]?', '¿Cómo está usted?']] }
+      ],
+      ojo: [['Ich helfe dich.', 'Ich helfe dir.', 'helfen pide **Dativ**.'], ['Ich sehe ihm.', 'Ich sehe ihn.', 'sehen pide **Akkusativ**: ihn.'], ['Ich gefalle die Stadt.', 'Die Stadt gefällt mir.', 'Lo que gusta es el **sujeto**.'], ['Er ist schön. (die Wohnung)', 'Sie ist schön.', 'die Wohnung → **sie**.']]
+    },
+    { k: 'sie', t: 'du o Sie', sub: 'el trato', c: '#0f766e', alias: ['duzen', 'siezen', 'trato'],
+      h2: 'Tú o usted: du, ihr y Sie', p: '**Sie** (con mayúscula) es usted y ustedes: con desconocidos, en oficinas, en el trabajo al principio y con profesores. **du** con amigos, familia, niños y compañeros cuando lo proponen; **ihr** es el plural de du.',
+      ficha: [
+        { lbl: 'Cuándo cada uno', tabla: { cab: ['con', 'trato'], de: [], filas: [['oficina, banco, médico, casero', 'Sie'], ['profesor, jefe (hasta que te ofrezcan du)', 'Sie'], ['compañeros de la uni o del equipo', 'du (casi siempre)'], ['amigos, familia, niños', 'du'], ['un grupo de amigos', 'ihr']] },
+          nota: 'Pasar a du lo propone quien tiene más edad o rango: **Wollen wir uns duzen?**' },
+        { lbl: 'La misma frase', tabla: { cab: ['du', 'ihr', 'Sie'], de: [0, 1, 2], filas: [['Kommst du?', 'Kommt ihr?', 'Kommen Sie?'], ['Wie heißt du?', 'Wie heißt ihr?', 'Wie heißen Sie?'], ['Das ist für dich.', 'Das ist für euch.', 'Das ist für Sie.'], ['Ich danke dir.', 'Ich danke euch.', 'Ich danke Ihnen.']] } }
+      ],
+      reglas: [
+        { t: 'Sie: siempre con mayúscula y verbo en plural', d: 'Sie, **Ihnen** e **Ihr** (su) van con mayúscula; el verbo, como para «ellos».', ej: [['Haben [Sie] einen Moment Zeit?', '¿Tiene un momento?'], ['Kann ich [Ihnen] helfen?', '¿Le puedo ayudar?'], ['Ist das [Ihr] Ausweis?', '¿Es su identificación?']] },
+        { t: 'En un correo, el trato se sostiene', d: 'Si escribes **Sehr geehrte Frau Weber**, todo el correo va de **Sie**; con **Hallo Anna**, de du.', ej: [['Vielen Dank für [Ihre] Nachricht.', 'Muchas gracias por su mensaje.'], ['Danke für [deine] Nachricht!', '¡Gracias por tu mensaje!']] }
+      ],
+      ojo: [['Haben sie Zeit? (a la funcionaria)', 'Haben Sie Zeit?', 'Usted: **Sie** con mayúscula.'], ['Kann ich ihnen helfen?', 'Kann ich Ihnen helfen?', '**Ihnen** de usted, con mayúscula.'], ['Kommst du? (a dos amigos)', 'Kommt ihr?', 'A varios de tú: **ihr**.']]
+    },
+    { k: 'posesivos', t: 'Los posesivos', sub: 'mein · dein · sein · ihr', c: '#d97706', alias: ['possessiv'],
+      h2: 'Los posesivos: mein, dein, sein, ihr…', p: 'El posesivo depende de **quién tiene** (mein, dein, sein…) y toma **las terminaciones de ein/kein** según la cosa que se tiene: mein Bruder, mein**e** Schwester, mein**en** Bruder (Akk).',
+      ficha: [
+        { lbl: 'Quién tiene', tabla: { cab: ['persona', 'posesivo', 'ejemplo'], de: [1, 2], filas: [['ich', 'mein', 'mein Handy'], ['du', 'dein', 'dein Handy'], ['er · es', 'sein', 'sein Handy'], ['sie (ella)', 'ihr', 'ihr Handy'], ['wir', 'unser', 'unser Handy'], ['ihr', 'euer', 'euer Handy'], ['sie (ellos)', 'ihr', 'ihr Handy'], ['Sie', 'Ihr', 'Ihr Handy']] },
+          nota: 'Ojo: **sein** = de él; **ihr** = de ella o de ellos; **Ihr** = de usted.' },
+        { lbl: 'Las terminaciones (como ein)', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: ['', '#3b82f6', '#ec4899', '#10b981', '#f97316'], filas: [['Nom', 'mein', 'meine', 'mein', 'meine'], ['Akk', 'meinen', 'meine', 'mein', 'meine'], ['Dat', 'meinem', 'meiner', 'meinem', 'meinen'], ['Gen', 'meines', 'meiner', 'meines', 'meiner']] },
+          nota: '**euer** pierde la e con terminación: eu**re** Wohnung, eu**ren** Chef.' }
+      ],
+      reglas: [
+        { t: 'La terminación sigue a la cosa, no a quien la tiene', ej: [['Das ist [mein] Bruder und das ist [meine] Schwester.', 'Este es mi hermano y esta es mi hermana.'], ['Ich besuche [meinen] Bruder.', 'Visito a mi hermano.'], ['Ich wohne bei [meiner] Schwester.', 'Vivo en casa de mi hermana.'], ['[Meine] Eltern wohnen in Mexiko.', 'Mis papás viven en México.']] },
+        { t: 'sein o ihr: depende de quién tiene', ej: [['Peter und [sein] Auto.', 'Peter y su coche (de él).'], ['Anna und [ihr] Auto.', 'Anna y su coche (de ella).'], ['Die Kinder und [ihre] Lehrerin.', 'Los niños y su maestra (de ellos).'], ['Herr Weber, ist das [Ihr] Schlüssel?', 'Señor Weber, ¿es su llave?']] },
+        { t: 'Como pronombre: meiner, meine, meins', d: 'Sin sustantivo detrás, el posesivo lleva la terminación de **der/die/das**: meiner, meine, mein**s**.', ej: [['Ist das dein Kuli? — Ja, das ist [meiner].', '¿Es tu pluma? — Sí, es mía.'], ['Ist das deine Tasche? — Nein, [meine] ist schwarz.', '¿Es tu bolsa? — No, la mía es negra.'], ['Wessen Handy ist das? — [Meins].', '¿De quién es el celular? — Mío.']] }
+      ],
+      ojo: [['Ich besuche mein Bruder.', 'Ich besuche meinen Bruder.', 'Akkusativ masculino: **meinen**.'], ['Anna und sein Auto', 'Anna und ihr Auto', 'De ella: **ihr**.'], ['mit mein Freund', 'mit meinem Freund', 'mit pide Dativ: **meinem**.'], ['euere Wohnung', 'eure Wohnung', 'euer pierde la **e**.']]
+    },
+    { k: 'reflexivos', t: 'Los reflexivos', sub: 'mich · mir · sich', c: '#7c3aed', alias: ['reflexiv'],
+      h2: 'Los pronombres reflexivos', p: 'Con los verbos reflexivos (sich freuen, sich anmelden…) el pronombre se refiere al **mismo sujeto**. Son como los personales salvo en **er, sie, es, sie y Sie**, que usan **sich**.',
+      ficha: [
+        { lbl: 'Akkusativ y Dativ', tabla: { cab: ['', 'Akkusativ', 'Dativ'], de: [1, 2], filas: [['ich', 'mich', 'mir'], ['du', 'dich', 'dir'], ['er · sie · es', 'sich', 'sich'], ['wir', 'uns', 'uns'], ['ihr', 'euch', 'euch'], ['sie · Sie', 'sich', 'sich']] },
+          nota: '**sich** va siempre en minúscula, también con Sie.' },
+        { lbl: '¿Akkusativ o Dativ?', tabla: { cab: ['', 'ejemplo'], de: [1], filas: [['sin otro objeto: Akkusativ', 'Ich wasche mich.'], ['con otro objeto: Dativ', 'Ich wasche mir die Hände.'], ['verbos con Dativ fijo', 'Ich kaufe mir ein Handy.']] } }
+      ],
+      tablas: [
+        { lbl: 'Verbos reflexivos que vas a usar', cab: ['Verbo', 'En español', 'Ejemplo'], de: [0, 2], buscar: true, filas: [
+          ['sich anmelden', 'inscribirse, registrarse', 'Ich muss mich beim Bürgeramt anmelden.'], ['sich bewerben (um)', 'postularse', 'Ich bewerbe mich um den Master.'],
+          ['sich freuen (auf / über)', 'alegrarse, tener ganas', 'Ich freue mich auf Deutschland.'], ['sich interessieren (für)', 'interesarse', 'Ich interessiere mich für Autos.'],
+          ['sich kümmern (um)', 'encargarse', 'Ich kümmere mich um die Wohnung.'], ['sich beeilen', 'apurarse', 'Wir müssen uns beeilen.'],
+          ['sich treffen', 'verse, quedar', 'Wir treffen uns um acht.'], ['sich vorstellen', 'presentarse; imaginarse (Dativ)', 'Darf ich mich vorstellen? · Ich stelle mir das schwer vor.'],
+          ['sich ausruhen', 'descansar', 'Am Sonntag ruhe ich mich aus.'], ['sich erinnern (an)', 'acordarse', 'Erinnerst du dich an ihn?'],
+          ['sich gewöhnen (an)', 'acostumbrarse', 'Ich gewöhne mich an das Wetter.'], ['sich fühlen', 'sentirse', 'Ich fühle mich gut.'],
+          ['sich entschuldigen', 'disculparse', 'Ich entschuldige mich für die Verspätung.'], ['sich merken (Dativ)', 'memorizar, quedarse con', 'Ich merke mir die Nummer.']] }
+      ],
+      ojo: [['Ich freue auf das Wochenende.', 'Ich freue mich auf das Wochenende.', 'sich freuen necesita **mich**.'], ['Er wäscht ihn. (a sí mismo)', 'Er wäscht sich.', 'El mismo sujeto: **sich**.'], ['Ich wasche mich die Hände.', 'Ich wasche mir die Hände.', 'Con otro objeto: **Dativ**.'], ['Setzen Sie Sich.', 'Setzen Sie sich.', '**sich** siempre en minúscula.']]
+    },
+    { k: 'es-man', t: 'es y man', sub: 'es regnet · man sagt', c: '#be185d', alias: ['es', 'man'],
+      h2: 'es y man: los pronombres sin persona', p: '**es** hace de sujeto cuando no hay sujeto real (el clima, la hora, cómo te va). **man** es «uno» o «se»: lo que hace la gente en general; el verbo va como con er.',
+      reglas: [
+        { t: 'es: el clima, la hora, cómo te va', d: 'El alemán siempre pone sujeto: donde el español no lo dice, va **es**.', ej: [['[Es] regnet.', 'Llueve.'], ['[Es] ist zehn Uhr.', 'Son las diez.'], ['Wie geht [es] dir? — [Es] geht mir gut.', '¿Cómo estás? — Estoy bien.'], ['[Es] ist kalt heute.', 'Hoy hace frío.']] },
+        { t: 'es gibt: hay', d: '**es gibt** + Akkusativ es el «hay» del español.', ej: [['[Es gibt] einen Supermarkt in der Nähe.', 'Hay un súper cerca.'], ['Gibt [es] hier WLAN?', '¿Hay wifi aquí?'], ['[Es gibt] keine Plätze mehr.', 'Ya no hay lugares.']] },
+        { t: 'man: uno, se, la gente', d: 'Verbo en tercera persona singular. En Akk es **einen** y en Dat **einem**.', ej: [['Hier [darf man] nicht rauchen.', 'Aquí no se puede fumar.'], ['Wie sagt [man] das auf Deutsch?', '¿Cómo se dice eso en alemán?'], ['In Deutschland [trennt man] den Müll.', 'En Alemania se separa la basura.'], ['Das hilft [einem] sehr.', 'Eso le ayuda a uno mucho.']] },
+        { t: 'es al principio, para anunciar', d: 'Un **es** de relleno en la posición 1 deja el sujeto real para después.', ej: [['[Es] kommen heute viele Leute.', 'Hoy viene mucha gente.'], ['[Es] freut mich, Sie kennenzulernen.', 'Me da gusto conocerlo.']] }
+      ],
+      ojo: [['Regnet.', 'Es regnet.', 'El clima lleva **es**.'], ['Hay ein Problem.', 'Es gibt ein Problem.', 'El «hay»: **es gibt**.'], ['Man dürfen hier parken.', 'Man darf hier parken.', 'man: verbo como con **er**.'], ['Es gibt der Bahnhof.', 'Es gibt einen Bahnhof.', 'es gibt + **Akkusativ**.']]
+    },
+    { k: 'otros', t: 'Demostrativos e indefinidos', sub: 'der da · jemand · nichts', c: '#059669', alias: ['demostrativos', 'indefinidos'],
+      h2: 'Demostrativos e indefinidos', p: 'Al hablar, **der, die, das** sirven de pronombre («ese», «esa»). Y para gente o cosas sin nombre: **jemand / niemand**, **etwas / nichts**, **alle**, **jeder**, **einer / keiner**.',
+      tablas: [
+        { lbl: 'Los que más se usan', cab: ['Palabra', 'Significa', 'Ejemplo', 'En español'], de: [0, 2], buscar: true, filas: [
+          ['der, die, das (pronombre)', 'ese, esa, eso', 'Der Laptop? Den nehme ich.', '¿La laptop? Esa me la llevo.'],
+          ['dieser, diese, dieses', 'este, esta', 'Diese Wohnung gefällt mir.', 'Me gusta este departamento.'],
+          ['jemand', 'alguien', 'Hat jemand angerufen?', '¿Llamó alguien?'],
+          ['niemand', 'nadie', 'Niemand war zu Hause.', 'No había nadie en casa.'],
+          ['etwas · was', 'algo', 'Möchtest du etwas trinken?', '¿Quieres tomar algo?'],
+          ['nichts', 'nada', 'Ich habe nichts gesagt.', 'No dije nada.'],
+          ['alle', 'todos', 'Alle sind da.', 'Todos están aquí.'],
+          ['alles', 'todo', 'Alles klar!', '¡Todo claro!'],
+          ['jeder, jede, jedes', 'cada, cada uno', 'Jeder muss sich anmelden.', 'Cada uno tiene que registrarse.'],
+          ['einer · eine · eins', 'uno, una', 'Hast du einen Kuli? — Ja, ich habe einen.', '¿Tienes pluma? — Sí, tengo una.'],
+          ['keiner · keine · keins', 'ninguno', 'Brauchst du ein Ticket? — Nein, ich brauche keins.', '¿Necesitas boleto? — No, no necesito ninguno.'],
+          ['viele · wenige', 'muchos · pocos', 'Viele wohnen in einer WG.', 'Muchos viven en un piso compartido.'],
+          ['beide', 'los dos', 'Beide sprechen Deutsch.', 'Los dos hablan alemán.']] }
+      ],
+      reglas: [
+        { t: 'einer, keiner: el sustantivo que ya se dijo', d: 'Para no repetir el sustantivo, **ein** y **kein** toman la terminación de der/die/das: einer, eine, eins · keiner, keine, keins.', ej: [['Ich suche einen Parkplatz. — Da ist [einer].', 'Busco estacionamiento. — Ahí hay uno.'], ['Hast du ein Ladekabel? — Nein, ich habe [keins].', '¿Tienes cargador? — No, no tengo.']] },
+        { t: 'jemand / niemand, etwas / nichts', ej: [['Ist [jemand] da?', '¿Hay alguien?'], ['Ich kenne hier [niemanden].', 'No conozco a nadie aquí.'], ['Gibt es [etwas] Neues?', '¿Hay algo nuevo?'], ['[Nichts] ist unmöglich.', 'Nada es imposible.']] }
+      ],
+      ojo: [['Ich habe nicht nichts gesagt.', 'Ich habe nichts gesagt.', 'En alemán no hay doble negación: **nichts** basta.'], ['Alle ist da.', 'Alle sind da.', '**alle** es plural: verbo en plural.'], ['Ich habe keinen. (das Ticket)', 'Ich habe keins.', 'das Ticket → **keins**.']]
+    },
+    { k: 'orden', t: 'El orden', sub: 'es mir · ihn ihm', c: '#dc2626', alias: ['stellung', 'wortstellung'],
+      h2: 'Dónde van los pronombres', p: 'Los pronombres van **pronto**: justo después del verbo conjugado, antes que los sustantivos. Con dos pronombres, **Akkusativ antes que Dativ**; con dos sustantivos, al revés.',
+      ficha: [
+        { lbl: 'Dos objetos', tabla: { cab: ['qué hay', 'orden', 'ejemplo'], de: [2], filas: [['dos sustantivos', 'Dativ → Akkusativ', 'Ich gebe dem Kollegen den Bericht.'], ['pronombre + sustantivo', 'el pronombre primero', 'Ich gebe ihm den Bericht.'], ['dos pronombres', 'Akkusativ → Dativ', 'Ich gebe ihn ihm.'], ['es + otro', 'es primero', 'Ich gebe es dir.']] } }
+      ],
+      reglas: [
+        { t: 'Justo después del verbo', ej: [['Morgen rufe ich [dich] an.', 'Mañana te llamo.'], ['Gestern hat [mir] mein Chef eine E-Mail geschrieben.', 'Ayer mi jefe me escribió un correo.'], ['Kannst du [es mir] zeigen?', '¿Me lo puedes enseñar?']] },
+        { t: 'Dos pronombres: Akkusativ y luego Dativ', ej: [['Ich schicke [es] [Ihnen] heute.', 'Se lo envío hoy.'], ['Gib [ihn] [mir] bitte.', 'Dámelo, por favor.']] }
+      ],
+      ojo: [['Ich gebe dir es.', 'Ich gebe es dir.', 'Dos pronombres: **Akk antes que Dat**.'], ['Morgen rufe ich an dich.', 'Morgen rufe ich dich an.', 'El pronombre en medio, el prefijo **al final**.'], ['Ich gebe den Bericht ihm.', 'Ich gebe ihm den Bericht.', 'El pronombre va **antes** del sustantivo.']]
+    }
+  ],
+  practica: [
+    ['Kannst du ___ helfen?', ['mir', 'mich', 'ich'], 'helfen pide Dativ: **mir**.', '¿Me puedes ayudar?'],
+    ['Ich sehe ___ morgen.', ['dich', 'dir', 'du'], 'sehen pide Akkusativ: **dich**.', 'Te veo mañana.'],
+    ['Ich rufe ___ an. (a él)', ['ihn', 'ihm', 'er'], 'anrufen pide Akkusativ: **ihn**.', 'Lo llamo.'],
+    ['Ich danke ___. (a él)', ['ihm', 'ihn', 'er'], 'danken pide Dativ: **ihm**.', 'Le doy las gracias.'],
+    ['Die Wohnung gefällt ___. (a nosotros)', ['uns', 'wir', 'unser'], 'gefallen: a quien le gusta va en Dativ, **uns**.', 'Nos gusta el departamento.'],
+    ['Wo ist der Schlüssel? — ___ liegt auf dem Tisch.', ['Er', 'Es', 'Sie'], 'der Schlüssel → **er**.', '¿Dónde está la llave? — Está en la mesa.'],
+    ['Wie ist die Uni? — ___ ist sehr groß.', ['Sie', 'Er', 'Es'], 'die Uni → **sie**.', '¿Cómo es la universidad? — Es muy grande.'],
+    ['Kann ich ___ helfen? (a usted)', ['Ihnen', 'ihnen', 'Sie'], 'Usted en Dativ: **Ihnen**, con mayúscula.', '¿Le puedo ayudar?'],
+    ['Kommt ___ mit? (a dos amigos)', ['ihr', 'du', 'Sie'], 'A varios de tú: **ihr**.', '¿Vienen?'],
+    ['Wie heißen ___? (a la funcionaria)', ['Sie', 'du', 'sie'], 'Usted: **Sie**.', '¿Cómo se llama?'],
+    ['Das ist ___ Bruder. (de mí)', ['mein', 'meine', 'meinen'], 'der Bruder, Nominativ: **mein**.', 'Este es mi hermano.'],
+    ['Ich besuche ___ Bruder.', ['meinen', 'mein', 'meinem'], 'Akkusativ masculino: **meinen**.', 'Visito a mi hermano.'],
+    ['Ich wohne bei ___ Schwester.', ['meiner', 'meine', 'meinem'], 'bei + Dativ femenino: **meiner**.', 'Vivo con mi hermana.'],
+    ['Anna und ___ Freund.', ['ihr', 'sein', 'ihre'], 'De ella, der Freund: **ihr**.', 'Anna y su novio.'],
+    ['Peter und ___ Freundin.', ['seine', 'ihre', 'sein'], 'De él, die Freundin: **seine**.', 'Peter y su novia.'],
+    ['Herr Weber, ist das ___ Tasche?', ['Ihre', 'ihre', 'deine'], 'De usted: **Ihre**.', 'Señor Weber, ¿es su bolsa?'],
+    ['Ist das dein Kuli? — Ja, das ist ___.', ['meiner', 'mein', 'meins'], 'der Kuli, sin sustantivo: **meiner**.', '¿Es tu pluma? — Sí, es mía.'],
+    ['Ich freue ___ auf das Wochenende.', ['mich', 'mir', 'sich'], 'sich freuen, sin otro objeto: **mich**.', 'Tengo ganas del fin de semana.'],
+    ['Er meldet ___ beim Bürgeramt an.', ['sich', 'ihn', 'ihm'], 'El mismo sujeto: **sich**.', 'Se registra en la oficina.'],
+    ['Ich wasche ___ die Hände.', ['mir', 'mich', 'meine'], 'Con otro objeto: Dativ, **mir**.', 'Me lavo las manos.'],
+    ['Wir treffen ___ um acht.', ['uns', 'sich', 'unser'], 'wir → **uns**.', 'Nos vemos a las ocho.'],
+    ['Setzen Sie ___ bitte.', ['sich', 'Sich', 'Sie'], 'Reflexivo de Sie: **sich**, en minúscula.', 'Siéntese, por favor.'],
+    ['___ regnet schon wieder.', ['Es', 'Er', 'Man'], 'El clima: **es**.', 'Otra vez está lloviendo.'],
+    ['___ gibt hier keinen Parkplatz.', ['Es', 'Man', 'Er'], 'Hay: **es gibt**.', 'Aquí no hay estacionamiento.'],
+    ['Hier darf ___ nicht parken.', ['man', 'es', 'jemand'], 'Se (en general): **man**.', 'Aquí no se puede estacionar.'],
+    ['Wie geht es ___? (a ti)', ['dir', 'dich', 'du'], 'Wie geht es + Dativ: **dir**.', '¿Cómo estás?'],
+    ['Hat ___ angerufen?', ['jemand', 'niemand', 'etwas'], 'Alguien: **jemand**.', '¿Llamó alguien?'],
+    ['Ich habe ___ gesagt.', ['nichts', 'nicht nichts', 'kein'], 'Nada: **nichts**, sin doble negación.', 'No dije nada.'],
+    ['Hast du ein Ladekabel? — Nein, ich habe ___.', ['keins', 'keinen', 'kein'], 'das Kabel, sin sustantivo: **keins**.', '¿Tienes cargador? — No, no tengo.'],
+    ['Ich suche einen Kuli. — Hier ist ___.', ['einer', 'ein', 'eins'], 'der Kuli, sin sustantivo: **einer**.', 'Busco una pluma. — Aquí hay una.'],
+    ['Ich gebe ___ morgen. (das Buch, a ti)', ['es dir', 'dir es', 'dich es'], 'Dos pronombres: **Akk antes que Dat**.', 'Te lo doy mañana.'],
+    ['Ich gebe ___ den Bericht. (a él)', ['ihm', 'ihn', 'er'], 'A quién le llega: Dativ, **ihm**.', 'Le doy el informe.'],
+    ['Kommst du mit ___? (con nosotros)', ['uns', 'wir', 'unser'], 'mit + Dativ: **uns**.', '¿Vienes con nosotros?'],
+    ['Das ist für ___. (para ti)', ['dich', 'dir', 'du'], 'für + Akkusativ: **dich**.', 'Esto es para ti.'],
+    ['Wir besuchen ___ Eltern.', ['unsere', 'unser', 'unseren'], 'die Eltern (plural), Akkusativ: **unsere**.', 'Visitamos a nuestros papás.'],
+    ['Wie findet ihr ___ Wohnung? (la de ustedes)', ['eure', 'euere', 'euer'], 'euer pierde la e: **eure**.', '¿Qué les parece su departamento?'],
+    ['Diese Jacke gefällt ___. (a ella)', ['ihr', 'sie', 'ihm'], 'A ella, Dativ: **ihr**.', 'A ella le gusta esta chamarra.'],
+    ['Das Formular? ___ ist nicht so schwer.', ['Es', 'Er', 'Sie'], 'das Formular → **es**.', '¿El formulario? No es tan difícil.']
+  ]
+};
+</script>
+<script src="temas.js"></script>
+<script src="leccion.js"></script>
+<script src="../Dashboard/prompt-pagina.js" data-pagina="aleman" data-host="nav.nav"></script>
+</body>
+</html>

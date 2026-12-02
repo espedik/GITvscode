@@ -1,6 +1,6 @@
 /* ══ temas.js — pinta un tema de gramática a fondo desde su contenido (window.TEMA) ══
 
-   Lo usan preposiciones.html, verbos.html, adjetivos.html, frase.html y preguntas.html: cada una trae su TEMA y este archivo arma el
+   Lo usan preposiciones.html, verbos.html, adjetivos.html, frase.html, preguntas.html, genero.html, pronombres.html, numeros.html y particulas.html: cada una trae su TEMA y este archivo arma el
    encabezado, las pestañas, cada panel y la práctica, con el diseño de temas.css. Una pestaña a la vez; el ancla abre la
    suya (preposiciones.html#dativ). La práctica guarda la última y la mejor ronda en `TEMA.clave` —el Dashboard la lee
    para decirlo en su pestaña—.

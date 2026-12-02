@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El género y el plural — der, die, das, los cinco plurales y la n-Deklination | Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="temas.css">
+</head>
+<body>
+
+<nav class="nav ini-barra" aria-label="Alemán">
+  <a href="index.html" class="ini-marca" aria-label="Deutsch, inicio"><span class="ini-bandera" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch</a>
+  <div class="ini-nav">
+    <a href="index.html#hoy">Hoy</a>
+    <a href="vocabulario.html">Vocabulario</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="casos.html">Casos</a>
+    <a href="preposiciones.html">Preposiciones</a>
+    <a href="verbos.html">Verbos</a>
+    <a href="adjetivos.html">Adjetivos</a>
+    <a href="frase.html">La frase</a>
+    <a href="preguntas.html">Preguntas</a>
+    <a href="genero.html" class="on" aria-current="page">Género y plural</a>
+    <a href="pronombres.html">Pronombres</a>
+    <a href="numeros.html">Números y hora</a>
+    <a href="particulas.html">Palabras pequeñas</a>
+  </div>
+  <a href="../Dashboard/dashboard.html" class="ini-dash" id="btnVolverDash" title="Volver al Dashboard">Dashboard</a>
+</nav>
+
+<header class="cs-hero" id="csHero"></header>
+<div class="cs-tabs"><div class="cs-in" id="csTabs" role="tablist" aria-label="Temas"></div></div>
+<main class="cs-main" id="csMain"></main>
+
+<footer class="footer" style="margin-top:0">
+  <p>El género y el plural — cómo adivinar der, die o das, los cinco plurales, las profesiones, la n-Deklination y las palabras de todos los días · A1–B1</p>
+  <div class="footer-flag"><span style="background:#1a1a1a;width:20px;height:5px"></span><span style="background:var(--red);width:20px;height:5px"></span><span style="background:#FFCE00;width:20px;height:5px"></span></div>
+</footer>
+
+<script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
+<script src="../Dashboard/datos-pc.js"></script>
+<script>
+/* ── El género y el plural: todo el contenido. Lo pinta temas.js. ────────────────────────────────────────────
+   En los ejemplos, lo que va entre [corchetes] es el artículo o la terminación que lo decide: sale subrayado. Todo
+   alemán revisado. */
+window.TEMA = {
+  clave: 'aleman_genero_v1', ronda: 12,
+  hero: {
+    k: 'Gramática · A1–B1 · der, die, das',
+    h1: 'El <em>género</em> y el plural: der, die, das',
+    lead: 'Cada sustantivo alemán tiene su género y su plural, y casi nunca coinciden con el español. No hay que adivinar a ciegas: **la terminación** decide el género en la mayoría de las palabras, el plural sigue **cinco patrones** según el género, y lo demás se aprende con la palabra, siempre **con su artículo y su plural**.',
+    frase: ['[Die] Wohn[ung], [das] Mäd[chen], [der] Comput[er] und [die] Kind[er].', 'El departamento, la niña, la computadora y los niños.']
+  },
+  tabs: [
+    { k: 'mapa', t: 'Cómo adivinar el género', sub: 'la terminación manda', c: '#2563eb', alias: ['inicio', 'adivinar'],
+      h2: 'El género, por la terminación', p: 'Mira **cómo termina** la palabra: muchas terminaciones dicen el género casi siempre. Si no hay pista, el significado ayuda (días, coches, metales…). Y en una palabra compuesta manda **la última**.',
+      grupos: [
+        { t: 'Casi siempre der', c: '#3b82f6', p: 'Hombres y lo que hace algo; días, meses, estaciones.', chips: [['-er', 'der Lehrer, der Computer'], ['-ling', 'der Frühling'], ['-ismus', 'der Tourismus'], ['-or', 'der Motor'], ['-ig · -ich', 'der Honig, der Teppich'], ['Montag, Mai, Sommer', 'el tiempo']] },
+        { t: 'Casi siempre die', c: '#ec4899', p: 'Las terminaciones más seguras del alemán.', chips: [['-ung', 'die Wohnung'], ['-heit · -keit', 'die Freiheit, die Möglichkeit'], ['-schaft', 'die Freundschaft'], ['-ion · -tät', 'die Information, die Universität'], ['-ik · -ie · -ei', 'die Musik, die Familie, die Bäckerei'], ['-e (la mayoría)', 'die Lampe, die Reise']] },
+        { t: 'Casi siempre das', c: '#10b981', p: 'Lo pequeño, lo que viene de un verbo, y muchas palabras cultas.', chips: [['-chen · -lein', 'das Mädchen, das Büchlein'], ['-ment', 'das Dokument'], ['-um', 'das Zentrum'], ['infinitivo', 'das Essen, das Lernen'], ['Ge-', 'das Gemüse, das Gebäude'], ['-nis (casi todas)', 'das Ergebnis']] }
+      ],
+      pasos: [
+        ['¿Es una persona?', 'Hombre → **der** (der Arzt), mujer → **die** (die Ärztin). Excepciones: das Kind, das Mädchen.'],
+        ['¿Cómo termina?', '-ung, -heit, -keit, -ion → **die**. -chen, -lein, -ment → **das**. -ling, -ismus → **der**.'],
+        ['¿Es compuesta?', 'Manda **la última** parte: das Haus + die Tür = **die** Haustür.'],
+        ['Si no hay pista, apréndela entera', '**der Tisch, -e** · **das Buch, -¨er** · **die Stadt, -¨e**: artículo y plural juntos, siempre.']
+      ],
+      ficha: [
+        { lbl: 'Lo compuesto: manda la última', tabla: { cab: ['partes', 'compuesta'], de: [0, 1], filas: [['das Haus + die Tür', 'die Haustür'], ['die Tür + das Schloss', 'das Türschloss'], ['der Bahnhof + die Straße', 'die Bahnhofstraße'], ['die Arbeit + der Platz', 'der Arbeitsplatz']] } },
+        { lbl: 'Cómo apuntar cada palabra', tabla: { cab: ['en el diccionario', 'se lee'], de: [0, 1], filas: [['der Tisch, -e', 'die Tische'], ['das Buch, -¨er', 'die Bücher'], ['die Stadt, -¨e', 'die Städte'], ['der Lehrer, -', 'die Lehrer'], ['das Auto, -s', 'die Autos']] },
+          nota: 'El guion es la palabra; ¨ quiere decir que la vocal lleva **Umlaut**.' }
+      ],
+      tablas: [
+        { lbl: 'Las terminaciones y su género', cab: ['Terminación', 'Género', 'Ejemplos', 'Ojo con'], de: [2, 3], colores: ['', '', '', ''], buscar: true, filas: [
+          '— der —',
+          ['-er (persona o aparato)', 'der', 'der Lehrer, der Fahrer, der Computer, der Drucker', 'das Fenster, das Messer, die Butter, die Mutter'],
+          ['-ling', 'der', 'der Frühling, der Schmetterling, der Lehrling', '—'],
+          ['-ismus', 'der', 'der Tourismus, der Realismus', '—'],
+          ['-or', 'der', 'der Motor, der Monitor, der Professor', 'das Labor'],
+          ['-ig · -ich', 'der', 'der Honig, der Käfig, der Teppich, der Rettich', '—'],
+          ['-ant · -ent · -ist (personas)', 'der', 'der Praktikant, der Student, der Polizist', 'das Talent, das Prozent'],
+          ['días, meses, estaciones', 'der', 'der Montag, der Mai, der Winter', 'das Frühjahr'],
+          ['marcas de coche', 'der', 'der BMW, der Golf', '—'],
+          ['bebidas con alcohol', 'der', 'der Wein, der Schnaps, der Whisky', 'das Bier'],
+          '— die —',
+          ['-ung', 'die', 'die Wohnung, die Rechnung, die Meinung, die Zeitung', '—'],
+          ['-heit · -keit', 'die', 'die Gesundheit, die Freiheit, die Möglichkeit', '—'],
+          ['-schaft', 'die', 'die Freundschaft, die Mannschaft', '—'],
+          ['-ion', 'die', 'die Information, die Region, die Lektion', '—'],
+          ['-tät', 'die', 'die Universität, die Qualität', '—'],
+          ['-ik', 'die', 'die Musik, die Physik, die Politik', 'der Atlantik'],
+          ['-ie', 'die', 'die Familie, die Energie, die Industrie', '—'],
+          ['-ei', 'die', 'die Bäckerei, die Polizei, die Türkei', 'das Ei'],
+          ['-ur', 'die', 'die Natur, die Kultur, die Reparatur', 'das Abitur'],
+          ['-anz · -enz', 'die', 'die Distanz, die Konferenz', '—'],
+          ['-in (mujer)', 'die', 'die Lehrerin, die Ärztin', '—'],
+          ['-e (dos sílabas o más)', 'die', 'die Lampe, die Reise, die Straße, die Woche', 'der Name, der Junge, der Kollege, das Auge, das Ende'],
+          '— das —',
+          ['-chen · -lein', 'das', 'das Mädchen, das Brötchen, das Fräulein', '—'],
+          ['-ment', 'das', 'das Dokument, das Instrument, das Medikament', 'der Moment'],
+          ['-um', 'das', 'das Zentrum, das Museum, das Datum', 'der Konsum'],
+          ['-tum', 'das', 'das Eigentum, das Wachstum', 'der Irrtum, der Reichtum'],
+          ['-nis', 'das', 'das Ergebnis, das Zeugnis, das Erlebnis', 'die Erlaubnis, die Kenntnis'],
+          ['-o', 'das', 'das Auto, das Büro, das Konto', 'der Euro'],
+          ['infinitivo como sustantivo', 'das', 'das Essen, das Leben, das Schwimmen', '—'],
+          ['Ge- (colectivos)', 'das', 'das Gemüse, das Gebäude, das Getränk', 'der Geburtstag, die Gefahr'],
+          ['metales, colores, idiomas', 'das', 'das Gold, das Blau, das Deutsch', '—']],
+          nota: 'Son reglas de **casi siempre**: la columna de la derecha trae las excepciones que más se usan.' }
+      ],
+      ojo: [['der Wohnung', 'die Wohnung', '-ung: siempre **die**.'],
+            ['die Mädchen (una niña)', 'das Mädchen', '-chen: siempre **das**, aunque sea niña.'],
+            ['das Haustür', 'die Haustür', 'En la compuesta manda **la última**: die Tür.'],
+            ['die Name', 'der Name', 'Termina en -e pero es **der**: de los que hay que aprender.']]
+    },
+    { k: 'plural', t: 'El plural', sub: '-e · -er · -(e)n · -s · igual', c: '#f97316', alias: ['plurales'],
+      h2: 'Los cinco plurales', p: 'El artículo del plural es siempre **die**. La forma de la palabra cambia según cinco patrones, y el género da la pista: **femeninos → -(e)n** casi siempre; **masculinos → -e**, a veces con Umlaut; **neutros → -e o -er**.',
+      grupos: [
+        { t: '-e', c: '#3b82f6', p: 'Masculinos y neutros de una sílaba; muchos masculinos con Umlaut.', chips: [['der Tag → die Tage', 'días'], ['der Zug → die Züge', 'trenes'], ['das Jahr → die Jahre', 'años']] },
+        { t: '-er (con Umlaut si puede)', c: '#10b981', p: 'Neutros de una sílaba.', chips: [['das Kind → die Kinder', 'niños'], ['das Haus → die Häuser', 'casas'], ['das Buch → die Bücher', 'libros']] },
+        { t: '-(e)n', c: '#ec4899', p: 'Casi todos los femeninos, y la n-Deklination.', chips: [['die Frau → die Frauen', 'mujeres'], ['die Lampe → die Lampen', 'lámparas'], ['die Lehrerin → die Lehrerinnen', 'maestras']] },
+        { t: '-s', c: '#d97706', p: 'Palabras extranjeras y las que acaban en vocal (no en -e).', chips: [['das Auto → die Autos', 'coches'], ['das Handy → die Handys', 'celulares'], ['das Büro → die Büros', 'oficinas']] }
+      ],
+      tablas: [
+        { lbl: 'Los patrones del plural', cab: ['Patrón', 'Cuándo', 'Singular', 'Plural'], de: [2, 3], filas: [
+          ['-e', 'masculinos y neutros, sobre todo de una sílaba', 'der Tisch · das Jahr', 'die Tische · die Jahre'],
+          ['¨-e', 'muchos masculinos y algunos femeninos de una sílaba', 'der Stuhl · die Stadt', 'die Stühle · die Städte'],
+          ['-er / ¨-er', 'neutros de una sílaba y algunos masculinos', 'das Bild · der Mann', 'die Bilder · die Männer'],
+          ['-n', 'femeninos en -e, -el, -er', 'die Straße · die Regel', 'die Straßen · die Regeln'],
+          ['-en', 'femeninos en consonante, -ung, -heit, -ion…', 'die Zeitung · die Uhr', 'die Zeitungen · die Uhren'],
+          ['-nen', 'femeninos en -in', 'die Kollegin', 'die Kolleginnen'],
+          ['-s', 'extranjeras, siglas, acabadas en -a, -i, -o, -u', 'das Hotel · die Kamera · der Pkw', 'die Hotels · die Kameras · die Pkws'],
+          ['igual', 'masculinos y neutros en -er, -el, -en; -chen, -lein', 'der Lehrer · das Mädchen', 'die Lehrer · die Mädchen'],
+          ['¨ (solo Umlaut)', 'algunos masculinos en -er, -el', 'der Vater · der Apfel', 'die Väter · die Äpfel']] }
+      ],
+      reglas: [
+        { t: 'El artículo del plural: siempre die', d: 'Da igual el género: en plural es **die** (Nominativ y Akkusativ), **den** en Dativ.', ej: [['der Tisch → [die] Tische', 'la mesa → las mesas'], ['das Kind → [die] Kinder', 'el niño → los niños'], ['Ich spiele mit [den] Kindern.', 'Juego con los niños.']] },
+        { t: 'Dativ plural: una -n más', d: 'En Dativ plural el sustantivo termina en **-n**, salvo que ya acabe en -n o en -s.', ej: [['mit den Freunde[n]', 'con los amigos'], ['in den Städte[n]', 'en las ciudades'], ['mit den Autos', 'con los coches (en -s, sin -n)']] },
+        { t: 'Sin plural, o solo plural', d: 'Algunas palabras no tienen plural (das Obst, die Milch, das Geld) y otras solo plural (die Eltern, die Leute, die Ferien).', ej: [['Das [Geld] reicht nicht.', 'El dinero no alcanza.'], ['Meine [Eltern] wohnen in Mexiko.', 'Mis papás viven en México.'], ['Die [Leute] sind sehr nett.', 'La gente es muy amable.']] }
+      ],
+      ojo: [['die Tischen', 'die Tische', 'Masculino de una sílaba: **-e**, no -en.'],
+            ['die Autoe', 'die Autos', 'Termina en vocal y es extranjera: **-s**.'],
+            ['die Lehrers', 'die Lehrer', 'Masculino en -er: el plural **no cambia**.'],
+            ['mit den Freunde', 'mit den Freunden', 'Dativ plural: **-n** al final.'],
+            ['die Leute ist nett', 'die Leute sind nett', '**die Leute** es plural: verbo en plural.']]
+    },
+    { k: 'personas', t: 'Personas y profesiones', sub: 'der Lehrer · die Lehrerin', c: '#db2777', alias: ['berufe', 'profesiones'],
+      h2: 'Las personas: el hombre, la mujer y el grupo', p: 'Las profesiones y nacionalidades tienen forma de hombre (**der**) y de mujer (**die**, casi siempre con **-in**). En plural, **-innen** para mujeres; para un grupo mixto se usa el masculino o una forma neutra.',
+      tablas: [
+        { lbl: 'Profesiones y personas', cab: ['Hombre', 'Mujer', 'Plural (mujeres)', 'En español'], de: [0, 1, 2], buscar: true, filas: [
+          ['der Lehrer', 'die Lehrerin', 'die Lehrerinnen', 'maestro, maestra'],
+          ['der Arzt', 'die Ärztin', 'die Ärztinnen', 'médico, médica'],
+          ['der Ingenieur', 'die Ingenieurin', 'die Ingenieurinnen', 'ingeniero, ingeniera'],
+          ['der Student', 'die Studentin', 'die Studentinnen', 'estudiante'],
+          ['der Koch', 'die Köchin', 'die Köchinnen', 'cocinero, cocinera'],
+          ['der Kollege', 'die Kollegin', 'die Kolleginnen', 'colega'],
+          ['der Chef', 'die Chefin', 'die Chefinnen', 'jefe, jefa'],
+          ['der Verkäufer', 'die Verkäuferin', 'die Verkäuferinnen', 'vendedor, vendedora'],
+          ['der Nachbar', 'die Nachbarin', 'die Nachbarinnen', 'vecino, vecina'],
+          ['der Mexikaner', 'die Mexikanerin', 'die Mexikanerinnen', 'mexicano, mexicana'],
+          ['der Deutsche', 'die Deutsche', 'die Deutschen', 'alemán, alemana (se declina como adjetivo)'],
+          ['der Angestellte', 'die Angestellte', 'die Angestellten', 'empleado, empleada (como adjetivo)']] }
+      ],
+      reglas: [
+        { t: 'La mujer: -in, a veces con Umlaut', d: 'Casi todas las profesiones forman el femenino con **-in**; las de una sílaba con a, o, u suelen llevar **Umlaut**.', ej: [['der Arzt → die [Ärztin]', 'el médico → la médica'], ['der Koch → die [Köchin]', 'el cocinero → la cocinera'], ['der Kollege → die [Kollegin]', 'el colega → la colega']] },
+        { t: 'Sin artículo al decir la profesión', d: 'Con **sein** y **werden** la profesión va sin artículo.', ej: [['Ich bin [Softwaretester].', 'Soy tester de software.'], ['Sie ist [Ingenieurin].', 'Es ingeniera.'], ['Er will [Arzt] werden.', 'Quiere ser médico.']] },
+        { t: 'Grupos mixtos', d: 'Tradicionalmente el masculino plural (die Lehrer); hoy también la forma doble o neutra, sobre todo por escrito.', ej: [['[Liebe Kolleginnen und Kollegen], …', 'Queridas y queridos colegas, …'], ['die [Studierenden]', 'los estudiantes (forma neutra)'], ['die [Mitarbeitenden]', 'el personal (forma neutra)']] }
+      ],
+      ojo: [['Ich bin ein Ingenieur.', 'Ich bin Ingenieur.', 'Con la profesión, **sin artículo**.'],
+            ['die Arztin', 'die Ärztin', 'Arzt lleva **Umlaut** en femenino.'],
+            ['die Lehrerins', 'die Lehrerinnen', 'Plural de -in: **-innen**.']]
+    },
+    { k: 'n', t: 'La n-Deklination', sub: 'der Kollege, den Kollegen', c: '#7c3aed', alias: ['n-deklination', 'ndeklination'],
+      h2: 'Los masculinos que ganan una -n', p: 'Un grupo de masculinos —casi todos personas o animales— lleva **-(e)n en todos los casos menos el Nominativ singular**. Se reconocen: terminan en **-e** (der Kollege), en **-ent, -ant, -ist** (der Student) o son unos pocos de memoria (der Mensch, der Herr).',
+      ficha: [
+        { lbl: 'der Kollege en sus casos', tabla: { cab: ['caso', 'singular', 'plural'], de: [1, 2], filas: [['Nom', 'der Kollege', 'die Kollegen'], ['Akk', 'den Kollegen', 'die Kollegen'], ['Dat', 'dem Kollegen', 'den Kollegen'], ['Gen', 'des Kollegen', 'der Kollegen']] } },
+        { lbl: 'der Herr: -n en singular, -en en plural', tabla: { cab: ['caso', 'singular', 'plural'], de: [1, 2], filas: [['Nom', 'der Herr', 'die Herren'], ['Akk', 'den Herrn', 'die Herren'], ['Dat', 'dem Herrn', 'den Herren']] },
+          nota: 'En una carta: Sehr geehrter **Herr** Weber · an **Herrn** Weber.' }
+      ],
+      tablas: [
+        { lbl: 'Los de la n-Deklination que más se usan', cab: ['Nominativ', 'Akk · Dat', 'En español'], de: [0, 1], buscar: true, filas: [
+          '— terminan en -e —',
+          ['der Kollege', 'den / dem Kollegen', 'el colega'], ['der Kunde', 'den / dem Kunden', 'el cliente'], ['der Junge', 'den / dem Jungen', 'el muchacho'],
+          ['der Name', 'den / dem Namen (des Namens)', 'el nombre'], ['der Experte', 'den / dem Experten', 'el experto'],
+          '— -ent, -ant, -ist —',
+          ['der Student', 'den / dem Studenten', 'el estudiante'], ['der Praktikant', 'den / dem Praktikanten', 'el practicante'], ['der Polizist', 'den / dem Polizisten', 'el policía'],
+          ['der Präsident', 'den / dem Präsidenten', 'el presidente'], ['der Tourist', 'den / dem Touristen', 'el turista'],
+          '— de memoria —',
+          ['der Mensch', 'den / dem Menschen', 'el ser humano'], ['der Herr', 'den / dem Herrn', 'el señor'], ['der Nachbar', 'den / dem Nachbarn', 'el vecino'], ['der Bär', 'den / dem Bären', 'el oso']] }
+      ],
+      reglas: [
+        { t: 'La -n en Akkusativ, Dativ y Genitiv', ej: [['Ich frage den [Kollegen].', 'Le pregunto al colega.'], ['Ich helfe dem [Studenten].', 'Ayudo al estudiante.'], ['Kennst du meinen [Nachbarn]?', '¿Conoces a mi vecino?']] }
+      ],
+      ojo: [['Ich frage den Kollege.', 'Ich frage den Kollegen.', 'n-Deklination: **-n** fuera del Nominativ.'], ['mit dem Student', 'mit dem Studenten', 'der Student lleva **-en** en Dativ.'], ['an Herr Weber', 'an Herrn Weber', 'der Herr: **Herrn** fuera del Nominativ.']]
+    },
+    { k: 'diario', t: 'Las de todos los días', sub: 'artículo y plural de memoria', c: '#0f766e', alias: ['palabras', 'alltag'],
+      h2: 'Las palabras de todos los días, con artículo y plural', p: 'Las que vas a usar desde el primer día en Alemania. Varias rompen la regla de la terminación: estas se aprenden de memoria, **siempre con artículo y plural**.',
+      tablas: [
+        { lbl: 'Artículo y plural de las palabras más usadas', cab: ['Palabra', 'Plural', 'En español'], de: [0, 1], colores: ['', '', ''], buscar: true, filas: [
+          '— La casa —',
+          ['die Wohnung', 'die Wohnungen', 'el departamento'], ['das Zimmer', 'die Zimmer', 'el cuarto'], ['die Küche', 'die Küchen', 'la cocina'], ['das Bad', 'die Bäder', 'el baño'],
+          ['der Schlüssel', 'die Schlüssel', 'la llave'], ['das Bett', 'die Betten', 'la cama'], ['der Tisch', 'die Tische', 'la mesa'], ['der Stuhl', 'die Stühle', 'la silla'], ['die Tür', 'die Türen', 'la puerta'], ['das Fenster', 'die Fenster', 'la ventana'],
+          '— Comer —',
+          ['das Brot', 'die Brote', 'el pan'], ['das Brötchen', 'die Brötchen', 'el bolillo'], ['der Käse', '—', 'el queso'], ['die Milch', '—', 'la leche'], ['das Wasser', '—', 'el agua'],
+          ['der Kaffee', '—', 'el café'], ['das Bier', 'die Biere', 'la cerveza'], ['der Apfel', 'die Äpfel', 'la manzana'], ['das Ei', 'die Eier', 'el huevo'], ['das Messer', 'die Messer', 'el cuchillo'], ['die Gabel', 'die Gabeln', 'el tenedor'], ['der Löffel', 'die Löffel', 'la cuchara'],
+          '— La ciudad —',
+          ['die Stadt', 'die Städte', 'la ciudad'], ['die Straße', 'die Straßen', 'la calle'], ['der Bahnhof', 'die Bahnhöfe', 'la estación'], ['der Zug', 'die Züge', 'el tren'], ['der Bus', 'die Busse', 'el camión'],
+          ['das Auto', 'die Autos', 'el coche'], ['das Fahrrad', 'die Fahrräder', 'la bici'], ['die Haltestelle', 'die Haltestellen', 'la parada'], ['das Geschäft', 'die Geschäfte', 'la tienda'],
+          '— Trabajo y estudio —',
+          ['die Arbeit', '—', 'el trabajo'], ['das Büro', 'die Büros', 'la oficina'], ['der Termin', 'die Termine', 'la cita'], ['die Rechnung', 'die Rechnungen', 'la factura'], ['das Formular', 'die Formulare', 'el formulario'],
+          ['der Vertrag', 'die Verträge', 'el contrato'], ['das Gehalt', 'die Gehälter', 'el sueldo'], ['die Prüfung', 'die Prüfungen', 'el examen'], ['das Semester', 'die Semester', 'el semestre'],
+          '— Personas y cuerpo —',
+          ['der Mann', 'die Männer', 'el hombre'], ['die Frau', 'die Frauen', 'la mujer'], ['das Kind', 'die Kinder', 'el niño'], ['das Mädchen', 'die Mädchen', 'la niña'], ['der Freund', 'die Freunde', 'el amigo'],
+          ['der Kopf', 'die Köpfe', 'la cabeza'], ['die Hand', 'die Hände', 'la mano'], ['der Fuß', 'die Füße', 'el pie'], ['das Auge', 'die Augen', 'el ojo']] }
+      ],
+      ojo: [['die Wasser', 'das Wasser', 'Sin regla que ayude: se aprende **das Wasser**.'], ['das Käse', 'der Käse', 'Termina en -e pero es **der**.'], ['der Bier', 'das Bier', 'Bebida con alcohol pero **das**: la excepción famosa.'], ['die Messer (uno)', 'das Messer', '-er de cosa: **das** Messer (plural die Messer).']]
+    },
+    { k: 'dos', t: 'Con dos géneros', sub: 'der See · die See', c: '#b45309', alias: ['doble', 'zwei'],
+      h2: 'Las palabras que cambian de significado con el género', p: 'Pocas, pero se usan: el mismo sustantivo con otro artículo es **otra palabra**.',
+      tablas: [
+        { lbl: 'Mismo sustantivo, otro artículo', cab: ['Uno', 'Significa', 'Otro', 'Significa'], de: [0, 2], filas: [
+          ['der See', 'el lago', 'die See', 'el mar'], ['der Leiter', 'el jefe, el director', 'die Leiter', 'la escalera'], ['die Steuer', 'el impuesto', 'das Steuer', 'el volante'],
+          ['der Band', 'el tomo (de un libro)', 'das Band', 'la cinta'], ['das Band', 'la cinta', 'die Band', 'la banda (de música)'], ['der Teil', 'la parte', 'das Teil', 'la pieza'],
+          ['der Kiefer', 'la mandíbula', 'die Kiefer', 'el pino'], ['das Gehalt', 'el sueldo', 'der Gehalt', 'el contenido (de una sustancia)'], ['der Moment', 'el momento', 'das Moment', 'el factor']],
+          nota: '**die Bank** tiene dos plurales: **die Banken** (los bancos de dinero) y **die Bänke** (las bancas para sentarse).' }
+      ],
+      ojo: [['Ich zahle die Steuer im Auto.', 'Ich halte das Steuer.', '**das** Steuer es el volante; **die** Steuer, el impuesto.'], ['Wir fahren an die See in Bayern.', 'Wir fahren an den See in Bayern.', 'Lago: **der** See; mar: **die** See.']]
+    }
+  ],
+  practica: [
+    ['___ Wohnung ist schön.', ['Die', 'Der', 'Das'], '-ung: siempre **die**.', 'El departamento es bonito.'],
+    ['___ Mädchen spielt im Park.', ['Das', 'Die', 'Der'], '-chen: siempre **das**.', 'La niña juega en el parque.'],
+    ['___ Computer ist neu.', ['Der', 'Die', 'Das'], '-er de aparato: **der**.', 'La computadora es nueva.'],
+    ['___ Information ist wichtig.', ['Die', 'Der', 'Das'], '-ion: **die**.', 'La información es importante.'],
+    ['___ Universität ist groß.', ['Die', 'Das', 'Der'], '-tät: **die**.', 'La universidad es grande.'],
+    ['___ Dokument fehlt noch.', ['Das', 'Der', 'Die'], '-ment: **das**.', 'Todavía falta el documento.'],
+    ['___ Frühling kommt bald.', ['Der', 'Die', 'Das'], '-ling y estación del año: **der**.', 'La primavera llega pronto.'],
+    ['___ Essen ist fertig.', ['Das', 'Der', 'Die'], 'Infinitivo como sustantivo: **das**.', 'La comida está lista.'],
+    ['___ Haustür ist offen.', ['Die', 'Das', 'Der'], 'Compuesta: manda **die** Tür.', 'La puerta de la casa está abierta.'],
+    ['___ Freundschaft ist wichtig.', ['Die', 'Der', 'Das'], '-schaft: **die**.', 'La amistad es importante.'],
+    ['___ Zentrum ist weit weg.', ['Das', 'Der', 'Die'], '-um: **das**.', 'El centro está lejos.'],
+    ['___ Name ist Weber.', ['Der', 'Die', 'Das'], 'Termina en -e pero es **der** Name.', 'El apellido es Weber.'],
+    ['___ Bier ist kalt.', ['Das', 'Der', 'Die'], 'La excepción: **das** Bier.', 'La cerveza está fría.'],
+    ['___ Montag habe ich frei.', ['Am', 'Im', 'An die'], 'Los días son **der**: am (an dem) Montag.', 'El lunes tengo libre.'],
+    ['der Tisch → die ___', ['Tische', 'Tischen', 'Tischs'], 'Masculino de una sílaba: **-e**.', 'las mesas'],
+    ['das Kind → die ___', ['Kinder', 'Kinde', 'Kinds'], 'Neutro de una sílaba: **-er**.', 'los niños'],
+    ['die Frau → die ___', ['Frauen', 'Fraue', 'Frauer'], 'Femenino: **-en**.', 'las mujeres'],
+    ['die Lampe → die ___', ['Lampen', 'Lampes', 'Lampe'], 'Femenino en -e: **-n**.', 'las lámparas'],
+    ['das Auto → die ___', ['Autos', 'Autoen', 'Auter'], 'Termina en vocal y es extranjera: **-s**.', 'los coches'],
+    ['der Lehrer → die ___', ['Lehrer', 'Lehrers', 'Lehreren'], 'Masculino en -er: **igual**.', 'los maestros'],
+    ['das Haus → die ___', ['Häuser', 'Hause', 'Hausen'], 'Neutro: **-er** con Umlaut.', 'las casas'],
+    ['der Zug → die ___', ['Züge', 'Zuge', 'Zügen'], 'Masculino: **-e** con Umlaut.', 'los trenes'],
+    ['die Stadt → die ___', ['Städte', 'Stadten', 'Städter'], 'Este femenino: **¨-e**.', 'las ciudades'],
+    ['die Kollegin → die ___', ['Kolleginnen', 'Kolleginen', 'Kollegins'], '-in → **-innen**.', 'las colegas'],
+    ['der Vater → die ___', ['Väter', 'Vater', 'Vatern'], 'Solo **Umlaut**.', 'los papás'],
+    ['Ich spiele mit den ___.', ['Kindern', 'Kinder', 'Kinds'], 'Dativ plural: **-n** al final.', 'Juego con los niños.'],
+    ['Ich wohne mit zwei ___ zusammen.', ['Freunden', 'Freunde', 'Freund'], 'mit + Dativ plural: **-n**.', 'Vivo con dos amigos.'],
+    ['Ich frage den ___.', ['Kollegen', 'Kollege', 'Kolleges'], 'n-Deklination: **-n** en Akkusativ.', 'Le pregunto al colega.'],
+    ['Ich helfe dem ___.', ['Studenten', 'Student', 'Students'], 'n-Deklination: **-en** en Dativ.', 'Ayudo al estudiante.'],
+    ['Sehr geehrter ___ Weber,', ['Herr', 'Herrn', 'Herren'], 'Saludo: Nominativ, **Herr**.', 'Estimado señor Weber:'],
+    ['Der Brief ist an ___ Weber.', ['Herrn', 'Herr', 'Herren'], 'an + Akkusativ: **Herrn**.', 'La carta es para el señor Weber.'],
+    ['Sie ist ___.', ['Ärztin', 'eine Arzt', 'Arztin'], 'Profesión sin artículo, femenino con Umlaut: **Ärztin**.', 'Es médica.'],
+    ['Ich bin ___.', ['Ingenieur', 'ein Ingenieur', 'der Ingenieur'], 'Profesión con sein: **sin artículo**.', 'Soy ingeniero.'],
+    ['Meine ___ wohnen in Mexiko.', ['Eltern', 'Elter', 'Elterns'], 'Solo plural: **die Eltern**.', 'Mis papás viven en México.'],
+    ['Die Leute ___ sehr nett.', ['sind', 'ist', 'seid'], '**die Leute** es plural.', 'La gente es muy amable.'],
+    ['Ich zahle jeden Monat ___ Steuer.', ['die', 'das', 'der'], 'El impuesto: **die** Steuer.', 'Pago el impuesto cada mes.'],
+    ['Wir schwimmen im ___.', ['See', 'Seen', 'Sees'], 'der See (lago) en Dativ: **im See**.', 'Nadamos en el lago.'],
+    ['___ Käse ist aus der Schweiz.', ['Der', 'Die', 'Das'], 'Termina en -e pero es **der** Käse.', 'El queso es de Suiza.']
+  ]
+};
+</script>
+<script src="temas.js"></script>
+<script src="leccion.js"></script>
+<script src="../Dashboard/prompt-pagina.js" data-pagina="aleman" data-host="nav.nav"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las palabras pequeñas — schon, noch, erst, nur, gern, doch, mal | Deutsch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="temas.css">
+</head>
+<body>
+
+<nav class="nav ini-barra" aria-label="Alemán">
+  <a href="index.html" class="ini-marca" aria-label="Deutsch, inicio"><span class="ini-bandera" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch</a>
+  <div class="ini-nav">
+    <a href="index.html#hoy">Hoy</a>
+    <a href="vocabulario.html">Vocabulario</a>
+    <a href="gramatica.html">Gramática</a>
+    <a href="casos.html">Casos</a>
+    <a href="preposiciones.html">Preposiciones</a>
+    <a href="verbos.html">Verbos</a>
+    <a href="adjetivos.html">Adjetivos</a>
+    <a href="frase.html">La frase</a>
+    <a href="preguntas.html">Preguntas</a>
+    <a href="genero.html">Género y plural</a>
+    <a href="pronombres.html">Pronombres</a>
+    <a href="numeros.html">Números y hora</a>
+    <a href="particulas.html" class="on" aria-current="page">Palabras pequeñas</a>
+  </div>
+  <a href="../Dashboard/dashboard.html" class="ini-dash" id="btnVolverDash" title="Volver al Dashboard">Dashboard</a>
+</nav>
+
+<header class="cs-hero" id="csHero"></header>
+<div class="cs-tabs"><div class="cs-in" id="csTabs" role="tablist" aria-label="Temas"></div></div>
+<main class="cs-main" id="csMain"></main>
+
+<footer class="footer" style="margin-top:0">
+  <p>Las palabras pequeñas — schon, noch, erst, nur; gern y lieber; aber, sondern, doch; mal, ja, denn; sehr, zu, ziemlich · A1–B1</p>
+  <div class="footer-flag"><span style="background:#1a1a1a;width:20px;height:5px"></span><span style="background:var(--red);width:20px;height:5px"></span><span style="background:#FFCE00;width:20px;height:5px"></span></div>
+</footer>
+
+<script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
+<script src="../Dashboard/datos-pc.js"></script>
+<script>
+/* ── Las palabras pequeñas: todo el contenido. Lo pinta temas.js. ───────────────────────────────────────────
+   En los ejemplos, lo que va entre [corchetes] es la palabra pequeña: sale subrayada. Todo alemán revisado. */
+window.TEMA = {
+  clave: 'aleman_particulas_v1', ronda: 12,
+  hero: {
+    k: 'Gramática · A1–B1 · schon, noch, doch, mal',
+    h1: 'Las <em>palabras pequeñas</em> que lo cambian todo',
+    lead: 'Son cortas, salen en cada frase y no se traducen palabra por palabra: **schon, noch, erst, nur**, **gern, lieber, am liebsten**, **auch, sogar**, **aber, sondern, doch** y las partículas que le dan tono a lo que dices: **mal, ja, denn, eben, halt**. Con ellas suenas a alguien que vive allá, no a un libro.',
+    frase: ['Ich bin [erst] seit einem Monat hier, aber ich spreche [schon] [ziemlich] gut. Komm [doch] [mal] vorbei!', 'Llevo apenas un mes aquí, pero ya hablo bastante bien. ¡Pasa a verme!']
+  },
+  tabs: [
+    { k: 'mapa', t: 'schon · noch · erst · nur', sub: 'ya, todavía, apenas, solo', c: '#2563eb', alias: ['inicio', 'tiempo'],
+      h2: 'schon, noch, erst y nur', p: 'Las cuatro que más confunden a quien habla español. **schon** = ya; **noch** = todavía, aún; **noch nicht** = todavía no; **nicht mehr** = ya no; **erst** = apenas, hasta (más tarde o menos de lo esperado); **nur** = solo (y nada más).',
+      ficha: [
+        { lbl: 'Ya y todavía, en sí y en no', tabla: { cab: ['', 'sí', 'no'], de: [1, 2], filas: [['ya', 'schon', 'nicht mehr (ya no)'], ['todavía', 'noch', 'noch nicht (todavía no)'], ['ya … alguna vez', 'schon einmal', 'noch nie (nunca)']] },
+          nota: '¿Ya comiste? — **Ja, schon.** · **Nein, noch nicht.** · Ya no tengo hambre: **Ich habe keinen Hunger mehr.**' },
+        { lbl: 'erst o nur', tabla: { cab: ['', 'idea', 'ejemplo'], de: [2], filas: [['erst', 'menos o más tarde de lo esperado, y va a cambiar', 'Er ist erst 20.'], ['nur', 'solo eso, y punto', 'Ich habe nur 20 Euro.'], ['erst um', 'no antes de esa hora', 'Der Zug kommt erst um neun.']] } }
+      ],
+      reglas: [
+        { de: 'schon', t: '— ya', d: 'Algo pasó antes de lo esperado o ya está.', ej: [['Bist du [schon] fertig?', '¿Ya terminaste?'], ['Ich war [schon] zweimal in Berlin.', 'Ya estuve dos veces en Berlín.'], ['Es ist [schon] elf Uhr!', '¡Ya son las once!']] },
+        { de: 'noch', t: '— todavía, aún, otro', d: 'Algo sigue; con cantidad, **otro / más**.', ej: [['Ich wohne [noch] in Mexiko.', 'Todavía vivo en México.'], ['Möchten Sie [noch] einen Kaffee?', '¿Quiere otro café?'], ['Haben Sie [noch] Fragen?', '¿Tiene alguna otra pregunta?']] },
+        { de: 'noch nicht · nicht mehr · noch nie', t: '— todavía no, ya no, nunca', ej: [['Ich habe den Vertrag [noch nicht] unterschrieben.', 'Todavía no firmé el contrato.'], ['Ich rauche [nicht mehr].', 'Ya no fumo.'], ['Ich war [noch nie] in Hamburg.', 'Nunca he estado en Hamburgo.']] },
+        { de: 'erst', t: '— apenas, hasta, no antes', d: 'Menos o más tarde de lo esperado, y con idea de que va a cambiar.', ej: [['Ich lerne [erst] seit drei Monaten Deutsch.', 'Apenas llevo tres meses estudiando alemán.'], ['Der Bus kommt [erst] um halb zehn.', 'El camión no llega hasta las nueve y media.'], ['Es ist [erst] acht Uhr.', 'Apenas son las ocho.']] },
+        { de: 'nur', t: '— solo, nada más', ej: [['Ich habe [nur] eine Frage.', 'Solo tengo una pregunta.'], ['Das kostet [nur] fünf Euro.', 'Solo cuesta cinco euros.'], ['Ich wollte [nur] fragen, ob …', 'Solo quería preguntar si …']] }
+      ],
+      ojo: [['Ich bin noch nicht nicht fertig.', 'Ich bin noch nicht fertig.', 'Todavía no: **noch nicht**, una sola negación.'], ['Ich rauche schon nicht.', 'Ich rauche nicht mehr.', 'Ya no: **nicht mehr**.'], ['Ich bin nur seit zwei Wochen hier. (y me quedaré)', 'Ich bin erst seit zwei Wochen hier.', 'Apenas, y va a seguir: **erst**.'], ['Ich habe kein Hunger mehr.', 'Ich habe keinen Hunger mehr.', 'der Hunger, Akkusativ: **keinen** … mehr.']]
+    },
+    { k: 'gern', t: 'gern · lieber · am liebsten', sub: 'gustar hacer', c: '#ec4899', alias: ['gustar', 'gerne'],
+      h2: 'gern, lieber, am liebsten: lo que te gusta hacer', p: 'Para decir que te gusta **hacer** algo, el alemán no usa gefallen: usa el verbo + **gern**. Para preferir, **lieber**; para lo que más, **am liebsten**. Con sustantivos: **mögen**.',
+      ficha: [
+        { lbl: 'Las tres formas', tabla: { cab: ['', 'ejemplo', 'en español'], de: [1], filas: [['gern', 'Ich koche gern.', 'Me gusta cocinar.'], ['lieber', 'Ich trinke lieber Tee.', 'Prefiero tomar té.'], ['am liebsten', 'Am liebsten fahre ich Fahrrad.', 'Lo que más me gusta es andar en bici.'], ['nicht gern', 'Ich telefoniere nicht gern.', 'No me gusta hablar por teléfono.']] } },
+        { lbl: 'gern, mögen o gefallen', tabla: { cab: ['', 'con', 'ejemplo'], de: [2], filas: [['gern', 'un verbo (hacer)', 'Ich schwimme gern.'], ['mögen', 'un sustantivo (algo en general)', 'Ich mag Kaffee.'], ['gefallen', 'algo que ves o pruebas', 'Die Stadt gefällt mir.'], ['möchte', 'quisiera (ahora)', 'Ich möchte einen Kaffee.']] } }
+      ],
+      reglas: [
+        { t: 'Con el verbo, gern', ej: [['Ich lese [gern] Krimis.', 'Me gusta leer novelas policiacas.'], ['Spielst du [gern] Fußball?', '¿Te gusta jugar futbol?'], ['Ich helfe Ihnen [gern].', 'Con gusto le ayudo.']] },
+        { t: 'Preferir: lieber … als', ej: [['Ich fahre [lieber] mit dem Zug [als] mit dem Auto.', 'Prefiero ir en tren que en coche.'], ['Möchtest du Kaffee oder [lieber] Tee?', '¿Quieres café o prefieres té?']] },
+        { t: 'Lo que más: am liebsten', ej: [['[Am liebsten] esse ich Tacos.', 'Lo que más me gusta comer son los tacos.'], ['Was machst du [am liebsten] am Wochenende?', '¿Qué es lo que más te gusta hacer el fin de semana?']] }
+      ],
+      ojo: [['Ich mag kochen gern.', 'Ich koche gern.', 'Hacer algo: verbo + **gern**.'], ['Kochen gefällt mir. (en general)', 'Ich koche gern.', 'Lo natural es **gern**.'], ['Ich trinke mehr gern Tee.', 'Ich trinke lieber Tee.', 'Preferir: **lieber**.'], ['Ich möchte gern Kaffee. (en general)', 'Ich mag Kaffee.', 'En general: **mögen**; ahora: möchte.']]
+    },
+    { k: 'conectores', t: 'aber · sondern · doch', sub: 'pero, sino, sí', c: '#d97706', alias: ['sondern', 'doch'],
+      h2: 'aber, sondern, doch, auch y sogar', p: '**aber** = pero; **sondern** = sino, solo después de un **nicht/kein**; **doch** = sí (contra una negación) y también «pero» con fuerza. **auch** = también; **sogar** = incluso.',
+      reglas: [
+        { de: 'aber', t: '— pero', ej: [['Die Wohnung ist klein, [aber] schön.', 'El departamento es chico, pero bonito.'], ['Ich möchte kommen, [aber] ich habe keine Zeit.', 'Quiero ir, pero no tengo tiempo.']] },
+        { de: 'sondern', t: '— sino (después de nicht o kein)', d: 'Corrige lo negado: **nicht A, sondern B**.', ej: [['Ich komme nicht aus Spanien, [sondern] aus Mexiko.', 'No soy de España, sino de México.'], ['Das ist kein Hotel, [sondern] ein Studentenwohnheim.', 'No es un hotel, sino una residencia de estudiantes.']] },
+        { de: 'doch', t: '— sí, claro que sí · de todos modos', d: 'Contra una frase negativa; en medio de la frase, «al final sí» o para animar.', ej: [['Du kommst nicht? — [Doch]!', '¿No vienes? — ¡Sí!'], ['Ich wollte nicht, aber dann bin ich [doch] gegangen.', 'No quería, pero al final sí fui.'], ['Komm [doch] mit!', '¡Anda, vente!']] },
+        { de: 'auch · sogar', t: '— también · incluso', ej: [['Ich spreche [auch] Englisch.', 'También hablo inglés.'], ['Ich auch. · Ich [auch nicht].', 'Yo también. · Yo tampoco.'], ['Er arbeitet [sogar] am Sonntag.', 'Trabaja incluso los domingos.']] }
+      ],
+      ojo: [['Ich komme nicht aus Spanien, aber aus Mexiko.', '…, sondern aus Mexiko.', 'Después de nicht que corrige: **sondern**.'], ['Ich auch nicht? (yo tampoco)', 'Ich auch nicht.', 'Tampoco: **auch nicht**.'], ['Du kommst nicht? — Ja!', 'Du kommst nicht? — Doch!', 'Sí contra una negativa: **doch**.']]
+    },
+    { k: 'tono', t: 'Partículas de tono', sub: 'mal · ja · denn · eben', c: '#7c3aed', alias: ['partikeln', 'modalpartikeln'],
+      h2: 'Las partículas que dan el tono', p: 'No cambian el significado, cambian **cómo suena**: más amable, más sorprendido, más obvio. No se traducen; se aprenden por la situación. Van **en medio** de la frase, después del verbo y de los pronombres.',
+      tablas: [
+        { lbl: 'Las que más vas a oír', cab: ['Partícula', 'Le da a la frase', 'Ejemplo', 'Suena como'], de: [0, 2], buscar: true, filas: [
+          ['mal', 'suaviza una petición o invitación', 'Kannst du mal kommen?', '¿Puedes venir un momento?'],
+          ['doch', 'anima, insiste o recuerda algo sabido', 'Setz dich doch!', '¡Siéntate, anda!'],
+          ['ja', 'lo que es obvio o sorprende', 'Das ist ja super!', '¡Pero qué padre!'],
+          ['denn', 'interés o sorpresa en una pregunta', 'Was machst du denn hier?', '¿Y tú qué haces aquí?'],
+          ['eben · halt', 'así es, no hay más (halt, en el sur)', 'Das ist halt so.', 'Así es, ni modo.'],
+          ['eigentlich', 'por cierto, en realidad', 'Wie heißt du eigentlich?', 'Oye, ¿y cómo te llamas?'],
+          ['wohl', 'probablemente', 'Er ist wohl krank.', 'Seguro está enfermo.'],
+          ['einfach', 'simplemente, sin más', 'Ruf einfach an!', '¡Nomás llama!'],
+          ['schon', 'tranquiliza: ya se va a dar', 'Das schaffst du schon.', 'Ya verás que lo logras.'],
+          ['bloß · nur', 'advertencia o deseo fuerte', 'Komm bloß nicht zu spät!', '¡Ni se te ocurra llegar tarde!']] }
+      ],
+      reglas: [
+        { t: 'mal: la petición amable', d: 'Con un imperativo o un Kannst du…?, **mal** lo hace sonar ligero, como «un momento», «porfa».', ej: [['Schau [mal]!', '¡Mira!'], ['Können Sie [mal] kurz warten?', '¿Puede esperar un momento?'], ['Ruf mich [mal] an!', '¡Llámame cuando puedas!']] },
+        { t: 'denn: la pregunta con interés', ej: [['Wo wohnst du [denn]?', '¿Y dónde vives?'], ['Was ist [denn] los?', '¿Qué pasa?'], ['Warum [denn] nicht?', '¿Y por qué no?']] },
+        { t: 'Dónde van: después del verbo y los pronombres', ej: [['Kannst du [mir] [mal] helfen?', '¿Me echas la mano?'], ['Das habe ich dir [doch] gesagt!', '¡Pero si ya te lo dije!']] }
+      ],
+      ojo: [['Mal kannst du kommen?', 'Kannst du mal kommen?', 'La partícula va **en medio**, nunca al inicio.'], ['Was denn machst du?', 'Was machst du denn?', '**denn** va después del verbo y el sujeto.']]
+    },
+    { k: 'grado', t: 'Cuánto: sehr, zu, ziemlich', sub: 'muy, demasiado, bastante', c: '#059669', alias: ['grado', 'intensidad'],
+      h2: 'Cuánto: de poco a demasiado', p: 'Para graduar un adjetivo: **ein bisschen** (un poco), **ziemlich** (bastante), **sehr** (muy), **zu** (demasiado: algo no sirve), **so** (tan), **ganz** (bastante o del todo, según el tono).',
+      tablas: [
+        { lbl: 'De menos a más', cab: ['Palabra', 'Significa', 'Ejemplo', 'En español'], de: [0, 2], filas: [
+          ['gar nicht · überhaupt nicht', 'nada', 'Das ist gar nicht teuer.', 'No es nada caro.'], ['nicht so', 'no tan', 'Die Wohnung ist nicht so groß.', 'El departamento no es tan grande.'],
+          ['ein bisschen · etwas', 'un poco', 'Ich bin ein bisschen müde.', 'Estoy un poco cansado.'], ['ziemlich', 'bastante', 'Die Miete ist ziemlich hoch.', 'La renta está bastante alta.'],
+          ['ganz', 'bastante (dicho tranquilo)', 'Der Film war ganz gut.', 'La película estuvo bastante bien.'], ['sehr', 'muy', 'Das Essen ist sehr lecker.', 'La comida está muy rica.'],
+          ['so', 'tan', 'Es ist so kalt heute!', '¡Hace tanto frío hoy!'], ['zu', 'demasiado (no sirve)', 'Die Wohnung ist zu teuer für mich.', 'El departamento es demasiado caro para mí.'],
+          ['viel zu', 'muchísimo más de la cuenta', 'Das ist viel zu spät.', 'Eso es demasiado tarde.'], ['total · echt', 'súper (coloquial)', 'Das ist echt cool!', '¡Está bien padre!']] }
+      ],
+      ojo: [['Die Wohnung ist zu schön! (te encanta)', 'Die Wohnung ist sehr schön!', '**zu** es demasiado: algo no sirve.'], ['Ich bin bisschen müde.', 'Ich bin ein bisschen müde.', 'Un poco: **ein bisschen**.'], ['Das ist viel teuer.', 'Das ist sehr teuer.', 'Muy: **sehr**; viel es con verbos o con comparativo (viel teurer).']]
+    }
+  ],
+  practica: [
+    ['Hast du ___ gegessen? — Nein, noch nicht.', ['schon', 'noch', 'erst'], 'Ya: **schon**.', '¿Ya comiste? — No, todavía no.'],
+    ['Ich wohne ___ in Mexiko, aber bald in Deutschland.', ['noch', 'schon', 'nur'], 'Todavía: **noch**.', 'Todavía vivo en México, pero pronto en Alemania.'],
+    ['Ich habe den Vertrag ___ unterschrieben.', ['noch nicht', 'nicht noch', 'schon nicht'], 'Todavía no: **noch nicht**.', 'Todavía no firmo el contrato.'],
+    ['Ich rauche ___.', ['nicht mehr', 'schon nicht', 'noch nicht mehr'], 'Ya no: **nicht mehr**.', 'Ya no fumo.'],
+    ['Ich war ___ in Hamburg.', ['noch nie', 'nie noch', 'schon nie'], 'Nunca: **noch nie**.', 'Nunca he estado en Hamburgo.'],
+    ['Ich lerne ___ seit drei Monaten Deutsch.', ['erst', 'schon', 'noch'], 'Apenas: **erst**.', 'Apenas llevo tres meses estudiando alemán.'],
+    ['Der Bus kommt ___ um zehn.', ['erst', 'nur', 'schon'], 'No antes de las diez: **erst**.', 'El camión no llega hasta las diez.'],
+    ['Ich habe ___ eine Frage.', ['nur', 'erst', 'noch nie'], 'Solo: **nur**.', 'Solo tengo una pregunta.'],
+    ['Möchten Sie ___ einen Kaffee?', ['noch', 'schon', 'nur'], 'Otro más: **noch** einen.', '¿Quiere otro café?'],
+    ['Es ist ___ elf Uhr! Wir müssen gehen.', ['schon', 'erst', 'noch'], 'Ya (es tarde): **schon**.', '¡Ya son las once! Tenemos que irnos.'],
+    ['Ich koche ___.', ['gern', 'lieber gern', 'mag'], 'Gustar hacer: verbo + **gern**.', 'Me gusta cocinar.'],
+    ['Ich trinke ___ Tee als Kaffee.', ['lieber', 'gerner', 'mehr gern'], 'Preferir: **lieber … als**.', 'Prefiero el té al café.'],
+    ['___ fahre ich Fahrrad.', ['Am liebsten', 'Am lieber', 'Meisten gern'], 'Lo que más: **am liebsten**.', 'Lo que más me gusta es andar en bici.'],
+    ['Ich ___ Kaffee.', ['mag', 'gern', 'gefalle'], 'Con sustantivo, en general: **mögen**.', 'Me gusta el café.'],
+    ['Die Stadt ___ mir sehr.', ['gefällt', 'mag', 'gern'], 'Algo que ves: **gefallen**.', 'Me gusta mucho la ciudad.'],
+    ['Ich komme nicht aus Spanien, ___ aus Mexiko.', ['sondern', 'aber', 'doch'], 'Después de nicht que corrige: **sondern**.', 'No soy de España, sino de México.'],
+    ['Die Wohnung ist klein, ___ sehr schön.', ['aber', 'sondern', 'doch nicht'], 'Pero: **aber**.', 'El departamento es chico, pero muy bonito.'],
+    ['Du hast keine Zeit? — ___, ich habe Zeit!', ['Doch', 'Ja', 'Sondern'], 'Sí contra una negativa: **doch**.', '¿No tienes tiempo? — ¡Sí tengo!'],
+    ['Ich spreche ___ Englisch.', ['auch', 'sogar auch', 'noch auch'], 'También: **auch**.', 'También hablo inglés.'],
+    ['Ich trinke keinen Alkohol. — Ich ___.', ['auch nicht', 'auch', 'nicht auch'], 'Tampoco: **auch nicht**.', 'No tomo alcohol. — Yo tampoco.'],
+    ['Er arbeitet ___ am Sonntag.', ['sogar', 'sondern', 'erst'], 'Incluso: **sogar**.', 'Trabaja incluso los domingos.'],
+    ['Kannst du ___ kurz warten?', ['mal', 'ja', 'sondern'], 'Petición ligera: **mal**.', '¿Puedes esperar un momento?'],
+    ['Wo wohnst du ___?', ['denn', 'mal', 'doch'], 'Pregunta con interés: **denn**.', '¿Y dónde vives?'],
+    ['Komm ___ mit!', ['doch', 'denn', 'sondern'], 'Animar: **doch**.', '¡Anda, vente!'],
+    ['Das ist ___ super!', ['ja', 'denn', 'mal'], 'Sorpresa u obviedad: **ja**.', '¡Pero qué padre!'],
+    ['Wie heißt du ___?', ['eigentlich', 'sondern', 'sogar'], 'Por cierto: **eigentlich**.', 'Oye, ¿y cómo te llamas?'],
+    ['Die Miete ist ___ teuer für mich. Ich kann sie nicht zahlen.', ['zu', 'sehr', 'ganz'], 'Demasiado (no sirve): **zu**.', 'La renta es demasiado cara para mí.'],
+    ['Das Essen ist ___ lecker!', ['sehr', 'zu', 'viel'], 'Muy: **sehr**.', '¡La comida está muy rica!'],
+    ['Ich bin ein ___ müde.', ['bisschen', 'wenig bisschen', 'paar'], 'Un poco: **ein bisschen**.', 'Estoy un poco cansado.'],
+    ['Die Wohnung ist ___ groß, aber teuer.', ['ziemlich', 'zu viel', 'sogar nicht'], 'Bastante: **ziemlich**.', 'El departamento es bastante grande, pero caro.'],
+    ['Das ist gar ___ teuer.', ['nicht', 'kein', 'nichts'], 'Nada caro: **gar nicht**.', 'No es nada caro.'],
+    ['Das schaffst du ___!', ['schon', 'erst', 'nur noch'], 'Tranquilizar: **schon**.', '¡Ya verás que lo logras!'],
+    ['Ich habe keinen Hunger ___.', ['mehr', 'noch', 'schon'], 'Ya no: kein … **mehr**.', 'Ya no tengo hambre.'],
+    ['Haben Sie ___ Fragen?', ['noch', 'schon nie', 'erst'], 'Alguna otra: **noch**.', '¿Tiene alguna otra pregunta?'],
+    ['Ich wollte ___ fragen, ob die Wohnung noch frei ist.', ['nur', 'noch nie', 'sogar nicht'], 'Solo (para suavizar): **nur**.', 'Solo quería preguntar si el departamento sigue libre.'],
+    ['Das ist ___ so. Da kann man nichts machen.', ['halt', 'denn', 'sondern'], 'Así es, ni modo: **halt** (o eben).', 'Así es. No se puede hacer nada.']
+  ]
+};
+</script>
+<script src="temas.js"></script>
+<script src="leccion.js"></script>
+<script src="../Dashboard/prompt-pagina.js" data-pagina="aleman" data-host="nav.nav"></script>
+</body>
+</html>

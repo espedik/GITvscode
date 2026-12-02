@@ -4014,32 +4014,48 @@ body:has(#alemanOverlay.open) .pp-btn{visibility:hidden}
 /* Opaca, no de vidrio: es para leer, y con el vidrio se veían las fotos de Mi Día detrás de cada tarjeta. */
 .gbm-card.alv-card{background:linear-gradient(rgba(var(--ov),.035),rgba(var(--ov),.035)),var(--bg)}
 .alv-card .gbm-head{flex:none;padding-bottom:0}
-/* Ocho pestañas en dos grupos: si no caben, se desplazan de lado en vez de partirse en dos filas. */
-.alv-tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
-.alv-tabs::-webkit-scrollbar{display:none}
+/* Dos grupos en una franja (Adán, 2-dic-2026: "son cosas que siempre tengo que aprender y son fundamentales en el alemán…
+   sepáralas mejor" y "agrega más temas a lo fundamental"): a la izquierda **Hoy** —el vocabulario y la lección, que cambian
+   cada día, en pestañas con su detalle— y, tras un filete, **Lo fundamental** —los diez temas de consulta, cada uno una
+   pastilla de su color que se llena al elegirla—. Las pastillas se acomodan en dos renglones si no caben (en el iPad);
+   de qué va cada tema y tu mejor ronda van en su `title`. En el teléfono, una fila que se desliza. */
+.alv-tabs{display:flex;align-items:center;gap:4px;margin-top:12px}
 .alv-tabs button{position:relative;flex:none;white-space:nowrap;display:flex;align-items:baseline;gap:9px;padding:9px 16px 12px;border:0;border-radius:10px 10px 0 0;
   background:transparent;color:var(--text2);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
 .alv-tabs button span{font-size:12px;font-weight:600;color:var(--text3)}
-/* Dos grupos (Adán, 2-dic-2026: "son cosas que siempre tengo que aprender y son fundamentales en el alemán… sepáralas
-   mejor"): lo de hoy —el vocabulario y la lección, que cambian cada día— y lo fundamental —los seis temas de consulta,
-   que siempre están—, con un filete entre los dos y cada tema con su color. */
-.alv-tabs-g{flex:none;align-self:center;margin:0 4px 0 2px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--text3)}
-.alv-tabs-sep{flex:none;align-self:stretch;width:1px;margin:8px 10px 10px;background:rgba(var(--ov),.16)}
-.alv-tabs button[data-alv-tab="casos"]{--d:#e11d48}.alv-tabs button[data-alv-tab="prep"]{--d:#2563eb}
-.alv-tabs button[data-alv-tab="verbos"]{--d:#d97706}.alv-tabs button[data-alv-tab="adj"]{--d:#16a34a}
-.alv-tabs button[data-alv-tab="frase"]{--d:#7c3aed}.alv-tabs button[data-alv-tab="preguntas"]{--d:#0d9488}
-.alv-tabs button:is([data-alv-tab="casos"],[data-alv-tab="prep"],[data-alv-tab="verbos"],[data-alv-tab="adj"],[data-alv-tab="frase"],[data-alv-tab="preguntas"])::before{
-  content:'';flex:none;align-self:center;width:8px;height:8px;border-radius:50%;background:var(--d)}
-.alv-tabs button:is([data-alv-tab="casos"],[data-alv-tab="prep"],[data-alv-tab="verbos"],[data-alv-tab="adj"],[data-alv-tab="frase"],[data-alv-tab="preguntas"]).on::after{background:var(--d)}
-@media(max-width:640px){.alv-tabs-g{display:none}.alv-tabs-sep{margin:8px 4px 10px}}
 .alv-tabs button:hover{color:var(--text)}
 .alv-tabs button.on{color:var(--text);background:rgba(var(--ov),.05)}
 .alv-tabs button.on::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--c)}
-/* El detalle a la vista va en lo de hoy, que cambia cada día; en los seis temas fundamentales, de qué van y tu mejor ronda
-   van en su `title` (con su detalle, la fila no cabía a 2048). Bajo 1200 (el iPad), solo los nombres. */
-.alv-tabs button:is([data-alv-tab="casos"],[data-alv-tab="prep"],[data-alv-tab="verbos"],[data-alv-tab="adj"],[data-alv-tab="frase"],[data-alv-tab="preguntas"]) span{display:none}
-@media(max-width:1200px){.alv-tabs button span{display:none}}
+.alv-tabs-g{flex:none;align-self:center;margin:0 4px 0 2px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text3)}
+.alv-tabs-sep{flex:none;align-self:stretch;width:1px;margin:6px 12px 8px;background:rgba(var(--ov),.16)}
+.alv-fund{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 0 9px}
+.alv-fund .alv-tabs-g{margin-right:6px}
+.alv-tabs .alv-fund button{align-items:center;gap:7px;padding:5px 12px 5px 10px;border:1px solid rgba(var(--ov),.14);border-radius:999px;
+  background:rgba(var(--ov),.03);font-size:13px;font-weight:700}
+.alv-tabs .alv-fund button::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--d)}
+.alv-tabs .alv-fund button:hover{border-color:var(--d)}
+.alv-tabs .alv-fund button.on{background:var(--d);border-color:var(--d);color:#fff}
+.alv-tabs .alv-fund button.on::before{background:#fff}
+.alv-tabs .alv-fund button.on::after,.alv-tabs .alv-fund button span{display:none}
+.alv-fund button[data-alv-tab="casos"]{--d:#e11d48}
+.alv-fund button[data-alv-tab="prep"]{--d:#2563eb}
+.alv-fund button[data-alv-tab="verbos"]{--d:#d97706}
+.alv-fund button[data-alv-tab="adj"]{--d:#16a34a}
+.alv-fund button[data-alv-tab="frase"]{--d:#7c3aed}
+.alv-fund button[data-alv-tab="preguntas"]{--d:#0d9488}
+.alv-fund button[data-alv-tab="genero"]{--d:#db2777}
+.alv-fund button[data-alv-tab="pronombres"]{--d:#0284c7}
+.alv-fund button[data-alv-tab="numeros"]{--d:#65a30d}
+.alv-fund button[data-alv-tab="particulas"]{--d:#c2410c}
+@media(max-width:1600px){.alv-tabs button span{display:none}}   /* en el iPad, solo los nombres: las pastillas caben en dos renglones */
+@media(max-width:640px){
+  .alv-tabs{overflow-x:auto;scrollbar-width:none}
+  .alv-tabs::-webkit-scrollbar{display:none}
+  .alv-fund{flex:none;flex-wrap:nowrap}
+  .alv-tabs-g{display:none}
+  .alv-tabs-sep{margin:6px 6px 8px}
+}
 .alv-body{flex:1;min-height:0;display:flex}
 .alv-voc,.alv-lec,.alv-cas,.alv-tem{flex:1;min-width:0;min-height:0}
 .alv-body:not([data-tab="vocab"]) .alv-voc,.alv-body:not([data-tab="leccion"]) .alv-lec,.alv-body:not([data-tab="casos"]) .alv-cas{display:none}
@@ -4049,7 +4065,9 @@ body:has(#alemanOverlay.open) .pp-btn{visibility:hidden}
 .alv-tem>.alv-lec-marco{flex:1;min-width:0}
 .alv-body[data-tab="prep"] .alv-tem[data-tem="prep"],.alv-body[data-tab="verbos"] .alv-tem[data-tem="verbos"],
 .alv-body[data-tab="adj"] .alv-tem[data-tem="adj"],.alv-body[data-tab="frase"] .alv-tem[data-tem="frase"],
-.alv-body[data-tab="preguntas"] .alv-tem[data-tem="preguntas"]{display:flex}
+.alv-body[data-tab="preguntas"] .alv-tem[data-tem="preguntas"],.alv-body[data-tab="genero"] .alv-tem[data-tem="genero"],
+.alv-body[data-tab="pronombres"] .alv-tem[data-tem="pronombres"],.alv-body[data-tab="numeros"] .alv-tem[data-tem="numeros"],
+.alv-body[data-tab="particulas"] .alv-tem[data-tem="particulas"]{display:flex}
 /* Los casos: la página de la app de Alemán (casos.html) a todo el alto, en modo ventana. */
 .alv-cas{display:flex;flex-direction:row;gap:16px;padding:14px 22px 18px}
 .alv-cas>.alv-lec-marco{flex:1;min-width:0}
@@ -5609,13 +5627,19 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
         <span class="alv-tabs-g" role="presentation">Hoy</span>
         <button type="button" role="tab" data-alv-tab="vocab" onclick="alemanTab('vocab')">Vocabulario</button>
         <button type="button" role="tab" data-alv-tab="leccion" onclick="alemanTab('leccion')">Lección</button>
-        <span class="alv-tabs-sep" role="presentation"></span><span class="alv-tabs-g" role="presentation">Lo fundamental</span>
-        <button type="button" role="tab" data-alv-tab="casos" onclick="alemanTab('casos')">Casos</button>
-        <button type="button" role="tab" data-alv-tab="prep" onclick="alemanTab('prep')">Preposiciones</button>
-        <button type="button" role="tab" data-alv-tab="verbos" onclick="alemanTab('verbos')">Verbos</button>
-        <button type="button" role="tab" data-alv-tab="adj" onclick="alemanTab('adj')">Adjetivos</button>
-        <button type="button" role="tab" data-alv-tab="frase" onclick="alemanTab('frase')">La frase</button>
-        <button type="button" role="tab" data-alv-tab="preguntas" onclick="alemanTab('preguntas')">Preguntas</button>
+        <span class="alv-tabs-sep" role="presentation"></span>
+        <div class="alv-fund" role="presentation"><span class="alv-tabs-g" role="presentation">Lo fundamental</span>
+          <button type="button" role="tab" data-alv-tab="casos" onclick="alemanTab('casos')">Casos</button>
+          <button type="button" role="tab" data-alv-tab="prep" onclick="alemanTab('prep')">Preposiciones</button>
+          <button type="button" role="tab" data-alv-tab="verbos" onclick="alemanTab('verbos')">Verbos</button>
+          <button type="button" role="tab" data-alv-tab="adj" onclick="alemanTab('adj')">Adjetivos</button>
+          <button type="button" role="tab" data-alv-tab="frase" onclick="alemanTab('frase')">La frase</button>
+          <button type="button" role="tab" data-alv-tab="preguntas" onclick="alemanTab('preguntas')">Preguntas</button>
+          <button type="button" role="tab" data-alv-tab="genero" onclick="alemanTab('genero')">Género y plural</button>
+          <button type="button" role="tab" data-alv-tab="pronombres" onclick="alemanTab('pronombres')">Pronombres</button>
+          <button type="button" role="tab" data-alv-tab="numeros" onclick="alemanTab('numeros')">Números y hora</button>
+          <button type="button" role="tab" data-alv-tab="particulas" onclick="alemanTab('particulas')">Palabras pequeñas</button>
+        </div>
       </div>
     </div>
     <div class="alv-body" id="alemanBody" data-tab="vocab">
@@ -5649,6 +5673,22 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
       <section class="alv-tem" data-tem="preguntas" aria-label="Las preguntas">
         <aside class="alv-tab" id="alemanTabla-preguntas" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemPreguntas" title="Las preguntas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo las preguntas…</span></div>
+      </section>
+      <section class="alv-tem" data-tem="genero" aria-label="El género y el plural">
+        <aside class="alv-tab" id="alemanTabla-genero" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
+        <div class="alv-lec-marco"><iframe id="alemanTemGenero" title="El género y el plural, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo el género…</span></div>
+      </section>
+      <section class="alv-tem" data-tem="pronombres" aria-label="Los pronombres">
+        <aside class="alv-tab" id="alemanTabla-pronombres" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
+        <div class="alv-lec-marco"><iframe id="alemanTemPronombres" title="Los pronombres, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los pronombres…</span></div>
+      </section>
+      <section class="alv-tem" data-tem="numeros" aria-label="Números, hora y fechas">
+        <aside class="alv-tab" id="alemanTabla-numeros" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
+        <div class="alv-lec-marco"><iframe id="alemanTemNumeros" title="Números, hora y fechas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los números…</span></div>
+      </section>
+      <section class="alv-tem" data-tem="particulas" aria-label="Las palabras pequeñas">
+        <aside class="alv-tab" id="alemanTabla-particulas" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
+        <div class="alv-lec-marco"><iframe id="alemanTemParticulas" title="Las palabras pequeñas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo las palabras pequeñas…</span></div>
       </section>
     </div>
   </div>
@@ -8883,7 +8923,9 @@ function cerrarAleman(){
 function alemanAbierta(){ const ov = document.getElementById('alemanOverlay'); return !!ov && ov.classList.contains('open'); }
 // Las pestañas de gramática: cada una es una página de la app de Alemán que se carga la primera vez que se abre.
 const AL_TEMAS = { casos: ['alemanCasos', 'casos.html'], prep: ['alemanTemPrep', 'preposiciones.html'], verbos: ['alemanTemVerbos', 'verbos.html'],
-  adj: ['alemanTemAdj', 'adjetivos.html'], frase: ['alemanTemFrase', 'frase.html'], preguntas: ['alemanTemPreguntas', 'preguntas.html'] };
+  adj: ['alemanTemAdj', 'adjetivos.html'], frase: ['alemanTemFrase', 'frase.html'], preguntas: ['alemanTemPreguntas', 'preguntas.html'],
+  genero: ['alemanTemGenero', 'genero.html'], pronombres: ['alemanTemPronombres', 'pronombres.html'], numeros: ['alemanTemNumeros', 'numeros.html'],
+  particulas: ['alemanTemParticulas', 'particulas.html'] };
 // La tabla de consulta de Casos y de los temas, abierta o plegada a una franja: lo elegido en este dispositivo o, si no,
 // plegada bajo 1400 px (el iPad) y abierta en la PC. Una sola elección para todas las pestañas.
 function alemanTablaCerrada(){
@@ -8924,7 +8966,9 @@ function alemanTabsTxt(){
   // Los temas a fondo: de qué van y, si ya practicaste, tu mejor ronda (cada página guarda la suya).
   [['prep', 'Preposiciones', 'aleman_prep_v1', 'mit · für · in…'], ['verbos', 'Verbos', 'aleman_verbos_v1', 'Perfekt · Modalverben'],
    ['adj', 'Adjetivos', 'aleman_adj_v1', 'der neue · ein neuer'], ['frase', 'La frase', 'aleman_frase_v1', 'weil · dass · deshalb'],
-   ['preguntas', 'Preguntas', 'aleman_preguntas_v1', 'wer · wen · worauf · ob']].forEach(([k, n, clave, de]) => {
+   ['preguntas', 'Preguntas', 'aleman_preguntas_v1', 'wer · wen · worauf · ob'], ['genero', 'Género y plural', 'aleman_genero_v1', 'der · die · das · Tische'],
+   ['pronombres', 'Pronombres', 'aleman_pronombres_v1', 'mich · mir · mein · sich'], ['numeros', 'Números y hora', 'aleman_numeros_v1', 'einundzwanzig · halb neun'],
+   ['particulas', 'Palabras pequeñas', 'aleman_particulas_v1', 'schon · noch · erst · doch']].forEach(([k, n, clave, de]) => {
     const b = document.querySelector(`#alemanOverlay [data-alv-tab="${k}"]`), d = rawGet(clave, {}) || {};
     if(b){ b.innerHTML = `${n} <span>${d.rondas ? `tu mejor: ${+d.mejor || 0} de ${+d.de || 12}` : de}</span>`; b.title = `${n} · ${de}${d.rondas ? ` · tu mejor: ${+d.mejor || 0} de ${+d.de || 12}` : ''}`; }
   });
@@ -9121,7 +9165,7 @@ window.addEventListener('message', e => {
 // Lo que practicas en la lección se guarda en `aleman_k10_v1` (y en casos y los temas, en su clave); el encabezado y las
 // pestañas lo cuentan al momento.
 window.addEventListener('storage', e => {
-  if(alemanAbierta() && (e.key === null || /^aleman_(k10|casos|prep|verbos|adj|frase|preguntas)_v1$/.test(e.key))) alemanPintarCab();
+  if(alemanAbierta() && (e.key === null || /^aleman_(k10|casos|prep|verbos|adj|frase|preguntas|genero|pronombres|numeros|particulas)_v1$/.test(e.key))) alemanPintarCab();
 });
 
 // El vocabulario: su encabezado —la foto de su tema, de qué va, cuántas y cómo estudiarlas, «Practicar», ↻—, las
