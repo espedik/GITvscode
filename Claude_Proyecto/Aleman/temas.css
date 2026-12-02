@@ -182,78 +182,30 @@ mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px 
 .cs-pr-mejor{font-size:13px;color:var(--text3);margin-top:12px}
 @media(max-width:640px){.cs-hero{padding:18px 16px 12px}.cs-tabs .cs-in{padding:8px 16px}.cs-main{padding:16px 16px 50px}.cs-pr-card{padding:18px 16px}.tm-tabla{padding:12px}}
 
-/* Para memorizar (temas.js, memoTabla): fichas para las listas largas y mosaico para las tablas de formas. Cada bloque
-   en su tarjeta con su color (--m); lo tapado lleva un «?» en una casilla punteada y al tocarla se destapa en verde. */
-.tm-memo-pasos{list-style:none;counter-reset:p;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0}
-.tm-memo-pasos li{counter-increment:p;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:13px;color:var(--text2)}
-.tm-memo-pasos li::before{content:counter(p);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#0f172a;color:#fff;font-size:11.5px;font-weight:800}
-.tm-memo-pasos b{color:var(--text)}
-.tm-memos{display:flex;flex-direction:column;gap:18px}
-.tm-memo{border-radius:18px;background:#fff;border:1px solid var(--border);border-top:4px solid var(--m);padding:18px 20px 20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.tm-memo-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
-.tm-memo-tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
-.tm-memo-tit h3{margin:0;font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:var(--text)}
-.tm-memo-n{padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.05);font-size:11.5px;font-weight:700;color:var(--text3)}
-.tm-memo-cuenta{font-size:12.5px;font-weight:700;color:var(--m)}
-.tm-memo-cuenta.listo{color:#059669}
-.tm-memo-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.tm-memo-et{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-right:2px}
-.tm-memo-sep{width:1px;height:22px;background:var(--border);margin:0 4px}
-.tm-memo-b{padding:6px 13px;border-radius:999px;border:1.5px solid var(--m);background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:var(--m);cursor:pointer}
-.tm-memo-b:hover{background:rgba(0,0,0,.03)}
-.tm-memo-b.on{background:var(--m);color:#fff}
-.tm-memo-b.sec{border-color:var(--border);color:var(--text2)}
-
-/* Fichas */
-.tm-mf{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
-.tm-mf-sep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
-.tm-mf-sep::after{content:'';flex:1;height:1px;background:var(--border)}
-.tm-mf-c{display:flex;flex-direction:column;gap:7px;padding:12px 12px 11px;border-radius:14px;background:#fbfaf7;border:1px solid var(--border);transition:transform .15s,box-shadow .15s}
-.tm-mf-c:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.tm-mf-q{font-size:16px;font-weight:800;line-height:1.25;color:var(--text)}
-.tm-mf-a{position:relative;display:flex;flex-direction:column;gap:1px;padding:7px 10px;border-radius:10px;background:#fff;border:1px solid var(--border);border-left:3px solid var(--m)}
-.tm-mf-a small,.tm-mf-x small{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
-.tm-mf-a b{font-size:15px;line-height:1.3;color:var(--text)}
-.tm-mf-x{font-size:12.5px;line-height:1.4;color:var(--text2)}
-.tm-mf-x small{margin-right:4px}
-
-/* Mosaico */
-.tm-mz{width:100%;border-collapse:separate;border-spacing:6px;margin:-6px}
-.tm-mz thead th{padding:2px 8px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--g,var(--text3))}
-.tm-mz thead th:first-child{text-align:left}
-.tm-mz tbody th{padding:8px 10px 8px 2px;text-align:left;font-size:13px;font-weight:700;color:var(--text2);white-space:nowrap}
-.tm-mz td{position:relative;padding:10px 12px;border-radius:11px;background:#fbfaf7;border:1px solid var(--border);border-top:3px solid var(--g,var(--m));text-align:center;font-size:15px;font-weight:700;color:var(--text)}
-.tm-mz tr.sep td{background:transparent;border:0;padding:8px 0 0;text-align:left;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
-
-/* Tapado y destapado, en las dos vistas */
-.tapa-0 [data-c="0"]:not(.ver),
-.tapa-1 [data-c="1"]:not(.ver),
-.tapa-2 [data-c="2"]:not(.ver),
-.tapa-3 [data-c="3"]:not(.ver),
-.tapa-4 [data-c="4"]:not(.ver),
-.tapa-5 [data-c="5"]:not(.ver){cursor:pointer;background:repeating-linear-gradient(135deg,#f4f2ec 0 7px,#ece9e1 7px 14px);border-style:dashed}
-.tapa-0 [data-c="0"]:not(.ver)>*,
-.tapa-1 [data-c="1"]:not(.ver)>*,
-.tapa-2 [data-c="2"]:not(.ver)>*,
-.tapa-3 [data-c="3"]:not(.ver)>*,
-.tapa-4 [data-c="4"]:not(.ver)>*,
-.tapa-5 [data-c="5"]:not(.ver)>*{visibility:hidden}
-.tapa-0 [data-c="0"]:not(.ver)::after,
-.tapa-1 [data-c="1"]:not(.ver)::after,
-.tapa-2 [data-c="2"]:not(.ver)::after,
-.tapa-3 [data-c="3"]:not(.ver)::after,
-.tapa-4 [data-c="4"]:not(.ver)::after,
-.tapa-5 [data-c="5"]:not(.ver)::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:900;color:var(--m)}
-.tm-memo [data-c].ver{background:#ecfdf5;border-color:#6ee7b7;animation:tmVer .25s ease-out}
-@keyframes tmVer{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.tm-memo [data-c].ver{animation:none}.tm-mf-c{transition:none}}
+/* La tabla maestra (temas.js, maestraHtml): la de casos.html en cada tema —botones para elegir la tabla, casillas grandes,
+   cada columna en su color y lo que cambia en color fuerte—. «Tapar para repasar» cubre las respuestas con un «?». */
+.tm-maestra{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:18px}
+.tm-maestra-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tm-tapar{padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:var(--text2);cursor:pointer}
+.tm-tapar.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.tm-maestra-sel{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tm-maestra-sel button{padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer}
+.tm-maestra-sel button:hover{color:var(--text);border-color:rgba(0,0,0,.25)}
+.tm-maestra-sel button.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.tm-mt{display:table;width:100%;border-collapse:separate;border-spacing:6px;font-size:16px;table-layout:fixed;margin:-6px 0}
+.tm-mt col.c0{width:170px}
+.tm-mt th{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:center;padding:2px}
+.tm-mt th:first-child{text-align:left}
+.tm-mt td{position:relative;text-align:center;padding:10px 8px;border-radius:10px;background:rgba(0,0,0,.03);font-weight:800;line-height:1.3;color:var(--text)}
+.tm-mt td.mt-k{text-align:left;background:none;font-size:14px;font-weight:700;color:var(--text2)}
+.tm-mt tr.sep td{background:none;padding:10px 2px 0;text-align:left;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.tm-mt.tapada td[data-c]:not(.ver){cursor:pointer}
+.tm-mt.tapada td[data-c]:not(.ver)>*{visibility:hidden}
+.tm-mt.tapada td[data-c]:not(.ver)::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:900;color:inherit}
 @media(max-width:640px){
-  .tm-memo{padding:14px 12px 16px}
-  .tm-memo-tit h3{font-size:18px}
-  .tm-mf{grid-template-columns:1fr 1fr;gap:8px}
-  .tm-mf-q{font-size:14.5px}
-  .tm-mf-a b{font-size:13.5px}
-  .tm-mz{border-spacing:4px;margin:-4px}
-  .tm-mz td{padding:8px 6px;font-size:13.5px}
-  .tm-mz tbody th{font-size:12px}
+  .tm-maestra{padding:12px 10px}
+  .tm-mt{font-size:13.5px;border-spacing:4px;margin:-4px 0}
+  .tm-mt col.c0{width:92px}
+  .tm-mt td{padding:8px 4px}
+  .tm-mt td.mt-k{font-size:12px}
 }

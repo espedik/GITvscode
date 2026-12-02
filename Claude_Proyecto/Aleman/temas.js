@@ -18,10 +18,11 @@
                                                       por ejemplo; `col` nombra la primera columna (Preposición, Verbo…)
               tablas: [{ lbl, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], buscar:true, nota }],
               ojo: [[mal, bien, porqué]] }],             los errores típicos, en tabla: así no · así sí · por qué
-     memoriza: [{ lbl, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], tapar:[cols], nota }],
-                                                      las tablas para aprender de memoria: su pestaña «Para memorizar», antes de
-                                                      la práctica; cada columna de `tapar` se tapa con su botón y cada celda
-                                                      tapada se destapa al tocarla; «Barajar» cambia el orden de los renglones
+     memoriza: [{ lbl, corto, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], resalta:'fila'|'col', nota }],
+                                                      las tablas para aprender de memoria: la «tabla maestra» de la primera
+                                                      pestaña, como la de casos.html —botones para elegir la tabla (`corto`),
+                                                      cada columna en su color; con `resalta` se marca lo que cambia respecto
+                                                      al primer renglón ('fila') o a la primera columna ('col')—
      practica: [[frase con ___, [opciones; la primera es la correcta], porqué, español]]
    }
    En cualquier texto en alemán, lo que va entre [corchetes] sale subrayado en el color de su pestaña. */
@@ -111,82 +112,55 @@
     // La ficha va arriba, en tarjetas lado a lado, para que las tablas tengan todo el ancho (dentro del Dashboard la
     // tabla de consulta fija va a la izquierda de la página).
     var todo = (P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '') + '<div class="cs-col">' + cuerpo + '</div>';
+    if (P === T.tabs[0]) arriba += maestraHtml();
     return '<section class="cs-panel" data-tab="' + P.k + '" style="--c:' + P.c + '"><div class="cs-cab"><h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</div>' + arriba + todo + '</section>';
   }
 
-  /* ── Para memorizar (Adán, 2-dic-2026: "me gustó lo que hiciste en forma de tabla para memorizarlo, hazlo similar en los
-     demás" y "eso debe tener un formato visualmente agradable"). Dos vistas, según la tabla:
-     · fichas —las listas largas (más de 9 renglones o `vista:'fichas'`)—: una tarjeta por renglón con lo que se pregunta
-       arriba (la primera columna), cada respuesta en su recuadro de color y lo demás abajo, en chico;
-     · mosaico —las tablas cortas de formas (conjugaciones, terminaciones)—: cada celda una casilla redondeada, con los
-       encabezados en el color de su género.
-     «Tapar …» cubre esa respuesta con un «?»; tocarla la destapa (y otra vez la tapa); el contador dice cuántas faltan;
-     «Barajar» cambia el orden; «Ver todo» destapa. Cada bloque lleva su color. ── */
-  var nMemo = 0, MEMO_COL = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2'];
-  function memoTabla(t, i) {
-    var id = 'tmM' + (++nMemo), tap = t.tapar || [], col = MEMO_COL[i % MEMO_COL.length];
-    var fichas = t.vista === 'fichas' || (t.vista !== 'mosaico' && !t.colores && t.filas.filter(function (f) { return typeof f !== 'string'; }).length > 9);
-    var n = t.filas.filter(function (f) { return typeof f !== 'string'; }).length;
-    var ctl = tap.length ? '<div class="tm-memo-ctl"><span class="tm-memo-et">Tapar</span>' + tap.map(function (j) {
-      return '<button type="button" class="tm-memo-b" aria-pressed="false" onclick="TEMA_tapar(\'' + id + '\',' + j + ',this)">' + esc(t.cab[j] || 'columna') + '</button>'; }).join('') +
-      '<span class="tm-memo-sep"></span><button type="button" class="tm-memo-b sec" onclick="TEMA_barajar(\'' + id + '\')">↻ Barajar</button>' +
-      '<button type="button" class="tm-memo-b sec" onclick="TEMA_verTodo(\'' + id + '\')">Ver todo</button></div>' : '';
-    var valor = function (x, j) { var d = t.de && t.de.indexOf(j) >= 0; return d ? '<span lang="de">' + marca(x) + '</span>' : txt(x); };
-    var cuerpo;
-    if (fichas) {
-      cuerpo = '<div class="tm-mf" id="' + id + '" onclick="TEMA_destapa(event)">' + t.filas.map(function (f) {
-        if (typeof f === 'string') return '<div class="tm-mf-sep">' + esc(f.replace(/^—\s*|\s*—$/g, '')) + '</div>';
-        var otros = f.map(function (x, j) { return j && tap.indexOf(j) < 0 && x ? '<div class="tm-mf-x"><small>' + esc(t.cab[j] || '') + '</small> ' + valor(x, j) + '</div>' : ''; }).join('');
-        return '<div class="tm-mf-c"><div class="tm-mf-q">' + valor(f[0], 0) + '</div>' + tap.map(function (j) {
-          return '<div class="tm-mf-a" data-c="' + j + '"><small>' + esc(t.cab[j] || '') + '</small><b>' + valor(f[j], j) + '</b></div>'; }).join('') + otros + '</div>';
-      }).join('') + '</div>';
-    } else {
-      cuerpo = '<div class="tm-wrap"><table class="tm-mz" id="' + id + '" onclick="TEMA_destapa(event)"><thead><tr>' + t.cab.map(function (c, j) {
-        return '<th' + (t.colores && t.colores[j] ? ' style="--g:' + t.colores[j] + '"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        t.filas.map(function (f) {
-          if (typeof f === 'string') return '<tr class="sep"><td colspan="' + t.cab.length + '">' + esc(f) + '</td></tr>';
-          return '<tr>' + f.map(function (x, j) {
-            var g = t.colores && t.colores[j];
-            return j === 0 && !(t.de && t.de.indexOf(0) >= 0) ? '<th scope="row">' + txt(x) + '</th>'
-              : '<td data-c="' + j + '"' + (g ? ' style="--g:' + g + '"' : '') + '><span>' + valor(x, j) + '</span></td>';
-          }).join('') + '</tr>';
-        }).join('') + '</tbody></table></div>';
-    }
-    return '<div class="tm-memo' + (fichas ? ' fichas' : ' mosaico') + '" style="--m:' + col + '"><div class="tm-memo-cab"><div class="tm-memo-tit"><h3>' + esc(t.lbl || '') + '</h3>' +
-      '<span class="tm-memo-n">' + n + (fichas ? ' fichas' : ' renglones') + '</span><span class="tm-memo-cuenta" id="' + id + 'c"></span></div>' + ctl + '</div>' +
-      cuerpo + (t.nota ? '<div class="cs-nota">' + txt(t.nota) + '</div>' : '') + '</div>';
+  /* ── La tabla maestra (Adán, 2-dic-2026: "me gustó lo que hiciste en forma de tabla para memorizarlo, hazlo similar en
+     los demás… de tablas me refería a esto", la de casos.html). En la primera pestaña de cada tema: botones para elegir la
+     tabla y la tabla en casillas grandes, cada columna en su color (el del género cuando la tabla lo trae). Con `resalta`,
+     lo que cambia respecto al primer renglón o a la primera columna va en color fuerte, como en los casos; si no, cada
+     columna lleva su color suave. «Tapar para repasar» cubre las respuestas con un «?» y tocarlas las destapa. ── */
+  var MT_COL = ['#2563eb', '#dc2626', '#059669', '#d97706', '#7c3aed', '#0891b2'];
+  function mtTabla(t) {
+    var cols = t.cab.length, filas = t.filas.filter(function (f) { return typeof f !== 'string'; }), base = filas[0] || [];
+    var colDe = function (j) { return (t.colores && t.colores[j]) || MT_COL[(j - 1) % MT_COL.length]; };
+    var cabeza = '<thead><tr>' + t.cab.map(function (c, j) { return '<th' + (j ? ' style="color:' + colDe(j) + '"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead>';
+    var cuerpo = t.filas.map(function (f) {
+      if (typeof f === 'string') return '<tr class="sep"><td colspan="' + cols + '">' + esc(f.replace(/^—\s*|\s*—$/g, '')) + '</td></tr>';
+      return '<tr>' + f.map(function (x, j) {
+        var d = t.de && t.de.indexOf(j) >= 0, v = d ? '<span lang="de">' + marca(x) + '</span>' : txt(x);
+        if (j === 0) return '<td class="mt-k">' + v + '</td>';
+        var c = colDe(j), fuerte = t.resalta === 'fila' ? (f !== base && x !== base[j]) : t.resalta === 'col' ? (j > 1 && x !== f[1]) : null;
+        var fondo = fuerte === null ? c + '14' : fuerte ? c + '24' : '';
+        return '<td data-c="' + j + '" class="' + (fuerte ? 'cam' : '') + '" style="' + (fondo ? 'background:' + fondo + ';' : '') + (fuerte !== false ? 'color:' + c : '') + '">' + v + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<table class="tm-mt" onclick="TEMA_destapa(event)"><colgroup><col class="c0">' + new Array(cols).join('<col>') + '</colgroup>' + cabeza + '<tbody>' + cuerpo + '</tbody></table>';
   }
-  function memoCuenta(id) {
-    var t = document.getElementById(id), c = document.getElementById(id + 'c'); if (!t || !c) return;
-    var tapadas = t.querySelectorAll('[data-c]').length ? [].filter.call(t.querySelectorAll('[data-c]'), function (x) { return t.classList.contains('tapa-' + x.dataset.c); }) : [];
-    var ver = tapadas.filter(function (x) { return x.classList.contains('ver'); }).length;
-    c.textContent = tapadas.length ? (ver === tapadas.length ? '✓ Las ' + tapadas.length + ' vistas' : 'Te faltan ' + (tapadas.length - ver) + ' de ' + tapadas.length) : '';
-    c.classList.toggle('listo', !!tapadas.length && ver === tapadas.length);
+  function maestraHtml() {
+    var M = T.memoriza || []; if (!M.length) return '';
+    return '<div class="tm-maestra"><div class="tm-maestra-cab"><div class="cs-lbl" id="tmMtLbl"></div>' +
+      '<button type="button" class="tm-tapar" aria-pressed="false" onclick="TEMA_tapar(this)">Tapar para repasar</button></div>' +
+      '<div class="tm-maestra-sel">' + M.map(function (t, i) { return '<button type="button" data-i="' + i + '" onclick="TEMA_maestra(' + i + ')">' + esc(t.corto || t.lbl) + '</button>'; }).join('') + '</div>' +
+      '<div class="tm-wrap" id="tmMaestra"></div><div class="cs-nota" id="tmMtNota"></div></div>';
   }
-  window.TEMA_tapar = function (id, j, b) {
-    var t = document.getElementById(id); if (!t) return;
-    var on = t.classList.toggle('tapa-' + j); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on);
-    [].forEach.call(t.querySelectorAll('[data-c="' + j + '"].ver'), function (x) { x.classList.remove('ver'); });
-    memoCuenta(id);
+  window.TEMA_maestra = function (i) {
+    var M = T.memoriza || [], t = M[i]; if (!t) return;
+    document.querySelectorAll('.tm-maestra-sel button').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === i); });
+    var caja = document.getElementById('tmMaestra'); caja.innerHTML = mtTabla(t);
+    var tap = document.querySelector('.tm-tapar'); if (tap && tap.classList.contains('on')) caja.firstChild.classList.add('tapada');
+    document.getElementById('tmMtLbl').textContent = t.lbl + (t.resalta ? ' · en color, lo que cambia' : '');
+    var n = document.getElementById('tmMtNota'); n.innerHTML = t.nota ? txt(t.nota) : ''; n.hidden = !t.nota;
+  };
+  window.TEMA_tapar = function (b) {
+    var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Ver todo' : 'Tapar para repasar';
+    var t = document.querySelector('#tmMaestra .tm-mt'); if (!t) return;
+    t.classList.toggle('tapada', on); [].forEach.call(t.querySelectorAll('.ver'), function (x) { x.classList.remove('ver'); });
   };
   window.TEMA_destapa = function (e) {
-    var x = e.target.closest && e.target.closest('[data-c]'); if (!x) return;
-    var t = x.closest('.tm-mz, .tm-mf'); if (!t || !t.classList.contains('tapa-' + x.dataset.c)) return;
-    x.classList.toggle('ver'); memoCuenta(t.id);
-  };
-  window.TEMA_verTodo = function (id) {
-    var t = document.getElementById(id); if (!t) return;
-    t.className = t.className.replace(/\btapa-\d+\b/g, '').replace(/\s+/g, ' ').trim();
-    [].forEach.call(t.querySelectorAll('.ver'), function (x) { x.classList.remove('ver'); });
-    [].forEach.call(t.closest('.tm-memo').querySelectorAll('.tm-memo-b.on'), function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
-    memoCuenta(id);
-  };
-  window.TEMA_barajar = function (id) {
-    var t = document.getElementById(id); if (!t) return;
-    var caja = t.tBodies ? t.tBodies[0] : t, filas = [].filter.call(caja.children, function (r) { return !r.classList.contains('sep') && !r.classList.contains('tm-mf-sep'); });
-    [].forEach.call(caja.querySelectorAll('.sep, .tm-mf-sep'), function (r) { r.remove(); });
-    barajar(filas).forEach(function (r) { r.classList.remove('ver'); [].forEach.call(r.querySelectorAll('.ver'), function (x) { x.classList.remove('ver'); }); caja.appendChild(r); });
-    memoCuenta(id);
+    var td = e.target.closest && e.target.closest('td[data-c]'); if (!td || !td.closest('.tapada')) return;
+    td.classList.toggle('ver');
   };
 
   /* ── La práctica ── */
@@ -243,8 +217,7 @@
   });
 
   /* ── Las pestañas ── */
-  var MEMO = T.memoriza && T.memoriza.length ? [{ k: 'memoriza', t: 'Para memorizar', sub: 'tapa y recuerda', c: '#0f172a', alias: ['memorizar', 'tablas'] }] : [];
-  var TABS = T.tabs.concat(MEMO, [{ k: 'practica', t: 'Practica', sub: RONDA + ' frases', c: '#1a1a1a' }]);
+  var TABS = T.tabs.concat([{ k: 'practica', t: 'Practica', sub: RONDA + ' frases', c: '#1a1a1a' }]);
   function ver(k, sinAncla) {
     k = String(k || '').toLowerCase();
     var t = TABS.filter(function (x) { return x.k === k || (x.alias || []).indexOf(k) >= 0; })[0] || TABS[0];
@@ -263,12 +236,10 @@
     // Solo el nombre: con su detalle, once pestañas ocupaban tres filas fijas a 1600 px. El detalle va al pasar el cursor.
     return '<button type="button" class="cs-tab" role="tab" data-tab="' + t.k + '" style="--c:' + t.c + '"' + (t.sub ? ' title="' + esc(t.sub) + '"' : '') + ' onclick="TEMA_ver(\'' + t.k + '\')"><i></i>' + esc(t.t) + '</button>';
   }).join('');
-  document.getElementById('csMain').innerHTML = T.tabs.map(panel).join('') + (MEMO.length ?
-    '<section class="cs-panel" data-tab="memoriza" style="--c:#0f172a"><div class="cs-cab"><h2>Para memorizar</h2><p>Lo que se aprende de memoria, en fichas y tablas.</p></div>' +
-    '<ol class="tm-memo-pasos"><li><b>Tapa</b> una columna</li><li><b>Dilo</b> en voz alta</li><li><b>Toca</b> el «?» para comprobar</li><li><b>Baraja</b> y repite</li></ol>' +
-    '<div class="tm-memos">' + T.memoriza.map(memoTabla).join('') + '</div></section>' : '') +
+  document.getElementById('csMain').innerHTML = T.tabs.map(panel).join('') +
     '<section class="cs-panel" data-tab="practica" style="--c:#1a1a1a"><div class="cs-cab"><h2>Practica</h2><p>' + RONDA + ' frases al azar de ' + T.practica.length +
     ': elige la forma correcta y lee el porqué. Cada ronda cambia.</p></div><div class="cs-pr" id="csPractica"></div></section>';
+  if (T.memoriza && T.memoriza.length) window.TEMA_maestra(0);
   ver((location.hash || '').slice(1), true);
   // Un # que cambia sin recargar (un enlace dentro de la página, la barra de direcciones) también cambia la pestaña.
   window.addEventListener('hashchange', function () { ver((location.hash || '').slice(1), true); });

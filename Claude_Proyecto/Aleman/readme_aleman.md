@@ -220,23 +220,21 @@ grupos que tienen resultado; las de artículos y terminaciones, con el color de 
 también en tabla: así no · así sí · por qué. En el teléfono, cada celda baja a su renglón. En total, en los nueve temas:
 677 ejemplos y 263 errores típicos.
 
-**Para memorizar** (`TEMA.memoriza`, `memoTabla()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo que hiciste en forma de
-tabla para memorizarlo, hazlo similar en los demás"*) es la penúltima pestaña de cada tema: las tablas que se aprenden de
-memoria —31 en los nueve temas, 406 renglones—: el caso de cada preposición, las contracciones y 21 verbos con su
-preposición; sein/haben/werden/können y los modales en presente y 30 irregulares con Präteritum y Perfekt; las tres tablas
-de terminaciones del adjetivo, sus comparativos irregulares y 20 contrarios; dónde va el verbo, cada conector, los
-relativos y TeKaMoLo; las palabras interrogativas del español al alemán, wo(r)-/da(r)- y de directa a indirecta; la
-terminación y su género, 30 palabras con artículo y plural y la n-Deklination; los personales, los posesivos y los
-reflexivos; los números, la hora de la calle, los ordinales y las palabras del tiempo; y las palabras pequeñas del español
-al alemán. **Con un diseño para estudiar** (Adán: *"eso debe tener un formato visualmente agradable"*): arriba, los cuatro
-pasos —tapa, dilo, toca, baraja—; cada bloque en su tarjeta con su color, su título en Playfair y cuántos renglones trae.
-Las **listas largas** (más de 9 renglones, o `vista: 'fichas'`) van en **fichas** (`.tm-mf`): una por renglón, con lo que
-se pregunta arriba, cada respuesta en su recuadro con el filete del color del bloque y lo demás abajo, en chico; en el
-teléfono, dos por fila. Las **tablas de formas** (conjugaciones, terminaciones, o `vista: 'mosaico'`) van en **mosaico**
-(`.tm-mz`): cada celda una casilla redondeada con su filete arriba en el color de su género. **Tapar** cubre esa respuesta
-con una casilla punteada y un «?» (`TEMA_tapar`); **tocarla** la destapa en verde y otra vez la tapa (`TEMA_destapa`); el
-contador dice *Te faltan 5 de 6* y, al terminar, *✓ Las 6 vistas* (`memoCuenta`); **↻ Barajar** cambia el orden
-(`TEMA_barajar`) y **Ver todo** quita lo tapado (`TEMA_verTodo`).
+**La tabla maestra** (`TEMA.memoriza`, `maestraHtml()` y `TEMA_maestra()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo
+que hiciste en forma de tabla para memorizarlo, hazlo similar en los demás… de tablas me refería a esto"*, la de
+`casos.html`) va en la **primera pestaña** de cada tema, después de sus pasos y sus grupos, igual que en Casos: botones para
+elegir la tabla (`corto`) y la tabla en casillas grandes (`.tm-mt`), cada columna en su color —el del género cuando la tabla
+lo trae—. Con `resalta`, lo que cambia respecto al primer renglón (`'fila'`: las terminaciones del adjetivo, del posesivo y
+de los relativos) o a la primera columna (`'col'`: los pronombres, como en Casos) va en color fuerte y lo demás en gris;
+sin él, cada columna lleva su color suave. **Tapar para repasar** (`TEMA_tapar`) cubre las respuestas con un «?» y tocar
+una casilla la destapa (`TEMA_destapa`). Son 31 tablas en los nueve temas, 406 renglones: el caso de cada preposición, las
+contracciones y 21 verbos con su preposición; sein/haben/werden/können, los modales y 30 irregulares con Präteritum y
+Perfekt; las tres tablas de terminaciones del adjetivo, sus comparativos irregulares y 20 contrarios; dónde va el verbo,
+cada conector, los relativos y TeKaMoLo; las palabras interrogativas del español al alemán, wo(r)-/da(r)- y de directa a
+indirecta; la terminación y su género, 30 palabras con artículo y plural y la n-Deklination; los personales, los posesivos
+y los reflexivos; los números, la hora de la calle, los ordinales y las palabras del tiempo; y las palabras pequeñas. En el
+teléfono las columnas siguen parejas (`styles.css` vuelve bloque toda tabla ahí; esta vuelve a ser tabla) y la de seis
+columnas se desliza de lado.
 
 **Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
 `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y `aleman_particulas_v1`, que la pestaña del Dashboard enseña.
