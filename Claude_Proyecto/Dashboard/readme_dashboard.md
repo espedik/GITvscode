@@ -80,7 +80,7 @@ forma de `completado` o los ids `sN-M`, hay que revisar esas dos funciones.
 
 **Claves propias** del Dashboard: `dash-aprende-v1` (lo fijado cada día en Hoy aprendes, lo que ya salió y las respuestas del ISTQB), `dash-lista-compras`
 y `dash-lista-tengo`, `dash-logros-v1` (libreta de logros), `dash-habitos-v1`, `plan_auditoria_v1` (la auditoría de cada mes de las fases) y `plan_auditoria_sinc` (cuándo se tocó cada mes aquí, para traer la de la PC), `fin_resumen_v1` (lo que queda en la quincena, para `finanzas-sync.js`), `maestro_ajustes_v1` (tus cifras de Mis cifras; la lee el maestro en todas las apps) y `cifras_guardado` (en `sessionStorage`: lo que acabas de guardar en Mis cifras, para decirlo tras recargar), `dash-rail-abierto`, `dash-agenda-oculta` (la agenda de Mi Día plegada), `dash-avance-v1` (la ficha y el paso que eligió con «Siguiente» en *Hoy aprendes*), `dash_habfoco_v1` (la habilidad que eligió con «Siguiente» en *Hoy aprendes* y el paso de la semana de cada una), `dash_habpasos_v1` (los pasos dominados de cada ruta), `dash_libromes_v1` (el libro del mes: el de ahora, los leídos y el que sigue si lo cambiaste),
-`habilidades_checklist_v1`, `hb_practica_v1` (las sesiones anotadas, los criterios de dominio palomeados y el mejor «Ponte a prueba» de cada ficha de Habilidades Base), `metas_plan_v1` (los pasos palomeados del plan de cada meta), `examen_genai_v1`, `dash-istqb-lado` (*Cómo vas* abierto o cerrado en la ventana del ISTQB, en ese dispositivo), `dash-mae-tienes` (*Lo que pide la salida* abierto o cerrado en la ventana del Fondo Maestría, en ese dispositivo), `dash-aleman-resumen` (el resumen de la lección de *Alemán de hoy* abierto o cerrado, en ese dispositivo), `dash-noticias-v1` y `dash-precios-v1` (las últimas noticias y los últimos precios de *Qué invertir hoy* que llegaron de
+`habilidades_checklist_v1`, `hb_practica_v1` (las sesiones anotadas, los criterios de dominio palomeados y el mejor «Ponte a prueba» de cada ficha de Habilidades Base), `metas_plan_v1` (los pasos palomeados del plan de cada meta), `examen_genai_v1`, `dash-istqb-lado` (*Cómo vas* abierto o cerrado en la ventana del ISTQB, en ese dispositivo), `dash-mae-tienes` (*Lo que pide la salida* abierto o cerrado en la ventana del Fondo Maestría, en ese dispositivo), `dash-aleman-resumen` (el resumen de la lección de *Alemán de hoy* abierto o cerrado, en ese dispositivo), `dash-aleman-tabla` (la tabla de consulta de Casos y los temas abierta o plegada, en ese dispositivo), `dash-noticias-v1` y `dash-precios-v1` (las últimas noticias y los últimos precios de *Qué invertir hoy* que llegaron de
 GitHub). Tu reparto no es clave propia: vive en Finanzas (`finanzasmx_v2.reparto`).
 
 ---
@@ -516,9 +516,12 @@ esa ventana ocupe el mayor posible tamaño cuando se abra"*), con la brújula es
 leer: con vidrio se veían las fotos de Mi Día detrás de cada tarjeta) y con **ocho pestañas a todo lo ancho** que
 dicen lo que hay en cada una: *Vocabulario · Trámites · 10 nuevas · 5 de repaso*, *Lección · K10 · 06 · Partizip I & II ·
 0 de 5*, *Casos · Nominativ · Akkusativ · Dativ · tu mejor: 9 de 12* y las cinco de gramática a fondo, *Preposiciones*,
-*Verbos*, *Adjetivos*, *La frase* y *Preguntas*, con de qué van o tu mejor ronda (`alemanTabsTxt()`). Las ocho con su detalle caben
-desde unos 1860 px (a 2048, su pantalla); más angosto, las de gramática se quedan con su nombre, bajo 1400 también Casos y
-bajo 1200 todas; si aun así no caben, la fila se desliza de lado.
+*Verbos*, *Adjetivos*, *La frase* y *Preguntas* (`alemanTabsTxt()`). **En dos grupos** (Adán, 2-dic-2026: *"son cosas que
+siempre tengo que aprender y son fundamentales en el alemán, entonces hazlas de mejor manera o sepáralas mejor"*): **Hoy**
+—Vocabulario y Lección, que cambian cada día y llevan su detalle a la vista— y, tras un filete, **Lo fundamental** —los seis
+temas de consulta, cada uno con su punto de color, el mismo de su subrayado al elegirlo (`.alv-tabs-g`, `.alv-tabs-sep`)—;
+de qué va cada tema y tu mejor ronda van en su `title`. A 2048 la fila cabe entera; bajo 1200 solo van los nombres y en el
+teléfono se quitan los rótulos de los grupos y la fila se desliza de lado.
 
 **El vocabulario de hoy** son diez palabras, no una (`AL_VOC_DIA`, `alemanVocabHoy()`), **todas de un mismo tema**:
 las siguientes del orden de Coach que no han salido, por tema (`alemanTanda()`, ver *Lo decide Coach*), fijas en el día
@@ -614,7 +617,11 @@ lección súper completa"*), cada una en su iframe (`.alv-tem[data-tem]`: `#alem
 `alemanTemaTablaHtml()`; Adán: *"lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab de
 casos"*): el contenido lo trae `ALEMAN_TABLAS`, de `../Aleman/temas-tablas.js`, y aquí solo se pinta, con el mismo
 diseño (`.alv-tab`), los mismos 400 px y el mismo comportamiento bajo 1100 px que la de los casos. Dentro, las páginas
-llevan sus reglas y sus errores típicos en tablas.
+llevan sus reglas y sus errores típicos en tablas. **La tabla se pliega** a una franja de 44 px con su nombre en vertical
+tocando su título o la franja (`alemanTablaToggle()`, `alemanTablaAplicar()`, la clase `.tabla-cerrada` de `#alemanBody`):
+una sola elección para Casos y los cinco temas, recordada en el dispositivo (`dash-aleman-tabla`); sin elegir, plegada bajo
+1400 px —el iPad— y abierta en la PC. Medido a 1194×834: plegada, el tema mide 1070 px de ancho en vez de 714; dentro, la
+página lleva su índice de sub-pestañas a la izquierda (ver `../Aleman/readme_aleman.md` → *Los temas a fondo*).
 Igual que los casos, se cargan la primera vez que se abre su pestaña (`AL_TEMAS` en `alemanTab()`), `leccion.js` las pone
 en modo ventana y en el tema del Dashboard, y su práctica se guarda en `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`,
 `aleman_frase_v1` y `aleman_preguntas_v1`, que la pestaña cuenta al momento. Los mensajes de cualquiera de los iframes de la ventana (Escape,

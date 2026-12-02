@@ -1,4 +1,4 @@
-/* ══ temas.css — el diseño de los temas de gramática a fondo: preposiciones, verbos, adjetivos y la frase ══
+/* ══ temas.css — el diseño de los temas de gramática a fondo: preposiciones, verbos, adjetivos, la frase y las preguntas ══
    Adán, 26-nov-2026: "en alemán de hoy añade las preposiciones en otro subtab, todas y toda la info completísima,
    también de otros temas que sean genéricos como este tipo, en otras subtabs, así como el subtab de casos". Cada tema
    es una página de la app de Alemán con el mismo esqueleto que casos.html —encabezado, pestañas, una ficha a la
@@ -35,6 +35,28 @@ html.embebida .cs-tabs{top:0}
 .cs-tab:hover{color:var(--text);border-color:rgba(0,0,0,.2)}
 .cs-tab.on{background:var(--c,#1a1a1a);border-color:var(--c,#1a1a1a);color:#fff}
 .cs-tab.on i{background:#fff}
+
+/* Dentro de la ventana «Alemán de hoy», con sitio (Adán, 2-dic-2026: "son cosas que siempre tengo que aprender y son
+   fundamentales en el alemán, entonces hazlas de mejor manera o sepáralas mejor"): la portada en una línea y las
+   pestañas como índice a la izquierda, fijo mientras bajas, en vez de dos o tres filas arriba; el tema toma el resto.
+   Angosto (la tabla de consulta abierta en el iPad, el teléfono), la fila de arriba de siempre. */
+html.embebida .cs-k{display:none}
+html.embebida .cs-hero h1{font-size:24px;margin:0 0 2px}
+html.embebida .cs-frase{margin-top:2px;font-size:15px}
+@media(min-width:820px){
+  html.embebida body{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:start}
+  html.embebida .cs-hero{grid-column:1/-1;grid-row:1;padding-left:24px}
+  html.embebida .cs-hero .cs-in{max-width:none}
+  html.embebida .cs-tabs{grid-column:1;grid-row:2;position:sticky;top:0;max-height:100vh;overflow-y:auto;scrollbar-width:thin;
+    border-bottom:0;border-right:1px solid var(--border);background:transparent;backdrop-filter:none}
+  html.embebida .cs-tabs .cs-in{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:3px;overflow:visible;padding:14px 10px 24px}
+  html.embebida .cs-tab{justify-content:flex-start;white-space:normal;text-align:left;line-height:1.3;border-radius:10px;border-color:transparent;background:transparent;padding:8px 10px}
+  html.embebida .cs-tab:hover{background:rgba(0,0,0,.04);border-color:transparent}
+  html.embebida .cs-tab.on{background:var(--c,#1a1a1a);border-color:var(--c,#1a1a1a)}
+  html.embebida .cs-tab i{flex:none}
+  html.embebida .cs-main{grid-column:2;grid-row:2;min-width:0;max-width:none;margin:0;padding:18px 26px 60px}
+  html.embebida .cs-ficha{top:14px}
+}
 
 .cs-main{max-width:1500px;margin:0 auto;padding:22px 32px 70px}
 .cs-panel{display:none}

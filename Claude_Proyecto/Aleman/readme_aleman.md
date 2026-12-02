@@ -221,8 +221,11 @@ pestaña de cada página: 12 frases al azar de 40 a 43, igual que la de los caso
 Un tema nuevo es una página con su `TEMA` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día
 (`AL_TEMAS` y `alemanTabsTxt()` del Dashboard) y su enlace en la barra de la familia. En oscuro, `temas.css` tiene su capa
 en `oscuro.js`: al cambiar la hoja se recalcula con `node Aleman/oscuro.js` (el control 44 lo avisa y exige `leccion.js`
-en toda página con `temas.js`). Las sub-pestañas van en una o dos filas dentro de la ventana; en el
-teléfono, una fila que se desliza. Medido a 2048, 1600 y 390 px, en claro y en oscuro: sin desplazamiento horizontal
+en toda página con `temas.js`). **Dentro de la ventana, con sitio** (desde 820 px de marco: el iPad con la tabla de consulta
+plegada y la PC; Adán, 2-dic-2026: *"hazlas de mejor manera o sepáralas mejor"*), la portada va en una línea —sin el rótulo
+de arriba ni la entrada— y **las sub-pestañas son un índice a la izquierda**, de 210 px y fijo mientras bajas, en vez de dos o
+tres filas arriba; el tema toma el resto. `casos.html` lleva lo mismo en su `<style>`, con el detalle de cada pestaña debajo
+de su nombre. Más angosto, una fila que se desliza. Fuera de la ventana, la página no cambia. Medido a 2048, 1600 y 390 px, en claro y en oscuro: sin desplazamiento horizontal
 ni errores. El inicio las enlaza en la caja de Gramática y `gramatica.html`, desde sus secciones de preposiciones,
 verbos, comparativo y orden de palabras.
 
