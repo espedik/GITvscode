@@ -211,14 +211,27 @@ diseño de `temas.css`:
 | `numeros.html` | Los números · Ordinales y fechas · La hora · Días, meses y el tiempo · Dinero y medidas | Del cero al millón con einundzwanzig, punto y coma, zwo al teléfono; der dritte, am dritten Mai, vom … bis zum; la hora oficial y la de la calle (halb neun = 8:30); um · am · im, seit, vor, in, ab, montags; precios, metros cuadrados, kilos y porcentajes. 38 frases de práctica |
 | `particulas.html` | schon · noch · erst · nur · gern · lieber · am liebsten · aber · sondern · doch · Partículas de tono · Cuánto: sehr, zu, ziemlich | Ya, todavía, ya no, todavía no, nunca; erst o nur; gern, mögen o gefallen; sondern tras nicht, doch, auch nicht, sogar; mal, denn, ja, doch, halt, eigentlich; de gar nicht a viel zu. 36 frases de práctica |
 
-Cada pestaña lleva, según el tema, un mapa de grupos, los pasos para decidir y las tarjetas de consulta arriba, lado a
-lado. Después, **todo en tablas** (Adán: *"lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab
-de casos"*): las reglas en una sola tabla —la palabra o la regla (*Preposición*, *Verbo*, *Conector*…) y su para qué a
-la izquierda, abarcando una fila por ejemplo con su traducción; lo que va entre corchetes sale subrayado en el color de
-la pestaña y cada regla es su bloque—, las tablas grandes (con buscador sin acentos, que deja los separadores de los
-grupos que tienen resultado; las de artículos y terminaciones, con el color de cada género) y *Los errores típicos*,
-también en tabla: así no · así sí · por qué. En el teléfono, cada celda baja a su renglón. En total, en los nueve temas:
-677 ejemplos y 263 errores típicos.
+**Cada pestaña, como una lección** (`panel()` de `temas.js`; Adán, 2-dic-2026: *"mejora muchísimo más el diseño de los
+subtabs de lo fundamental, hazlo mucho mejor con contenido variado y fácil de entender"*), de arriba abajo:
+- **Su encabezado de color** (`.tm-cab`): *Paso 3 de 11*, el título y la idea de la pestaña en una frase grande.
+- **Los pasos** para decidir, numerados en círculos de su color (`.tm-pasos`), y el mapa de grupos.
+- **La tabla maestra**, en la primera pestaña (ver abajo).
+- **Las fichas de consulta** en dos columnas que se acomodan sin huecos (`.tm-fichas`); la que trae una tabla de tres
+  columnas o más va a todo lo ancho.
+- **Las reglas, cada una en su tarjeta** (`reglasHtml()`, `.tm-rc`): su número, la regla o la palabra como título, el para
+  qué y sus ejemplos uno debajo de otro —el alemán con lo que importa subrayado en el color de la pestaña y el español
+  abajo, en gris—. Dos columnas con sitio, una en angosto.
+- Las tablas grandes, con buscador sin acentos (deja los separadores de los grupos que tienen resultado; las de artículos
+  y terminaciones, con el color de cada género).
+- **Ponte a prueba** (`pruebaHtml()`, `TEMA_prueba`, `TEMA_pq`): tres de sus errores típicos al azar como *¿Cuál está
+  bien?*, con las dos frases en desorden; tocar una dice si acertaste y el porqué, y *Otras tres* baraja. Va antes de los
+  errores, para intentar antes de leer la respuesta.
+- **Los errores típicos como comparación** (`.tm-oj`): ✗ lo que se dice mal, tachado en rojo; ✓ lo bien dicho, en verde; y
+  el porqué.
+- **Anterior / Siguiente** al pie (`.tm-pie`), para recorrer el tema en orden.
+
+Lo que ya viste lleva **✓ en el índice** (`marcarVistos()`, en `vistos` de la clave de su práctica). En total, en los nueve
+temas: 677 ejemplos y 263 errores típicos.
 
 **La tabla maestra** (`TEMA.memoriza`, `maestraHtml()` y `TEMA_maestra()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo
 que hiciste en forma de tabla para memorizarlo, hazlo similar en los demás"* y, con la de der · die · das de `casos.html`,

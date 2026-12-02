@@ -54,31 +54,27 @@
   }
   function chips(L) { return '<div class="cs-chips">' + L.map(function (p) { return '<span class="cs-chip"><span lang="de">' + esc(p[0]) + '</span>' + (p[1] ? '<small>' + esc(p[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>'; }
   function tarjeta(c) {
-    return '<div class="cs-card"><div class="cs-lbl">' + esc(c.lbl) + '</div>' +
+    // Una tabla de tres columnas o más y más de cuatro renglones no cabe en media columna: esa tarjeta va a todo lo ancho.
+    var ancha = c.tabla && c.tabla.cab && c.tabla.cab.length >= 3 && c.tabla.filas.length > 4;
+    return '<div class="cs-card' + (ancha ? ' ancha' : '') + '"><div class="cs-lbl">' + esc(c.lbl) + '</div>' +
       (c.preg ? '<div class="cs-preg"><b lang="de">' + esc(c.preg[0]) + '</b><span>' + txt(c.preg[1]) + '</span></div>' : '') +
       (c.chips ? chips(c.chips) : '') + (c.tabla ? tablaChica(c.tabla) : '') +
       (c.de ? '<div class="cs-txt" lang="de">' + marca(c.de) + '</div>' : '') + (c.txt ? '<div class="cs-nota" style="margin-top:0">' + txt(c.txt) + '</div>' : '') +
       (c.nota ? '<div class="cs-nota">' + txt(c.nota) + '</div>' : '') + '</div>';
   }
-  /* Las reglas, en una tabla (Adán, 26-nov-2026: "lo quiero de mejor formato en forma de tabla, así como en el subtab de
-     casos"): una fila por ejemplo y, a la izquierda, la palabra o la regla con su explicación, que abarcan sus ejemplos.
-     Cada regla es su propio <tbody>, separado del siguiente. En el teléfono, cada celda baja a su renglón. */
-  function reglasTabla(P) {
-    var R = P.reglas, conDe = R.every(function (r) { return r.de; }), conD = R.some(function (r) { return r.d || r.nota; });
-    var cab = [P.col || (conDe ? 'Palabra' : 'La regla')].concat(conD ? ['Para qué'] : [], ['Ejemplo', 'En español']);
-    var cuerpo = R.map(function (r, i) {
-      var ej = r.ej && r.ej.length ? r.ej : [['', '']], n = ej.length;
-      var k = r.de ? '<b lang="de">' + esc(r.de) + '</b>' + (r.t ? '<small>' + esc(r.t.replace(/^—\s*/, '')) + '</small>' : '')
-        : '<em>' + (i + 1) + '</em><span>' + esc(r.t) + '</span>';
-      var d = (r.d ? txt(r.d) : '') + (r.nota ? '<div class="cs-nota">' + txt(r.nota) + '</div>' : '');
-      return '<tbody' + (r.c ? ' style="--c:' + r.c + '"' : '') + '>' + ej.map(function (e, j) {
-        return '<tr>' + (j ? '' : '<td class="tm-rk" rowspan="' + n + '">' + k + '</td>' + (conD ? '<td class="tm-rd" rowspan="' + n + '">' + d + '</td>' : '')) +
-          '<td class="de" lang="de">' + marca(e[0]) + '</td><td class="es">' + txt(e[1]) + '</td></tr>';
-      }).join('') + '</tbody>';
-    }).join('');
-    return '<div class="tm-tabla tm-reglas"><div class="tm-tabla-cab"><div class="cs-lbl">' + esc(P.lblReglas || (conDe ? 'Una por una, con sus usos y ejemplos' : 'Las reglas, con ejemplos')) + '</div></div>' +
-      '<div class="tm-wrap"><table class="tm-t tm-rt' + (conD ? '' : ' sin-d') + '"><thead><tr>' + cab.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' +
-      cuerpo + '</table></div></div>';
+  /* Las reglas, cada una en su tarjeta (Adán, 2-dic-2026: "mejora muchísimo más el diseño de los subtabs de lo
+     fundamental… con contenido variado y fácil de entender"): su número en el color de la pestaña, la regla o la palabra
+     como título, el para qué en una línea y sus ejemplos uno debajo de otro —el alemán con lo subrayado y el español
+     abajo, en gris—. Dos columnas con sitio, una en angosto. */
+  function reglasHtml(P) {
+    return '<section class="tm-sec"><h3 class="tm-sec-t">' + esc(P.lblReglas || 'Las reglas, con ejemplos') + '</h3><div class="tm-rcards">' +
+      P.reglas.map(function (r, i) {
+        var tit = r.de ? '<b lang="de">' + esc(r.de) + '</b>' + (r.t ? '<span>' + esc(r.t.replace(/^—\s*/, '')) + '</span>' : '') : '<b>' + esc(r.t) + '</b>';
+        return '<article class="tm-rc"' + (r.c ? ' style="--c:' + r.c + '"' : '') + '><header><i>' + (i + 1) + '</i><div>' + tit + '</div></header>' +
+          (r.d ? '<p class="tm-rc-d">' + txt(r.d) + '</p>' : '') +
+          '<ul class="tm-ej">' + (r.ej || []).map(function (e) { return '<li><span class="de" lang="de">' + marca(e[0]) + '</span><span class="es">' + txt(e[1]) + '</span></li>'; }).join('') + '</ul>' +
+          (r.nota ? '<p class="tm-rc-n">' + txt(r.nota) + '</p>' : '') + '</article>';
+      }).join('') + '</div></section>';
   }
   var nTabla = 0;
   function tablaGrande(t) {
@@ -99,21 +95,52 @@
     if (sep) sep.hidden = !!s && !sepVis;
     t.parentNode.querySelector('.tm-vacio').hidden = vistos > 0;
   };
+  // Los errores típicos, como comparación: lo que se dice mal tachado en rojo, lo bien dicho en verde y el porqué.
   function ojo(L) {
-    return '<section class="cs-ojo"><h3>⚠️ Los errores típicos</h3><table class="tm-ojo"><thead><tr><th>Así no</th><th>Así sí</th><th>Por qué</th></tr></thead><tbody>' + L.map(function (o) {
-      return '<tr><td class="x" lang="de">' + esc(o[0]) + '</td><td class="ok" lang="de">' + esc(o[1]) + '</td><td class="por">' + txt(o[2]) + '</td></tr>';
-    }).join('') + '</tbody></table></section>';
+    return '<section class="tm-sec"><h3 class="tm-sec-t">⚠️ Los errores típicos</h3><div class="tm-ojos">' + L.map(function (o) {
+      return '<div class="tm-oj"><div class="x"><i>✗</i><span lang="de">' + esc(o[0]) + '</span></div><div class="ok"><i>✓</i><span lang="de">' + esc(o[1]) + '</span></div>' +
+        '<p>' + txt(o[2]) + '</p></div>';
+    }).join('') + '</div></section>';
   }
-  function panel(P) {
-    var arriba = (P.pasos ? '<div class="cs-pasos" style="--n:' + Math.min(4, P.pasos.length) + '">' + P.pasos.map(function (p, i) { return '<div class="cs-paso"><b>' + (i + 1) + '</b><h3>' + esc(p[0]) + '</h3><p>' + txt(p[1]) + '</p></div>'; }).join('') + '</div>' : '') +
+  // Ponte a prueba: tres de sus errores típicos al azar, cada uno como «¿cuál está bien?» con las dos frases en desorden.
+  // Tocar una dice si acertaste y el porqué; «Otras tres» baraja de nuevo.
+  function pruebaHtml(P) {
+    if (!P.ojo || P.ojo.length < 2) return '';
+    return '<section class="tm-sec tm-prueba" data-tab="' + P.k + '"><h3 class="tm-sec-t">🎯 Ponte a prueba <small>¿Cuál está bien?</small></h3><div class="tm-pq"></div>' +
+      '<button type="button" class="tm-pq-otra" onclick="TEMA_prueba(\'' + P.k + '\')">↻ Otras tres</button></section>';
+  }
+  window.TEMA_prueba = function (k) {
+    var P = T.tabs.filter(function (t) { return t.k === k; })[0], box = document.querySelector('.tm-prueba[data-tab="' + k + '"] .tm-pq'); if (!P || !box) return;
+    box.innerHTML = barajar(P.ojo).slice(0, 3).map(function (o) {
+      var ops = barajar([[o[1], 1], [o[0], 0]]);
+      return '<div class="tm-pq-i">' + ops.map(function (x) { return '<button type="button" lang="de" data-ok="' + x[1] + '" onclick="TEMA_pq(this)">' + esc(x[0]) + '</button>'; }).join('') +
+        '<p hidden>' + txt(o[2]) + '</p></div>';
+    }).join('');
+  };
+  window.TEMA_pq = function (b) {
+    var it = b.parentNode; if (it.classList.contains('hecho')) return;
+    it.classList.add('hecho', b.dataset.ok === '1' ? 'bien' : 'mal'); b.classList.add('tocado');
+    [].forEach.call(it.querySelectorAll('button'), function (x) { x.classList.add(x.dataset.ok === '1' ? 'es-bien' : 'es-mal'); });
+    var p = it.querySelector('p'); p.hidden = false; p.insertAdjacentHTML('afterbegin', b.dataset.ok === '1' ? '<b>✓ Bien.</b> ' : '<b>✗ Era la otra.</b> ');
+  };
+  /* Cada pestaña, de arriba abajo: su encabezado de color —«Paso 3 de 12», el título y la idea en una frase—, los pasos
+     como línea numerada, el mapa de grupos, la tabla maestra (en la primera), las fichas de consulta en columnas (sin
+     huecos), las reglas en tarjetas, las tablas grandes, «Ponte a prueba», los errores típicos y, al pie, la anterior y la
+     siguiente pestaña, para recorrer el tema como una lección. */
+  function panel(P, i) {
+    var n = T.tabs.length, sig = TABS[i + 1], ant = i ? T.tabs[i - 1] : null, cc = /^#[0-9a-f]{6}$/i.test(P.c) ? P.c : '#1a1a1a';
+    var cab = '<header class="tm-cab" style="background:linear-gradient(90deg,' + cc + '1a,' + cc + '05 70%)"><span class="tm-cab-n">Paso ' + (i + 1) + ' de ' + n + '</span>' +
+      '<h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</header>';
+    var arriba = (P.pasos ? '<ol class="tm-pasos">' + P.pasos.map(function (p) { return '<li><h3>' + esc(p[0]) + '</h3><p>' + txt(p[1]) + '</p></li>'; }).join('') + '</ol>' : '') +
       (P.grupos ? '<div class="tm-grupos" style="--n:' + Math.min(4, P.grupos.length) + '">' + P.grupos.map(function (g) {
         return '<div class="tm-grupo" style="--g:' + g.c + '"><h3>' + esc(g.t) + '</h3>' + (g.p ? '<p>' + txt(g.p) + '</p>' : '') + chips(g.chips) + '</div>'; }).join('') + '</div>' : '');
-    var cuerpo = (P.reglas ? reglasTabla(P) : '') + (P.tablas || []).map(tablaGrande).join('') + (P.ojo ? ojo(P.ojo) : '');
-    // La ficha va arriba, en tarjetas lado a lado, para que las tablas tengan todo el ancho (dentro del Dashboard la
-    // tabla de consulta fija va a la izquierda de la página).
-    var todo = (P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '') + '<div class="cs-col">' + cuerpo + '</div>';
-    if (P === T.tabs[0]) arriba += maestraHtml();
-    return '<section class="cs-panel" data-tab="' + P.k + '" style="--c:' + P.c + '"><div class="cs-cab"><h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</div>' + arriba + todo + '</section>';
+    if (i === 0) arriba += maestraHtml();
+    var fichas = P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '';
+    // La prueba va antes de los errores típicos: primero intentas y después lees el porqué (si no, la respuesta estaba arriba).
+    var cuerpo = (P.reglas ? reglasHtml(P) : '') + (P.tablas || []).map(tablaGrande).join('') + pruebaHtml(P) + (P.ojo ? ojo(P.ojo) : '');
+    var pie = '<nav class="tm-pie">' + (ant ? '<button type="button" onclick="TEMA_ver(\'' + ant.k + '\')"><small>← Anterior</small>' + esc(ant.t) + '</button>' : '<span></span>') +
+      (sig ? '<button type="button" class="sig" onclick="TEMA_ver(\'' + sig.k + '\')"><small>Siguiente →</small>' + esc(sig.t) + '</button>' : '') + '</nav>';
+    return '<section class="cs-panel" data-tab="' + P.k + '" style="--c:' + P.c + '">' + cab + arriba + fichas + '<div class="cs-col">' + cuerpo + '</div>' + pie + '</section>';
   }
 
   /* ── La tabla maestra (Adán, 2-dic-2026: "me gustó lo que hiciste en forma de tabla para memorizarlo, hazlo similar en
@@ -252,10 +279,14 @@
     document.querySelectorAll('.cs-panel').forEach(function (p) { p.classList.toggle('on', p.dataset.tab === t.k); });
     document.querySelectorAll('.cs-tab').forEach(function (b) { var on = b.dataset.tab === t.k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     if (t.k === 'practica' && !PR) nuevaRonda();
+    // Lo visto se marca con ✓ en el índice (en `TEMA.clave`, junto a la práctica); su prueba se arma al abrirla.
+    if (t.k !== 'practica') { var d = leer(), v = d.vistos || []; if (v.indexOf(t.k) < 0) { v.push(t.k); d.vistos = v; guardar(d); } marcarVistos(); }
+    if (document.querySelector('.tm-prueba[data-tab="' + t.k + '"] .tm-pq:empty')) window.TEMA_prueba(t.k);
     if (!sinAncla) { try { history.replaceState(null, '', '#' + t.k); } catch (e) { /* file:// sin historial */ } }
     window.scrollTo(0, 0);
   }
   window.TEMA_ver = ver;
+  function marcarVistos() { var v = leer().vistos || []; document.querySelectorAll('.cs-tab').forEach(function (b) { b.classList.toggle('visto', v.indexOf(b.dataset.tab) >= 0); }); }
   var H = T.hero || {};
   document.getElementById('csHero').innerHTML = '<div class="cs-in"><div class="cs-k">' + esc(H.k || '') + '</div><h1>' + (H.h1 || '') + '</h1>' +
     (H.lead ? '<p class="cs-lead">' + txt(H.lead) + '</p>' : '') +

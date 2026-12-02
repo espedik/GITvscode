@@ -68,7 +68,9 @@ html.embebida .cs-frase{margin-top:2px;font-size:15px}
 .cs-col{display:flex;flex-direction:column;gap:14px;min-width:0}
 
 /* La ficha: lo que se consulta de un vistazo, en tarjetas lado a lado sobre las tablas, que así tienen todo el ancho. */
-.tm-fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start;margin-bottom:14px}
+.tm-fichas{columns:2 330px;column-gap:14px;margin-bottom:4px}
+.tm-fichas>.cs-card{break-inside:avoid;margin-bottom:14px}
+.tm-fichas>.cs-card.ancha{column-span:all}
 .cs-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
 .cs-lbl{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
 .cs-preg{display:flex;align-items:center;gap:12px}
@@ -85,30 +87,6 @@ html.embebida .cs-frase{margin-top:2px;font-size:15px}
 .cs-chip{display:inline-flex;flex-direction:column;padding:5px 10px;border-radius:9px;background:rgba(0,0,0,.035);border:1px solid var(--border);font-size:13.5px;font-weight:800;line-height:1.25}
 .cs-chip small{font-size:11px;font-weight:500;color:var(--text3)}
 
-/* Las reglas, en tabla: la palabra o la regla y su para qué abarcan sus ejemplos; cada regla, su bloque. */
-.tm-rt td.tm-rk{width:16%;background:rgba(0,0,0,.025);border-right:1px solid var(--border)}
-.tm-rt td.tm-rd{width:27%;font-size:13.5px;color:var(--text2);line-height:1.5;border-right:1px solid var(--border)}
-.tm-rt td.tm-rd b{color:var(--text)}
-.tm-rt td.de{width:31%;font-weight:600;font-size:14.5px}
-.tm-rt td.es{color:var(--text2);font-size:13.5px}
-.tm-rt.sin-d td.tm-rk{width:22%}.tm-rt.sin-d td.de{width:42%}
-.tm-rt tbody{border-top:2px solid var(--c)}
-.tm-rt thead+tbody{border-top:0}
-.tm-rt tbody tr:last-child td{border-bottom:0}
-.tm-rk b{display:block;font-family:'Playfair Display',serif;font-size:22px;font-weight:900;line-height:1.1;color:var(--c)}
-.tm-rk small{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.35}
-.tm-rk em{display:block;font-style:normal;font-family:'Playfair Display',serif;font-size:18px;color:var(--c);line-height:1}
-.tm-rk span{display:block;margin-top:4px;font-size:13.5px;font-weight:800;line-height:1.35}
-.tm-rd .cs-nota{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
-@media(max-width:760px){
-  .tm-rt thead{display:none}
-  .tm-rt,.tm-rt tbody,.tm-rt tr,.tm-rt td{display:block;width:auto!important}
-  .tm-rt td{border:0!important;padding:3px 2px}
-  .tm-rt td.tm-rk{background:none;padding-top:12px}
-  .tm-rt td.tm-rk b,.tm-rt td.tm-rk small,.tm-rt td.tm-rk em,.tm-rt td.tm-rk span{display:inline;margin-right:8px}
-  .tm-rt td.es{padding-bottom:8px;border-bottom:1px dashed var(--border)!important}
-  .tm-rt tbody{padding-bottom:6px}
-}
 mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px solid currentColor;padding:0 1px}
 
 /* Los grupos: un mapa de un vistazo —las preposiciones por caso, los conectores por el lugar del verbo—. */
@@ -120,15 +98,6 @@ mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px 
 .tm-grupo>p{font-size:13px;color:var(--text2);margin-bottom:10px}
 .tm-grupo .cs-chip{border-color:color-mix(in srgb,var(--g) 30%,transparent);background:color-mix(in srgb,var(--g) 7%,#fff)}
 
-/* Los pasos para decidir. */
-.cs-pasos{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:12px;margin-bottom:18px}
-@media(max-width:1100px){.cs-pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.cs-pasos{grid-template-columns:minmax(0,1fr)}}
-.cs-paso{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-.cs-paso>b{display:block;font-family:'Playfair Display',serif;font-size:26px;color:var(--red);line-height:1}
-.cs-paso h3{font-size:15.5px;font-weight:800;margin:6px 0 4px}
-.cs-paso p{font-size:13.5px;color:var(--text2)}
-.cs-paso p b{color:var(--text);font-weight:800}
 
 /* Las tablas grandes —los verbos irregulares, los verbos con preposición—, con su buscador. */
 .tm-tabla{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -146,16 +115,6 @@ mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px 
 .tm-tabla .cs-nota{margin-top:10px}
 
 /* Los errores típicos de un hispanohablante, en tabla: así no · así sí · por qué. */
-.cs-ojo{background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.28);border-left:4px solid #d97706;border-radius:14px;padding:14px 18px}
-.cs-ojo h3{font-size:16px;font-weight:800;color:#b45309;margin-bottom:6px}
-.tm-ojo{width:100%;border-collapse:collapse;font-size:14.5px}
-.tm-ojo th{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b45309;text-align:left;padding:5px 8px}
-.tm-ojo td{padding:7px 8px;border-top:1px dashed rgba(217,119,6,.3);vertical-align:top}
-.tm-ojo td.x{width:30%;color:#b91c1c;text-decoration:line-through;text-decoration-thickness:1.5px}
-.tm-ojo td.ok{width:30%;color:#047857;font-weight:700}
-.tm-ojo td.por{font-size:13px;color:var(--text2)}
-@media(max-width:760px){.tm-ojo thead{display:none}.tm-ojo tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px dashed rgba(217,119,6,.3)}
-  .tm-ojo td{border:0;width:auto!important}.tm-ojo td.por{grid-column:1/-1;padding-top:0}}
 
 /* La práctica: una frase a la vez. */
 .cs-pr{max-width:860px;margin:0 auto}
@@ -213,4 +172,77 @@ mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px 
   .tm-mt td.mt-k{font-size:11.5px;padding-left:0}
   .tm-mt td.mt-k b{font-size:12.5px}
   .tm-mt td.mt-k small{font-size:10px}
+}
+
+/* ── Cada pestaña (Adán, 2-dic-2026: "mejora muchísimo más el diseño de los subtabs de lo fundamental, hazlo mucho mejor con
+   contenido variado y fácil de entender"): encabezado de color, pasos numerados, reglas en tarjetas con sus ejemplos uno
+   debajo de otro, errores como comparación, «Ponte a prueba» y anterior/siguiente al pie. ── */
+.tm-cab{position:relative;margin:0 0 18px;padding:18px 22px 18px 26px;border-radius:16px;border:1px solid var(--border);overflow:hidden}
+.tm-cab::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.tm-cab-n{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:var(--c);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em}
+.tm-cab h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;line-height:1.15;color:var(--c);margin:0 0 6px}
+.tm-cab p{margin:0;max-width:980px;font-size:16px;line-height:1.6;color:var(--text)}
+.tm-cab p b{color:var(--c)}
+
+.tm-pasos{list-style:none;counter-reset:tp;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px;padding:0}
+.tm-pasos li{counter-increment:tp;position:relative;padding:14px 16px 14px 56px;border-radius:14px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+.tm-pasos li::before{content:counter(tp);position:absolute;left:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--c);color:#fff;font-family:'Playfair Display',serif;font-size:16px;font-weight:900}
+.tm-pasos h3{font-size:15px;font-weight:800;margin:3px 0 4px}
+.tm-pasos p{font-size:13.5px;line-height:1.5;color:var(--text2);margin:0}
+.tm-pasos p b{color:var(--text)}
+
+.tm-sec{margin-top:6px}
+.tm-sec-t{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.tm-sec-t small{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text3)}
+
+.tm-rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.tm-rc{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--border);border-top:3px solid var(--c);box-shadow:var(--shadow)}
+.tm-rc header{display:flex;align-items:flex-start;gap:12px}
+.tm-rc header i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;font-style:normal;font-family:'Playfair Display',serif;font-size:16px;font-weight:900}
+.tm-rc header b{display:block;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--text)}
+.tm-rc header b[lang]{font-family:'Playfair Display',serif;font-size:22px;color:var(--c)}
+.tm-rc header span{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--text2)}
+.tm-rc-d{margin:0;font-size:14px;line-height:1.55;color:var(--text2)}
+.tm-rc-d b{color:var(--text)}
+.tm-rc-n{margin:0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.035);font-size:13px;line-height:1.5;color:var(--text2)}
+.tm-ej{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tm-ej li{display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:10px;background:#faf9f6;border-left:3px solid var(--c)}
+.tm-ej .de{font-size:15px;font-weight:700;line-height:1.4;color:var(--text)}
+.tm-ej .es{font-size:13px;line-height:1.4;color:var(--text3)}
+
+.tm-ojos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.tm-oj{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--border)}
+.tm-oj>div{display:flex;align-items:baseline;gap:8px;font-size:14.5px;line-height:1.4}
+.tm-oj i{flex:none;font-style:normal;font-weight:900}
+.tm-oj .x{color:#b91c1c}.tm-oj .x span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.tm-oj .ok{color:#047857;font-weight:700}
+.tm-oj p{margin:2px 0 0;padding-top:6px;border-top:1px dashed var(--border);font-size:13px;line-height:1.5;color:var(--text2)}
+
+.tm-prueba{padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--c);box-shadow:var(--shadow)}
+.tm-pq{display:flex;flex-direction:column;gap:10px}
+.tm-pq-i{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm-pq-i button{padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:#faf9f6;font:inherit;font-size:14.5px;font-weight:700;color:var(--text);text-align:left;cursor:pointer}
+.tm-pq-i button:hover{border-color:var(--c)}
+.tm-pq-i.hecho button{cursor:default}
+.tm-pq-i.hecho button.es-bien{border-color:#10b981;background:#ecfdf5;color:#047857}
+.tm-pq-i.hecho button.es-mal{border-color:#fca5a5;background:#fef2f2;color:#b91c1c;text-decoration:line-through}
+.tm-pq-i p{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:var(--text2)}
+.tm-pq-i.bien p b:first-child{color:#047857}.tm-pq-i.mal p b:first-child{color:#b91c1c}
+.tm-pq-otra{margin-top:10px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer}
+
+.tm-pie{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.tm-pie button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:48%;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:#fff;
+  font:inherit;font-size:15px;font-weight:800;color:var(--text);cursor:pointer;text-align:left}
+.tm-pie button small{font-size:11.5px;font-weight:700;color:var(--text3)}
+.tm-pie button.sig{margin-left:auto;align-items:flex-end;text-align:right;border-color:var(--c)}
+.tm-pie button:hover{box-shadow:var(--shadow)}
+.cs-tab.visto::after{content:'✓';margin-left:auto;padding-left:6px;font-size:12px;font-weight:900;color:#059669}
+.cs-tab.on.visto::after{color:#fff}
+@media(max-width:640px){
+  .tm-cab{padding:14px 14px 14px 18px}
+  .tm-cab h2{font-size:23px}
+  .tm-cab p{font-size:14.5px}
+  .tm-pq-i{grid-template-columns:1fr}
+  .tm-pie button{font-size:13.5px}
 }
