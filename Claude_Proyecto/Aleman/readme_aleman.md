@@ -176,7 +176,7 @@ página para los cuatro casos, que también se abre en la pestaña **Casos** de 
 
 | Pestaña | Lleva |
 |---|---|
-| Lo esencial | Seis ideas (quién hace, qué, a quién, la preposición manda, los verbos con Dativ, de quién), el dibujo de una frase con tres casos, tres trucos y ocho frases de «Dilo de tu vida» (ver *Los temas a fondo*); su contenido es `CASOS_ESENCIAL` y lo pinta `panelEsencial()` con las piezas de `esencial.js` |
+| Lo esencial | Lo más importante (ver *Los temas a fondo*), seis ideas (quién hace, qué, a quién, la preposición manda, los verbos con Dativ, de quién), el dibujo de una frase con tres casos, tres trucos y ocho frases de «Dilo de tu vida» (ver *Los temas a fondo*); su contenido es `CASOS_ESENCIAL` y lo pinta `panelEsencial()` con las piezas de `esencial.js` |
 | Cómo elegir el caso | Los cuatro pasos (¿preposición? → ¿qué pregunta responde? → ¿verbo raro? → la terminación) y la tabla maestra con selector: der · ein · kein/mein · pronombres, en color lo que cambia respecto al Nominativ |
 | Nominativ · Akkusativ · Dativ · Genitiv | A la izquierda la ficha —la pregunta (*Wem?*), las formas de der, ein, kein y mein, los pronombres, sus preposiciones y sus verbos—; a la derecha las reglas, cada una con ejemplos traducidos y la palabra del caso subrayada, y los errores típicos (✗ / ✓ y el porqué) |
 | Practica | 12 frases al azar de 26: eliges la forma (clic o teclas 1-3 y Enter) y ves el porqué; al final, las que fallaste con su regla. Guarda la última y la mejor ronda en `aleman_casos_v1` |
@@ -236,6 +236,7 @@ subtabs de lo fundamental, hazlo mucho mejor con contenido variado y fácil de e
 `CASOS_ESENCIAL`; Adán, 3-dic-2026: *"lo fundamental llénalo de info más importante y si añades cosas didácticas o con
 imágenes, etc. sería mucho mejor"*). Lo que más se usa del tema, para empezar por ahí y volver a repasar. Lo pinta
 `esencial.js`, con el diseño de `esencial.css`, de arriba abajo:
+- **Lo más importante** y la tabla maestra (ver abajo).
 - **Lo esencial**: seis ideas numeradas, cada una con la regla en una línea y su ejemplo traducido, con **audio** (la voz
   alemana del navegador, `ESENCIAL_oir()`; si no hay voz, el botón no aparece).
 - **Sus dibujos** (`visuales.js`, `ALEMAN_VISUAL`): 27 que enseñan una regla de un vistazo, con su título, de qué va y la
@@ -292,17 +293,26 @@ vuelve bloque toda tabla ahí; esta vuelve a ser tabla), con los encabezados má
 Un tema nuevo es una página con su `TEMA` y su `TEMA.esencial` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día
 (`AL_TEMAS` y `alemanTabsTxt()` del Dashboard) y su enlace en la barra de la familia. En oscuro, `temas.css` tiene su capa
 en `oscuro.js`: al cambiar la hoja se recalcula con `node Aleman/oscuro.js` (el control 44 lo avisa y exige `leccion.js`
-en toda página con `temas.js`). **Dentro de la ventana, con sitio** (desde 820 px de marco: el iPad con la tabla de consulta
-plegada y la PC; Adán, 2-dic-2026: *"hazlas de mejor manera o sepáralas mejor"*), la portada va en una línea —sin el rótulo
+en toda página con `temas.js`). **Dentro de la ventana, con sitio** (desde 820 px de marco: el iPad y la PC; Adán, 2-dic-2026: *"hazlas de mejor manera o sepáralas mejor"*), la portada va en una línea —sin el rótulo
 de arriba ni la entrada— y **las sub-pestañas son un índice a la izquierda**, de 210 px y fijo mientras bajas, en vez de dos o
 tres filas arriba; el tema toma el resto. `casos.html` lleva lo mismo en su `<style>`, con el detalle de cada pestaña debajo
 de su nombre. Más angosto, una fila que se desliza. Fuera de la ventana, la página no cambia. Medido a 2048, 1600 y 390 px, en claro y en oscuro: sin desplazamiento horizontal
 ni errores. El inicio las enlaza en la caja de Gramática y `gramatica.html`, desde sus secciones de preposiciones,
 verbos, comparativo y orden de palabras.
 
-**La tabla de consulta** de cada tema —la que la ventana del Dashboard pone a su izquierda, como la de los casos— vive en
-`temas-tablas.js` (`ALEMAN_TABLAS`, por la clave de su pestaña: `prep`, `verbos`, `adj`, `frase`, `preguntas`, `genero`, `pronombres`, `numeros`, `particulas`): bloques con su título y
-una tabla, una lista o un párrafo. Preposiciones: el caso de cada una, ¿wo?/¿wohin?, el artículo, dónde/adónde/de dónde, el
+**Lo más importante** de cada tema (Adán, 3-dic-2026: *"esa pestaña que está contraída no me gustó, quítalas de lo demás de
+lo fundamental, intégralo en los subtemas y de primera instancia muéstrame lo más importante de cada tema"*) es lo primero
+de su primera pestaña: tarjetas blancas con tablas grandes, las anchas arriba a todo lo ancho y las demás en dos columnas
+(`ALEMAN_IMPORTANTE` en `temas-tablas.js`, con el diseño `.mi` de `esencial.css`; lo llaman `temas.js` y `casos.html`, que
+cargan `temas-tablas.js`). Después van la tabla maestra y las seis ideas. **Las palabras para preguntar** tienen su tabla
+propia (`wfragen`, `.mi-w`): una por renglón —wer, wen, wem, wessen, was, welcher, was für ein, wo, wohin, woher, wann, um
+wie viel Uhr, seit wann, bis wann, wie lange, wie oft, wie, wie viel, wie viele, wie hoch, wie alt, warum, wozu—, agrupadas
+por personas, cosas, lugar, tiempo, modo y cantidad, y por qué y para qué, cada grupo con su franja de color, la palabra
+grande, lo que pregunta y su ejemplo traducido; en el teléfono, cada renglón en su tarjeta. El contenido vive en
+`ALEMAN_TABLAS`, por la clave de cada tema: `casos`, `prep`, `verbos`, `adj`, `frase`, `preguntas`, `genero`, `pronombres`,
+`numeros`, `particulas` —bloques con su título y una tabla, una lista o un párrafo—. Casos: qué pregunta responde cada caso,
+los artículos definido e indefinido, los pronombres, las preposiciones de cada caso, los verbos con Dativ, dos objetos y
+los trucos. Preposiciones: el caso de cada una, ¿wo?/¿wohin?, el artículo, dónde/adónde/de dónde, el
 tiempo, las contracciones y los verbos con preposición; Verbos: el presente, los tiempos, el participio, haben o sein, los
 modales, los irregulares que más se usan, Konjunktiv II e imperativo; Adjetivos: las tres tablas de terminaciones con el
 color del género, el truco, comparar y los usos especiales; La frase: el lugar del verbo, los conectores, «cuando» y «si»,

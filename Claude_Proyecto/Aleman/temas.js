@@ -139,11 +139,13 @@
     var n = T.tabs.length, sig = TABS[i + 1], ant = i ? T.tabs[i - 1] : null, cc = /^#[0-9a-f]{6}$/i.test(P.c) ? P.c : '#1a1a1a';
     var cab = '<header class="tm-cab" style="background:linear-gradient(90deg,' + cc + '1a,' + cc + '05 70%)"><span class="tm-cab-n">Paso ' + (i + 1) + ' de ' + n + '</span>' +
       '<h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</header>';
-    var arriba = (E && P.ideas ? E.ideas(P) : '') + (E && P.visual ? E.visuales(P.visual) : '') +
+    // La primera pestaña abre con lo más importante del tema (temas-tablas.js) y su tabla maestra; después, las ideas.
+    var clave = (String(T.clave || '').match(/^aleman_(\w+)_v1$/) || [])[1];
+    var primero = i === 0 ? (window.ALEMAN_IMPORTANTE && clave ? window.ALEMAN_IMPORTANTE(clave) : '') + maestraHtml() : '';
+    var arriba = primero + (E && P.ideas ? E.ideas(P) : '') + (E && P.visual ? E.visuales(P.visual) : '') +
       (P.pasos ? '<ol class="tm-pasos">' + P.pasos.map(function (p) { return '<li><h3>' + esc(p[0]) + '</h3><p>' + txt(p[1]) + '</p></li>'; }).join('') + '</ol>' : '') +
       (P.grupos ? '<div class="tm-grupos" style="--n:' + Math.min(4, P.grupos.length) + '">' + P.grupos.map(function (g) {
         return '<div class="tm-grupo" style="--g:' + g.c + '"><h3>' + esc(g.t) + '</h3>' + (g.p ? '<p>' + txt(g.p) + '</p>' : '') + chips(g.chips) + '</div>'; }).join('') + '</div>' : '');
-    if (i === 0) arriba += maestraHtml();
     var fichas = (P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '') + (E && P.truco ? E.trucos(P.truco) : '');
     // La prueba va antes de los errores típicos: primero intentas y después lees el porqué (si no, la respuesta estaba arriba).
     // La galería con foto va antes de su tabla: primero se juega con las fotos y la tabla queda para consultar.

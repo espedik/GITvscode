@@ -1,13 +1,15 @@
-/* ══ temas-tablas.js — la tabla de consulta de cada tema a fondo, para tenerla siempre a la vista ══
+/* ══ temas-tablas.js — lo más importante de cada tema de Lo fundamental ══
 
-   Adán, 26-nov-2026: "lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab de casos". En la
-   ventana «Alemán de hoy» del Dashboard, cada tema (Preposiciones, Verbos, Adjetivos, La frase, Preguntas, Género y plural, Pronombres, Números y hora, Palabras pequeñas) lleva a su izquierda su
-   tabla —lo que se consulta mientras se practica—, igual que Casos lleva la de los casos. El Dashboard la pinta con
-   `alemanTemaTablaHtml()`; las páginas de los temas traen todo esto desarrollado, con ejemplos y práctica.
+   Adán, 3-dic-2026: "de primera instancia muéstrame lo más importante de cada tema". Lo que se sabe de memoria de cada
+   tema —Casos y los nueve de temas.js— abre su primera pestaña como «Lo más importante», en tarjetas con tablas grandes
+   (ALEMAN_IMPORTANTE, al pie; lo llaman temas.js y casos.html). Las páginas traen todo esto desarrollado, con ejemplos
+   y práctica.
 
    ALEMAN_TABLAS[clave] = { titulo, bloques: [
      { h, tabla: { cab: [], filas: [[]], de: [columnas en alemán], colores: [color por columna], filaColor: [color por fila] } }
      { h, lista: ['texto'] }  ·  { h, p: 'texto' }
+     { h, wfragen: [[grupo, color, [[palabra, qué pregunta, ejemplo, traducción]]]] }   las palabras para preguntar
+     `ancho: true` va a todo lo ancho, arriba; `nota` va al pie de la tarjeta.
    ] }
    En los textos, **negrita** y [alemán], que sale en cursiva. Todo alemán revisado. */
 (function (raiz) {
@@ -138,16 +140,46 @@
         ['wann · warum · wie', 'cuándo · por qué · cómo'], ['wie viel · wie viele · wie lange', 'cuánto · cuántos · cuánto tiempo'],
         ['worauf, woran, worüber…', 'por cosas, con verbos de preposición']] } }
     ] },
+    casos: { titulo: 'La tabla de los casos', bloques: [
+      { h: '¿Qué caso es?', ancho: true, tabla: { cab: ['Caso', 'Pregunta', 'Qué es', 'Ejemplo'], de: [3], filaColor: ['#2563eb', AKK, DAT, GENI], filas: [
+        ['Nominativ', 'wer? · was?', 'el sujeto, el que hace', 'Der Mann arbeitet.'], ['Akkusativ', 'wen? · was?', 'lo que recibe la acción directo', 'Ich sehe den Mann.'],
+        ['Dativ', 'wem?', 'a quién le llega', 'Ich helfe dem Mann.'], ['Genitiv', 'wessen?', 'de quién es', 'das Auto des Mannes']] } },
+      { h: 'Artículo definido', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: GEN, filas: [
+        ['Nom.', 'der', 'die', 'das', 'die'], ['Akk.', '**den**', 'die', 'das', 'die'], ['Dat.', '**dem**', '**der**', '**dem**', '**den** +n'], ['Gen.', 'des +s', 'der', 'des +s', 'der']] } },
+      { h: 'Artículo indefinido y kein', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: GEN, filas: [
+        ['Nom.', 'ein', 'eine', 'ein', 'keine'], ['Akk.', '**einen**', 'eine', 'ein', 'keine'], ['Dat.', '**einem**', '**einer**', '**einem**', '**keinen** +n'], ['Gen.', 'eines +s', 'einer', 'eines +s', 'keiner']] } },
+      { h: 'Pronombres', ancho: true, tabla: { cab: ['', 'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'sie · Sie'], de: [1, 2, 3, 4, 5, 6, 7, 8], filaColor: [AKK, DAT], filas: [
+        ['Akk.', 'mich', 'dich', 'ihn', 'sie', 'es', 'uns', 'euch', 'sie · Sie'], ['Dat.', 'mir', 'dir', 'ihm', 'ihr', 'ihm', 'uns', 'euch', 'ihnen · Ihnen']] } },
+      { h: 'Preposiciones', ancho: true, tabla: { cab: ['Caso', 'Preposiciones', 'Ejemplo'], de: [1, 2], filaColor: [AKK, DAT, WEC, GENI], filas: [
+        ['Akkusativ', 'durch, für, gegen, ohne, um, bis', 'für meinen Bruder'], ['Dativ', 'aus, bei, mit, nach, seit, von, zu, gegenüber', 'mit dem Auto'],
+        ['¿wo? Dat · ¿wohin? Akk', 'an, auf, hinter, in, neben, über, unter, vor, zwischen', 'auf dem Tisch · auf den Tisch'], ['Genitiv', 'wegen, trotz, während, statt', 'wegen des Wetters']] } },
+      { h: 'Verbos que piden Dativ', lista: ['[helfen, danken, gefallen, gehören, antworten, gratulieren, schmecken, passen, fehlen, folgen, vertrauen, zuhören, wehtun]',
+        '[Das Essen schmeckt mir.] [Die Jacke gefällt mir.]'] },
+      { h: 'Dos objetos', lista: ['Con geben, schenken, zeigen, schicken, erklären, bringen: **la persona en Dativ** y **la cosa en Akkusativ** — [Ich schenke meiner Mutter einen Schal.]'] },
+      { h: 'Trucos', lista: ['En Akkusativ **solo cambia el masculino**: der → den, ein → einen.', 'El Dativ plural lleva **-n** también en el sustantivo: [mit den Kindern].',
+        'Algunos masculinos toman **-n** fuera del Nominativ: [der Kollege → den / dem Kollegen].', 'Después de **sein** va Nominativ: [Er ist ein guter Ingenieur.]'] }
+    ] },
     preguntas: { titulo: 'La tabla de las preguntas', bloques: [
+      { h: 'Las palabras para preguntar', ancho: true, wfragen: [
+        ['Personas', '#2563eb', [['wer', 'quién (el que hace)', 'Wer ist dein Chef?', '¿Quién es tu jefe?'], ['wen', 'a quién (Akkusativ)', 'Wen rufst du an?', '¿A quién llamas?'],
+          ['wem', 'a quién (Dativ)', 'Wem gehört das Handy?', '¿De quién es el celular?'], ['wessen', 'de quién', 'Wessen Jacke ist das?', '¿De quién es la chamarra?']]],
+        ['Cosas', '#7c3aed', [['was', 'qué', 'Was machst du beruflich?', '¿A qué te dedicas?'], ['welcher · welche · welches', 'cuál (se declina como der)', 'Welcher Bus fährt zur Uni?', '¿Qué camión va a la uni?'],
+          ['was für ein', 'qué tipo de', 'Was für eine Wohnung suchst du?', '¿Qué tipo de depa buscas?']]],
+        ['Lugar', '#059669', [['wo', 'dónde (estar)', 'Wo wohnst du?', '¿Dónde vives?'], ['wohin', 'adónde (ir)', 'Wohin fährst du im Urlaub?', '¿A dónde vas de vacaciones?'],
+          ['woher', 'de dónde (venir)', 'Woher kommst du?', '¿De dónde eres?']]],
+        ['Tiempo', '#d97706', [['wann', 'cuándo', 'Wann beginnt der Kurs?', '¿Cuándo empieza el curso?'], ['um wie viel Uhr', 'a qué hora', 'Um wie viel Uhr fährt der Zug?', '¿A qué hora sale el tren?'],
+          ['seit wann', 'desde cuándo', 'Seit wann lernst du Deutsch?', '¿Desde cuándo estudias alemán?'], ['bis wann', 'hasta cuándo', 'Bis wann musst du arbeiten?', '¿Hasta qué hora trabajas?'],
+          ['wie lange', 'cuánto tiempo', 'Wie lange dauert die Fahrt?', '¿Cuánto dura el viaje?'], ['wie oft', 'cada cuánto', 'Wie oft fährt der Bus?', '¿Cada cuánto pasa el camión?']]],
+        ['Modo y cantidad', '#db2777', [['wie', 'cómo', 'Wie heißen Sie?', '¿Cómo se llama?'], ['wie viel', 'cuánto (no se cuenta)', 'Wie viel kostet das?', '¿Cuánto cuesta?'],
+          ['wie viele', 'cuántos (se cuentan)', 'Wie viele Zimmer hat die Wohnung?', '¿Cuántos cuartos tiene el depa?'], ['wie hoch', 'de cuánto (renta, depósito)', 'Wie hoch ist die Kaution?', '¿De cuánto es el depósito?'],
+          ['wie alt', 'qué edad', 'Wie alt bist du?', '¿Cuántos años tienes?']]],
+        ['Por qué y para qué', '#dc2626', [['warum', 'por qué → se contesta con weil', 'Warum lernst du Deutsch?', '¿Por qué estudias alemán?'],
+          ['wozu', 'para qué → se contesta con um … zu', 'Wozu brauchen Sie das Formular?', '¿Para qué necesita el formulario?']]]
+      ], nota: 'La palabra para preguntar va **primero** y el verbo **segundo**: Wo **wohnst** du? — nunca *Wo du wohnst?*' },
       { h: 'Dónde va el verbo', tabla: { cab: ['Tipo', 'Posición 1', 'Verbo', 'Al final'], de: [1, 2, 3], colores: ['', '', '#CC0000', '#CC0000'], filas: [
         ['sí o no', '—', 'Hast', 'du heute Zeit?'], ['con W-', 'Wann', 'hast', 'du heute Zeit?'], ['indirecta', 'Weißt du, wann', '—', 'du heute Zeit hast?'], ['confirmar', 'Du', 'hast', 'heute Zeit, oder?']] } },
       { h: 'Quién: wer cambia con el caso', tabla: { cab: ['Caso', 'Forma', 'Ejemplo'], de: [1, 2], filas: [
         ['Nominativ', 'wer', 'Wer kommt mit?'], ['Akkusativ', 'wen', 'Wen besuchst du?'], ['Dativ', 'wem', 'Wem gehört das?'], ['Genitiv', 'wessen', 'Wessen Tasche ist das?']] } },
-      { h: 'Las palabras interrogativas', tabla: { cab: ['Palabra', 'Qué pregunta'], de: [0], filas: [
-        ['was · welcher · was für ein', 'qué · cuál · qué tipo de'], ['wo · wohin · woher', 'dónde · adónde · de dónde'],
-        ['wann · um wie viel Uhr', 'cuándo · a qué hora'], ['seit wann · bis wann · ab wann', 'desde · hasta · a partir de cuándo'],
-        ['wie lange · wie oft', 'cuánto tiempo · cada cuánto'], ['wie · wie viel · wie viele', 'cómo · cuánto · cuántos'],
-        ['wie hoch · wie alt · wie weit', 'de cuánto · qué edad · qué tan lejos'], ['warum · wozu', 'por qué (weil) · para qué (um … zu)']] } },
       { h: 'welch- se declina como der', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: GEN, filas: [
         ['Nom.', 'welcher', 'welche', 'welches', 'welche'], ['Akk.', '**welchen**', 'welche', 'welches', 'welche'], ['Dat.', '**welchem**', '**welcher**', '**welchem**', '**welchen**']] } },
       { h: 'Con preposición', lista: [
@@ -202,5 +234,42 @@
       { h: 'El tono', lista: ['**mal**: petición amable — [Kannst du mal kommen?]', '**denn**: pregunta con interés — [Was ist denn los?]', '**doch**: anima — [Komm doch mit!]', '**ja**: obvio o sorpresa — [Das ist ja super!]'] },
       { h: 'Cuánto', lista: ['ein bisschen · ziemlich · sehr · so · **zu** (demasiado: no sirve)'] }
     ] }
+  };
+
+  /* «Lo más importante» (Adán, 3-dic-2026: "esa pestaña que está contraída no me gustó, quítalas de lo demás de lo
+     fundamental, intégralo en los subtemas y de primera instancia muéstrame lo más importante de cada tema"): lo que antes
+     iba en la franja plegable de la ventana del Dashboard ahora abre la primera pestaña de cada tema, en tarjetas con
+     tablas grandes. Lo pintan temas.js y casos.html. Las palabras para preguntar (`wfragen`) van en su tabla propia: una
+     por renglón, agrupadas y en su color, con su ejemplo y su traducción. */
+  function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function neg(x) { return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
+  function txt(x) { return neg(x).replace(/\[([^\]]+)\]/g, '<i lang="de">$1</i>'); }
+  function tabla(t) {
+    return '<div class="mi-wrap"><table class="mi-t">' + (t.cab ? '<thead><tr>' + t.cab.map(function (c, j) { return '<th' + (t.colores && t.colores[j] ? ' style="color:' + t.colores[j] + '"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' : '') +
+      '<tbody>' + t.filas.map(function (f, i) {
+        return '<tr' + (t.filaColor && t.filaColor[i] ? ' style="--f:' + t.filaColor[i] + '"' : '') + '>' + f.map(function (x, j) {
+          var c = t.colores && t.colores[j];
+          return (j ? '<td' : '<th scope="row"') + ((t.de || []).indexOf(j) >= 0 ? ' lang="de" class="de"' : '') + (c ? ' style="color:' + c + '"' : '') + '>' + neg(x) + (j ? '</td>' : '</th>');
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function wfragen(G) {
+    return '<div class="mi-wrap"><table class="mi-w"><thead><tr><th>Para preguntar</th><th>Qué pregunta</th><th>Ejemplo</th></tr></thead>' + G.map(function (g) {
+      return '<tbody style="--f:' + g[1] + '"><tr class="mi-w-g"><td colspan="3"><span>' + esc(g[0]) + '</span></td></tr>' + g[2].map(function (r) {
+        return '<tr><th scope="row" lang="de">' + esc(r[0]) + '</th><td>' + neg(r[1]) + '</td><td><b lang="de">' + esc(r[2]) + '</b><small>' + esc(r[3]) + '</small></td></tr>';
+      }).join('') + '</tbody>';
+    }).join('') + '</table></div>';
+  }
+  raiz.ALEMAN_IMPORTANTE = function (k) {
+    var T = raiz.ALEMAN_TABLAS[k]; if (!T) return '';
+    var B = T.bloques.slice().sort(function (a, b) { return (b.ancho ? 1 : 0) - (a.ancho ? 1 : 0); });
+    var ancho = B.filter(function (b) { return b.ancho; }), resto = B.filter(function (b) { return !b.ancho; });
+    var card = function (b) {
+      return '<article class="mi-c' + (b.ancho ? ' ancho' : '') + '"><h3>' + esc(b.h) + '</h3>' + (b.wfragen ? wfragen(b.wfragen) : '') + (b.tabla ? tabla(b.tabla) : '') +
+        (b.lista ? '<ul>' + b.lista.map(function (x) { return '<li>' + txt(x) + '</li>'; }).join('') + '</ul>' : '') + (b.p ? '<p>' + txt(b.p) + '</p>' : '') +
+        (b.nota ? '<p class="mi-n">' + txt(b.nota) + '</p>' : '') + '</article>';
+    };
+    return '<section class="mi"><h2 class="mi-tit">Lo más importante <small>lo que tienes que saber de memoria</small></h2>' +
+      ancho.map(card).join('') + '<div class="mi-cols">' + resto.map(card).join('') + '</div></section>';
   };
 })(typeof window !== 'undefined' ? window : globalThis);

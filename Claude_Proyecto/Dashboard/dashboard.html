@@ -70,7 +70,6 @@
 <script src="../Aleman/lecciones-datos.js"></script>
 <script src="../Aleman/lecciones-resumen.js"></script>
 <script src="../Aleman/vocab-mas.js"></script>
-<script src="../Aleman/temas-tablas.js"></script>
 <!-- La biblioteca de ejercicios (EJ_DB), la misma de CuidadoPersonal/ejercicio.html: nombre,
      imagen, técnica paso a paso y error de cada uno. La ficha que se abre al tocar un ejercicio
      en Mi Día (verFichaEjercicio) sale de aquí. -->
@@ -4059,8 +4058,8 @@ body:has(#alemanOverlay.open) .pp-btn{visibility:hidden}
 .alv-body{flex:1;min-height:0;display:flex}
 .alv-voc,.alv-lec,.alv-cas,.alv-tem{flex:1;min-width:0;min-height:0}
 .alv-body:not([data-tab="vocab"]) .alv-voc,.alv-body:not([data-tab="leccion"]) .alv-lec,.alv-body:not([data-tab="casos"]) .alv-cas{display:none}
-/* Los temas a fondo: como los casos, su tabla de consulta a la izquierda (`alemanTemaTablaHtml()`) y su página de la app
-   de Alemán al lado. */
+/* Los casos y los temas a fondo: su página de la app de Alemán a todo lo ancho y alto, en modo ventana; lo más importante
+   de cada tema abre su primera pestaña (Adán, 3-dic-2026: "esa pestaña que está contraída no me gustó, quítalas"). */
 .alv-tem{display:none;flex-direction:row;gap:16px;padding:14px 22px 18px}
 .alv-tem>.alv-lec-marco{flex:1;min-width:0}
 .alv-body[data-tab="prep"] .alv-tem[data-tem="prep"],.alv-body[data-tab="verbos"] .alv-tem[data-tem="verbos"],
@@ -4068,48 +4067,8 @@ body:has(#alemanOverlay.open) .pp-btn{visibility:hidden}
 .alv-body[data-tab="preguntas"] .alv-tem[data-tem="preguntas"],.alv-body[data-tab="genero"] .alv-tem[data-tem="genero"],
 .alv-body[data-tab="pronombres"] .alv-tem[data-tem="pronombres"],.alv-body[data-tab="numeros"] .alv-tem[data-tem="numeros"],
 .alv-body[data-tab="particulas"] .alv-tem[data-tem="particulas"]{display:flex}
-/* Los casos: la página de la app de Alemán (casos.html) a todo el alto, en modo ventana. */
 .alv-cas{display:flex;flex-direction:row;gap:16px;padding:14px 22px 18px}
 .alv-cas>.alv-lec-marco{flex:1;min-width:0}
-/* La tabla de los casos, siempre a la vista junto a sus ejercicios (Adán, 18-nov-2026: "necesito mucha más información en
-   cada sección"): artículos, pronombres, qué pregunta responde cada caso, preposiciones, verbos con Dativ y trucos.
-   Bajo 1100 px va arriba, contraíble. */
-.alv-tab{flex:none;width:400px;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:14px;border:1px solid rgba(var(--ov),.12);
-  background:rgba(var(--ov),.03);padding:12px 14px 16px}
-.alv-tab>details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.alv-tab>details>summary::-webkit-details-marker{display:none}
-.alv-tab>details>summary::after{content:'▾';font-size:12px;color:var(--text3)}
-.alv-tab>details:not([open])>summary::after{content:'▸'}
-.alv-tab h5{margin:14px 0 6px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
-.alv-tab table{width:100%;border-collapse:collapse;font-size:12px}
-.alv-tab th,.alv-tab td{padding:4px 5px;text-align:left;border-bottom:1px solid rgba(var(--ov),.08)}
-.alv-tab th{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--text3)}
-.alv-tab td{color:var(--text)}
-.alv-tab td:first-child{font-weight:700;color:var(--text2)}
-.alv-tab td.der,.alv-tab th.der{color:#3b82f6}
-.alv-tab td.die,.alv-tab th.die{color:#ec4899}
-.alv-tab td.das,.alv-tab th.das{color:#10b981}
-.alv-tab td.pl,.alv-tab th.pl{color:#f97316}
-.alv-tab p,.alv-tab li{margin:0;font-size:12px;line-height:1.5;color:var(--text2)}
-.alv-tab ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
-.alv-tab b{color:var(--text)}
-.alv-tab i{font-style:italic;color:var(--text)}
-@media(max-width:1100px){.alv-cas,.alv-tem{flex-direction:column;gap:10px}.alv-tab{width:auto;max-height:40vh}.alv-cas>.alv-lec-marco,.alv-tem>.alv-lec-marco{min-height:60vh}}
-/* Plegada (alemanTablaToggle, su título): una franja de 44 px con el nombre en vertical, y el tema toma el ancho. Empieza
-   plegada bajo 1400 px —el iPad—, donde los 400 px de la tabla dejaban el tema angosto; abierta en la PC. Lo que eliges
-   se recuerda en ese dispositivo (`dash-aleman-tabla`). */
-.alv-tab>details>summary{min-height:22px}
-.alv-body.tabla-cerrada .alv-tab{width:44px;padding:12px 0;overflow:hidden;cursor:pointer}
-.alv-body.tabla-cerrada .alv-tab>details>:not(summary){display:none}
-.alv-body.tabla-cerrada .alv-tab>details>summary{flex-direction:column;justify-content:flex-start;gap:10px;height:100%}
-.alv-body.tabla-cerrada .alv-tab>details>summary .alv-k{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-.alv-body.tabla-cerrada .alv-tab>details>summary::after{content:'▸';order:-1}
-@media(max-width:1100px){
-  .alv-body.tabla-cerrada .alv-tab{width:auto;padding:10px 14px;max-height:none}
-  .alv-body.tabla-cerrada .alv-tab>details>summary{flex-direction:row;height:auto}
-  .alv-body.tabla-cerrada .alv-tab>details>summary .alv-k{writing-mode:horizontal-tb;transform:none}
-  .alv-body.tabla-cerrada .alv-tab>details>summary::after{order:0}
-}
 /* El vocabulario: su encabezado, las tarjetas y el repaso. */
 .alv-voc{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;padding:20px 24px 28px}
 .alv-voc-cab{display:flex;align-items:center;gap:18px}
@@ -5651,43 +5610,33 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
         <div class="alv-lec-marco" id="alemanMarco"><iframe id="alemanFrame" title="La lección de hoy, de la app de Alemán" onload="window.alemanCargada&&alemanCargada(this)"></iframe><span class="alv-lec-carga">Abriendo la lección…</span></div>
       </section>
       <section class="alv-cas" aria-label="Los casos: Nominativ, Akkusativ, Dativ y Genitiv">
-        <aside class="alv-tab" id="alemanCasosTabla" aria-label="La tabla de los casos" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco" id="alemanCasosMarco"><iframe id="alemanCasos" title="Los casos, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los casos…</span></div>
       </section>
       <section class="alv-tem" data-tem="prep" aria-label="Las preposiciones">
-        <aside class="alv-tab" id="alemanTabla-prep" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemPrep" title="Las preposiciones, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo las preposiciones…</span></div>
       </section>
       <section class="alv-tem" data-tem="verbos" aria-label="Los verbos">
-        <aside class="alv-tab" id="alemanTabla-verbos" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemVerbos" title="Los verbos, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los verbos…</span></div>
       </section>
       <section class="alv-tem" data-tem="adj" aria-label="Los adjetivos">
-        <aside class="alv-tab" id="alemanTabla-adj" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemAdj" title="Los adjetivos, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los adjetivos…</span></div>
       </section>
       <section class="alv-tem" data-tem="frase" aria-label="La frase y los conectores">
-        <aside class="alv-tab" id="alemanTabla-frase" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemFrase" title="La frase y los conectores, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo la frase…</span></div>
       </section>
       <section class="alv-tem" data-tem="preguntas" aria-label="Las preguntas">
-        <aside class="alv-tab" id="alemanTabla-preguntas" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemPreguntas" title="Las preguntas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo las preguntas…</span></div>
       </section>
       <section class="alv-tem" data-tem="genero" aria-label="El género y el plural">
-        <aside class="alv-tab" id="alemanTabla-genero" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemGenero" title="El género y el plural, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo el género…</span></div>
       </section>
       <section class="alv-tem" data-tem="pronombres" aria-label="Los pronombres">
-        <aside class="alv-tab" id="alemanTabla-pronombres" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemPronombres" title="Los pronombres, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los pronombres…</span></div>
       </section>
       <section class="alv-tem" data-tem="numeros" aria-label="Números, hora y fechas">
-        <aside class="alv-tab" id="alemanTabla-numeros" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemNumeros" title="Números, hora y fechas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo los números…</span></div>
       </section>
       <section class="alv-tem" data-tem="particulas" aria-label="Las palabras pequeñas">
-        <aside class="alv-tab" id="alemanTabla-particulas" aria-label="La tabla de consulta" onclick="if(this.closest('.tabla-cerrada')&&!event.target.closest('summary'))alemanTablaToggle(event)"></aside>
         <div class="alv-lec-marco"><iframe id="alemanTemParticulas" title="Las palabras pequeñas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo las palabras pequeñas…</span></div>
       </section>
     </div>
@@ -8906,7 +8855,6 @@ function abrirAleman(tab){
   const ov = document.getElementById('alemanOverlay'); if(!ov) return;
   aprendeVisto('de');
   _alPr = null;
-  const ct = document.getElementById('alemanCasosTabla'); if(ct && !ct.innerHTML) ct.innerHTML = alemanCasosTablaHtml();
   alemanTodas(false);
   alemanPintar();
   alemanTab(tab || 'vocab');
@@ -8926,27 +8874,12 @@ const AL_TEMAS = { casos: ['alemanCasos', 'casos.html'], prep: ['alemanTemPrep',
   adj: ['alemanTemAdj', 'adjetivos.html'], frase: ['alemanTemFrase', 'frase.html'], preguntas: ['alemanTemPreguntas', 'preguntas.html'],
   genero: ['alemanTemGenero', 'genero.html'], pronombres: ['alemanTemPronombres', 'pronombres.html'], numeros: ['alemanTemNumeros', 'numeros.html'],
   particulas: ['alemanTemParticulas', 'particulas.html'] };
-// La tabla de consulta de Casos y de los temas, abierta o plegada a una franja: lo elegido en este dispositivo o, si no,
-// plegada bajo 1400 px (el iPad) y abierta en la PC. Una sola elección para todas las pestañas.
-function alemanTablaCerrada(){
-  let v = null; try { v = localStorage.getItem('dash-aleman-tabla'); } catch(e){}
-  return v ? v === 'cerrada' : innerWidth < 1400;
-}
-function alemanTablaAplicar(){ const b = document.getElementById('alemanBody'); if(b) b.classList.toggle('tabla-cerrada', alemanTablaCerrada()); }
-function alemanTablaToggle(e){
-  if(e) e.preventDefault();
-  const c = !alemanTablaCerrada();
-  try { localStorage.setItem('dash-aleman-tabla', c ? 'cerrada' : 'abierta'); } catch(x){}
-  alemanTablaAplicar();
-}
 function alemanTab(t){
   _alTab = t === 'leccion' || AL_TEMAS[t] ? t : 'vocab';
-  alemanTablaAplicar();
   const tm = AL_TEMAS[_alTab];
   if(tm){
     const f = document.getElementById(tm[0]);
     if(f && !f.dataset.src){ f.dataset.src = '../Aleman/' + tm[1]; f.src = f.dataset.src; }
-    const a = document.getElementById('alemanTabla-' + _alTab); if(a && !a.innerHTML) a.innerHTML = alemanTemaTablaHtml(_alTab);
   }
   const b = document.getElementById('alemanBody'); if(b) b.dataset.tab = _alTab;
   document.querySelectorAll('#alemanOverlay [data-alv-tab]').forEach(x => {
@@ -9071,56 +9004,6 @@ function alemanElegirLeccion(id){
   const L = alLecciones(), t = alemanLeccionHoy(), x = L ? L.por(id) : null; if(!x || !t) return;
   L.elegir(x === t.rec.l ? null : x.id);
   alemanTodas(false); alemanPintar(); alemanTab('leccion');
-}
-/* La tabla de los casos, junto a sus ejercicios (Adán eligió «una tabla siempre a la vista»): todo lo que se consulta
-   al practicar, fijo. Bajo 1100 px va arriba y se contrae. */
-function alemanCasosTablaHtml(){
-  const fila = (c, xs) => `<tr><td>${c}</td>${xs.map((x, i) => `<td class="${['der', 'die', 'das', 'pl'][i] || ''}" lang="de">${x}</td>`).join('')}</tr>`;
-  const cab = '<tr><th></th><th class="der">masc.</th><th class="die">fem.</th><th class="das">neutro</th><th class="pl">plural</th></tr>';
-  return `<details open><summary onclick="alemanTablaToggle(event)" title="Plegar o abrir la tabla"><span class="alv-k c">La tabla de los casos</span></summary>
-    <h5>¿Qué caso es?</h5>
-    <ul><li><b>Nominativ</b> — ¿wer? el sujeto: <i lang="de">Der Mann arbeitet.</i></li>
-      <li><b>Akkusativ</b> — ¿wen? ¿was? el objeto directo: <i lang="de">Ich sehe den Mann.</i></li>
-      <li><b>Dativ</b> — ¿wem? el objeto indirecto: <i lang="de">Ich helfe dem Mann.</i></li>
-      <li><b>Genitiv</b> — ¿wessen? de quién: <i lang="de">das Auto des Mannes.</i></li></ul>
-    <h5>Artículo definido</h5>
-    <table>${cab}${fila('Nom.', ['der', 'die', 'das', 'die'])}${fila('Akk.', ['<b>den</b>', 'die', 'das', 'die'])}${fila('Dat.', ['<b>dem</b>', '<b>der</b>', '<b>dem</b>', '<b>den</b> +n'])}${fila('Gen.', ['des +s', 'der', 'des +s', 'der'])}</table>
-    <h5>Artículo indefinido y kein</h5>
-    <table>${cab}${fila('Nom.', ['ein', 'eine', 'ein', 'keine'])}${fila('Akk.', ['<b>einen</b>', 'eine', 'ein', 'keine'])}${fila('Dat.', ['<b>einem</b>', '<b>einer</b>', '<b>einem</b>', '<b>keinen</b> +n'])}${fila('Gen.', ['eines +s', 'einer', 'eines +s', 'keiner'])}</table>
-    <h5>Pronombres</h5>
-    <table><tr><th></th><th>ich</th><th>du</th><th>er</th><th>sie</th><th>es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr>
-      <tr><td>Akk.</td><td lang="de">mich</td><td lang="de">dich</td><td lang="de">ihn</td><td lang="de">sie</td><td lang="de">es</td><td lang="de">uns</td><td lang="de">euch</td><td lang="de">sie/Sie</td></tr>
-      <tr><td>Dat.</td><td lang="de">mir</td><td lang="de">dir</td><td lang="de">ihm</td><td lang="de">ihr</td><td lang="de">ihm</td><td lang="de">uns</td><td lang="de">euch</td><td lang="de">ihnen/Ihnen</td></tr></table>
-    <h5>Preposiciones</h5>
-    <ul><li><b>Siempre Akkusativ:</b> <span lang="de">durch, für, gegen, ohne, um, bis</span> — <i lang="de">für meinen Bruder</i></li>
-      <li><b>Siempre Dativ:</b> <span lang="de">aus, bei, mit, nach, seit, von, zu, gegenüber</span> — <i lang="de">mit dem Auto</i></li>
-      <li><b>De doble vía:</b> <span lang="de">an, auf, hinter, in, neben, über, unter, vor, zwischen</span>: ¿wo? (dónde está) → Dativ, ¿wohin? (a dónde va) → Akkusativ — <i lang="de">Das Buch liegt auf dem Tisch. Ich lege es auf den Tisch.</i></li>
-      <li><b>Genitiv</b> (escrito): <span lang="de">wegen, trotz, während, statt</span> — <i lang="de">wegen des Wetters</i></li>
-      <li><b>Contracciones:</b> <span lang="de">im, am, ins, zum, zur, vom, beim</span></li></ul>
-    <h5>Verbos que piden Dativ</h5>
-    <p lang="de">helfen, danken, gefallen, gehören, antworten, gratulieren, schmecken, passen, fehlen, folgen, vertrauen, zuhören, wehtun</p>
-    <p><i lang="de">Das Essen schmeckt mir. Die Jacke gefällt mir.</i></p>
-    <h5>Dos objetos</h5>
-    <p>Con <span lang="de">geben, schenken, zeigen, schicken, erklären, bringen</span>: la persona en Dativ y la cosa en Akkusativ — <i lang="de">Ich schenke meiner Mutter einen Schal.</i></p>
-    <h5>Trucos</h5>
-    <ul><li>En Akkusativ solo cambia el masculino: der → den, ein → einen.</li>
-      <li>El Dativ plural lleva -n también en el sustantivo: <i lang="de">mit den Kindern</i>.</li>
-      <li>Algunos masculinos toman -n en todos los casos menos el Nominativ: <i lang="de">der Kollege → den/dem Kollegen</i>.</li>
-      <li>Después de <span lang="de">sein</span> va Nominativ: <i lang="de">Er ist ein guter Ingenieur.</i></li></ul>
-  </details>`;
-}
-// La tabla de consulta de cada tema a fondo, siempre a la vista como la de los casos (Adán, 26-nov-2026: "lo quiero de
-// mejor formato en forma de tabla, así como lo hiciste en el subtab de casos"). El contenido vive en la app de Alemán
-// (`ALEMAN_TABLAS`, ../Aleman/temas-tablas.js); aquí solo se pinta. En los textos, **negrita** y [alemán] en cursiva.
-function alemanTemaTablaHtml(k){
-  const T = (window.ALEMAN_TABLAS || {})[k]; if(!T) return '';
-  const neg = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  const txt = s => neg(s).replace(/\[([^\]]+)\]/g, '<i lang="de">$1</i>');
-  const tabla = t => `<table>${t.cab ? `<tr>${t.cab.map((c, j) => `<th${t.colores && t.colores[j] ? ` style="color:${t.colores[j]}"` : ''}>${esc(c)}</th>`).join('')}</tr>` : ''}${
-    t.filas.map((f, i) => `<tr>${f.map((x, j) => { const c = (t.colores && t.colores[j]) || (!j && t.filaColor && t.filaColor[i]);
-      return `<td${(t.de || []).includes(j) ? ' lang="de"' : ''}${c ? ` style="color:${c}"` : ''}>${neg(x)}</td>`; }).join('')}</tr>`).join('')}</table>`;
-  return `<details open><summary onclick="alemanTablaToggle(event)" title="Plegar o abrir la tabla"><span class="alv-k c">${esc(T.titulo)}</span></summary>${T.bloques.map(b => `<h5>${esc(b.h)}</h5>` +
-    (b.tabla ? tabla(b.tabla) : '') + (b.lista ? `<ul>${b.lista.map(x => `<li>${txt(x)}</li>`).join('')}</ul>` : '') + (b.p ? `<p>${txt(b.p)}</p>` : '')).join('')}</details>`;
 }
 // «‹» (d = −1), «Siguiente ›» (d = 1) y «↺» (d = 0): otra lección en el orden de Coach —el Kapitel en curso,
 // luego el A2 y el A1—; llegar a la del plan, o volver a ella, borra la elección.

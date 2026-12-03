@@ -80,7 +80,7 @@ forma de `completado` o los ids `sN-M`, hay que revisar esas dos funciones.
 
 **Claves propias** del Dashboard: `dash-aprende-v1` (lo fijado cada día en Hoy aprendes, lo que ya salió y las respuestas del ISTQB), `dash-lista-compras`
 y `dash-lista-tengo`, `dash-logros-v1` (libreta de logros), `dash-habitos-v1`, `plan_auditoria_v1` (la auditoría de cada mes de las fases) y `plan_auditoria_sinc` (cuándo se tocó cada mes aquí, para traer la de la PC), `fin_resumen_v1` (lo que queda en la quincena, para `finanzas-sync.js`), `maestro_ajustes_v1` (tus cifras de Mis cifras; la lee el maestro en todas las apps) y `cifras_guardado` (en `sessionStorage`: lo que acabas de guardar en Mis cifras, para decirlo tras recargar), `dash-rail-abierto`, `dash-agenda-oculta` (la agenda de Mi Día plegada), `dash-avance-v1` (la ficha y el paso que eligió con «Siguiente» en *Hoy aprendes*), `dash_habfoco_v1` (la habilidad que eligió con «Siguiente» en *Hoy aprendes* y el paso de la semana de cada una), `dash_habpasos_v1` (los pasos dominados de cada ruta), `dash_libromes_v1` (el libro del mes: el de ahora, los leídos y el que sigue si lo cambiaste),
-`habilidades_checklist_v1`, `hb_practica_v1` (las sesiones anotadas, los criterios de dominio palomeados y el mejor «Ponte a prueba» de cada ficha de Habilidades Base), `metas_plan_v1` (los pasos palomeados del plan de cada meta), `examen_genai_v1`, `dash-istqb-lado` (*Cómo vas* abierto o cerrado en la ventana del ISTQB, en ese dispositivo), `dash-mae-tienes` (*Lo que pide la salida* abierto o cerrado en la ventana del Fondo Maestría, en ese dispositivo), `dash-aleman-resumen` (el resumen de la lección de *Alemán de hoy* abierto o cerrado, en ese dispositivo), `dash-aleman-tabla` (la tabla de consulta de Casos y los temas abierta o plegada, en ese dispositivo), `dash-noticias-v1` y `dash-precios-v1` (las últimas noticias y los últimos precios de *Qué invertir hoy* que llegaron de
+`habilidades_checklist_v1`, `hb_practica_v1` (las sesiones anotadas, los criterios de dominio palomeados y el mejor «Ponte a prueba» de cada ficha de Habilidades Base), `metas_plan_v1` (los pasos palomeados del plan de cada meta), `examen_genai_v1`, `dash-istqb-lado` (*Cómo vas* abierto o cerrado en la ventana del ISTQB, en ese dispositivo), `dash-mae-tienes` (*Lo que pide la salida* abierto o cerrado en la ventana del Fondo Maestría, en ese dispositivo), `dash-aleman-resumen` (el resumen de la lección de *Alemán de hoy* abierto o cerrado, en ese dispositivo), `dash-noticias-v1` y `dash-precios-v1` (las últimas noticias y los últimos precios de *Qué invertir hoy* que llegaron de
 GitHub). Tu reparto no es clave propia: vive en Finanzas (`finanzasmx_v2.reparto`).
 
 ---
@@ -601,12 +601,12 @@ en cada tema —oscuro o claro—, para que no asome otro color en el borde ni m
 sus reglas, y ejemplos"*): la página `casos.html` de la app de Alemán en su propio iframe (`#alemanCasos`, en `.alv-cas`),
 que se carga la primera vez que se abre la pestaña (`alemanTab('casos')`) y que `leccion.js` pone en modo ventana —con
 el encabezado compacto—. Lo que se practica ahí lo guarda la página en `aleman_casos_v1` y la pestaña dice tu mejor ronda
-al momento (evento `storage`); un enlace a una lección desde ahí la abre en la pestaña Lección. A su izquierda va **la tabla de los casos siempre
-a la vista** (`#alemanCasosTabla`, `alemanCasosTablaHtml()`; Adán: *"tabla siempre a la vista"*): qué pregunta
-responde cada caso, el artículo definido y el indefinido en los cuatro casos con los colores del género, los
-pronombres en Akkusativ y Dativ y las preposiciones de cada caso, para consultarla mientras se practica. Mide 400 px
-de ancho y se desplaza sola; bajo 1100 px sube encima de la página, con un 40 % del alto como máximo, y se contrae.
-Medido: a 1600×1000 la tabla mide 400×776; a 390, 368×338, sin desplazamiento horizontal.
+al momento (evento `storage`); un enlace a una lección desde ahí la abre en la pestaña Lección. La página va **a todo lo
+ancho**, sin nada a un lado (Adán, 3-dic-2026: *"esa pestaña que está contraída no me gustó, quítalas de lo demás de lo
+fundamental, intégralo en los subtemas y de primera instancia muéstrame lo más importante de cada tema"*): lo que iba en
+una franja plegable a su izquierda —qué pregunta responde cada caso, los artículos, los pronombres, las preposiciones, los
+verbos con Dativ y los trucos— abre ahora su primera pestaña como **Lo más importante** (ver
+`../Aleman/readme_aleman.md` → *Lo más importante*).
 
 **Los temas a fondo** (Adán, 26-nov-2026: *"en alemán de hoy añade las preposiciones en otro subtab, todas y toda la info
 completísima, también de otros temas que sean genéricos como este tipo, en otras subtabs, así como el subtab de casos"*):
@@ -614,16 +614,14 @@ los nueve temas además de Casos son `preposiciones.html`, `verbos.html`, `adjet
 `genero.html`, `pronombres.html`, `numeros.html` y `particulas.html` de la app de Alemán (*Preguntas*, Adán, 2-dic-2026:
 *"agrega lo de preguntas en alemán, la lección súper completa"*; los cuatro últimos: *"agrega más temas a lo fundamental"*),
 cada uno en su iframe (`.alv-tem[data-tem]`: `#alemanTemPrep`, `#alemanTemVerbos`, `#alemanTemAdj`, `#alemanTemFrase`,
-`#alemanTemPreguntas`, `#alemanTemGenero`, `#alemanTemPronombres`, `#alemanTemNumeros`, `#alemanTemParticulas`) y, como en Casos, **con su tabla de consulta siempre a la vista** a la izquierda (`#alemanTabla-prep`…,
-`alemanTemaTablaHtml()`; Adán: *"lo quiero de mejor formato en forma de tabla, así como lo hiciste en el subtab de
-casos"*): el contenido lo trae `ALEMAN_TABLAS`, de `../Aleman/temas-tablas.js`, y aquí solo se pinta, con el mismo
-diseño (`.alv-tab`), los mismos 400 px y el mismo comportamiento bajo 1100 px que la de los casos. Dentro, las páginas
-llevan sus reglas y sus errores típicos en tablas. **La tabla se pliega** a una franja de 44 px con su nombre en vertical
-tocando su título o la franja (`alemanTablaToggle()`, `alemanTablaAplicar()`, la clase `.tabla-cerrada` de `#alemanBody`):
-una sola elección para Casos y los nueve temas, recordada en el dispositivo (`dash-aleman-tabla`); sin elegir, plegada bajo
-1400 px —el iPad— y abierta en la PC. Medido a 1194×834: plegada, el tema mide 1070 px de ancho en vez de 714; dentro, la
-página lleva su índice de sub-pestañas a la izquierda (ver `../Aleman/readme_aleman.md` → *Los temas a fondo*).
-Los diez, Casos incluido, abren en **Lo esencial**: las seis ideas que más se usan, sus dibujos, trucos y frases de su vida para decir en voz alta (ver `../Aleman/readme_aleman.md` → *Los temas a fondo*). Igual que los casos, se cargan la primera vez que se abre su pestaña (`AL_TEMAS` en `alemanTab()`), `leccion.js` las pone
+`#alemanTemPreguntas`, `#alemanTemGenero`, `#alemanTemPronombres`, `#alemanTemNumeros`, `#alemanTemParticulas`), como
+Casos, **a todo lo ancho**: dentro, la página lleva su índice de sub-pestañas a la izquierda (ver
+`../Aleman/readme_aleman.md` → *Los temas a fondo*). Medido a 1194×834: el tema mide 1130 px de ancho. Los diez, Casos
+incluido, abren en **Lo esencial**, que empieza por **Lo más importante** —lo que antes iba en una tabla plegable a un lado
+(`ALEMAN_TABLAS` y `ALEMAN_IMPORTANTE`, de `../Aleman/temas-tablas.js`, que cargan las páginas; la ventana ya no lo
+carga)— y sigue con las seis ideas que más se usan, sus dibujos, trucos y frases de su vida para decir en voz alta.
+El control del verificador de Alemán de hoy avisa si la tabla vuelve a un lado (`.alv-tab`) o si una página deja de cargar
+`temas-tablas.js`. Igual que los casos, se cargan la primera vez que se abre su pestaña (`AL_TEMAS` en `alemanTab()`), `leccion.js` las pone
 en modo ventana y en el tema del Dashboard, y su práctica se guarda en `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`,
 `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y
 `aleman_particulas_v1`, que la pestaña cuenta al momento. Los mensajes de cualquiera de los iframes de la ventana (Escape,

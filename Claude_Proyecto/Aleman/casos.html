@@ -216,6 +216,7 @@ html.embebida .cs-frase{margin-top:2px;font-size:15px}
 <script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
 <script src="../Dashboard/datos-pc.js"></script>
 <script src="visuales.js"></script>
+<script src="temas-tablas.js"></script>
 <script src="esencial.js"></script>
 <script>
 /* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
@@ -527,11 +528,12 @@ function verMaestra(sel) {
   document.getElementById('csMaestra').innerHTML = maestraHtml(sel);
 }
 
-/* «Lo esencial»: la primera pestaña, con las piezas de esencial.js y su contenido en CASOS_ESENCIAL. */
+/* «Lo esencial»: la primera pestaña. Abre con lo más importante de los casos (ALEMAN_IMPORTANTE, de temas-tablas.js) y
+   sigue con las piezas de esencial.js y su contenido en CASOS_ESENCIAL. */
 function panelEsencial() {
   var E = window.ESENCIAL, X = window.CASOS_ESENCIAL; if (!E || !X) return '';
   return '<section class="cs-panel" data-tab="esencial" style="--c:#CC0000"><div class="cs-cab"><h2>' + esc(X.h2) + '</h2><p>' + E.txt(X.p) + '</p></div>' +
-    E.ideas(X) + E.visuales(X.visual) + E.trucos(X.truco) + E.tuyas(X.tuyas) + '</section>';
+    (window.ALEMAN_IMPORTANTE ? window.ALEMAN_IMPORTANTE('casos') : '') + E.ideas(X) + E.visuales(X.visual) + E.trucos(X.truco) + E.tuyas(X.tuyas) + '</section>';
 }
 
 function panelDecidir() {
