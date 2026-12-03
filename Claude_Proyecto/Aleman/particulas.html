@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -185,6 +186,45 @@ window.TEMA = {
     ['Ich wollte ___ fragen, ob die Wohnung noch frei ist.', ['nur', 'noch nie', 'sogar nicht'], 'Solo (para suavizar): **nur**.', 'Solo quería preguntar si el departamento sigue libre.'],
     ['Das ist ___ so. Da kann man nichts machen.', ['halt', 'denn', 'sondern'], 'Así es, ni modo: **halt** (o eben).', 'Así es. No se puede hacer nada.']
   ]
+};
+</script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de las palabras pequeñas',
+  p: 'Son cortas, pero cambian el sentido o el tono de la frase. Las que más se oyen en Alemania, en seis ideas.',
+  ideas: [
+    { t: 'schon y noch', d: '**schon** = ya; **noch** = todavía. Sus contrarios: **noch nicht** (todavía no) y **nicht mehr** (ya no).', ej: ['Bist du [schon] fertig? — Nein, [noch nicht].', '¿Ya terminaste? — No, todavía no.'] },
+    { t: 'erst no es nur', d: '**erst** = apenas, hasta (más tarde o menos de lo esperado, y va a cambiar); **nur** = solo (y ya).', ej: ['Ich komme [erst] um zehn.', 'Llego hasta las diez.'] },
+    { t: 'gern, lieber, am liebsten', d: 'Lo que te gusta hacer: verbo y **gern**. Lo que prefieres: **lieber**. Lo que más: **am liebsten**.', ej: ['Ich koche [gern], aber ich esse [lieber].', 'Me gusta cocinar, pero prefiero comer.'] },
+    { t: 'sondern corrige un no', d: 'Después de **nicht** o **kein**, «sino» es **sondern**; «pero» es **aber**.', ej: ['Nicht heute, [sondern] morgen.', 'No hoy, sino mañana.'] },
+    { t: 'doch: sí, contra un no', d: 'Contesta «sí» a una pregunta negativa; en una petición, la hace más insistente.', ej: ['Kommst du nicht? — [Doch]!', '¿No vienes? — ¡Claro que sí!'] },
+    { t: 'mal y denn suavizan', d: '**mal** hace amable una petición (*Kannst du mal…?*); **denn** hace más natural una pregunta (*Was machst du denn?*).', ej: ['Kannst du [mal] kurz helfen?', '¿Me echas una mano un momento?'] }
+  ],
+  visual: ['part-noch-schon'],
+  truco: [
+    ['zu = demasiado', 'Nunca uses **zu** para «muy»: suena a queja. *Das ist zu teuer* = no lo pago. Para «muy», **sehr**.', 'Das Essen ist [sehr] gut. · Es ist [zu] scharf.'],
+    ['gern va con el verbo', '«Me gusta» y un verbo = el verbo y **gern**. Con un sustantivo: **mögen** o **gefallen**.', 'Ich lese [gern]. · Ich [mag] Kaffee.'],
+    ['schon tiene dos vidas', 'Además de «ya», **schon** tranquiliza: *Das wird schon* = ya saldrá bien.', 'Keine Sorge, das klappt [schon].']
+  ],
+  tuyas: [
+    ['Ich lerne [erst] seit August Deutsch, aber ich verstehe [schon] viel.', 'Estudio alemán apenas desde agosto, pero ya entiendo mucho.'],
+    ['Ich trinke [keinen] Alkohol [mehr].', 'Ya no tomo alcohol.'],
+    ['Ich gehe [gern] ins Fitnessstudio, [am liebsten] morgens.', 'Me gusta ir al gimnasio, sobre todo en la mañana.'],
+    ['Ich bin [noch nicht] in Deutschland, [aber] bald.', 'Todavía no estoy en Alemania, pero pronto.'],
+    ['Am Sonntag fahre ich [nicht] zum Spaß, [sondern] für Didi.', 'El domingo no manejo por gusto, sino para Didi.'],
+    ['Mein Deutsch ist [ziemlich] gut, aber [noch] nicht perfekt.', 'Mi alemán es bastante bueno, pero todavía no es perfecto.'],
+    ['Kannst du [mal] langsamer sprechen?', '¿Puedes hablar un poco más despacio?'],
+    ['Das schaffe ich [schon]!', '¡Eso lo logro, seguro!']
+  ]
+};
+TEMA.extra = {
+  grado: { visual: ['part-grado'] },
+  conectores: { visual: ['part-aber-sondern'] }
 };
 </script>
 <script src="temas.js"></script>

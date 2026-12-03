@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -273,6 +274,47 @@ window.TEMA = {
     ['Er fährt ein ___ Auto.', ['gebrauchtes', 'gebrauchte', 'gebraucht'], 'Participio como adjetivo; ein + neutro: **-es**.', 'Maneja un coche usado.'],
     ['Sie trägt ein ___ Kleid.', ['lila', 'lilas', 'lilanes'], '**lila** no cambia nunca.', 'Lleva un vestido morado.']
   ]
+};
+</script>
+<script src="vocab-fotos.js"></script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de los adjetivos',
+  p: 'Después del verbo, el adjetivo no cambia; delante del sustantivo, toma terminación. Estas seis ideas te dicen cuál.',
+  ideas: [
+    { t: 'Después del verbo, sin terminación', d: 'Con **sein, werden** y **bleiben** el adjetivo va tal cual: no cambia nunca.', ej: ['Das Auto ist [neu].', 'El coche es nuevo.'] },
+    { t: 'Delante del sustantivo, siempre con terminación', d: 'Entre el artículo y el sustantivo, el adjetivo lleva **-e, -en, -er, -es** o **-em**.', ej: ['Das ist ein [neues] Auto.', 'Es un coche nuevo.'] },
+    { t: 'Tras der, die, das: -e o -en', d: 'Solo cinco casillas llevan **-e**: el Nominativ singular y el Akkusativ de die y das. Todas las demás, **-en**.', ej: ['Ich nehme den [roten] Pullover.', 'Me llevo el suéter rojo.'] },
+    { t: 'Tras ein, kein, mein: la señal', d: 'Donde **ein** no dice el género, lo dice el adjetivo: **-er** para el masculino y **-es** para el neutro.', ej: ['Ich habe einen [guten] Job und ein [schönes] Zimmer.', 'Tengo un buen trabajo y un cuarto bonito.'] },
+    { t: 'Comparar: -er … als', d: 'Más = **-er** y **als**; el que más = **am …-sten**. Los cortos suelen llevar Umlaut: *alt, älter, am ältesten*.', ej: ['Berlin ist [größer als] München.', 'Berlín es más grande que Múnich.'] },
+    { t: 'Los tres irregulares', d: '**gut → besser → am besten**, **viel → mehr → am meisten**, **gern → lieber → am liebsten**. Los usarás todos los días.', ej: ['Kaffee trinke ich gern, Tee [lieber] und Wasser [am liebsten].', 'Me gusta el café, prefiero el té y lo que más me gusta es el agua.'] }
+  ],
+  visual: ['adj-senal'],
+  truco: [
+    ['Si el artículo ya habló, el adjetivo calla', 'Mira el artículo: si ya termina en **-r, -s, -m** (der, das, dem…), el adjetivo pone solo **-e** o **-en**. Si no hay artículo que hable, el adjetivo pone esa letra.', 'mit dem neu[en] Auto · mit neu[em] Geld'],
+    ['Plural tras artículo: siempre -en', 'Con **die, keine, meine** en plural, el adjetivo acaba **siempre en -en**, en los cuatro casos.', 'meine neu[en] Kollegen · keine gut[en] Ideen'],
+    ['so … wie / -er als', 'Igual: **so** + adjetivo + **wie**. Distinto: adjetivo con **-er** + **als**. Nunca *mehr groß* ni *als wie*.', 'Er ist so alt [wie] ich, aber größer [als] du.']
+  ],
+  tuyas: [
+    ['Ich habe ein [neues] Auto, aber es war nicht [billig].', 'Tengo un coche nuevo, pero no fue barato.'],
+    ['Mein Deutschkurs ist [schwer], aber sehr [interessant].', 'Mi curso de alemán es difícil, pero muy interesante.'],
+    ['Ich suche eine [kleine], [ruhige] Wohnung in München.', 'Busco un departamento pequeño y tranquilo en Múnich.'],
+    ['Ich bin ein [erfahrener] Ingenieur.', 'Soy un ingeniero con experiencia.'],
+    ['Am Sonntag bin ich [müde], aber [zufrieden].', 'El domingo termino cansado, pero contento.'],
+    ['Mit dem Auto bin ich [schneller] als mit dem Bus.', 'En coche llego más rápido que en camión.'],
+    ['Mein [größtes] Ziel ist ein Master in Deutschland.', 'Mi meta más grande es una maestría en Alemania.'],
+    ['[Deutsches] Brot schmeckt mir [am besten].', 'El pan alemán es el que más me gusta.']
+  ]
+};
+TEMA.extra = {
+  der: { visual: ['adj-cinco'] },
+  comparar: { visual: ['adj-escalera'] },
+  lista: { galeria: { lbl: 'Los contrarios con foto', p: 'mira la foto, di el contrario y tócala para comprobar', tabla: 0, palabra: 0, es: 1, modo: 'par', par: 2, parEs: 3, prefer: ['adjetivos', 'emociones', 'colores', 'naturaleza'], boton: 'Tapar el contrario' } }
 };
 </script>
 <script src="temas.js"></script>

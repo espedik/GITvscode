@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -296,6 +297,46 @@ window.TEMA = {
     ['Wir schwimmen im ___.', ['See', 'Seen', 'Sees'], 'der See (lago) en Dativ: **im See**.', 'Nadamos en el lago.'],
     ['___ Käse ist aus der Schweiz.', ['Der', 'Die', 'Das'], 'Termina en -e pero es **der** Käse.', 'El queso es de Suiza.']
   ]
+};
+</script>
+<script src="vocab-fotos.js"></script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial del género y el plural',
+  p: 'Cada sustantivo tiene su artículo y su plural. No se adivinan al azar: hay pistas fiables, y lo demás se aprende en trío.',
+  ideas: [
+    { t: 'Aprende cada palabra en trío', d: 'Artículo, palabra y plural, siempre juntos: **der Tisch, die Tische**. Sin el artículo, la palabra está a medias.', ej: ['[der] Stuhl, [die] Stühle', 'la silla, las sillas'] },
+    { t: 'La terminación delata el género', d: '**-ung, -heit, -keit, -schaft, -ion → die**; **-chen, -lein → das**; **-ling, -ismus → der**. Sin excepciones.', ej: ['[die] Wohnung · [das] Brötchen · [der] Frühling', 'el departamento · el bolillo · la primavera'] },
+    { t: 'Las personas siguen a su sexo', d: 'El hombre es **der**; la mujer, **die**, con **-in**: *der Lehrer, die Lehrerin*. La excepción: *das Mädchen* (por -chen).', ej: ['[der] Ingenieur · [die] Ingenieurin', 'el ingeniero · la ingeniera'] },
+    { t: 'En las compuestas manda la última', d: 'El artículo lo pone **la última parte**: *das Haus + die Tür = die Haustür*.', ej: ['[die] Haustür · [der] Hausschlüssel', 'la puerta de la casa · la llave de la casa'] },
+    { t: 'En plural, siempre die', d: 'Sea cual sea el singular, el plural es **die**; en Dativ, **den** y el sustantivo con **-n**.', ej: ['mit [den] Kinder[n]', 'con los niños'] },
+    { t: 'La n-Deklination', d: 'Algunos masculinos (**der Kollege, der Student, der Herr, der Kunde**) añaden **-n** en todos los casos menos el Nominativ.', ej: ['Ich spreche mit [dem] Kolleg[en].', 'Hablo con el colega.'] }
+  ],
+  visual: ['gen-terminaciones'],
+  truco: [
+    ['Un color para cada artículo', 'Asocia **der** al azul, **die** al rosa y **das** al verde, y al repasar imagina el objeto pintado de su color. La foto y el color juntos se quedan.', '[der] Tisch · [die] Lampe · [das] Bett'],
+    ['Las que acaban en -e: die', 'Nueve de cada diez palabras en **-e** son femeninas: *die Lampe, die Straße, die Tasche*. Las excepciones son pocas: *der Name, der Junge, das Auge*.', '[die] Lampe · [die] Straße · [die] Tasche'],
+    ['Juega con las fotos', 'En **Las de todos los días** está el juego: la foto con el artículo tapado. Dilo en voz alta antes de destaparlo.', '']
+  ],
+  tuyas: [
+    ['Ich suche [eine] Wohnung mit [einem] Balkon.', 'Busco un departamento con balcón.'],
+    ['[Der] Schlüssel liegt auf [dem] Tisch.', 'La llave está sobre la mesa.'],
+    ['Ich brauche [einen] Termin beim Bürgeramt.', 'Necesito una cita en la oficina de registro.'],
+    ['[Meine] Kollegen sind sehr nett.', 'Mis colegas son muy amables.'],
+    ['Ich spreche oft mit [dem] Kunden.', 'Hablo seguido con el cliente.'],
+    ['[Das] Mädchen und [die] Frau warten an [der] Haltestelle.', 'La niña y la mujer esperan en la parada.'],
+    ['Ich esse jeden Morgen zwei [Brötchen].', 'Cada mañana me como dos bolillos.'],
+    ['[Die] Universität hat viele Student[en] aus Mexiko.', 'La universidad tiene muchos estudiantes de México.']
+  ]
+};
+TEMA.extra = {
+  plural: { visual: ['gen-plural'] },
+  diario: { galeria: { lbl: '¿der, die o das? Con foto', p: 'mira la foto, di el artículo y tócala para comprobar', tabla: 0, palabra: 0, es: 2, plural: 1, modo: 'articulo', boton: 'Tapar el artículo' } }
 };
 </script>
 <script src="temas.js"></script>

@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -208,6 +209,44 @@ window.TEMA = {
     ['Die Bibliothek ist ___ 20 Uhr geöffnet.', ['bis', 'seit', 'vor'], 'Hasta: **bis**.', 'La biblioteca abre hasta las 20 h.'],
     ['Wie ___ ist es? — Es ist halb drei.', ['spät', 'lange', 'oft'], 'La hora de ahora: **Wie spät ist es?**', '¿Qué hora es? — Son las dos y media.']
   ]
+};
+</script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de números, hora y fechas',
+  p: 'Los números alemanes se dicen al revés y la hora de la calle engaña. Seis ideas para no fallar con citas, precios y fechas.',
+  ideas: [
+    { t: 'Del 21 al 99, al revés', d: 'Primero la unidad y luego la decena, unidas con **und**: *einundzwanzig* (uno-y-veinte).', ej: ['[siebenundvierzig] Euro', '47 euros'] },
+    { t: 'halb mira hacia adelante', d: '**halb neun** son las **8:30**: la media hacia las nueve. *Viertel nach* = y cuarto; *Viertel vor* = menos cuarto.', ej: ['Der Kurs beginnt um [halb neun].', 'El curso empieza a las 8:30.'] },
+    { t: 'um, am, im', d: '**um** la hora, **am** el día y la fecha, **im** el mes y la estación. Los años van solos.', ej: ['[Am] Montag [um] neun Uhr, [im] März.', 'El lunes a las nueve, en marzo.'] },
+    { t: 'Las fechas con ordinal', d: 'El día va con ordinal: **der erste, der dritte, der zwanzigste**; con am: *am dritten Mai*. Se escribe 3.5. (día.mes.).', ej: ['Der Termin ist [am zwölften] März.', 'La cita es el 12 de marzo.'] },
+    { t: 'Coma y punto, al revés', d: 'El alemán escribe **1.500** para mil quinientos y **2,50 €** para dos cincuenta, que se lee *zwei Euro fünfzig*.', ej: ['Das kostet [zwei Euro fünfzig].', 'Eso cuesta 2,50 €.'] },
+    { t: 'La hora oficial', d: 'En horarios, citas y el trabajo se usa el reloj de 24 horas: *14:30 = vierzehn Uhr dreißig*.', ej: ['Der Zug fährt um [vierzehn Uhr dreißig].', 'El tren sale a las 14:30.'] }
+  ],
+  visual: ['num-leer', 'num-reloj'],
+  truco: [
+    ['zwei se vuelve zwo', 'Al teléfono y en los anuncios se dice **zwo** para no confundir *zwei* con *drei*.', 'Meine Nummer ist [zwo] null drei…'],
+    ['Ordinales: -te hasta 19, -ste desde 20', '*der zweite, der zehnte, der neunzehnte*; desde 20, **-ste**: *der zwanzigste, der einunddreißigste*. Irregulares: **erste, dritte, siebte**.', 'am [ersten] · am [dritten] · am [zwanzigsten]'],
+    ['seit, vor, in: Dativ y -n', '*seit drei Monaten* (y sigue), *vor drei Monaten* (hace), *in drei Monaten* (dentro de). Las tres van con Dativ: el plural lleva **-n**.', 'seit drei Monate[n] · in zwei Jahre[n]']
+  ],
+  tuyas: [
+    ['Meine Handynummer fängt mit [fünfundfünfzig] an.', 'Mi número de celular empieza con 55.'],
+    ['Mein Kurs fängt um [halb acht] an.', 'Mi clase empieza a las 7:30.'],
+    ['[Im] September 2028 fliege ich nach Deutschland.', 'En septiembre de 2028 vuelo a Alemania.'],
+    ['Die Miete kostet [achthundertfünfzig] Euro im Monat.', 'La renta cuesta 850 euros al mes.'],
+    ['Ich arbeite [von] Montag [bis] Freitag, [von] neun [bis] sechs.', 'Trabajo de lunes a viernes, de nueve a seis.'],
+    ['[Am] Sonntag fahre ich [zehn] Stunden.', 'El domingo manejo diez horas.'],
+    ['Ich lerne [seit] vier Monaten Deutsch.', 'Estudio alemán desde hace cuatro meses.'],
+    ['Der Termin ist [am zweiten] Dezember [um] zehn Uhr.', 'La cita es el 2 de diciembre a las diez.']
+  ]
+};
+TEMA.extra = {
+  tiempo: { visual: ['num-umamim'] }
 };
 </script>
 <script src="temas.js"></script>

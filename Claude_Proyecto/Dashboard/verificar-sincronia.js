@@ -3722,6 +3722,53 @@ function promptsDeLoTocado() {
   ok.push('Una fecha, una cifra: el BYD en cero con tu plan es el mismo día en todas las pantallas y {{maestria}} sigue al precio del Bitcoin');
 })();
 
+/* ── 69. «Lo esencial» de cada tema de Lo fundamental ─────────────────────────────────────────────────────────────────
+   Adán, 3-dic-2026: "lo de alemán lo fundamental llénalo de info más importante y si añades cosas didácticas o con
+   imágenes, etc. sería mucho mejor". Los diez temas (casos.html y las nueve páginas con temas.js) abren en «Lo esencial»:
+   seis ideas con su ejemplo, al menos un dibujo de visuales.js, tres trucos y ocho frases de «Dilo de tu vida». Aquí se
+   vigila que cada tema lo traiga, que cada dibujo pedido exista, que lo de `extra` caiga en una pestaña que existe, que
+   los corchetes del alemán cierren y que las páginas carguen esencial.css, visuales.js y esencial.js (y vocab-fotos.js
+   la que tiene galería). */
+(function loEsencial() {
+  const vm = require('vm'), malos = [];
+  let V = {};
+  try { const c = { window: {} }; c.window = c; vm.createContext(c); vm.runInContext(leer('Aleman/visuales.js'), c); V = c.ALEMAN_VISUAL || {}; }
+  catch (e) { problemas.push('Aleman/visuales.js no se evalúa: ' + e.message); return; }
+  Object.keys(V).forEach(id => { try { if (!String(V[id].html()).length) malos.push('el dibujo ' + id + ' sale vacío'); } catch (e) { malos.push('el dibujo ' + id + ' falla: ' + e.message); } });
+  const corchetes = (s, donde) => { const t = String(s || ''); if ((t.match(/\[/g) || []).length !== (t.match(/\]/g) || []).length) malos.push(donde + ': corchetes sin cerrar en «' + t.slice(0, 50) + '»'); };
+  const revisa = (E, pg, tabs) => {
+    if (!E) { malos.push(pg + ' sin «Lo esencial»'); return; }
+    if ((E.ideas || []).length < 6 || E.ideas.some(x => !x.t || !x.d || !x.ej)) malos.push(pg + ': «Lo esencial» necesita seis ideas, cada una con su ejemplo');
+    if ((E.visual || []).length < 1) malos.push(pg + ': «Lo esencial» sin dibujo');
+    if ((E.truco || []).length < 3) malos.push(pg + ': menos de tres trucos');
+    if ((E.tuyas || []).length < 8) malos.push(pg + ': menos de ocho frases de «Dilo de tu vida»');
+    const vis = (E.visual || []).slice();
+    (E.ideas || []).forEach(x => corchetes(x.ej && x.ej[0], pg)); (E.tuyas || []).forEach(x => corchetes(x[0], pg)); (E.truco || []).forEach(x => corchetes(x[2], pg));
+    Object.keys(E.extra || {}).forEach(k => {
+      if (tabs && tabs.indexOf(k) < 0) malos.push(pg + ': `extra.' + k + '` no es ninguna pestaña');
+      const x = E.extra[k]; (x.visual || []).forEach(v => vis.push(v)); (x.truco || []).forEach(t => corchetes(t[2], pg));
+    });
+    vis.forEach(v => { if (!V[v]) malos.push(pg + ': el dibujo «' + v + '» no está en visuales.js'); });
+  };
+  let n = 0;
+  fs.readdirSync(path.join(RAIZ, 'Aleman')).filter(f => /\.html$/.test(f)).forEach(f => {
+    const h = leer('Aleman/' + f), conTemas = /src="temas\.js"/.test(h);
+    if (!conTemas && f !== 'casos.html') return;
+    n++;
+    ['esencial.css', 'visuales.js', 'esencial.js'].forEach(a => { if (h.indexOf(a) < 0) malos.push(f + ' no carga ' + a); });
+    const codigo = [...h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(t => /(window\.)?TEMA(\.\w+)?\s*=\s*\{|window\.CASOS_ESENCIAL\s*=/.test(t) && !/document\./.test(t)).join('\n');
+    const c = { window: {} }; c.window = c; vm.createContext(c);
+    try { vm.runInContext(codigo, c); } catch (e) { malos.push(f + ': su contenido no se evalúa: ' + e.message); return; }
+    if (f === 'casos.html') { revisa(c.CASOS_ESENCIAL, f, null); return; }
+    const T = c.TEMA; if (!T) { malos.push(f + ' sin TEMA'); return; }
+    revisa(Object.assign({}, T.esencial, { extra: T.extra }), f, T.tabs.map(t => t.k));
+    const gal = Object.keys(T.extra || {}).some(k => T.extra[k].galeria);
+    if (gal && h.indexOf('src="vocab-fotos.js"') < 0) malos.push(f + ' tiene galería con foto y no carga vocab-fotos.js');
+  });
+  if (malos.length) { problemas.push('Lo esencial de los temas de alemán:\n     ' + malos.slice(0, 14).join('\n     ')); return; }
+  ok.push('Lo esencial: los ' + n + ' temas de Lo fundamental abren con sus seis ideas, sus dibujos (' + Object.keys(V).length + ' en visuales.js), sus trucos y «Dilo de tu vida»');
+})();
+
 /* ── 68. Cada forma de un verbo lleva su sujeto ────────────────────────────────────────────────────────────────────
    Adán, 3-dic-2026: "en los verbos siempre debes poner lo del sujeto, ich, sie, es, er, etc. si no nunca sabré cuál es la
    conjugación". En verbos.html, cada renglón de persona (ich, du, er/sie/es…) trae su forma con el sujeto delante (ich bin,

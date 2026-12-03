@@ -623,7 +623,7 @@ tocando su título o la franja (`alemanTablaToggle()`, `alemanTablaAplicar()`, l
 una sola elección para Casos y los nueve temas, recordada en el dispositivo (`dash-aleman-tabla`); sin elegir, plegada bajo
 1400 px —el iPad— y abierta en la PC. Medido a 1194×834: plegada, el tema mide 1070 px de ancho en vez de 714; dentro, la
 página lleva su índice de sub-pestañas a la izquierda (ver `../Aleman/readme_aleman.md` → *Los temas a fondo*).
-Igual que los casos, se cargan la primera vez que se abre su pestaña (`AL_TEMAS` en `alemanTab()`), `leccion.js` las pone
+Los diez, Casos incluido, abren en **Lo esencial**: las seis ideas que más se usan, sus dibujos, trucos y frases de su vida para decir en voz alta (ver `../Aleman/readme_aleman.md` → *Los temas a fondo*). Igual que los casos, se cargan la primera vez que se abre su pestaña (`AL_TEMAS` en `alemanTab()`), `leccion.js` las pone
 en modo ventana y en el tema del Dashboard, y su práctica se guarda en `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`,
 `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y
 `aleman_particulas_v1`, que la pestaña cuenta al momento. Los mensajes de cualquiera de los iframes de la ventana (Escape,

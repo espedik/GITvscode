@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -349,6 +350,44 @@ window.TEMA = {
     ['Ich gebe ___ den Bericht.', ['ihm', 'ihn', 'er'], 'A quién se lo das: Dativ, **ihm**.', 'Le doy el informe.'],
     ['Nachdem ich gegessen ___, ging ich spazieren.', ['hatte', 'habe', 'hätte'], '**nachdem**: un tiempo más atrás (Plusquamperfekt).', 'Después de comer, salí a caminar.']
   ]
+};
+</script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de la frase',
+  p: 'El alemán tiene reglas fijas de orden. Con estas seis ideas armas cualquier frase sin pensar dónde va cada cosa.',
+  ideas: [
+    { t: 'El verbo, en segundo lugar', d: 'En la afirmación el verbo conjugado va **segundo**. Lo primero puede ser el sujeto, el tiempo o el lugar; el sujeto pasa detrás del verbo.', ej: ['Morgen [fahre] ich nach Berlin.', 'Mañana voy a Berlín.'] },
+    { t: 'La otra parte, al final', d: 'El participio, el infinitivo o el prefijo separable **cierran** la frase: el verbo hace un paréntesis.', ej: ['Ich habe gestern einen Film [gesehen].', 'Ayer vi una película.'] },
+    { t: 'Tras weil, dass, wenn: el verbo al final', d: 'Las subordinadas mandan el verbo conjugado **al final**, después de todo lo demás.', ej: ['Ich lerne Deutsch, weil ich in Deutschland studieren [will].', 'Estudio alemán porque quiero estudiar en Alemania.'] },
+    { t: 'Si empiezas con la subordinada…', d: '…la principal arranca con el **verbo**: verbo, coma, verbo.', ej: ['Wenn ich Zeit habe, [gehe] ich ins Gym.', 'Cuando tengo tiempo, voy al gym.'] },
+    { t: 'En medio: TeKaMoLo', d: 'Cuándo, por qué, cómo y dónde, en ese orden. El tiempo va antes que el lugar.', ej: ['Ich fahre [morgen] [mit dem Zug] [nach Hamburg].', 'Mañana voy a Hamburgo en tren.'] },
+    { t: 'nicht va antes de lo que niega', d: 'Al final si niega todo el verbo; delante del adjetivo, la preposición o la palabra que niegas. Con un sustantivo sin artículo o con ein: **kein**.', ej: ['Ich komme heute [nicht]. · Ich habe [kein] Auto.', 'Hoy no vengo. · No tengo coche.'] }
+  ],
+  visual: ['frase-campos', 'frase-conectores'],
+  truco: [
+    ['ADUSO: los que no mueven nada', '**a**ber, **d**enn, **u**nd, **s**ondern, **o**der ocupan la posición cero: tras ellos la frase sigue como si no estuvieran.', 'Ich bleibe zu Hause, [denn] ich bin krank.'],
+    ['Verbo, coma, verbo', 'Cuando la subordinada va primero, dos verbos se juntan alrededor de la coma.', 'Weil es regnet, [bleibe] ich zu Hause.'],
+    ['Lee la frase como un paréntesis', 'Busca el verbo conjugado (segundo lugar) y luego mira el final: ahí está la otra mitad del significado.', 'Ich [rufe] dich morgen [an].']
+  ],
+  tuyas: [
+    ['Morgen [arbeite] ich von zu Hause.', 'Mañana trabajo desde casa.'],
+    ['Ich lerne jeden Tag Deutsch, weil ich 2028 nach Deutschland [ziehe].', 'Estudio alemán cada día porque en 2028 me mudo a Alemania.'],
+    ['Am Sonntag [fahre] ich für Didi, deshalb [habe] ich keine Zeit.', 'El domingo manejo para Didi; por eso no tengo tiempo.'],
+    ['Wenn ich müde bin, [gehe] ich trotzdem ins Fitnessstudio.', 'Cuando estoy cansado, voy al gimnasio de todas formas.'],
+    ['Ich weiß nicht, ob ich den Test [bestehe].', 'No sé si paso el examen.'],
+    ['Ich glaube, dass mein Deutsch besser [wird].', 'Creo que mi alemán está mejorando.'],
+    ['Ich trinke [keinen] Alkohol und rauche [nicht].', 'No tomo alcohol y no fumo.'],
+    ['Nach der Arbeit [habe] ich eine Stunde Deutsch [gelernt].', 'Después del trabajo estudié alemán una hora.']
+  ]
+};
+TEMA.extra = {
+  orden: { visual: ['frase-tekamolo'] }
 };
 </script>
 <script src="temas.js"></script>

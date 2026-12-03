@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -542,6 +543,46 @@ window.TEMA = {
     ['___ denkst du? — An den Urlaub.', ['Woran', 'Worüber', 'Wofür'], 'Cosas: **wo(r)-** + la preposición del verbo: denken an → woran.', '¿En qué piensas? — En las vacaciones.'],
     ['Ich bin ___ die Tests verantwortlich.', ['für', 'von', 'an'], '**verantwortlich für** + Akkusativ.', 'Soy responsable de las pruebas.']
   ]
+};
+</script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de las preposiciones',
+  p: 'Cada preposición pide un caso. Si sabes cuál, el artículo sale solo: **mit dem**, **für den**, **in der** o **in die**.',
+  ideas: [
+    { t: 'Cinco con Akkusativ: DOGFU', d: '**d**urch, **o**hne, **g**egen, **f**ür, **u**m (y bis). Siempre Akkusativ, sin excepción.', ej: ['Das Geschenk ist [für den] Chef.', 'El regalo es para el jefe.'] },
+    { t: 'Siete con Dativ', d: '**aus, bei, mit, nach, seit, von, zu** (y gegenüber, ab). Siempre Dativ, aunque haya movimiento.', ej: ['Ich fahre [mit dem] Bus [zur] Arbeit.', 'Voy al trabajo en camión.'] },
+    { t: 'Nueve de dos casos', d: '**an, auf, hinter, in, neben, über, unter, vor, zwischen**: si contestan **Wo?**, Dativ; si contestan **Wohin?**, Akkusativ.', ej: ['Ich bin [im] Büro. · Ich gehe [ins] Büro.', 'Estoy en la oficina. · Voy a la oficina.'] },
+    { t: 'Las contracciones', d: 'Preposición y artículo se juntan casi siempre: **im, am, zum, zur, vom, beim, ins, ans**.', ej: ['Ich gehe [zum] Arzt und dann [ins] Kino.', 'Voy al médico y luego al cine.'] },
+    { t: '¿zu o nach?', d: '**nach** con ciudades, países sin artículo y *nach Hause*; **zu** con personas y casi todos los demás sitios.', ej: ['Ich fliege [nach] Berlin und gehe [zu] meiner Tante.', 'Vuelo a Berlín y voy con mi tía.'] },
+    { t: 'El tiempo: seit, vor, in, für', d: '**seit** si sigue hoy; **vor** = hace; **in** = dentro de (las tres con Dativ); **für** + Akkusativ = durante, como plan.', ej: ['Ich lerne [seit] einem Jahr Deutsch.', 'Aprendo alemán desde hace un año.'] }
+  ],
+  visual: ['prep-caja'],
+  truco: [
+    ['DOGFU', 'Las cinco con Akkusativ, por sus iniciales: **d**urch, **o**hne, **g**egen, **f**ür, **u**m. Piénsalo como el nombre de un perro: *Dogfu*.', 'ohne [den] Hund · für [mich]'],
+    ['La canción del Dativ', 'Se dice con ritmo hasta que salga sola: *aus, bei, mit, nach, seit, von, zu — fährst immer mit dem Dativ du*.', 'mit [dem] Zug · bei [der] Arbeit · seit [einem] Jahr'],
+    ['Wo → Dativ, Wohin → Akkusativ', 'En las de dos casos: **Wo?** (quieto) es Dativ; **Wohin?** (hacia allá) es Akkusativ. **D**ónde → **D**ativ.', 'Ich sitze [auf dem] Sofa. · Ich setze mich [auf das] Sofa.']
+  ],
+  tuyas: [
+    ['Ich wohne [in] Mexiko-Stadt und komme [aus] Mexiko.', 'Vivo en la Ciudad de México y soy de México.'],
+    ['Ich arbeite [bei] einer Softwarefirma [in der] Automobilbranche.', 'Trabajo en una empresa de software de la industria automotriz.'],
+    ['Am Sonntag fahre ich [mit meinem] Auto [für] Didi.', 'El domingo manejo mi coche para Didi.'],
+    ['[Nach der] Arbeit gehe ich [ins] Fitnessstudio.', 'Después del trabajo voy al gimnasio.'],
+    ['Ich lerne [seit] August Deutsch [in einem] Sprachkurs.', 'Estudio alemán desde agosto en un curso.'],
+    ['[Im] September 2028 ziehe ich [nach] Deutschland.', 'En septiembre de 2028 me mudo a Alemania.'],
+    ['Ich möchte [an einer] Universität [in] Deutschland studieren.', 'Quiero estudiar en una universidad en Alemania.'],
+    ['Ich gehe [zum] Arzt und danach [zur] Apotheke.', 'Voy al médico y después a la farmacia.']
+  ]
+};
+TEMA.extra = {
+  wechsel: { visual: ['prep-wowohin'], truco: [['legen → liegen', 'Los verbos de poner (**legen, stellen, setzen, hängen**) mueven algo: Akkusativ. Los de estar (**liegen, stehen, sitzen, hängen**) dicen dónde: Dativ.', 'Ich lege das Buch [auf den] Tisch. · Das Buch liegt [auf dem] Tisch.']] },
+  lugar: { visual: ['prep-woher'] },
+  tiempo: { visual: ['prep-tiempo'] }
 };
 </script>
 <script src="temas.js"></script>

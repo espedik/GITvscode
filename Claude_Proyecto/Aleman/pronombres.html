@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -215,6 +216,44 @@ window.TEMA = {
     ['Diese Jacke gefällt ___. (a ella)', ['ihr', 'sie', 'ihm'], 'A ella, Dativ: **ihr**.', 'A ella le gusta esta chamarra.'],
     ['Das Formular? ___ ist nicht so schwer.', ['Es', 'Er', 'Sie'], 'das Formular → **es**.', '¿El formulario? No es tan difícil.']
   ]
+};
+</script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de los pronombres',
+  p: 'Los pronombres cambian con el caso, igual que los artículos. Estas seis ideas cubren lo que dirás a diario.',
+  ideas: [
+    { t: 'ich · mich · mir', d: 'Cada persona tiene tres formas: Nominativ, Akkusativ y Dativ. Las que más usarás: **ich/mich/mir** y **du/dich/dir**.', ej: ['[Ich] sehe [dich] und gebe [dir] das Buch.', 'Te veo y te doy el libro.'] },
+    { t: 'er, sie, es también son cosas', d: 'El pronombre sigue al **género de la palabra**, no a si es persona: *der Tisch → er*, *die Lampe → sie*.', ej: ['Wo ist der Schlüssel? — [Er] liegt auf dem Tisch.', '¿Dónde está la llave? — Está sobre la mesa.'] },
+    { t: 'Sie, el de respeto', d: '**Sie** con mayúscula para usted y ustedes, y el verbo como *sie* (ellos). Su posesivo es **Ihr**.', ej: ['Ist das [Ihr] Ausweis?', '¿Es esta su identificación?'] },
+    { t: 'Los posesivos llevan terminación', d: '**mein, dein, sein, ihr, unser, euer, Ihr** se declinan igual que **ein** y **kein**.', ej: ['Ich fahre mit [meinem] Auto zur Arbeit.', 'Voy al trabajo en mi coche.'] },
+    { t: 'Los reflexivos: mich o mir', d: 'Con un solo objeto, **mich/dich/sich**; si ya hay otro objeto en Akkusativ, **mir/dir/sich**.', ej: ['Ich wasche [mich]. · Ich wasche [mir] die Hände.', 'Me lavo. · Me lavo las manos.'] },
+    { t: 'man y es', d: '**man** = se, uno (con el verbo como er). **es** hace de sujeto cuando no hay otro: *es regnet, es gibt*.', ej: ['In Deutschland trennt [man] den Müll.', 'En Alemania se separa la basura.'] }
+  ],
+  visual: ['pron-dusie'],
+  truco: [
+    ['ihr tiene tres caras', '**ihr** = ustedes (*ihr seid*), **ihr** = a ella (*ich helfe ihr*) e **ihr/Ihr** = su, de ella o de usted (*ihr Auto, Ihr Auto*). El verbo y la mayúscula te dicen cuál.', 'Ihr seid nett. · Ich helfe [ihr]. · Das ist [ihr] Auto.'],
+    ['Entre dos pronombres, el Akkusativ primero', 'Es la única vez que el Akkusativ va antes que el Dativ: *Ich gebe es dir*.', 'Ich gebe [es] dir.'],
+    ['El dueño elige la palabra; la cosa, la terminación', '*sein* o *ihr* depende de quién es el dueño; **-e, -en, -em…** depende de la cosa y su caso.', 'Sie fährt mit [ihrem] Auto. · Er fährt mit [seinem] Auto.']
+  ],
+  tuyas: [
+    ['Ich stelle [mich] kurz vor: Ich bin Ingenieur.', 'Me presento brevemente: soy ingeniero.'],
+    ['Können Sie [mir] bitte helfen?', '¿Me puede ayudar, por favor?'],
+    ['Mein Chef ruft [mich] oft an.', 'Mi jefe me llama seguido.'],
+    ['Ich freue [mich] auf Deutschland.', 'Tengo muchas ganas de ir a Alemania.'],
+    ['Meine Familie wohnt in Mexiko, ich vermisse [sie].', 'Mi familia vive en México; la extraño.'],
+    ['Das Handy? Ich habe [es] auf dem Tisch liegen lassen.', '¿El celular? Lo dejé sobre la mesa.'],
+    ['Mein Deutsch ist nicht perfekt, aber [man] versteht [mich].', 'Mi alemán no es perfecto, pero me entienden.'],
+    ['Wie geht es [Ihnen]? — Danke, [mir] geht es gut.', '¿Cómo está usted? — Gracias, estoy bien.']
+  ]
+};
+TEMA.extra = {
+  orden: { visual: ['pron-orden'] }
 };
 </script>
 <script src="temas.js"></script>

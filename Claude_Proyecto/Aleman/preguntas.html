@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -402,6 +403,44 @@ window.TEMA = {
     ['Du kommst morgen auch, ___?', ['oder', 'ob', 'doch'], 'Para confirmar: la coletilla **oder?**', 'Mañana también vienes, ¿verdad?'],
     ['___ machst du beruflich? — Ich bin Softwaretester.', ['Was', 'Wie', 'Wer'], 'Pregunta por la cosa: **was**.', '¿A qué te dedicas? — Soy tester de software.']
   ]
+};
+</script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de las preguntas',
+  p: 'En alemán, preguntar es mover el verbo. Seis ideas para preguntar y entender en la oficina, en la calle o en el trabajo.',
+  ideas: [
+    { t: 'Sí o no: el verbo abre', d: 'El verbo conjugado va **primero** y el sujeto detrás. La voz sube al final.', ej: ['[Haben] Sie heute Zeit?', '¿Tiene tiempo hoy?'] },
+    { t: 'W-Frage: palabra W y verbo', d: 'La palabra interrogativa va primero, luego el **verbo** y luego el sujeto. La voz baja al final.', ej: ['[Wo] [arbeiten] Sie?', '¿Dónde trabaja?'] },
+    { t: 'wer, wen, wem', d: '**Wer?** = quién (el sujeto) · **Wen?** = a quién (Akkusativ) · **Wem?** = a quién (Dativ, el que recibe).', ej: ['[Wem] gehört das Handy?', '¿De quién es el celular?'] },
+    { t: 'wo, wohin, woher', d: '**Wo?** dónde estás · **Wohin?** adónde vas · **Woher?** de dónde vienes. Nunca *wo gehst du*.', ej: ['[Woher] kommen Sie? · [Wohin] fahren Sie?', '¿De dónde es usted? · ¿Adónde va?'] },
+    { t: 'Preguntas con preposición', d: 'Con cosas: **wo(r)-** y la preposición (*Worauf? Womit?*). Con personas: la preposición y **wen/wem** (*Mit wem?*).', ej: ['[Worauf] wartest du? — [Auf] den Bus.', '¿Qué esperas? — El camión.'] },
+    { t: 'La forma amable: indirecta', d: '*Können Sie mir sagen…* o *Wissen Sie…*, la palabra W u **ob**, y el verbo **al final**.', ej: ['Können Sie mir sagen, wann der Kurs [anfängt]?', '¿Me puede decir cuándo empieza el curso?'] }
+  ],
+  visual: ['preg-forma'],
+  truco: [
+    ['Contra un no: doch', 'A una pregunta **negativa** no se contesta *ja*: se contesta **doch** (sí) o **nein** (no).', 'Hast du keine Zeit? — [Doch], ich habe Zeit.'],
+    ['wo(r) + preposición = ¿qué?', 'Si la preposición empieza con vocal, se mete una **r**: *wo-r-auf, wo-r-an, wo-r-über*. La respuesta corta usa **da(r)-**: *darauf, daran*.', 'Woran denkst du? — [Daran], dass…'],
+    ['Pide que repitan sin miedo', 'Las tres frases que más te salvan: *Wie bitte?* · *Können Sie das bitte wiederholen?* · *Können Sie bitte langsamer sprechen?*', 'Entschuldigung, können Sie das bitte [wiederholen]?']
+  ],
+  tuyas: [
+    ['Wann [fängt] mein Deutschkurs [an]?', '¿Cuándo empieza mi curso de alemán?'],
+    ['Haben Sie einen Termin für mich?', '¿Tiene una cita para mí?'],
+    ['Wie viel [kostet] die Wohnung im Monat?', '¿Cuánto cuesta el departamento al mes?'],
+    ['Können Sie mir sagen, wo das Bürgeramt [ist]?', '¿Me puede decir dónde está la oficina de registro?'],
+    ['Wissen Sie, ob ich ein Visum [brauche]?', '¿Sabe si necesito una visa?'],
+    ['[Mit wem] arbeite ich im Team?', '¿Con quién trabajo en el equipo?'],
+    ['Seit wann [lernst] du Deutsch? — Seit August.', '¿Desde cuándo estudias alemán? — Desde agosto.'],
+    ['Welche Unterlagen [brauche] ich für die Anmeldung?', '¿Qué documentos necesito para el registro?']
+  ]
+};
+TEMA.extra = {
+  w: { visual: ['prep-woher'] }
 };
 </script>
 <script src="temas.js"></script>

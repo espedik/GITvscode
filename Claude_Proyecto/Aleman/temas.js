@@ -23,13 +23,21 @@
                                                       pestaña, como la de casos.html —botones para elegir la tabla (`corto`),
                                                       los renglones de un caso o un género en su color; con `resalta:'fila'`,
                                                       en color solo lo que cambia respecto al primero, como en Casos—
-     practica: [[frase con ___, [opciones; la primera es la correcta], porqué, español]]
+     practica: [[frase con ___, [opciones; la primera es la correcta], porqué, español]],
+     esencial: { h2, p, ideas: [{ t, d, ej: [de, es] }], visual: [ids], truco: [[nombre, texto, de]], tuyas: [[de, es]] },
+                                                      la pestaña «Lo esencial», la primera (esencial.js la pinta)
+     extra: { clave de pestaña: { visual, truco, galeria, tuyas } }   lo de esencial.js que va en otras pestañas
    }
    En cualquier texto en alemán, lo que va entre [corchetes] sale subrayado en el color de su pestaña. */
 (function () {
   'use strict';
   var T = window.TEMA; if (!T) return;
-  var RONDA = T.ronda || 12;
+  var RONDA = T.ronda || 12, E = window.ESENCIAL;
+  /* «Lo esencial» (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades cosas didácticas o con
+     imágenes… sería mucho mejor"): la primera pestaña de cada tema —las ideas que más vas a usar, sus dibujos, la tabla
+     maestra, los trucos y «Dilo de tu vida»—; los dibujos, trucos y galerías de las demás pestañas van en `TEMA.extra`. */
+  if (T.esencial && E) T.tabs.unshift(Object.assign({ k: 'esencial', t: 'Lo esencial', sub: 'empieza aquí', c: '#CC0000', alias: ['resumen'] }, T.esencial));
+  if (T.extra && E) T.tabs.forEach(function (t) { var x = T.extra[t.k]; if (x) Object.keys(x).forEach(function (p) { t[p] = x[p]; }); });
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function marca(s) { return esc(s).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>'); }
@@ -131,13 +139,16 @@
     var n = T.tabs.length, sig = TABS[i + 1], ant = i ? T.tabs[i - 1] : null, cc = /^#[0-9a-f]{6}$/i.test(P.c) ? P.c : '#1a1a1a';
     var cab = '<header class="tm-cab" style="background:linear-gradient(90deg,' + cc + '1a,' + cc + '05 70%)"><span class="tm-cab-n">Paso ' + (i + 1) + ' de ' + n + '</span>' +
       '<h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</header>';
-    var arriba = (P.pasos ? '<ol class="tm-pasos">' + P.pasos.map(function (p) { return '<li><h3>' + esc(p[0]) + '</h3><p>' + txt(p[1]) + '</p></li>'; }).join('') + '</ol>' : '') +
+    var arriba = (E && P.ideas ? E.ideas(P) : '') + (E && P.visual ? E.visuales(P.visual) : '') +
+      (P.pasos ? '<ol class="tm-pasos">' + P.pasos.map(function (p) { return '<li><h3>' + esc(p[0]) + '</h3><p>' + txt(p[1]) + '</p></li>'; }).join('') + '</ol>' : '') +
       (P.grupos ? '<div class="tm-grupos" style="--n:' + Math.min(4, P.grupos.length) + '">' + P.grupos.map(function (g) {
         return '<div class="tm-grupo" style="--g:' + g.c + '"><h3>' + esc(g.t) + '</h3>' + (g.p ? '<p>' + txt(g.p) + '</p>' : '') + chips(g.chips) + '</div>'; }).join('') + '</div>' : '');
     if (i === 0) arriba += maestraHtml();
-    var fichas = P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '';
+    var fichas = (P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '') + (E && P.truco ? E.trucos(P.truco) : '');
     // La prueba va antes de los errores típicos: primero intentas y después lees el porqué (si no, la respuesta estaba arriba).
-    var cuerpo = (P.reglas ? reglasHtml(P) : '') + (P.tablas || []).map(tablaGrande).join('') + pruebaHtml(P) + (P.ojo ? ojo(P.ojo) : '');
+    // La galería con foto va antes de su tabla: primero se juega con las fotos y la tabla queda para consultar.
+    var cuerpo = (P.reglas ? reglasHtml(P) : '') + (E && P.galeria ? E.galeria(P, P.galeria) : '') + (P.tablas || []).map(tablaGrande).join('') +
+      (E && P.tuyas ? E.tuyas(P.tuyas) : '') + pruebaHtml(P) + (P.ojo ? ojo(P.ojo) : '');
     var pie = '<nav class="tm-pie">' + (ant ? '<button type="button" onclick="TEMA_ver(\'' + ant.k + '\')"><small>← Anterior</small>' + esc(ant.t) + '</button>' : '<span></span>') +
       (sig ? '<button type="button" class="sig" onclick="TEMA_ver(\'' + sig.k + '\')"><small>Siguiente →</small>' + esc(sig.t) + '</button>' : '') + '</nav>';
     return '<section class="cs-panel" data-tab="' + P.k + '" style="--c:' + P.c + '">' + cab + arriba + fichas + '<div class="cs-col">' + cuerpo + '</div>' + pie + '</section>';

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="esencial.css">
 <style>
 /* ══ Los casos — una página para los cuatro, con sus reglas, ejemplos, errores típicos y práctica ══
    Adán, 21-oct-2026: "en alemán de hoy, crea otro subtab, pero para el dativ, akkusativ, nominativ, y todas sus
@@ -214,6 +215,41 @@ html.embebida .cs-frase{margin-top:2px;font-size:15px}
 <!-- Fuera de la PC (el iPad), tus datos son los de la PC: datos-pc.js aplica todo lo demás antes que la página. -->
 <script src="../Dashboard/datos-sync.js" onerror="this.remove()"></script>
 <script src="../Dashboard/datos-pc.js"></script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). Lo pinta panelEsencial(); los dibujos, en visuales.js. */
+window.CASOS_ESENCIAL = {
+  h2: 'Lo esencial de los casos',
+  p: 'El caso dice qué papel hace cada palabra en la frase. Se nota en el artículo: **der, den, dem, des**.',
+  ideas: [
+    { t: 'Nominativ: quién hace', d: 'El sujeto. Contesta **Wer?** o **Was?** y es la forma del diccionario: *der, die, das*.', ej: ['[Der] Zug kommt um acht.', 'El tren llega a las ocho.'] },
+    { t: 'Akkusativ: lo que recibe la acción', d: 'El objeto directo. Contesta **Wen?** o **Was?**. Solo cambia el masculino: **der → den**, **ein → einen**.', ej: ['Ich brauche [einen] Termin.', 'Necesito una cita.'] },
+    { t: 'Dativ: a quién', d: 'El que recibe algo. Contesta **Wem?**: **dem, der, dem** y, en plural, **den** con **-n**.', ej: ['Ich gebe [dem] Kollegen das Dokument.', 'Le doy el documento al colega.'] },
+    { t: 'La preposición manda', d: 'Tras una preposición, el caso lo decide ella: **mit** → Dativ, **für** → Akkusativ, **in** → según *Wo?* o *Wohin?*.', ej: ['Ich fahre [mit dem] Bus [in die] Stadt.', 'Voy al centro en camión.'] },
+    { t: 'Algunos verbos piden Dativ', d: '**helfen, danken, gefallen, gehören, antworten, gratulieren** van con Dativ, aunque en español parezca un objeto directo.', ej: ['Kannst du [mir] helfen?', '¿Me puedes ayudar?'] },
+    { t: 'Genitiv: de quién', d: 'En lo escrito: **des Vaters, der Firma**. Al hablar, casi siempre **von** y Dativ.', ej: ['Das Auto [meines] Bruders. · Das Auto [von meinem] Bruder.', 'El coche de mi hermano.'] }
+  ],
+  visual: ['caso-escena'],
+  truco: [
+    ['Solo cambia el masculino', 'En Akkusativ, **die, das** y el plural se quedan igual. Solo **der → den** y **ein → einen**.', 'Ich sehe [den] Mann, die Frau und das Kind.'],
+    ['-m y -r: el sello del Dativ', 'El Dativ acaba en **-m** en masculino y neutro (*dem, einem, meinem*) y en **-r** en femenino (*der, einer*). En plural: **den** y el sustantivo con **-n**.', 'mit [dem] Auto · mit [der] Bahn · mit [den] Kinder[n]'],
+    ['Pregúntale al verbo', 'Antes de elegir el artículo pregunta: ¿**quién** lo hace?, ¿**qué**?, ¿**a quién**? Cada respuesta es un caso.', 'Wer gibt wem was?']
+  ],
+  tuyas: [
+    ['[Der] Kurs fängt um acht an.', 'El curso empieza a las ocho.'],
+    ['Ich habe [einen] Termin beim Arzt.', 'Tengo una cita con el médico.'],
+    ['Ich schreibe [meinem] Chef eine E-Mail.', 'Le escribo un correo a mi jefe.'],
+    ['Das Handy gehört [mir].', 'El celular es mío.'],
+    ['Ich danke [Ihnen] für Ihre Hilfe.', 'Le agradezco su ayuda.'],
+    ['Ich fahre [mit dem] Auto [zur] Arbeit.', 'Voy al trabajo en coche.'],
+    ['Ich suche [einen] Job [in der] Automobilbranche.', 'Busco trabajo en la industria automotriz.'],
+    ['Die Wohnung [meiner] Freunde ist groß.', 'El departamento de mis amigos es grande.']
+  ]
+};
+</script>
 <script>
 /* ── El contenido ────────────────────────────────────────────────────────────────────────────────────
    En los ejemplos, lo que va entre [corchetes] es la palabra que lleva el caso: sale subrayada en su color.
@@ -436,7 +472,7 @@ function ejHtml(e) { return '<div class="cs-ej"><span class="de" lang="de">' + m
 function leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (e) { return {}; } }
 function guardar(o) { try { localStorage.setItem(CLAVE, JSON.stringify(o)); } catch (e) { /* sin almacenamiento, sin récord */ } }
 
-var TABS = [['decidir', 'Cómo elegir el caso', '#CC0000', 'la tabla maestra'], ['nom', 'Nominativ', 'var(--nom)', 'el sujeto'], ['akk', 'Akkusativ', 'var(--akk)', 'lo directo'],
+var TABS = [['esencial', 'Lo esencial', '#CC0000', 'empieza aquí'], ['decidir', 'Cómo elegir el caso', '#CC0000', 'la tabla maestra'], ['nom', 'Nominativ', 'var(--nom)', 'el sujeto'], ['akk', 'Akkusativ', 'var(--akk)', 'lo directo'],
             ['dat', 'Dativ', 'var(--dat)', 'a quién'], ['gen', 'Genitiv', 'var(--gen)', 'de quién'], ['practica', 'Practica', '#1a1a1a', RONDA + ' frases']];
 
 function panelCaso(k) {
@@ -489,6 +525,13 @@ function maestraHtml(sel) {
 function verMaestra(sel) {
   document.querySelectorAll('.cs-sel button').forEach(function (b) { b.classList.toggle('on', b.dataset.sel === sel); });
   document.getElementById('csMaestra').innerHTML = maestraHtml(sel);
+}
+
+/* «Lo esencial»: la primera pestaña, con las piezas de esencial.js y su contenido en CASOS_ESENCIAL. */
+function panelEsencial() {
+  var E = window.ESENCIAL, X = window.CASOS_ESENCIAL; if (!E || !X) return '';
+  return '<section class="cs-panel" data-tab="esencial" style="--c:#CC0000"><div class="cs-cab"><h2>' + esc(X.h2) + '</h2><p>' + E.txt(X.p) + '</p></div>' +
+    E.ideas(X) + E.visuales(X.visual) + E.trucos(X.truco) + E.tuyas(X.tuyas) + '</section>';
 }
 
 function panelDecidir() {
@@ -563,7 +606,7 @@ document.addEventListener('keydown', function (e) {
 var ALIAS = { nominativ: 'nom', akkusativ: 'akk', dativ: 'dat', genitiv: 'gen' };
 function ver(k, sinAncla) {
   k = ALIAS[k] || k;
-  if (!TABS.some(function (t) { return t[0] === k; })) k = 'decidir';
+  if (!TABS.some(function (t) { return t[0] === k; })) k = TABS[0][0];
   document.querySelectorAll('.cs-panel').forEach(function (p) { p.classList.toggle('on', p.dataset.tab === k); });
   document.querySelectorAll('.cs-tab').forEach(function (b) { var on = b.dataset.tab === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   if (k === 'practica' && !P) nuevaRonda();
@@ -573,7 +616,7 @@ function ver(k, sinAncla) {
 document.getElementById('csTabs').innerHTML = TABS.map(function (t) {
   return '<button type="button" class="cs-tab" role="tab" data-tab="' + t[0] + '" style="--c:' + t[2] + '" onclick="ver(\'' + t[0] + '\')"><i></i>' + esc(t[1]) + ' <small>' + esc(t[3]) + '</small></button>';
 }).join('');
-document.getElementById('csMain').innerHTML = panelDecidir() + ['nom', 'akk', 'dat', 'gen'].map(panelCaso).join('') +
+document.getElementById('csMain').innerHTML = panelEsencial() + panelDecidir() + ['nom', 'akk', 'dat', 'gen'].map(panelCaso).join('') +
   '<section class="cs-panel" data-tab="practica"><div class="cs-cab"><h2>Practica</h2><p>' + RONDA + ' frases al azar de ' + PRACTICA.length + ': elige la forma correcta y lee el porqué. Cada ronda cambia.</p></div><div class="cs-pr" id="csPractica"></div></section>';
 verMaestra('der');
 ver((location.hash || '').slice(1).toLowerCase(), true);

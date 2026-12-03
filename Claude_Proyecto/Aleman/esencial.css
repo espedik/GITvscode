@@ -1,0 +1,282 @@
+/* ══ esencial.css — «Lo esencial» de cada tema y sus dibujos ══
+   La pestaña «Lo esencial» de los diez temas de gramática a fondo (casos.html y las nueve páginas de temas.js), los
+   diagramas de visuales.js, los trucos para recordar, «Dilo de tu vida» y las galerías con foto. Lo pintan esencial.js y
+   visuales.js. Los colores van en variables y en letra o trazo: el modo oscuro (oscuro.js) deriva su capa de esta hoja. */
+
+:root{--es-amb:#b45309;--es-nom:#2563eb;--es-akk:#dc2626;--es-dat:#059669;--es-gen:#7c3aed;--es-der:#3b82f6;--es-die:#ec4899;--es-das:#10b981;--es-pl:#f97316}
+
+.es-sec{margin:0 0 26px;container-type:inline-size}
+.vs{container-type:inline-size}
+.es-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.es-t small{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text3)}
+.es-t button{margin-left:auto}
+.es-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;cursor:pointer}
+.es-btn:hover{border-color:var(--c,#CC0000);color:var(--c,#CC0000)}
+.es-btn.on{background:var(--c,#1a1a1a);border-color:var(--c,#1a1a1a);color:#fff}
+
+/* ── Las ideas: lo que más vas a usar, numerado ── */
+.es-ideas{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@container (min-width:640px){.es-ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1060px){.es-ideas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.es-idea{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 18px 14px;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+.es-idea header{display:flex;align-items:flex-start;gap:12px}
+.es-idea header i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c,#CC0000);color:#fff;font-style:normal;font-family:'Playfair Display',serif;font-size:18px;font-weight:900}
+.es-idea header b{display:block;font-size:16.5px;font-weight:800;line-height:1.3;color:var(--text)}
+.es-idea p{margin:0;font-size:14px;line-height:1.55;color:var(--text2)}
+.es-idea p b{color:var(--text)}
+.es-ej{display:flex;align-items:flex-start;gap:8px;margin-top:auto;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.035)}
+.es-ej>span{flex:1;min-width:0}
+.es-ej .de{display:block;font-size:15.5px;font-weight:700;line-height:1.4;color:var(--text)}
+.es-ej .es{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--text2)}
+.es-sec mark,.vs mark{background:none;color:var(--c,#CC0000);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* El botón para oír el alemán (la voz alemana del navegador) */
+.es-oir{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--text2);cursor:pointer;padding:0}
+.es-oir:hover{color:var(--c,#CC0000);border-color:var(--c,#CC0000)}
+.es-oir svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.es-sin-voz .es-oir{display:none}
+
+/* ── Los dibujos ── */
+.es-vis{margin:0 0 18px;padding:16px 18px 14px;border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+.es-vis>h4{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:21px;font-weight:900;line-height:1.25;color:var(--c,var(--text))}
+.es-vis>.es-vis-d{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--text2)}
+.es-vis>.es-vis-p{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.035);font-size:13.5px;line-height:1.55;color:var(--text2)}
+.es-vis b{color:var(--text)}
+
+/* ── Para recordarlo: los trucos ── */
+.es-trucos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@container (min-width:880px){.es-trucos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.es-truco{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--border);border-left:5px solid var(--es-amb);box-shadow:var(--shadow)}
+.es-truco small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--es-amb)}
+.es-truco>b{display:block;margin:3px 0 4px;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;line-height:1.25;color:var(--text)}
+.es-truco p{margin:0;font-size:14px;line-height:1.55;color:var(--text2)}
+.es-truco p b{color:var(--text)}
+.es-truco .de{display:block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--text)}
+
+/* ── Dilo de tu vida: frases para decir en voz alta; «Tapar el alemán» deja solo el español ── */
+.es-tuyas{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@container (min-width:700px){.es-tuyas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width:1300px){.es-tuyas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.es-tuya{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:14px;background:#fff;border:1px solid var(--border);cursor:default}
+.es-tuya>span{flex:1;min-width:0}
+.es-tuya .de{display:block;font-size:15.5px;font-weight:700;line-height:1.4;color:var(--text)}
+.es-tuya .es{display:block;margin-top:2px;font-size:13px;color:var(--text2)}
+.es-tuyas.tapada .es-tuya{cursor:pointer}
+.es-tuyas.tapada .es-tuya:not(.ver) .de{color:transparent;background:rgba(0,0,0,.06);border-radius:6px;user-select:none}
+.es-tuyas.tapada .es-tuya:not(.ver) .de mark{color:transparent;text-decoration:none}
+.es-tuyas.tapada .es-tuya:not(.ver) .es{font-size:15px;font-weight:600;color:var(--text)}
+
+/* ── Las galerías con foto: la foto de la palabra (las del vocabulario) y, en modo juego, lo que hay que adivinar tapado ── */
+.es-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.es-gi{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);border-top:4px solid var(--g,var(--border))}
+.es-gi img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:rgba(0,0,0,.05)}
+.es-gi>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px}
+.es-gi .w{font-size:15.5px;font-weight:800;line-height:1.25;color:var(--text);overflow-wrap:anywhere}
+.es-gi .w i{font-style:normal;color:var(--g,var(--text2))}
+.es-gi .s{font-size:12.5px;line-height:1.35;color:var(--text2)}
+.es-gi .x{font-size:12.5px;line-height:1.35;color:var(--text);font-weight:600}
+.es-gal.juego .es-gi{cursor:pointer}
+.es-gal.juego .es-gi:not(.ver){border-top-color:var(--border)}
+.es-gal.juego .es-gi:not(.ver) .tap{color:transparent;background:rgba(0,0,0,.07);border-radius:5px;user-select:none}
+.es-gal-cuenta{font-size:13px;font-weight:600;color:var(--text2);text-transform:none;letter-spacing:0}
+
+/* ════ Los dibujos (visuales.js) ════ */
+.vs{font-size:14px;line-height:1.45;color:var(--text)}
+.vs .de,.vs [lang="de"]{font-weight:700}
+.vs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,170px)),1fr));gap:12px}
+/* Con un número fijo de tarjetas, columnas que lo dividen: sin una sola huérfana en la última fila */
+.vs-grid.n9,.vs-grid.n6{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vs-grid.n9{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vs-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vs-grid.n5{grid-template-columns:minmax(0,1fr)}
+@container (min-width:540px){.vs-grid.n6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:900px){.vs-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.vs-grid.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container (min-width:1180px){.vs-grid.n9{grid-template-columns:repeat(9,minmax(0,1fr))}.vs-grid.n6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.vs-cel{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--border);background:rgba(0,0,0,.02)}
+.vs-cel>b{font-size:20px;font-weight:900;color:var(--k,var(--text))}
+.vs-cel small{font-size:12.5px;line-height:1.4;color:var(--text2)}
+.vs-svg{display:block;width:100%;height:auto;overflow:visible}
+.vs-svg text{font-family:Inter,-apple-system,sans-serif;fill:var(--text)}
+.vs-trazo{fill:none;stroke:var(--text2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vs-tenue{fill:none;stroke:var(--text3);stroke-width:1.5;stroke-dasharray:4 4}
+.vs-caja{stroke:var(--es-amb);stroke-width:2;stroke-linejoin:round}
+.vs-caja.f1{fill:var(--es-amb);fill-opacity:.10}
+.vs-caja.f2{fill:var(--es-amb);fill-opacity:.22}
+.vs-caja.f3{fill:var(--es-amb);fill-opacity:.32}
+.vs-caja.hueco{fill:none;stroke-dasharray:5 4}
+.vs-bola{fill:var(--es-nom)}
+.vs-suelo{stroke:var(--text3);stroke-width:2}
+.vs-wd{display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:1.35}
+.vs-wd span{color:var(--text2)}
+.vs-wd span b{font-weight:800}
+.vs-wd .d b{color:var(--es-dat)}
+.vs-wd .a b{color:var(--es-akk)}
+
+/* Dos o tres columnas que comparan (wo · wohin, du · Sie…) */
+.vs-dos{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@container (min-width:760px){.vs-dos{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}}
+.vs-lado{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);border-top:4px solid var(--k,var(--text3));background:rgba(0,0,0,.02)}
+.vs-lado h5{margin:0;font-size:18px;font-weight:900;color:var(--k,var(--text))}
+.vs-lado h5 small{display:block;font-size:12.5px;font-weight:600;color:var(--text2)}
+.vs-lado ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.vs-lado li{font-size:14px;line-height:1.45}
+.vs-lado li .es{display:block;font-size:12.5px;color:var(--text2)}
+.vs-lado mark{color:var(--k,var(--c,#CC0000))}
+
+/* Una línea de tiempo con «ahora» */
+.vs-linea{display:flex;flex-direction:column;gap:10px}
+.vs-fila{display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:12px;align-items:center}
+.vs-fila>div:first-child{font-size:14px;line-height:1.35}
+.vs-fila>div:first-child small{display:block;font-size:12.5px;color:var(--text2)}
+.vs-pista{position:relative;height:26px;border-radius:999px;background:rgba(0,0,0,.04)}
+.vs-pista::after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--es-akk)}
+.vs-pista i{position:absolute;top:7px;height:12px;border-radius:999px;background:var(--k,var(--es-nom))}
+.vs-pista i.punto{width:16px;height:16px;top:5px;margin-left:-8px;border-radius:50%}
+.vs-pista i.abre{border-top-right-radius:0;border-bottom-right-radius:0}
+.vs-pista i.abre::after{content:'';position:absolute;right:-10px;top:-4px;border:10px solid transparent;border-left-color:var(--k,var(--es-nom));border-right:0}
+.vs-eje{display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:12px;font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.vs-eje>div:last-child{display:flex;justify-content:space-between}
+.vs-eje>div:last-child b{color:var(--es-akk)}
+
+/* La flecha de los tiempos verbales */
+.vs-tiempos{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;position:relative}
+@container (min-width:900px){.vs-tiempos{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.vs-tp{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px;border-radius:14px;border:1px solid var(--border);border-bottom:5px solid var(--k,var(--text3));background:rgba(0,0,0,.02)}
+.vs-tp small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.vs-tp b{font-size:17px;font-weight:900;color:var(--k,var(--text))}
+.vs-tp .de{font-size:15px}
+.vs-tp span{font-size:12.5px;line-height:1.4;color:var(--text2)}
+.vs-flecha{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.vs-flecha::before{content:'';flex:1;height:2px;background:var(--text3)}
+.vs-flecha::after{content:'';border:7px solid transparent;border-left:10px solid var(--text3);border-right:0}
+.vs-flecha b{order:-1;color:var(--text3)}
+
+/* Los campos de la frase: posición 1 · verbo · en medio · final */
+.vs-campos{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
+.vs-campos th{padding:0 8px 2px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);text-align:left}
+.vs-campos td{padding:9px 10px;background:rgba(0,0,0,.035);vertical-align:middle;font-weight:600}
+.vs-campos td:first-child{border-radius:10px 0 0 10px;font-size:12.5px;font-weight:700;color:var(--text2);background:none;padding-left:0;width:150px}
+.vs-campos td:last-child{border-radius:0 10px 10px 0}
+.vs-campos td.v{background:var(--c,#CC0000);color:#fff;font-weight:800;text-align:center;border-radius:8px}
+.vs-campos td.v2{color:var(--c,#CC0000);font-weight:900;border-bottom:3px solid var(--c,#CC0000)}
+.vs-campos td.vac{background:none}
+.vs-campos td.k{color:var(--es-gen);font-weight:900}
+.vs-campos-wrap{overflow-x:auto}
+.vs-wo td{font-weight:700}
+.vs-wo td mark{color:var(--c,#CC0000)}
+.vs-wo th{font-size:12px}
+
+/* Las 16 casillas de -e / -en */
+.vs-cinco{width:100%;min-width:560px;border-collapse:separate;border-spacing:5px;font-size:14px}
+.vs-cinco th{padding:2px 6px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:left}
+.vs-cinco tbody th{width:96px}
+.vs-cinco td{padding:9px 10px;border-radius:10px;border:2px solid transparent;background:rgba(0,0,0,.035);font-weight:600}
+.vs-cinco td.e{border-color:var(--es-amb)}
+.vs-cinco td.e mark{color:var(--es-amb)}
+.vs-cinco td.en mark{color:var(--text2);text-decoration:none}
+
+/* Carriles de los conectores y otros esquemas en fila */
+.vs-carriles{display:flex;flex-direction:column;gap:10px}
+.vs-carril{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--border);border-left:5px solid var(--k,var(--text3));background:rgba(0,0,0,.02)}
+.vs-carril h5{margin:0;font-size:15.5px;font-weight:900;color:var(--k,var(--text))}
+.vs-carril h5 small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--text2)}
+.vs-carril .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vs-carril .chips span{padding:2px 8px;border-radius:999px;border:1px solid var(--k,var(--border));font-size:12.5px;font-weight:700;color:var(--k,var(--text))}
+.vs-carril .de{font-size:15px;line-height:1.5}
+.vs-carril .de mark{color:var(--k,var(--c,#CC0000))}
+.vs-carril .de u{text-decoration:none;padding:1px 5px;border-radius:5px;background:var(--k,var(--text3));color:#fff}
+.vs-carril .es{display:block;font-size:12.5px;color:var(--text2)}
+
+/* Fichas en bloque que encajan (TeKaMoLo, la escena de los casos, los números al revés) */
+.vs-tiras{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.vs-tira{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:9px 13px;border-radius:12px;border:2px solid var(--k,var(--border));background:rgba(0,0,0,.02);min-width:0}
+.vs-tira small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k,var(--text3))}
+.vs-tira b{font-size:16.5px;font-weight:800;color:var(--text)}
+.vs-tira span{font-size:12.5px;color:var(--text2)}
+.vs-tira.v{border-style:dashed}
+.vs-sig{align-self:center;font-size:20px;font-weight:900;color:var(--text3)}
+
+/* Árbol de decisión */
+.vs-arbol{display:flex;flex-direction:column;gap:8px}
+.vs-q{display:grid;grid-template-columns:1fr auto minmax(min(100%,220px),300px);gap:10px;align-items:center}
+.vs-q>div:first-child{padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.02);font-size:14.5px;font-weight:700}
+.vs-q>div:first-child small{display:block;font-weight:500;font-size:12.5px;color:var(--text2)}
+.vs-q>i{font-style:normal;font-size:12px;font-weight:800;color:var(--text3);white-space:nowrap}
+.vs-q>i::after{content:' →'}
+.vs-q>div:last-child{padding:10px 14px;border-radius:12px;border:2px solid var(--k,var(--text3));font-size:14px}
+.vs-q>div:last-child b{display:block;font-size:17px;font-weight:900;color:var(--k,var(--text))}
+.vs-q>div:last-child span{color:var(--text2);font-size:12.5px}
+.vs-no{padding-left:18px;font-size:12px;font-weight:800;color:var(--text3)}
+.vs-no::before{content:'↓ '}
+
+/* Escalera del comparativo */
+.vs-escaleras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@container (min-width:640px){.vs-escaleras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:1180px){.vs-escaleras{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.vs-esc{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:4px;padding:10px 10px 0;border-radius:14px;border:1px solid var(--border);background:rgba(0,0,0,.02);overflow:hidden}
+.vs-esc>div{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:7px 6px;border-radius:8px 8px 0 0;background:rgba(0,0,0,.05);border-top:4px solid var(--k,var(--es-nom));text-align:center}
+.vs-esc>div:nth-child(1){height:58px}.vs-esc>div:nth-child(2){height:84px}.vs-esc>div:nth-child(3){height:110px}
+.vs-esc b{font-size:15px;font-weight:900;color:var(--text);overflow-wrap:anywhere;line-height:1.2}
+.vs-esc small{font-size:11.5px;color:var(--text2)}
+
+/* Póster de las terminaciones y los plurales */
+.vs-poster{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@container (min-width:760px){.vs-poster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vs-col{border-radius:14px;border:1px solid var(--border);border-top:6px solid var(--k);overflow:hidden;background:rgba(0,0,0,.02)}
+.vs-col>h5{margin:0;padding:10px 14px 4px;font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--k)}
+.vs-col>h5 small{font-family:Inter,sans-serif;font-size:12.5px;font-weight:700;color:var(--text2);margin-left:6px}
+.vs-col ul{margin:0;padding:4px 14px 12px;list-style:none}
+.vs-col li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:14px}
+.vs-col li:last-child{border-bottom:0}
+.vs-col li b{font-weight:900;color:var(--k)}
+.vs-col li span{color:var(--text2);text-align:right;font-size:13px}
+.vs-col li em{font-style:normal;font-size:11px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.04em}
+
+/* Relojes */
+.vs-reloj .vs-svg{max-width:130px;margin:0 auto}
+.vs-reloj .esfera{fill:none;stroke:var(--text2);stroke-width:3}
+.vs-reloj .marca{stroke:var(--text3);stroke-width:2;stroke-linecap:round}
+.vs-reloj .marca.h{stroke:var(--text2);stroke-width:3}
+.vs-reloj .hora{stroke:var(--text);stroke-width:5;stroke-linecap:round}
+.vs-reloj .min{stroke:var(--k,var(--es-akk));stroke-width:3.5;stroke-linecap:round}
+.vs-reloj .sector{fill:var(--k,var(--es-akk));fill-opacity:.16;stroke:none}
+.vs-reloj .eje{fill:var(--text)}
+.vs-reloj .vs-cel{align-items:center;text-align:center}
+.vs-reloj .vs-cel>b{font-size:17px}
+
+/* Cajas una dentro de otra (um · am · im) */
+.vs-nido{display:flex;flex-direction:column;gap:0}
+.vs-anillo{padding:12px 14px 14px;border-radius:18px;border:2px solid var(--k);background:rgba(0,0,0,.015)}
+.vs-anillo>h5{margin:0 0 2px;font-size:20px;font-weight:900;color:var(--k)}
+.vs-anillo>h5 small{font-size:13px;font-weight:600;color:var(--text2);margin-left:6px}
+.vs-anillo>p{margin:0 0 10px;font-size:14px;color:var(--text)}
+.vs-anillo>p .es{color:var(--text2);font-size:12.5px}
+
+/* Los números al revés */
+.vs-num{display:flex;flex-direction:column;gap:12px}
+.vs-numf{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.vs-numf>b{font-size:30px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--text)}
+.vs-numf>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:17px;font-weight:800}
+.vs-numf u{text-decoration:none;padding:2px 7px;border-radius:8px;border:2px solid var(--k);color:var(--k)}
+.vs-numf i{font-style:normal;font-size:12px;font-weight:800;color:var(--text3)}
+.vs-numf>b u{border:0;padding:0}
+
+/* Escala de cuánto */
+.vs-escala{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+@container (min-width:640px){.vs-escala{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.vs-escala>div{display:flex;flex-direction:column;gap:3px;padding:10px 6px;border-radius:10px;text-align:center;border-bottom:6px solid var(--k);background:rgba(0,0,0,.025)}
+.vs-escala b{font-size:15px;font-weight:900;color:var(--text);line-height:1.2}
+.vs-escala span{font-size:12px;color:var(--text2);line-height:1.3}
+
+@media(max-width:640px){
+  .es-vis{padding:14px 12px 12px}
+  .es-vis>h4{font-size:19px}
+  .vs-fila,.vs-eje{grid-template-columns:96px 1fr}
+  .vs-carril{grid-template-columns:1fr}
+  .vs-q{grid-template-columns:1fr}
+  .vs-q>i{display:none}
+  .vs-campos{font-size:13px}
+  .vs-campos td:first-child{width:auto;min-width:76px}
+  .vs-numf{grid-template-columns:1fr}
+  .es-gal{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}

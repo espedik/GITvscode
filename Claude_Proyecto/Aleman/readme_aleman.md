@@ -23,6 +23,7 @@ la ventana del Dashboard*).
 | A2 | `a2-01`…`a2-47` | Gramática (de los modales y el Perfekt al Konjunktiv II, el Passiv, las oraciones de relativo, los pronombres, los conectores y lassen) y los temas de vivir en Alemania: trámites, correos, teléfono, banco, entrevista, universidad, clima, la ciudad, fiestas, opinar, reclamar, la basura y las emergencias; cierra con el examen A2 (`a2-47`) |
 | Apoyo | `index.html`, `principiantes.html`, `gramatica.html`, `casos.html`, `vocabulario.html` | El inicio (ver abajo), lo básico para principiantes, la referencia transversal y los casos a fondo (ver abajo). La barra de apps del Dashboard enlaza al inicio, principiantes, la gramática y el vocabulario |
 | **Gramática a fondo** | `preposiciones.html`, `verbos.html`, `adjetivos.html`, `frase.html`, `preguntas.html`, `genero.html`, `pronombres.html`, `numeros.html`, `particulas.html`, `temas.js`, `temas.css`, `temas-tablas.js` | Un tema por página, con su contenido en `window.TEMA`; `temas.js` y `temas.css` los pintan igual, y `temas-tablas.js` trae la tabla de consulta de cada uno para la ventana del Dashboard (ver abajo) |
+| **Lo esencial** | `esencial.js`, `esencial.css`, `visuales.js` | La pestaña que abre los diez temas de Lo fundamental: las seis ideas, los dibujos, los trucos, «Dilo de tu vida» y las galerías con foto (ver *Los temas a fondo*) |
 | Fotos | `fotos/` | Una por lección y por caja de consulta del inicio, con su crédito; la misma va en el encabezado de su lección |
 | Compartido | `styles.css`, `leccion.js`, `flashcards.js`, `k10.css`, `partizip.css`, `k10-interactivo.js`, `oscuro.js` | La plantilla de las lecciones (ver abajo), estilos y motores; `oscuro.js`, el modo oscuro dentro del Dashboard (lleva calculadas las capas de `styles.css`, `k10.css`, `partizip.css` y `temas.css`) |
 | **Lecciones** | `lecciones-datos.js` | El catálogo de todas: título, foto con su crédito, ejercicios del Kapitel y la regla de qué lección toca. Lo leen el inicio y Mi Día — ver abajo |
@@ -153,9 +154,9 @@ gemelo para cuando pinta un fondo: la misma variable con el sufijo `--fondo` (`G
 
 Cada hoja recibe una **capa** con solo sus declaraciones de color, convertidas y puesta justo detrás de ella,
 así la cascada es la misma que en claro. Los `<style>` de cada página y sus atributos `style` se convierten al
-abrirla (2–7 ms), y lo que la página pinta después también (`MutationObserver`). `styles.css`, `k10.css` y
-`partizip.css` no se pueden leer desde `file://`, así que sus capas van ya calculadas en `HOJAS`, dentro de
-`oscuro.js`. **Al tocar una de esas tres hojas se corre `node Aleman/oscuro.js`**; el control 44 del
+abrirla (2–7 ms), y lo que la página pinta después también (`MutationObserver`). `styles.css`, `k10.css`,
+`partizip.css`, `temas.css` y `esencial.css` no se pueden leer desde `file://`, así que sus capas van ya calculadas en `HOJAS`, dentro de
+`oscuro.js`. **Al tocar una de esas hojas se corre `node Aleman/oscuro.js`**; el control 44 del
 verificador avisa si alguna capa se quedó atrás.
 
 Medido en 41 lecciones y las seis pestañas de los casos (13,645 textos): por debajo del mínimo de
@@ -171,10 +172,11 @@ foto con crédito, las dos columnas y, si tiene práctica, `leccion.js` después
 
 Adán, 21-oct-2026: *"crea otro subtab, pero para el dativ, akkusativ, nominativ, y todas sus reglas, y ejemplos"*. Una
 página para los cuatro casos, que también se abre en la pestaña **Casos** de la ventana «Alemán de hoy» del Dashboard
-(con `leccion.js`, en modo ventana). Seis pestañas, una a la vez —el ancla abre la suya: `casos.html#dativ`, también si cambia sin recargar—:
+(con `leccion.js`, en modo ventana). Siete pestañas, una a la vez —el ancla abre la suya; sin ancla, *Lo esencial*: `casos.html#dativ`, también si cambia sin recargar—:
 
 | Pestaña | Lleva |
 |---|---|
+| Lo esencial | Seis ideas (quién hace, qué, a quién, la preposición manda, los verbos con Dativ, de quién), el dibujo de una frase con tres casos, tres trucos y ocho frases de «Dilo de tu vida» (ver *Los temas a fondo*); su contenido es `CASOS_ESENCIAL` y lo pinta `panelEsencial()` con las piezas de `esencial.js` |
 | Cómo elegir el caso | Los cuatro pasos (¿preposición? → ¿qué pregunta responde? → ¿verbo raro? → la terminación) y la tabla maestra con selector: der · ein · kein/mein · pronombres, en color lo que cambia respecto al Nominativ |
 | Nominativ · Akkusativ · Dativ · Genitiv | A la izquierda la ficha —la pregunta (*Wem?*), las formas de der, ein, kein y mein, los pronombres, sus preposiciones y sus verbos—; a la derecha las reglas, cada una con ejemplos traducidos y la palabra del caso subrayada, y los errores típicos (✗ / ✓ y el porqué) |
 | Practica | 12 frases al azar de 26: eliges la forma (clic o teclas 1-3 y Enter) y ves el porqué; al final, las que fallaste con su regla. Guarda la última y la mejor ronda en `aleman_casos_v1` |
@@ -230,12 +232,43 @@ subtabs de lo fundamental, hazlo mucho mejor con contenido variado y fácil de e
   el porqué.
 - **Anterior / Siguiente** al pie (`.tm-pie`), para recorrer el tema en orden.
 
+**«Lo esencial», la pestaña que abre cada tema** (`TEMA.esencial`, que `temas.js` pone primero; en `casos.html`,
+`CASOS_ESENCIAL`; Adán, 3-dic-2026: *"lo fundamental llénalo de info más importante y si añades cosas didácticas o con
+imágenes, etc. sería mucho mejor"*). Lo que más se usa del tema, para empezar por ahí y volver a repasar. Lo pinta
+`esencial.js`, con el diseño de `esencial.css`, de arriba abajo:
+- **Lo esencial**: seis ideas numeradas, cada una con la regla en una línea y su ejemplo traducido, con **audio** (la voz
+  alemana del navegador, `ESENCIAL_oir()`; si no hay voz, el botón no aparece).
+- **Sus dibujos** (`visuales.js`, `ALEMAN_VISUAL`): 27 que enseñan una regla de un vistazo, con su título, de qué va y la
+  regla al pie. La caja y la pelota de las nueve preposiciones de dos casos, wo o wohin, de dónde · dónde · adónde, la
+  línea del tiempo de vor, seit, bis, für, in y ab, la flecha de los tiempos, el paréntesis del verbo, haben o sein, los
+  modales, las partes de anrufen, la señal del adjetivo, las cinco -e, la escalera del comparativo, el lugar del verbo,
+  los tres tipos de conector, TeKaMoLo, las tres formas de preguntar con su melodía, las terminaciones que delatan el
+  género, los cinco plurales, du · ihr · Sie, el orden de dos objetos, seis relojes de la hora de la calle, um · am · im,
+  los números al revés, noch y schon con sus contrarios, de gar nicht a zu, aber · sondern · doch y una frase con tres
+  casos. Van en HTML con trazos SVG pequeños, para leerse igual a 2048 que a 390 px, con los colores de los casos y los
+  géneros; cada rejilla toma un número de columnas que divide sus tarjetas según el ancho del bloque (`@container`), sin
+  tarjetas huérfanas en la última fila.
+- **La tabla maestra** (ver abajo).
+- **Para recordarlo**: tres trucos por tema (DOGFU, la canción del Dativ, ADUSO, verbo-coma-verbo, zwo…).
+- **Dilo de tu vida**: ocho frases sobre el trabajo, el curso, el gym y la mudanza a Alemania, para decirlas en voz alta;
+  *Tapar el alemán* deja solo el español para producirlas (recuperación activa) y tocar una la destapa.
+
+Los dibujos, trucos y galerías de otras pestañas van en `TEMA.extra`, por la clave de la pestaña: wo o wohin en *De dos
+casos*, haben o sein en *Perfekt*, las cinco -e en *Con der, die, das*… **Las galerías con foto** (`ESENCIAL.galeria()`)
+ponen la foto real del vocabulario (`ALEMAN_FOTOS`, de `vocab-fotos.js`) a las palabras de la tabla de su pestaña:
+*¿der, die o das?* en *Las de todos los días* (44 palabras), los contrarios en *Los más usados* (39 pares) y los
+irregulares en *Los irregulares* (46 verbos). *Tapar…* las vuelve juego —el artículo, el contrario o las tres formas,
+tapados; tocar la tarjeta los destapa—. Van antes de su tabla, y una foto que sirve a varias palabras (la de los
+cubiertos) sale una sola vez. En total, en los diez temas: 60 ideas, 27 dibujos, 31 trucos y 80 frases. El control 69
+del verificador exige que cada tema traiga sus seis ideas, un dibujo, tres trucos y ocho frases, que cada dibujo exista y
+que las páginas carguen lo suyo.
+
 Lo que ya viste lleva **✓ en el índice** (`marcarVistos()`, en `vistos` de la clave de su práctica). En total, en los nueve
 temas: 677 ejemplos y 263 errores típicos.
 
 **La tabla maestra** (`TEMA.memoriza`, `maestraHtml()` y `TEMA_maestra()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo
 que hiciste en forma de tabla para memorizarlo, hazlo similar en los demás"* y, con la de der · die · das de `casos.html`,
-*"tabla me refería a esta, no a la otra"*) va en la **primera pestaña** de cada tema, después de sus pasos y sus grupos,
+*"tabla me refería a esta, no a la otra"*) va en la **primera pestaña** de cada tema, *Lo esencial*, después de sus ideas y sus dibujos,
 con el formato de la de Casos: botones para elegir la tabla (`corto`) y la tabla en casillas grandes (`.tm-mt`) con **cada
 caso un renglón**, su nombre en su color y su pregunta debajo —Nominativ azul (*Wer? · Was?*), Akkusativ rojo, Dativ verde,
 Genitiv morado y los de dos casos en ámbar— (`mtCaso`, `MT_CASO`). Con `resalta: 'fila'` el Nominativ va en gris y de los
@@ -256,7 +289,7 @@ vuelve bloque toda tabla ahí; esta vuelve a ser tabla), con los encabezados má
 **Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
 `aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y `aleman_particulas_v1`, que la pestaña del Dashboard enseña.
 
-Un tema nuevo es una página con su `TEMA` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día
+Un tema nuevo es una página con su `TEMA` y su `TEMA.esencial` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día
 (`AL_TEMAS` y `alemanTabsTxt()` del Dashboard) y su enlace en la barra de la familia. En oscuro, `temas.css` tiene su capa
 en `oscuro.js`: al cambiar la hoja se recalcula con `node Aleman/oscuro.js` (el control 44 lo avisa y exige `leccion.js`
 en toda página con `temas.js`). **Dentro de la ventana, con sitio** (desde 820 px de marco: el iPad con la tabla de consulta

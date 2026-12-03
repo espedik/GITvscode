@@ -10,6 +10,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
+<link rel="stylesheet" href="esencial.css">
 </head>
 <body>
 
@@ -433,6 +434,48 @@ window.TEMA = {
     ['Gestern ___ ich früh ins Bett.', ['ging', 'gang', 'gingte'], 'Präteritum de gehen: **ging**.', 'Ayer me fui temprano a dormir.'],
     ['Das ___ ich nicht.', ['wusste', 'wisste', 'weißte'], 'Mixto: wissen → **wusste**.', 'Eso no lo sabía.']
   ]
+};
+</script>
+<script src="vocab-fotos.js"></script>
+<script src="visuales.js"></script>
+<script src="esencial.js"></script>
+<script>
+/* «Lo esencial» del tema —la primera pestaña: las ideas que más vas a usar, sus dibujos, los trucos y «Dilo de tu vida»— y lo
+   de esencial.js que va en otras pestañas (Adán, 3-dic-2026: "lo fundamental llénalo de info más importante y si añades
+   cosas didácticas o con imágenes, etc. sería mucho mejor"). La forma está en temas.js; los dibujos, en visuales.js. */
+TEMA.esencial = {
+  h2: 'Lo esencial de los verbos',
+  p: 'El verbo manda en la frase alemana: decide el lugar, el tiempo y el caso. Con estas seis ideas armas casi todo lo que dices.',
+  ideas: [
+    { t: 'El verbo va segundo', d: 'En la afirmación, el verbo conjugado ocupa **el segundo lugar**. Si empiezas con otra cosa, el sujeto pasa detrás del verbo.', ej: ['Heute [arbeite] ich von zu Hause.', 'Hoy trabajo desde casa.'] },
+    { t: 'Las terminaciones del presente', d: 'ich **-e**, du **-st**, er/sie/es **-t**, wir **-en**, ihr **-t**, sie/Sie **-en**. Los irregulares cambian la vocal solo con **du** y **er**.', ej: ['Ich [fahre], du [fährst], er [fährt].', 'Yo manejo, tú manejas, él maneja.'] },
+    { t: 'El pasado al hablar: Perfekt', d: '**haben** o **sein** conjugado y el **participio** al final. Regular: **ge-…-t** (*gemacht*); irregular: **ge-…-en** (*gegessen*).', ej: ['Ich [habe] gestern lange [gearbeitet].', 'Ayer trabajé mucho tiempo.'] },
+    { t: 'sein para moverse y cambiar', d: 'El Perfekt va con **sein** si te mueves de un lugar a otro o cambias de estado; casi todos los demás, con **haben**.', ej: ['Ich [bin] nach Puebla [gefahren].', 'Fui (manejando) a Puebla.'] },
+    { t: 'Modal y el infinitivo al final', d: '**können, müssen, wollen, dürfen, sollen, möchten** van segundos y el otro verbo va **al final**, sin conjugar.', ej: ['Ich [muss] heute Deutsch [lernen].', 'Hoy tengo que estudiar alemán.'] },
+    { t: 'Los separables se parten', d: 'En presente, el prefijo (**an, auf, aus, ein, mit…**) se va **al final** de la frase.', ej: ['Der Kurs [fängt] um acht Uhr [an].', 'El curso empieza a las ocho.'] }
+  ],
+  visual: ['verb-tiempos', 'verb-klammer'],
+  truco: [
+    ['El participio: ge-…-t o ge-…-en', 'Los regulares hacen **ge-mach-t**; los irregulares, **ge-fahr-en**, a veces con otra vocal (*gesprochen*). Los que empiezan con **be-, ver-, er-** o acaban en **-ieren** no llevan ge-: *verstanden, studiert*.', 'gemacht · gegessen · verstanden · studiert'],
+    ['Cada irregular en cuatro formas', 'Apréndelos con su sujeto: *fahren · er fährt · er fuhr · er ist gefahren*. Así sabes la vocal, el pasado y el auxiliar de una vez.', 'sprechen · er spricht · er sprach · er hat gesprochen'],
+    ['El Präteritum que sí se habla', 'Al hablar, el pasado es el Perfekt… salvo **war, hatte** y los modales (**konnte, musste, wollte**), que se dicen en Präteritum.', 'Ich [war] müde und [hatte] keine Zeit.']
+  ],
+  tuyas: [
+    ['Ich [bin] Ingenieur und [arbeite] mit Software für Autos.', 'Soy ingeniero y trabajo con software para coches.'],
+    ['Jeden Morgen [stehe] ich um sechs Uhr [auf].', 'Cada mañana me levanto a las seis.'],
+    ['Gestern [habe] ich drei Stunden Deutsch [gelernt].', 'Ayer estudié alemán tres horas.'],
+    ['Am Sonntag [bin] ich zehn Stunden für Didi [gefahren].', 'El domingo manejé diez horas para Didi.'],
+    ['Ich [möchte] 2028 meinen Master in Deutschland [machen].', 'Quiero hacer mi maestría en Alemania en 2028.'],
+    ['Ich [gehe] dreimal pro Woche ins Fitnessstudio.', 'Voy al gimnasio tres veces por semana.'],
+    ['Wenn ich müde [bin], [trinke] ich einen Kaffee.', 'Cuando estoy cansado, me tomo un café.'],
+    ['Ich [würde] gern in einer deutschen Firma [arbeiten].', 'Me gustaría trabajar en una empresa alemana.']
+  ]
+};
+TEMA.extra = {
+  perfekt: { visual: ['verb-habensein'] },
+  modal: { visual: ['verb-modales'] },
+  trennbar: { visual: ['verb-trennbar'] },
+  irregulares: { galeria: { lbl: 'Los irregulares con foto', p: 'mira la foto, di las tres formas con er y destápalas', tabla: 0, palabra: 0, es: 4, modo: 'formas', formas: [1, 2, 3], prefer: ['verbos'], boton: 'Tapar las formas' } }
 };
 </script>
 <script src="temas.js"></script>
