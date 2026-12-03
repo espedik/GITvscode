@@ -73,8 +73,8 @@ window.TEMA = {
       ],
       ficha: [
         { lbl: 'Las terminaciones del presente', tabla: { cab: ['', 'lernen', 'arbeiten', 'sein', 'haben'], de: [1, 2, 3, 4], filas: [
-          ['ich', 'lerne', 'arbeite', 'bin', 'habe'], ['du', 'lernst', 'arbeitest', 'bist', 'hast'], ['er/sie/es', 'lernt', 'arbeitet', 'ist', 'hat'],
-          ['wir', 'lernen', 'arbeiten', 'sind', 'haben'], ['ihr', 'lernt', 'arbeitet', 'seid', 'habt'], ['sie/Sie', 'lernen', 'arbeiten', 'sind', 'haben']] },
+          ['ich', 'ich lerne', 'ich arbeite', 'ich bin', 'ich habe'], ['du', 'du lernst', 'du arbeitest', 'du bist', 'du hast'], ['er/sie/es', 'er lernt', 'er arbeitet', 'er ist', 'er hat'],
+          ['wir', 'wir lernen', 'wir arbeiten', 'wir sind', 'wir haben'], ['ihr', 'ihr lernt', 'ihr arbeitet', 'ihr seid', 'ihr habt'], ['sie/Sie', 'sie lernen', 'sie arbeiten', 'sie sind', 'sie haben']] },
           nota: 'Si la raíz termina en **-t** o **-d** (arbeit-, find-), se mete una **e**: du arbeit**e**st, er find**e**t.' },
         { lbl: 'El corchete del verbo', de: 'Ich [habe] gestern mit meinem Chef über das Projekt [gesprochen].', txt: 'Lo conjugado en la posición 2 y lo demás al final; en medio va todo lo demás.' }
       ],
@@ -87,10 +87,10 @@ window.TEMA = {
     { k: 'praesens', t: 'Presente', sub: 'Präsens', c: '#2563eb', alias: ['presente'],
       h2: 'El presente (Präsens)', p: 'Raíz del verbo + terminación. La mayoría son regulares; los fuertes cambian la vocal **solo con du y er/sie/es**.',
       ficha: [
-        { lbl: 'Las terminaciones', tabla: { cab: ['', 'terminación', 'machen'], de: [2], filas: [['ich', '-e', 'mache'], ['du', '-st', 'machst'], ['er/sie/es', '-t', 'macht'], ['wir', '-en', 'machen'], ['ihr', '-t', 'macht'], ['sie/Sie', '-en', 'machen']] } },
+        { lbl: 'Las terminaciones', tabla: { cab: ['', 'terminación', 'machen'], de: [2], filas: [['ich', '-e', 'ich mache'], ['du', '-st', 'du machst'], ['er/sie/es', '-t', 'er macht'], ['wir', '-en', 'wir machen'], ['ihr', '-t', 'ihr macht'], ['sie/Sie', '-en', 'sie machen']] } },
         { lbl: 'Los cambios de vocal (solo du y er)', tabla: { cab: ['cambio', 'infinitivo', 'du', 'er'], de: [1, 2, 3], filas: [
-          ['e → i', 'sprechen', 'sprichst', 'spricht'], ['e → i', 'geben', 'gibst', 'gibt'], ['e → ie', 'sehen', 'siehst', 'sieht'], ['e → ie', 'lesen', 'liest', 'liest'],
-          ['a → ä', 'fahren', 'fährst', 'fährt'], ['a → ä', 'schlafen', 'schläfst', 'schläft'], ['au → äu', 'laufen', 'läufst', 'läuft']] },
+          ['e → i', 'sprechen', 'du sprichst', 'er spricht'], ['e → i', 'geben', 'du gibst', 'er gibt'], ['e → ie', 'sehen', 'du siehst', 'er sieht'], ['e → ie', 'lesen', 'du liest', 'er liest'],
+          ['a → ä', 'fahren', 'du fährst', 'er fährt'], ['a → ä', 'schlafen', 'du schläfst', 'er schläft'], ['au → äu', 'laufen', 'du läufst', 'er läuft']] },
           nota: 'ich y wir nunca cambian: ich spreche, wir sprechen.' }
       ],
       reglas: [
@@ -102,8 +102,8 @@ window.TEMA = {
       ],
       tablas: [
         { lbl: 'sein, haben, werden y wissen: irregulares del todo', cab: ['', 'sein', 'haben', 'werden', 'wissen'], de: [1, 2, 3, 4], filas: [
-          ['ich', 'bin', 'habe', 'werde', 'weiß'], ['du', 'bist', 'hast', 'wirst', 'weißt'], ['er/sie/es', 'ist', 'hat', 'wird', 'weiß'],
-          ['wir', 'sind', 'haben', 'werden', 'wissen'], ['ihr', 'seid', 'habt', 'werdet', 'wisst'], ['sie/Sie', 'sind', 'haben', 'werden', 'wissen']] }
+          ['ich', 'ich bin', 'ich habe', 'ich werde', 'ich weiß'], ['du', 'du bist', 'du hast', 'du wirst', 'du weißt'], ['er/sie/es', 'er ist', 'er hat', 'er wird', 'er weiß'],
+          ['wir', 'wir sind', 'wir haben', 'wir werden', 'wir wissen'], ['ihr', 'ihr seid', 'ihr habt', 'ihr werdet', 'ihr wisst'], ['sie/Sie', 'sie sind', 'sie haben', 'sie werden', 'sie wissen']] }
       ],
       ojo: [['Er sprecht Deutsch.', 'Er spricht Deutsch.', '**sprechen** cambia e → i con er.'], ['Du arbeitst.', 'Du arbeitest.', 'Raíz en -t: se mete una e.'],
             ['Ich bin lernen.', 'Ich lerne gerade.', 'No hay «estar + gerundio»: el presente solo, con gerade si quieres.'], ['Du heißst Adán.', 'Du heißt Adán.', 'Raíz en -ß: du solo añade -t.'],
@@ -139,8 +139,8 @@ window.TEMA = {
       h2: 'El pasado escrito (Präteritum)', p: 'En lo escrito (noticias, cuentos, informes) es el pasado normal. Al hablar se usa sobre todo con **sein**, **haben**, los **modales** y unos pocos más (es gab, ich wusste, ich dachte).',
       ficha: [
         { lbl: 'Los que sí se dicen al hablar', tabla: { cab: ['', 'sein', 'haben', 'können', 'müssen'], de: [1, 2, 3, 4], filas: [
-          ['ich', 'war', 'hatte', 'konnte', 'musste'], ['du', 'warst', 'hattest', 'konntest', 'musstest'], ['er/sie/es', 'war', 'hatte', 'konnte', 'musste'],
-          ['wir', 'waren', 'hatten', 'konnten', 'mussten'], ['ihr', 'wart', 'hattet', 'konntet', 'musstet'], ['sie/Sie', 'waren', 'hatten', 'konnten', 'mussten']] },
+          ['ich', 'ich war', 'ich hatte', 'ich konnte', 'ich musste'], ['du', 'du warst', 'du hattest', 'du konntest', 'du musstest'], ['er/sie/es', 'er war', 'er hatte', 'er konnte', 'er musste'],
+          ['wir', 'wir waren', 'wir hatten', 'wir konnten', 'wir mussten'], ['ihr', 'ihr wart', 'ihr hattet', 'ihr konntet', 'ihr musstet'], ['sie/Sie', 'sie waren', 'sie hatten', 'sie konnten', 'sie mussten']] },
           nota: 'En Präteritum, **ich** y **er/sie/es** son iguales: ich war, er war.' },
         { lbl: 'Los modales en pasado', chips: [['konnte', 'podía'], ['musste', 'tenía que'], ['durfte', 'me dejaban'], ['sollte', 'debía'], ['wollte', 'quería'], ['mochte', 'me gustaba']],
           nota: 'Sin diéresis en pasado: können → konnte, müssen → musste. **möchte** no tiene pasado propio: se usa **wollte**.' }
@@ -158,50 +158,50 @@ window.TEMA = {
     { k: 'irregulares', t: 'Los irregulares', sub: 'la tabla', c: '#be185d', alias: ['unregelmassig'],
       h2: 'Los verbos irregulares, por familias', p: 'Agrupados por cómo cambia la vocal: si sabes **schreiben – schrieb – geschrieben**, ya sabes bleiben, steigen y entscheiden. **ist** = el Perfekt va con sein. Busca en alemán o en español.',
       tablas: [
-        { lbl: 'Infinitivo · presente · Präteritum · Perfekt', buscar: true, cab: ['Infinitivo', 'Presente (er)', 'Präteritum', 'Perfekt', 'En español'], de: [0, 1, 2, 3], filas: [
+        { lbl: 'Infinitivo · presente · Präteritum · Perfekt', buscar: true, cab: ['Infinitivo', 'Presente', 'Präteritum', 'Perfekt', 'En español'], de: [0, 1, 2, 3], filas: [
           '— los imprescindibles —',
-          ['sein', 'ist', 'war', 'ist gewesen', 'ser, estar'], ['haben', 'hat', 'hatte', 'hat gehabt', 'tener'], ['werden', 'wird', 'wurde', 'ist geworden', 'volverse, llegar a ser'],
-          ['gehen', 'geht', 'ging', 'ist gegangen', 'ir (a pie)'], ['kommen', 'kommt', 'kam', 'ist gekommen', 'venir, llegar'], ['tun', 'tut', 'tat', 'hat getan', 'hacer'],
-          ['stehen', 'steht', 'stand', 'hat gestanden', 'estar de pie'], ['verstehen', 'versteht', 'verstand', 'hat verstanden', 'entender'],
-          ['liegen', 'liegt', 'lag', 'hat gelegen', 'estar acostado'], ['sitzen', 'sitzt', 'saß', 'hat gesessen', 'estar sentado'], ['bitten', 'bittet', 'bat', 'hat gebeten', 'pedir'],
+          ['sein', 'er ist', 'er war', 'er ist gewesen', 'ser, estar'], ['haben', 'er hat', 'er hatte', 'er hat gehabt', 'tener'], ['werden', 'er wird', 'er wurde', 'er ist geworden', 'volverse, llegar a ser'],
+          ['gehen', 'er geht', 'er ging', 'er ist gegangen', 'ir (a pie)'], ['kommen', 'er kommt', 'er kam', 'er ist gekommen', 'venir, llegar'], ['tun', 'er tut', 'er tat', 'er hat getan', 'hacer'],
+          ['stehen', 'er steht', 'er stand', 'er hat gestanden', 'estar de pie'], ['verstehen', 'er versteht', 'er verstand', 'er hat verstanden', 'entender'],
+          ['liegen', 'er liegt', 'er lag', 'er hat gelegen', 'estar acostado'], ['sitzen', 'er sitzt', 'er saß', 'er hat gesessen', 'estar sentado'], ['bitten', 'er bittet', 'er bat', 'er hat gebeten', 'pedir'],
           '— ei → ie → ie (como schreiben) —',
-          ['bleiben', 'bleibt', 'blieb', 'ist geblieben', 'quedarse'], ['schreiben', 'schreibt', 'schrieb', 'hat geschrieben', 'escribir'], ['steigen', 'steigt', 'stieg', 'ist gestiegen', 'subir'],
-          ['entscheiden', 'entscheidet', 'entschied', 'hat entschieden', 'decidir'], ['scheinen', 'scheint', 'schien', 'hat geschienen', 'brillar; parecer'], ['leihen', 'leiht', 'lieh', 'hat geliehen', 'prestar'],
-          ['schreien', 'schreit', 'schrie', 'hat geschrien', 'gritar'], ['schweigen', 'schweigt', 'schwieg', 'hat geschwiegen', 'callar'], ['verzeihen', 'verzeiht', 'verzieh', 'hat verziehen', 'perdonar'],
+          ['bleiben', 'er bleibt', 'er blieb', 'er ist geblieben', 'quedarse'], ['schreiben', 'er schreibt', 'er schrieb', 'er hat geschrieben', 'escribir'], ['steigen', 'er steigt', 'er stieg', 'er ist gestiegen', 'subir'],
+          ['entscheiden', 'er entscheidet', 'er entschied', 'er hat entschieden', 'decidir'], ['scheinen', 'er scheint', 'er schien', 'er hat geschienen', 'brillar; parecer'], ['leihen', 'er leiht', 'er lieh', 'er hat geliehen', 'prestar'],
+          ['schreien', 'er schreit', 'er schrie', 'er hat geschrien', 'gritar'], ['schweigen', 'er schweigt', 'er schwieg', 'er hat geschwiegen', 'callar'], ['verzeihen', 'er verzeiht', 'er verzieh', 'er hat verziehen', 'perdonar'],
           '— ei → i → i (como schneiden) —',
-          ['schneiden', 'schneidet', 'schnitt', 'hat geschnitten', 'cortar'], ['leiden', 'leidet', 'litt', 'hat gelitten', 'sufrir'], ['streiten', 'streitet', 'stritt', 'hat gestritten', 'pelear'],
-          ['beißen', 'beißt', 'biss', 'hat gebissen', 'morder'], ['vergleichen', 'vergleicht', 'verglich', 'hat verglichen', 'comparar'], ['reiten', 'reitet', 'ritt', 'ist geritten', 'montar a caballo'],
+          ['schneiden', 'er schneidet', 'er schnitt', 'er hat geschnitten', 'cortar'], ['leiden', 'er leidet', 'er litt', 'er hat gelitten', 'sufrir'], ['streiten', 'er streitet', 'er stritt', 'er hat gestritten', 'pelear'],
+          ['beißen', 'er beißt', 'er biss', 'er hat gebissen', 'morder'], ['vergleichen', 'er vergleicht', 'er verglich', 'er hat verglichen', 'comparar'], ['reiten', 'er reitet', 'er ritt', 'er ist geritten', 'montar a caballo'],
           '— ie → o → o (como fliegen) —',
-          ['fliegen', 'fliegt', 'flog', 'ist geflogen', 'volar'], ['verlieren', 'verliert', 'verlor', 'hat verloren', 'perder'], ['bieten', 'bietet', 'bot', 'hat geboten', 'ofrecer'],
-          ['schließen', 'schließt', 'schloss', 'hat geschlossen', 'cerrar'], ['riechen', 'riecht', 'roch', 'hat gerochen', 'oler'], ['ziehen', 'zieht', 'zog', 'hat gezogen', 'jalar (umziehen: ist umgezogen)'],
-          ['genießen', 'genießt', 'genoss', 'hat genossen', 'disfrutar'], ['fließen', 'fließt', 'floss', 'ist geflossen', 'fluir'], ['frieren', 'friert', 'fror', 'hat gefroren', 'tener frío'],
-          ['schieben', 'schiebt', 'schob', 'hat geschoben', 'empujar'], ['lügen', 'lügt', 'log', 'hat gelogen', 'mentir'],
+          ['fliegen', 'er fliegt', 'er flog', 'er ist geflogen', 'volar'], ['verlieren', 'er verliert', 'er verlor', 'er hat verloren', 'perder'], ['bieten', 'er bietet', 'er bot', 'er hat geboten', 'ofrecer'],
+          ['schließen', 'er schließt', 'er schloss', 'er hat geschlossen', 'cerrar'], ['riechen', 'er riecht', 'er roch', 'er hat gerochen', 'oler'], ['ziehen', 'er zieht', 'er zog', 'er hat gezogen', 'jalar (umziehen: ist umgezogen)'],
+          ['genießen', 'er genießt', 'er genoss', 'er hat genossen', 'disfrutar'], ['fließen', 'er fließt', 'er floss', 'er ist geflossen', 'fluir'], ['frieren', 'er friert', 'er fror', 'er hat gefroren', 'tener frío'],
+          ['schieben', 'er schiebt', 'er schob', 'er hat geschoben', 'empujar'], ['lügen', 'er lügt', 'er log', 'er hat gelogen', 'mentir'],
           '— i → a → u (como finden) —',
-          ['finden', 'findet', 'fand', 'hat gefunden', 'encontrar'], ['trinken', 'trinkt', 'trank', 'hat getrunken', 'beber'], ['singen', 'singt', 'sang', 'hat gesungen', 'cantar'],
-          ['springen', 'springt', 'sprang', 'ist gesprungen', 'saltar'], ['verschwinden', 'verschwindet', 'verschwand', 'ist verschwunden', 'desaparecer'],
+          ['finden', 'er findet', 'er fand', 'er hat gefunden', 'encontrar'], ['trinken', 'er trinkt', 'er trank', 'er hat getrunken', 'beber'], ['singen', 'er singt', 'er sang', 'er hat gesungen', 'cantar'],
+          ['springen', 'er springt', 'er sprang', 'er ist gesprungen', 'saltar'], ['verschwinden', 'er verschwindet', 'er verschwand', 'er ist verschwunden', 'desaparecer'],
           '— i → a → o (como beginnen) —',
-          ['beginnen', 'beginnt', 'begann', 'hat begonnen', 'empezar'], ['gewinnen', 'gewinnt', 'gewann', 'hat gewonnen', 'ganar'], ['schwimmen', 'schwimmt', 'schwamm', 'ist geschwommen', 'nadar'],
+          ['beginnen', 'er beginnt', 'er begann', 'er hat begonnen', 'empezar'], ['gewinnen', 'er gewinnt', 'er gewann', 'er hat gewonnen', 'ganar'], ['schwimmen', 'er schwimmt', 'er schwamm', 'er ist geschwommen', 'nadar'],
           '— e → a → e (como geben) —',
-          ['geben', 'gibt', 'gab', 'hat gegeben', 'dar'], ['essen', 'isst', 'aß', 'hat gegessen', 'comer'], ['lesen', 'liest', 'las', 'hat gelesen', 'leer'],
-          ['sehen', 'sieht', 'sah', 'hat gesehen', 'ver'], ['vergessen', 'vergisst', 'vergaß', 'hat vergessen', 'olvidar'],
+          ['geben', 'er gibt', 'er gab', 'er hat gegeben', 'dar'], ['essen', 'er isst', 'er aß', 'er hat gegessen', 'comer'], ['lesen', 'er liest', 'er las', 'er hat gelesen', 'leer'],
+          ['sehen', 'er sieht', 'er sah', 'er hat gesehen', 'ver'], ['vergessen', 'er vergisst', 'er vergaß', 'er hat vergessen', 'olvidar'],
           '— e → a → o (como sprechen) —',
-          ['sprechen', 'spricht', 'sprach', 'hat gesprochen', 'hablar'], ['helfen', 'hilft', 'half', 'hat geholfen', 'ayudar'], ['nehmen', 'nimmt', 'nahm', 'hat genommen', 'tomar'],
-          ['treffen', 'trifft', 'traf', 'hat getroffen', 'encontrarse con'], ['werfen', 'wirft', 'warf', 'hat geworfen', 'lanzar, tirar'], ['brechen', 'bricht', 'brach', 'hat gebrochen', 'romper'],
-          ['empfehlen', 'empfiehlt', 'empfahl', 'hat empfohlen', 'recomendar'], ['stehlen', 'stiehlt', 'stahl', 'hat gestohlen', 'robar'], ['sterben', 'stirbt', 'starb', 'ist gestorben', 'morir'],
+          ['sprechen', 'er spricht', 'er sprach', 'er hat gesprochen', 'hablar'], ['helfen', 'er hilft', 'er half', 'er hat geholfen', 'ayudar'], ['nehmen', 'er nimmt', 'er nahm', 'er hat genommen', 'tomar'],
+          ['treffen', 'er trifft', 'er traf', 'er hat getroffen', 'encontrarse con'], ['werfen', 'er wirft', 'er warf', 'er hat geworfen', 'lanzar, tirar'], ['brechen', 'er bricht', 'er brach', 'er hat gebrochen', 'romper'],
+          ['empfehlen', 'er empfiehlt', 'er empfahl', 'er hat empfohlen', 'recomendar'], ['stehlen', 'er stiehlt', 'er stahl', 'er hat gestohlen', 'robar'], ['sterben', 'er stirbt', 'er starb', 'er ist gestorben', 'morir'],
           '— a → ie → a (como schlafen) —',
-          ['schlafen', 'schläft', 'schlief', 'hat geschlafen', 'dormir'], ['fallen', 'fällt', 'fiel', 'ist gefallen', 'caer'], ['gefallen', 'gefällt', 'gefiel', 'hat gefallen', 'gustar'],
-          ['halten', 'hält', 'hielt', 'hat gehalten', 'sostener; detenerse'], ['lassen', 'lässt', 'ließ', 'hat gelassen', 'dejar'], ['anfangen', 'fängt an', 'fing an', 'hat angefangen', 'empezar'],
-          ['laufen', 'läuft', 'lief', 'ist gelaufen', 'correr, caminar'], ['heißen', 'heißt', 'hieß', 'hat geheißen', 'llamarse'], ['rufen', 'ruft', 'rief', 'hat gerufen', 'llamar'],
-          ['hängen', 'hängt', 'hing', 'hat gehangen', 'estar colgado'],
+          ['schlafen', 'er schläft', 'er schlief', 'er hat geschlafen', 'dormir'], ['fallen', 'er fällt', 'er fiel', 'er ist gefallen', 'caer'], ['gefallen', 'er gefällt', 'er gefiel', 'er hat gefallen', 'gustar'],
+          ['halten', 'er hält', 'er hielt', 'er hat gehalten', 'sostener; detenerse'], ['lassen', 'er lässt', 'er ließ', 'er hat gelassen', 'dejar'], ['anfangen', 'er fängt an', 'er fing an', 'er hat angefangen', 'empezar'],
+          ['laufen', 'er läuft', 'er lief', 'er ist gelaufen', 'correr, caminar'], ['heißen', 'er heißt', 'er hieß', 'er hat geheißen', 'llamarse'], ['rufen', 'er ruft', 'er rief', 'er hat gerufen', 'llamar'],
+          ['hängen', 'er hängt', 'er hing', 'er hat gehangen', 'estar colgado'],
           '— a → u → a (como fahren) —',
-          ['fahren', 'fährt', 'fuhr', 'ist gefahren', 'ir (en vehículo), manejar'], ['tragen', 'trägt', 'trug', 'hat getragen', 'llevar puesto, cargar'], ['waschen', 'wäscht', 'wusch', 'hat gewaschen', 'lavar'],
-          ['schlagen', 'schlägt', 'schlug', 'hat geschlagen', 'golpear'], ['einladen', 'lädt ein', 'lud ein', 'hat eingeladen', 'invitar'], ['wachsen', 'wächst', 'wuchs', 'ist gewachsen', 'crecer'],
+          ['fahren', 'er fährt', 'er fuhr', 'er ist gefahren', 'ir (en vehículo), manejar'], ['tragen', 'er trägt', 'er trug', 'er hat getragen', 'llevar puesto, cargar'], ['waschen', 'er wäscht', 'er wusch', 'er hat gewaschen', 'lavar'],
+          ['schlagen', 'er schlägt', 'er schlug', 'er hat geschlagen', 'golpear'], ['einladen', 'er lädt ein', 'er lud ein', 'er hat eingeladen', 'invitar'], ['wachsen', 'er wächst', 'er wuchs', 'er ist gewachsen', 'crecer'],
           '— mixtos: otra vocal y -te —',
-          ['bringen', 'bringt', 'brachte', 'hat gebracht', 'traer, llevar'], ['denken', 'denkt', 'dachte', 'hat gedacht', 'pensar'], ['wissen', 'weiß', 'wusste', 'hat gewusst', 'saber'],
-          ['kennen', 'kennt', 'kannte', 'hat gekannt', 'conocer'], ['nennen', 'nennt', 'nannte', 'hat genannt', 'nombrar'], ['rennen', 'rennt', 'rannte', 'ist gerannt', 'correr (rápido)'], ['brennen', 'brennt', 'brannte', 'hat gebrannt', 'arder'],
+          ['bringen', 'er bringt', 'er brachte', 'er hat gebracht', 'traer, llevar'], ['denken', 'er denkt', 'er dachte', 'er hat gedacht', 'pensar'], ['wissen', 'er weiß', 'er wusste', 'er hat gewusst', 'saber'],
+          ['kennen', 'er kennt', 'er kannte', 'er hat gekannt', 'conocer'], ['nennen', 'er nennt', 'er nannte', 'er hat genannt', 'nombrar'], ['rennen', 'er rennt', 'er rannte', 'er ist gerannt', 'correr (rápido)'], ['brennen', 'er brennt', 'er brannte', 'er hat gebrannt', 'arder'],
           '— los modales —',
-          ['können', 'kann', 'konnte', 'hat gekonnt', 'poder, saber hacer'], ['müssen', 'muss', 'musste', 'hat gemusst', 'tener que'], ['dürfen', 'darf', 'durfte', 'hat gedurft', 'tener permiso'],
-          ['sollen', 'soll', 'sollte', 'hat gesollt', 'deber'], ['wollen', 'will', 'wollte', 'hat gewollt', 'querer'], ['mögen', 'mag', 'mochte', 'hat gemocht', 'gustar']],
+          ['können', 'er kann', 'er konnte', 'er hat gekonnt', 'poder, saber hacer'], ['müssen', 'er muss', 'er musste', 'er hat gemusst', 'tener que'], ['dürfen', 'er darf', 'er durfte', 'er hat gedurft', 'tener permiso'],
+          ['sollen', 'er soll', 'er sollte', 'er hat gesollt', 'deber'], ['wollen', 'er will', 'er wollte', 'er hat gewollt', 'querer'], ['mögen', 'er mag', 'er mochte', 'er hat gemocht', 'gustar']],
           nota: 'Con prefijo, igual que el verbo base: an**kommen** → kam an → ist an**ge**kommen; **ver**stehen → verstand → hat verstanden (sin ge-). Los modales con otro verbo usan el infinitivo en Perfekt: Ich habe arbeiten **müssen**.' }
       ]
     },
@@ -209,13 +209,13 @@ window.TEMA = {
       h2: 'Los verbos modales', p: 'können, müssen, dürfen, sollen, wollen, mögen y möchten: el modal va conjugado en la posición 2 y el otro verbo, en **infinitivo, al final** y sin zu.',
       ficha: [
         { lbl: 'La frase con modal', de: 'Ich [muss] morgen früh [aufstehen].', txt: 'El modal, segundo; el infinitivo, al final y sin zu.' },
-        { lbl: 'mögen y möchten', tabla: { cab: ['', 'mögen', 'möchten'], de: [1, 2], filas: [['ich', 'mag', 'möchte'], ['du', 'magst', 'möchtest'], ['er/sie/es', 'mag', 'möchte'], ['wir', 'mögen', 'möchten'], ['ihr', 'mögt', 'möchtet'], ['sie/Sie', 'mögen', 'möchten']] },
+        { lbl: 'mögen y möchten', tabla: { cab: ['', 'mögen', 'möchten'], de: [1, 2], filas: [['ich', 'ich mag', 'ich möchte'], ['du', 'du magst', 'du möchtest'], ['er/sie/es', 'er mag', 'er möchte'], ['wir', 'wir mögen', 'wir möchten'], ['ihr', 'ihr mögt', 'ihr möchtet'], ['sie/Sie', 'sie mögen', 'sie möchten']] },
           nota: '**mögen** = que te guste algo (Ich mag Kaffee). **möchten** = quisiera (Ich möchte einen Kaffee).' }
       ],
       tablas: [
         { lbl: 'Su conjugación', cab: ['', 'können', 'müssen', 'dürfen', 'sollen', 'wollen'], de: [1, 2, 3, 4, 5], filas: [
-          ['ich', 'kann', 'muss', 'darf', 'soll', 'will'], ['du', 'kannst', 'musst', 'darfst', 'sollst', 'willst'], ['er/sie/es', 'kann', 'muss', 'darf', 'soll', 'will'],
-          ['wir', 'können', 'müssen', 'dürfen', 'sollen', 'wollen'], ['ihr', 'könnt', 'müsst', 'dürft', 'sollt', 'wollt'], ['sie/Sie', 'können', 'müssen', 'dürfen', 'sollen', 'wollen']],
+          ['ich', 'ich kann', 'ich muss', 'ich darf', 'ich soll', 'ich will'], ['du', 'du kannst', 'du musst', 'du darfst', 'du sollst', 'du willst'], ['er/sie/es', 'er kann', 'er muss', 'er darf', 'er soll', 'er will'],
+          ['wir', 'wir können', 'wir müssen', 'wir dürfen', 'wir sollen', 'wir wollen'], ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft', 'ihr sollt', 'ihr wollt'], ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen', 'sie sollen', 'sie wollen']],
           nota: '**ich** y **er/sie/es**: iguales y sin terminación (ich kann, er kann). En singular cambian la vocal; en plural, no.' }
       ],
       reglas: [
@@ -331,8 +331,8 @@ window.TEMA = {
       h2: 'El Konjunktiv II: würde, hätte, wäre, könnte', p: 'Para lo **cortés** (Könnten Sie…?), lo **hipotético** (Wenn ich Zeit hätte…), los **deseos** y los **consejos**. Es la forma que más se usa en el trabajo y en la entrevista.',
       ficha: [
         { lbl: 'Las formas que más se usan', tabla: { cab: ['', 'sein', 'haben', 'können', 'werden'], de: [1, 2, 3, 4], filas: [
-          ['ich', 'wäre', 'hätte', 'könnte', 'würde'], ['du', 'wärst', 'hättest', 'könntest', 'würdest'], ['er/sie/es', 'wäre', 'hätte', 'könnte', 'würde'],
-          ['wir', 'wären', 'hätten', 'könnten', 'würden'], ['ihr', 'wärt', 'hättet', 'könntet', 'würdet'], ['sie/Sie', 'wären', 'hätten', 'könnten', 'würden']] },
+          ['ich', 'ich wäre', 'ich hätte', 'ich könnte', 'ich würde'], ['du', 'du wärst', 'du hättest', 'du könntest', 'du würdest'], ['er/sie/es', 'er wäre', 'er hätte', 'er könnte', 'er würde'],
+          ['wir', 'wir wären', 'wir hätten', 'wir könnten', 'wir würden'], ['ihr', 'ihr wärt', 'ihr hättet', 'ihr könntet', 'ihr würdet'], ['sie/Sie', 'sie wären', 'sie hätten', 'sie könnten', 'sie würden']] },
           nota: 'También **müsste** (tendría que), **sollte** (debería), **dürfte**. Los demás verbos van con **würde + infinitivo**.' },
         { lbl: 'Para pedir con cortesía', chips: [['Könnten Sie …?', '¿podría…?'], ['Würden Sie …?', '¿sería tan amable de…?'], ['Hätten Sie Zeit?', '¿tendría tiempo?'], ['Ich hätte gern …', 'quisiera…'], ['Wäre es möglich, …?', '¿sería posible…?']] }
       ],
@@ -351,8 +351,8 @@ window.TEMA = {
       h2: 'werden: futuro, «volverse» y la pasiva', p: 'Un solo verbo, tres trabajos: con un sustantivo o adjetivo es **volverse**; con infinitivo, el **futuro**; con participio, la **pasiva**.',
       ficha: [
         { lbl: 'werden en sus tiempos', tabla: { cab: ['', 'presente', 'Präteritum', 'Perfekt'], de: [1, 2, 3], filas: [
-          ['ich', 'werde', 'wurde', 'bin geworden'], ['du', 'wirst', 'wurdest', 'bist geworden'], ['er/sie/es', 'wird', 'wurde', 'ist geworden'],
-          ['wir', 'werden', 'wurden', 'sind geworden'], ['ihr', 'werdet', 'wurdet', 'seid geworden'], ['sie/Sie', 'werden', 'wurden', 'sind geworden']] },
+          ['ich', 'ich werde', 'ich wurde', 'ich bin geworden'], ['du', 'du wirst', 'du wurdest', 'du bist geworden'], ['er/sie/es', 'er wird', 'er wurde', 'er ist geworden'],
+          ['wir', 'wir werden', 'wir wurden', 'wir sind geworden'], ['ihr', 'ihr werdet', 'ihr wurdet', 'ihr seid geworden'], ['sie/Sie', 'sie werden', 'sie wurden', 'sie sind geworden']] },
           nota: 'En la pasiva, el Perfekt pierde el ge-: Das Auto **ist repariert worden**.' },
         { lbl: 'Los tres usos de un vistazo', tabla: { cab: ['werden +', 'sentido', 'ejemplo'], de: [2], filas: [['sustantivo o adjetivo', 'volverse, llegar a ser', 'Es wird kalt.'], ['infinitivo', 'futuro', 'Ich werde dich anrufen.'], ['participio', 'pasiva', 'Das Auto wird repariert.']] } }
       ],
@@ -370,23 +370,23 @@ window.TEMA = {
   ],
   memoriza: [
     { lbl: 'Los cuatro que más se usan, en presente', corto: 'sein · haben · werden', cab: ['', 'sein', 'haben', 'werden', 'können'], de: [1, 2, 3, 4], tapar: [1, 2, 3, 4], filas: [
-      ['ich', 'bin', 'habe', 'werde', 'kann'], ['du', 'bist', 'hast', 'wirst', 'kannst'], ['er · sie · es', 'ist', 'hat', 'wird', 'kann'],
-      ['wir', 'sind', 'haben', 'werden', 'können'], ['ihr', 'seid', 'habt', 'werdet', 'könnt'], ['sie · Sie', 'sind', 'haben', 'werden', 'können']] },
+      ['ich', 'ich bin', 'ich habe', 'ich werde', 'ich kann'], ['du', 'du bist', 'du hast', 'du wirst', 'du kannst'], ['er · sie · es', 'er ist', 'er hat', 'er wird', 'er kann'],
+      ['wir', 'wir sind', 'wir haben', 'wir werden', 'wir können'], ['ihr', 'ihr seid', 'ihr habt', 'ihr werdet', 'ihr könnt'], ['sie · Sie', 'sie sind', 'sie haben', 'sie werden', 'sie können']] },
     { lbl: 'Los modales en presente', corto: 'Los modales', cab: ['', 'müssen', 'dürfen', 'wollen', 'sollen', 'möchten'], de: [1, 2, 3, 4, 5], tapar: [1, 2, 3, 4, 5], filas: [
-      ['ich', 'muss', 'darf', 'will', 'soll', 'möchte'], ['du', 'musst', 'darfst', 'willst', 'sollst', 'möchtest'], ['er · sie · es', 'muss', 'darf', 'will', 'soll', 'möchte'],
-      ['wir', 'müssen', 'dürfen', 'wollen', 'sollen', 'möchten'], ['ihr', 'müsst', 'dürft', 'wollt', 'sollt', 'möchtet'], ['sie · Sie', 'müssen', 'dürfen', 'wollen', 'sollen', 'möchten']],
+      ['ich', 'ich muss', 'ich darf', 'ich will', 'ich soll', 'ich möchte'], ['du', 'du musst', 'du darfst', 'du willst', 'du sollst', 'du möchtest'], ['er · sie · es', 'er muss', 'er darf', 'er will', 'er soll', 'er möchte'],
+      ['wir', 'wir müssen', 'wir dürfen', 'wir wollen', 'wir sollen', 'wir möchten'], ['ihr', 'ihr müsst', 'ihr dürft', 'ihr wollt', 'ihr sollt', 'ihr möchtet'], ['sie · Sie', 'sie müssen', 'sie dürfen', 'sie wollen', 'sie sollen', 'sie möchten']],
       nota: 'ich y er/sie/es son **iguales** en los modales, y sin -t: ich muss, er muss.' },
     { lbl: 'Los 30 irregulares que más se usan', corto: 'Irregulares', cab: ['Infinitivo', 'Präteritum', 'Perfekt', 'En español'], de: [0, 1, 2], tapar: [1, 2], filas: [
-      ['sein', 'war', 'ist gewesen', 'ser, estar'], ['haben', 'hatte', 'hat gehabt', 'tener'], ['werden', 'wurde', 'ist geworden', 'volverse'],
-      ['gehen', 'ging', 'ist gegangen', 'ir'], ['kommen', 'kam', 'ist gekommen', 'venir'], ['fahren', 'fuhr', 'ist gefahren', 'ir (en vehículo)'],
-      ['fliegen', 'flog', 'ist geflogen', 'volar'], ['bleiben', 'blieb', 'ist geblieben', 'quedarse'], ['laufen', 'lief', 'ist gelaufen', 'correr, caminar'],
-      ['aufstehen', 'stand auf', 'ist aufgestanden', 'levantarse'], ['essen', 'aß', 'hat gegessen', 'comer'], ['trinken', 'trank', 'hat getrunken', 'beber'],
-      ['sehen', 'sah', 'hat gesehen', 'ver'], ['lesen', 'las', 'hat gelesen', 'leer'], ['sprechen', 'sprach', 'hat gesprochen', 'hablar'],
-      ['schreiben', 'schrieb', 'hat geschrieben', 'escribir'], ['nehmen', 'nahm', 'hat genommen', 'tomar'], ['geben', 'gab', 'hat gegeben', 'dar'],
-      ['finden', 'fand', 'hat gefunden', 'encontrar'], ['helfen', 'half', 'hat geholfen', 'ayudar'], ['treffen', 'traf', 'hat getroffen', 'verse con'],
-      ['bringen', 'brachte', 'hat gebracht', 'traer'], ['denken', 'dachte', 'hat gedacht', 'pensar'], ['wissen', 'wusste', 'hat gewusst', 'saber'],
-      ['kennen', 'kannte', 'hat gekannt', 'conocer'], ['schlafen', 'schlief', 'hat geschlafen', 'dormir'], ['beginnen', 'begann', 'hat begonnen', 'empezar'],
-      ['verstehen', 'verstand', 'hat verstanden', 'entender'], ['anrufen', 'rief an', 'hat angerufen', 'llamar por teléfono'], ['einladen', 'lud ein', 'hat eingeladen', 'invitar']] }
+      ['sein', 'er war', 'er ist gewesen', 'ser, estar'], ['haben', 'er hatte', 'er hat gehabt', 'tener'], ['werden', 'er wurde', 'er ist geworden', 'volverse'],
+      ['gehen', 'er ging', 'er ist gegangen', 'ir'], ['kommen', 'er kam', 'er ist gekommen', 'venir'], ['fahren', 'er fuhr', 'er ist gefahren', 'ir (en vehículo)'],
+      ['fliegen', 'er flog', 'er ist geflogen', 'volar'], ['bleiben', 'er blieb', 'er ist geblieben', 'quedarse'], ['laufen', 'er lief', 'er ist gelaufen', 'correr, caminar'],
+      ['aufstehen', 'er stand auf', 'er ist aufgestanden', 'levantarse'], ['essen', 'er aß', 'er hat gegessen', 'comer'], ['trinken', 'er trank', 'er hat getrunken', 'beber'],
+      ['sehen', 'er sah', 'er hat gesehen', 'ver'], ['lesen', 'er las', 'er hat gelesen', 'leer'], ['sprechen', 'er sprach', 'er hat gesprochen', 'hablar'],
+      ['schreiben', 'er schrieb', 'er hat geschrieben', 'escribir'], ['nehmen', 'er nahm', 'er hat genommen', 'tomar'], ['geben', 'er gab', 'er hat gegeben', 'dar'],
+      ['finden', 'er fand', 'er hat gefunden', 'encontrar'], ['helfen', 'er half', 'er hat geholfen', 'ayudar'], ['treffen', 'er traf', 'er hat getroffen', 'verse con'],
+      ['bringen', 'er brachte', 'er hat gebracht', 'traer'], ['denken', 'er dachte', 'er hat gedacht', 'pensar'], ['wissen', 'er wusste', 'er hat gewusst', 'saber'],
+      ['kennen', 'er kannte', 'er hat gekannt', 'conocer'], ['schlafen', 'er schlief', 'er hat geschlafen', 'dormir'], ['beginnen', 'er begann', 'er hat begonnen', 'empezar'],
+      ['verstehen', 'er verstand', 'er hat verstanden', 'entender'], ['anrufen', 'er rief an', 'er hat angerufen', 'llamar por teléfono'], ['einladen', 'er lud ein', 'er hat eingeladen', 'invitar']] }
   ],
   practica: [
     ['Er ___ sehr gut Deutsch.', ['spricht', 'sprecht', 'sprichst'], '**sprechen**: e → i con er.', 'Él habla muy bien alemán.'],

@@ -53,8 +53,8 @@
 
     verbos: { titulo: 'La tabla de los verbos', bloques: [
       { h: 'El presente', tabla: { cab: ['', 'machen', 'sein', 'haben', 'werden'], de: [1, 2, 3, 4], filas: [
-        ['ich', 'mach**e**', 'bin', 'habe', 'werde'], ['du', 'mach**st**', 'bist', 'hast', 'wirst'], ['er/sie/es', 'mach**t**', 'ist', 'hat', 'wird'],
-        ['wir', 'mach**en**', 'sind', 'haben', 'werden'], ['ihr', 'mach**t**', 'seid', 'habt', 'werdet'], ['sie/Sie', 'mach**en**', 'sind', 'haben', 'werden']] } },
+        ['ich', 'ich mach**e**', 'ich bin', 'ich habe', 'ich werde'], ['du', 'du mach**st**', 'du bist', 'du hast', 'du wirst'], ['er/sie/es', 'er mach**t**', 'er ist', 'er hat', 'er wird'],
+        ['wir', 'wir mach**en**', 'wir sind', 'wir haben', 'wir werden'], ['ihr', 'ihr mach**t**', 'ihr seid', 'ihr habt', 'ihr werdet'], ['sie/Sie', 'sie mach**en**', 'sie sind', 'sie haben', 'sie werden']] } },
       { h: 'Los tiempos', tabla: { cab: ['Tiempo', 'Cómo se forma', 'Ejemplo'], de: [2], filas: [
         ['Presente', 'raíz + -e, -st, -t…', 'ich arbeite'], ['Perfekt', 'haben / sein + participio', 'ich habe gearbeitet'],
         ['Präteritum', 'raíz + -te · otra vocal', 'ich arbeitete · ich ging'], ['Futuro', 'werden + infinitivo', 'ich werde arbeiten'],
@@ -65,16 +65,16 @@
       { h: '¿haben o sein?', lista: [
         '**sein**: moverse de un sitio a otro ([gehen, fahren, fliegen, kommen]), cambiar de estado ([aufstehen, werden]) y [sein, bleiben, passieren].',
         '**haben**: todos los demás — [Ich habe gearbeitet.] [Ich bin gefahren.]'] },
-      { h: 'Los modales', tabla: { cab: ['', 'ich / er', 'du', 'wir / sie', 'Qué es'], de: [0, 1, 2, 3], filas: [
-        ['können', 'kann', 'kannst', 'können', 'poder, saber'], ['müssen', 'muss', 'musst', 'müssen', 'tener que'], ['dürfen', 'darf', 'darfst', 'dürfen', 'tener permiso'],
-        ['sollen', 'soll', 'sollst', 'sollen', 'deber (otro lo dice)'], ['wollen', 'will', 'willst', 'wollen', 'querer'], ['möchten', 'möchte', 'möchtest', 'möchten', 'quisiera']] } },
+      { h: 'Los modales', tabla: { cab: ['', 'ich · er', 'du', 'wir · sie', 'Qué es'], de: [0, 1, 2, 3], filas: [
+        ['können', 'ich kann', 'du kannst', 'wir können', 'poder, saber'], ['müssen', 'ich muss', 'du musst', 'wir müssen', 'tener que'], ['dürfen', 'ich darf', 'du darfst', 'wir dürfen', 'tener permiso'],
+        ['sollen', 'ich soll', 'du sollst', 'wir sollen', 'deber (otro lo dice)'], ['wollen', 'ich will', 'du willst', 'wir wollen', 'querer'], ['möchten', 'ich möchte', 'du möchtest', 'wir möchten', 'quisiera']] } },
       { h: 'Irregulares que más se usan', tabla: { cab: ['Infinitivo', 'Präteritum', 'Perfekt'], de: [0, 1, 2], filas: [
-        ['sein', 'war', 'ist gewesen'], ['haben', 'hatte', 'hat gehabt'], ['werden', 'wurde', 'ist geworden'], ['gehen', 'ging', 'ist gegangen'],
-        ['kommen', 'kam', 'ist gekommen'], ['fahren', 'fuhr', 'ist gefahren'], ['bleiben', 'blieb', 'ist geblieben'], ['sehen', 'sah', 'hat gesehen'],
-        ['geben', 'gab', 'hat gegeben'], ['nehmen', 'nahm', 'hat genommen'], ['sprechen', 'sprach', 'hat gesprochen'], ['finden', 'fand', 'hat gefunden'],
-        ['schreiben', 'schrieb', 'hat geschrieben'], ['wissen', 'wusste', 'hat gewusst'], ['denken', 'dachte', 'hat gedacht'], ['bringen', 'brachte', 'hat gebracht']] } },
+        ['sein', 'er war', 'er ist gewesen'], ['haben', 'er hatte', 'er hat gehabt'], ['werden', 'er wurde', 'er ist geworden'], ['gehen', 'er ging', 'er ist gegangen'],
+        ['kommen', 'er kam', 'er ist gekommen'], ['fahren', 'er fuhr', 'er ist gefahren'], ['bleiben', 'er blieb', 'er ist geblieben'], ['sehen', 'er sah', 'er hat gesehen'],
+        ['geben', 'er gab', 'er hat gegeben'], ['nehmen', 'er nahm', 'er hat genommen'], ['sprechen', 'er sprach', 'er hat gesprochen'], ['finden', 'er fand', 'er hat gefunden'],
+        ['schreiben', 'er schrieb', 'er hat geschrieben'], ['wissen', 'er wusste', 'er hat gewusst'], ['denken', 'er dachte', 'er hat gedacht'], ['bringen', 'er brachte', 'er hat gebracht']] } },
       { h: 'Konjunktiv II', tabla: { cab: ['', 'sein', 'haben', 'können', 'werden'], de: [1, 2, 3, 4], filas: [
-        ['ich / er', 'wäre', 'hätte', 'könnte', 'würde'], ['du', 'wärst', 'hättest', 'könntest', 'würdest'], ['wir / sie', 'wären', 'hätten', 'könnten', 'würden']] } },
+        ['ich / er', 'ich wäre', 'ich hätte', 'ich könnte', 'ich würde'], ['du', 'du wärst', 'du hättest', 'du könntest', 'du würdest'], ['wir / sie', 'wir wären', 'wir hätten', 'wir könnten', 'wir würden']] } },
       { h: 'Imperativo', tabla: { cab: ['', 'du', 'ihr', 'Sie'], de: [1, 2, 3], filas: [
         ['kommen', 'Komm!', 'Kommt!', 'Kommen Sie!'], ['nehmen', 'Nimm!', 'Nehmt!', 'Nehmen Sie!'], ['fahren', 'Fahr!', 'Fahrt!', 'Fahren Sie!'], ['sein', 'Sei!', 'Seid!', 'Seien Sie!']] } },
       { h: 'Separables y reflexivos', lista: [

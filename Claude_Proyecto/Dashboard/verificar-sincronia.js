@@ -3722,6 +3722,34 @@ function promptsDeLoTocado() {
   ok.push('Una fecha, una cifra: el BYD en cero con tu plan es el mismo día en todas las pantallas y {{maestria}} sigue al precio del Bitcoin');
 })();
 
+/* ── 68. Cada forma de un verbo lleva su sujeto ────────────────────────────────────────────────────────────────────
+   Adán, 3-dic-2026: "en los verbos siempre debes poner lo del sujeto, ich, sie, es, er, etc. si no nunca sabré cuál es la
+   conjugación". En verbos.html, cada renglón de persona (ich, du, er/sie/es…) trae su forma con el sujeto delante (ich bin,
+   du bist) y las tablas de irregulares, el presente, el Präteritum y el Perfekt con er (er war, er ist gewesen). */
+(function verbosConSujeto() {
+  const malos = [];
+  let html = '';
+  try { html = leer('Aleman/verbos.html'); } catch (e) { problemas.push('no se puede leer Aleman/verbos.html'); return; }
+  const m = html.match(/<script>\s*(?:\/\*[\s\S]*?\*\/\s*)?(window\.TEMA = [\s\S]*?\n\};)/);
+  if (!m) { problemas.push('verbos.html ya no trae su window.TEMA'); return; }
+  const win = {}; try { new Function('window', m[1])(win); } catch (e) { problemas.push('verbos.html: su TEMA no se evalúa: ' + e.message); return; }
+  const T = win.TEMA, PER = { 'ich': 'ich', 'du': 'du', 'er/sie/es': 'er', 'er · sie · es': 'er', 'wir': 'wir', 'ihr': 'ihr', 'sie/Sie': 'sie', 'sie · Sie': 'sie' };
+  let formas = 0;
+  const revisa = (t, lbl) => {
+    if (!t || !t.filas || lbl === 'Los pronombres reflexivos') return;
+    const irr = /irregulares|Infinitivo · presente/.test(lbl);
+    t.filas.forEach(f => {
+      if (typeof f === 'string') return;
+      if (PER[f[0]]) f.slice(1).forEach(v => { if (/^-|^—$|^$/.test(v)) return; formas++; if (!v.startsWith(PER[f[0]] + ' ')) malos.push(lbl + ': «' + v + '» sin «' + PER[f[0]] + '»'); });
+      else if (irr) f.slice(1, t.cab.length - 1).forEach(v => { formas++; if (!/^er /.test(v)) malos.push(lbl + ': «' + v + '» sin «er»'); });
+    });
+  };
+  T.tabs.forEach(tb => { (tb.ficha || []).forEach(c => revisa(c.tabla, c.lbl)); (tb.tablas || []).forEach(t => revisa(t, t.lbl)); });
+  (T.memoriza || []).forEach(t => revisa(t, t.lbl));
+  if (malos.length) { problemas.push('Formas de verbo sin su sujeto en verbos.html (Adán: "siempre debes poner lo del sujeto"):\n     ' + malos.slice(0, 12).join('\n     ')); return; }
+  ok.push('Verbos: las ' + formas + ' formas de las tablas llevan su sujeto (ich bin, du bist, er war…)');
+})();
+
 /* ── 67. La ficha de un ejercicio: foto, detalle y tu registro de pesos ──────────────────────────────────────────────
    Adán, 28-nov-2026: "debes mostrarme una imagen en HD del ejercicio… pon más detalle a esas ventanas… debo llevar un registro
    muy específico de cuánto voy aumentándole y cuánto cargo actualmente". Cada ejercicio de EJ_DB trae su detalle en EJ_MAS (para
