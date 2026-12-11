@@ -542,7 +542,7 @@ traducción y, a su derecha, **su foto** a 76 px (`alemanFoto()`, de `../Aleman/
 *"pusiste emojis en las palabras, eso no lo quiero, quiero fotos en hd aunque las pongas en pequeño pero para todas"*):
 una foto real elegida para esa palabra —quien rellena un formulario, la firma, la fila de espera—, que ancla el
 significado sin traducir. Va recortada en cuadrado de 320 px, nítida también en pantallas de doble densidad, y al pasar
-el ratón dice su crédito. Las 1,516 palabras tienen la suya; ver `../Aleman/readme_aleman.md` → *Estructura*. Una
+el ratón dice su crédito. 1,516 de las 4,637 palabras tienen la suya; las otras 3,121 esperan su foto y su tarjeta sale sin ella, sin hueco ni icono (`alemanFotoHtml()` no pinta nada si falta); ver `../Aleman/readme_aleman.md` → *Estructura*. Una
 palabra compuesta de 14 letras o más baja a 21 px y de 20 o más a 17 (`alemanLargo()`), para caber entera junto a su
 foto: a 2048, 1600, 1366 y 390 px ninguna se parte a media palabra. Sigue su gramática (el plural, o
 las tres formas del verbo con su auxiliar, el régimen, el comparativo, lo raro), el ejemplo traducido y, si lo

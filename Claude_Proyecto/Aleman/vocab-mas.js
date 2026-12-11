@@ -1,7 +1,7 @@
 /* ══ vocab-mas.js — lo de más de cada palabra del vocabulario ════════════════════════════════════════
 
    Adán, 18-nov-2026, sobre las tarjetas de «Alemán de hoy» en Mi Día: "necesito mucha más información" — y eligió
-   más ejemplos, la familia de cada palabra y su gramática. Va aparte de vocab-datos.js para no tocar sus 1,516
+   más ejemplos, la familia de cada palabra y su gramática. Va aparte de vocab-datos.js para no tocar sus 4,637
    líneas: la clave es la palabra (`de`) tal como está ahí, y el Dashboard lo pinta bajo el ejemplo de la tarjeta
    (`alemanMasHtml`). Una palabra sin entrada aquí se ve como antes.
 

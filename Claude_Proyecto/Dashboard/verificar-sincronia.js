@@ -2920,8 +2920,9 @@ function promptsDeLoTocado() {
    Adán, 27-nov-2026: "pusiste emojis en las palabras, eso no lo quiero, quiero fotos en hd aunque las pongas en pequeño
    pero para todas". Cada palabra de ALEMAN_VOCAB tiene su foto real en ALEMAN_FOTOS (Aleman/vocab-fotos.js), por su tema
    y su `de`, con su crédito (autor, fuente, licencia y página) y una licencia que deja recortarla; cada archivo está en
-   Aleman/fotos-vocab/ y no sobra ninguno. Una palabra nueva sin foto, una foto sin fuente o con licencia NC/ND, un
-   archivo que falta, uno que nadie usa o la vuelta de los íconos 3D salen aquí. */
+   Aleman/fotos-vocab/ y no sobra ninguno. Una foto sin fuente o con licencia NC/ND, un archivo que falta, uno que nadie
+   usa o la vuelta de los íconos 3D salen aquí como error. Una palabra sin foto sale como aviso pendiente: Adán,
+   11-dic-2026, al triplicar cada tema: "luego sacamos las imágenes"; su tarjeta se pinta sin foto mientras tanto. */
 (function () {
   let V, F;
   try { V = require('../Aleman/vocab-datos.js'); F = require('../Aleman/vocab-fotos.js'); }
@@ -2940,13 +2941,19 @@ function promptsDeLoTocado() {
     });
   });
   const sin = (V.voc || []).filter(function (w) { return !(F[w.cat] || {})[w.de]; });
-  if (sin.length) malos.push(sin.length + ' palabras sin su foto: ' + sin.slice(0, 5).map(function (w) { return w.cat + ' · ' + w.de; }).join(', '));
+  if (sin.length) {
+    const porTema = {};
+    sin.forEach(function (w) { porTema[w.cat] = (porTema[w.cat] || 0) + 1; });
+    avisos.push('Alemán de hoy: ' + sin.length + ' de ' + (V.voc || []).length + ' palabras esperan su foto (' +
+      Object.keys(porTema).length + ' temas; los que más: ' + Object.keys(porTema).sort(function (a, b) { return porTema[b] - porTema[a]; })
+        .slice(0, 4).map(function (c) { return c + ' ' + porTema[c]; }).join(', ') + ')');
+  }
   const sobran = fs.existsSync(dir) ? fs.readdirSync(dir).filter(function (f) { return !usados[f]; }) : [];
   if (sobran.length) malos.push('archivos en Aleman/fotos-vocab/ que nadie usa: ' + sobran.slice(0, 8).join(', '));
   if (fs.existsSync(path.join(RAIZ, 'Aleman', 'iconos')) || fs.existsSync(path.join(RAIZ, 'Aleman', 'vocab-iconos.js')))
     malos.push('volvieron los íconos 3D (Aleman/iconos/ o vocab-iconos.js): las palabras van con foto real');
   if (malos.length) problemas.push('Las fotos de Alemán de hoy (' + malos.length + '): ' + malos.slice(0, 6).join('; '));
-  else ok.push('Alemán de hoy: las ' + (V.voc || []).length + ' palabras con su foto y su crédito, ' + Object.keys(usados).length + ' archivos en Aleman/fotos-vocab/');
+  else ok.push('Alemán de hoy: ' + ((V.voc || []).length - sin.length) + ' de ' + (V.voc || []).length + ' palabras con su foto y su crédito, ' + Object.keys(usados).length + ' archivos en Aleman/fotos-vocab/');
 })();
 
 /* ── 47. Habilidades Base: la práctica de cada paso, y lo que se ve y se toca ────────────────────────────────

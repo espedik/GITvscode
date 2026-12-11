@@ -30,7 +30,7 @@ la ventana del Dashboard*).
 | **Resumen de las lecciones** | `lecciones-resumen.js` | `ALEMAN_LECCIONES_RESUMEN`, por id de lección: `aprendes` (una frase), `regla` (la regla en pasos; el ejemplo en alemán va tras `. → `) y `errores` (`mal ✗ → bien: por qué`). Lo pinta *Alemán de hoy* del Dashboard encima de la lección. Todas lo traen, con al menos 2 reglas y 2 errores: lo exige el control 54 |
 | **Lo de más de cada palabra** | `vocab-mas.js` | `ALEMAN_VOCAB_MAS`, por la palabra (`de`, exacta como en `vocab-datos.js`): `ej` (2 frases [alemán, español], distintas del ejemplo de la tarjeta), `col` (con qué se combina), `fam` (su familia) y `gram` (una nota). Hoy cubre Trámites, Piso, Dinero y Salud, los temas que salen primero en el orden de Coach. El control 54 comprueba que cada clave exista en el vocabulario |
 | **Vocabulario** | `vocab-datos.js`, `vocab.css`, `vocab.js` | Los datos, el diseño y el motor de `vocabulario.html`. Mi Día lee los datos — ver abajo |
-| **Fotos de las palabras** | `vocab-fotos.js`, `fotos-vocab/` | Una foto real por palabra para las tarjetas de *Alemán de hoy* del Dashboard (Adán, 27-nov-2026: *"pusiste emojis en las palabras, eso no lo quiero, quiero fotos en hd aunque las pongas en pequeño pero para todas"*): 1,516 archivos WebP de 320 × 320 px, 22.8 MB en total, elegidos a mano entre candidatas de StockSnap, Wikimedia Commons y Openverse (Flickr y otras), solo con licencias que dejan recortar (CC0, dominio público, CC BY, CC BY-SA). `ALEMAN_FOTOS` va por tema y palabra (su `de`): archivo, autor, fuente, licencia y página de la foto; el Dashboard pone el crédito al pasar el ratón. Una palabra nueva llega con su foto: el control 46 del verificador lo exige, igual que el archivo en `fotos-vocab/`, y avisa si vuelven los íconos 3D |
+| **Fotos de las palabras** | `vocab-fotos.js`, `fotos-vocab/` | Una foto real por palabra para las tarjetas de *Alemán de hoy* del Dashboard (Adán, 27-nov-2026: *"pusiste emojis en las palabras, eso no lo quiero, quiero fotos en hd aunque las pongas en pequeño pero para todas"*): 1,516 archivos WebP de 320 × 320 px, 22.8 MB en total, elegidos a mano entre candidatas de StockSnap, Wikimedia Commons y Openverse (Flickr y otras), solo con licencias que dejan recortar (CC0, dominio público, CC BY, CC BY-SA). Son las fotos de 1,516 de las 4,637 palabras: las 3,121 que triplicaron cada tema (Adán, 11-dic-2026: *"necesito al menos de cada tema que tienes el triple de palabras"*) se subieron antes que sus fotos, por decisión suya, y su tarjeta sale sin foto hasta que llegue. `ALEMAN_FOTOS` va por tema y palabra (su `de`): archivo, autor, fuente, licencia y página de la foto; el Dashboard pone el crédito al pasar el ratón. El control 46 del verificador cuenta como aviso pendiente cada palabra sin foto, y da error si una foto no tiene su archivo en `fotos-vocab/`, su crédito o una licencia que deje recortarla, si sobra un archivo o si vuelven los íconos 3D |
 
 ---
 
@@ -331,7 +331,7 @@ está en `diseno-vocabulario/`. Cuatro pestañas:
 
 | Pestaña | Qué es |
 |---|---|
-| 📖 Diccionario | Las 1.516 palabras en tarjetas, agrupadas por subsección |
+| 📖 Diccionario | Las 4.637 palabras en tarjetas, agrupadas por subsección |
 | 🗨️ Frases por situación | 60 frases listas para usar, escritas en este archivo |
 | 🎴 Tarjetas | Repaso con `flashcards.js` |
 | 🧩 Partizip I y II | El tema de gramática, en 10 bloques |
@@ -340,7 +340,7 @@ está en `diseno-vocabulario/`. Cuatro pestañas:
 
 | Archivo | Qué es | Cuándo se toca |
 |---|---|---|
-| `vocab-datos.js` | Las 1.516 palabras en 37 secciones y **188 subsecciones**, más el Partizip | Al añadir o corregir vocabulario |
+| `vocab-datos.js` | Las 4.637 palabras en 37 secciones y **333 subsecciones**, más el Partizip | Al añadir o corregir vocabulario |
 | `vocab.css` | El diseño: la tarjeta, la rejilla, el árbol de secciones, el Partizip | Al cambiar cómo se ve |
 | `vocab.js` | El motor: filtrar, agrupar y pintar | Al cambiar cómo se comporta |
 
@@ -359,7 +359,7 @@ Y `#tab=cards`, `#tab=situ` o `#tab=pz` abre esa pestaña: los usa el repaso del
 
 ### Subsecciones y qué lleva cada palabra
 
-Las 37 secciones se reparten en **188 subsecciones** — Comida tiene *Frutas y verduras*,
+Las 37 secciones se reparten en **333 subsecciones** — Comida tiene *Frutas y verduras*,
 *Carnes y pescado*, *Bebidas*…; Hobbies tiene *Deporte*, *Música*, *Salir*… — porque el
 objetivo es llegar a varios miles de palabras y una lista de 300 no se navega. Ninguna
 subsección baja de 5 palabras ni pasa de 19: por debajo se ve vacía en el árbol y por
@@ -378,18 +378,18 @@ recorrer 37 líneas. Adán eligió esta maqueta entre tres.
 
 | Familia | Secciones | Palabras |
 |---|---|---|
-| 🧱 Lo básico | Saludos, Números, Colores, Tiempo, Adverbios, Armar frases | 265 |
-| 👥 Personas | Familia, Cuerpo, Salud, Emociones, Conocer gente, Opinar y discutir | 203 |
-| 🛒 Comer y comprar | Comida, En el mostrador, En el restaurante, En el súper, En la tienda, Compras, Ropa | 275 |
-| 🏠 Casa y ciudad | Casa, Buscar piso, Ciudad, Coche y conducir, Naturaleza, Animales | 251 |
-| 💼 Trabajo y papeles | Trabajo, Hablar en el trabajo, Dinero y banco, Trámites, Teléfono y correos, Escuela, Servicios, Tecnología | 258 |
-| 🎲 Tiempo libre | Hobbies, Viajes | 111 |
-| ⚙️ Verbos y adjetivos | Verbos, Adjetivos | 153 |
+| 🧱 Lo básico | Saludos, Números, Colores, Tiempo, Adverbios, Armar frases | 802 |
+| 👥 Personas | Familia, Cuerpo, Salud, Emociones, Conocer gente, Opinar y discutir | 619 |
+| 🛒 Comer y comprar | Comida, En el mostrador, En el restaurante, En el súper, En la tienda, Compras, Ropa | 830 |
+| 🏠 Casa y ciudad | Casa, Buscar piso, Ciudad, Coche y conducir, Naturaleza, Animales | 782 |
+| 💼 Trabajo y papeles | Trabajo, Hablar en el trabajo, Dinero y banco, Trámites, Teléfono y correos, Escuela, Servicios, Tecnología | 802 |
+| 🎲 Tiempo libre | Hobbies, Viajes | 339 |
+| ⚙️ Verbos y adjetivos | Verbos, Adjetivos | 463 |
 
 Viven en `vocab-datos.js`, junto a las secciones, y **las dos pantallas pintan el mismo
 árbol**. El control 21 de
 `../Dashboard/verificar-sincronia.js` comprueba que cada sección esté en una familia y solo
-una, y que entre todas cubran las 1.516 palabras — una sección que se caiga del reparto no
+una, y que entre todas cubran las 4.637 palabras — una sección que se caiga del reparto no
 da error, simplemente desaparece del índice de las dos pantallas.
 
 **La gramática no es una sección de palabras y ya no se pinta como tal.** Partizip I y II
@@ -430,7 +430,7 @@ comida: {label:'Comida', icon:'🍽️',
 | `comp` | Comparativo y superlativo de un adjetivo |
 | `tag` | Lo que se sale de lo normal: *irregular*, *separable*, *incontable*, *solo plural* |
 | `uso` | Cuándo se dice, o el fallo típico |
-| `esEx` | La traducción del ejemplo. Las 1.516 la tienen |
+| `esEx` | La traducción del ejemplo. Las 4.637 la tienen |
 
 **Añadir una sección entera** es lo mismo con una entrada más en `cats`: su etiqueta, su
 emoji, de qué trata (`trata`) y sus `subs`. Así entraron Hobbies, Armar frases y las siete de vida cotidiana.
@@ -445,7 +445,7 @@ te sirven esas palabras y cabe en dos renglones (95 letras como mucho). El contr
 Adán, 2026-09-07: *"en alemán, ponme una tabla en la sección de partizip, ponme una tabla de
 todos los verbos, una tabla completa de verbos en pasado alemán, el 1 y 2"*.
 
-Es la décima sección del tema y **no se escribió a mano**: los 210 verbos ya estaban en `voc`
+Es la décima sección del tema y **no se escribió a mano**: los 586 verbos ya estaban en `voc`
 con su `conj` (presente 3ª · Präteritum · Partizip II) y su `aux`. Una tabla escrita aparte
 habría sido una segunda copia condenada a envejecer en cuanto se corrigiera un verbo en su
 ficha. La genera `ALEMAN_VOCAB.verbos()`, y en los datos la sección solo lleva `verbos:true` —
@@ -454,15 +454,15 @@ un tipo más junto a `tabla`, `lista` y `comparativa`—.
 Dos cosas se **derivan** en vez de guardarse:
 
 - **El Partizip I** es infinitivo + `d`, sin excepciones. En los reflexivos sale del verbo y no
-  del `sich` (*sich freuen* → `freuend`), y en las 30 fichas que traen dos verbos la `-d` va en
+  del `sich` (*sich freuen* → `freuend`), y en las 37 fichas que traen dos verbos la `-d` va en
   cada uno: `abfahren / losfahren` → `abfahrend / losfahrend`, no `abfahren / losfahrend`.
 - **Fuerte o débil** se decide por la terminación del Partizip II —`-en` fuerte, `-t` débil—,
-  que es la definición, y no por el `tag`, que alguien pudo olvidar poner. Salen 72 fuertes de
-  210. La marca lleva **la palabra** «fuerte» y no solo color, para que se lea impresa en
+  que es la definición, y no por el `tag`, que alguien pudo olvidar poner. Salen 179 fuertes de
+  586. La marca lleva **la palabra** «fuerte» y no solo color, para que se lea impresa en
   blanco y negro y con cualquier daltonismo.
 
 La tabla se enseña **entera**, sin corte ni scroll propio; el encabezado va `sticky` porque si
-no hay que subir doscientas filas para recordar cuál columna es cuál.
+no hay que subir casi seiscientas filas para recordar cuál columna es cuál.
 
 **Dos datos del vocabulario que salieron a la luz al ordenarlos** (no se tocaron, son datos de
 Adán): `anprobieren` está **dos veces** —«probarse» y «probarse (ropa)»—, y
@@ -528,7 +528,7 @@ aclara en el oscuro, así que un solo valor sirve en los dos temas y nadie tiene
 acordarse de redefinirlo. Con valores fijos, la píldora de `das` daba 1.88:1 sobre su
 propio fondo.
 
-**Por qué tarjetas y no una tabla.** La tabla mostraba **9 palabras** de 1.516 a 1600px y en el
+**Por qué tarjetas y no una tabla.** La tabla mostraba **9 palabras** a 1600px y en el
 teléfono escondía tres de sus cinco columnas para caber. La rejilla muestra 25 y no esconde
 nada. En móvil las 23 secciones no se apilan en siete filas: son una tira que se desliza, y
 la elegida se trae al centro sola.

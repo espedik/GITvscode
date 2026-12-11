@@ -258,7 +258,7 @@ function vocFiltrosHtml(f, op){
   const nivel = b('niv','all','Todos') + b('niv','A1','A1') + b('niv','A2','A2') +
     b('niv','B1','B1');
   // En el Dashboard el nivel va en la cabecera y el genero no cabe: es el corte que se
-  // hace de verdad al estudiar (poder quedarse en A1 es lo que hace abarcables 1.516).
+  // hace de verdad al estudiar (poder quedarse en A1 es lo que hace abarcables 4.637).
   if(op.soloNivel) return nivel;
   return '<span class="v-filtros-t">Nivel</span>' + nivel +
     '<span class="v-sep"></span>' +
