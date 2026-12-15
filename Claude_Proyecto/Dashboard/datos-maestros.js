@@ -253,9 +253,9 @@ window.CIFRAS = (function () {
     // vive del sobrante de la otra y la tarjeta ya no se paga de golpe el 11: mientras la BBVA tenga
     // saldo, estos envíos van primero a ella (`planBbva`). El verificador avisa si dejan de caber.
     ahorroDia1:      2050,    // con depa: de diciembre de 2026 a enero de 2027 (la del 1 de noviembre pagó la BBVA)
-    ahorroDia15:     6950,    // con depa: del 15 de octubre de 2026 a enero de 2027
+    ahorroDia15:     7850,    // con depa: del 15 de octubre de 2026 a enero de 2027 (+$900 desde el 14-dic-2026, para recuperar diciembre)
     ahorroDia1Casa: 12100,    // en casa de tu familia: de enCasaDesde a ultimoMesMexico
-    ahorroDia15Casa: 8900,
+    ahorroDia15Casa: 9800,    // +$900 desde el 14-dic-2026: lo que ya cabía cada día 15 sin tocar el gasto, para que el BYD siga en la Fase 1
     // ── El plan 2028: el carro primero ── Adán, 24-nov-2026: "quiero pagar mi carro primero y después ahorrar… ok, tomaré ese
     // camino… ese es mi plan desde ahora". Desde `planDesde`, lo que apartas —lo de cada quincena, lo de Didi y el depósito del
     // depa— va en este orden (`caminarAhorro`): 1) al colchón, hasta `colchon`, tres meses de lo indispensable ya sin renta;
@@ -275,7 +275,7 @@ window.CIFRAS = (function () {
     // como ahorro lo que ya se pagó.
     bbvaFecha: '2026-10-05',
     bbvaInicio: 15000,
-    bbvaSaldoFecha: '2026-10-31',
+    bbvaSaldoFecha: '2026-12-14',   // volvió a deber: $8,800 el 14-dic-2026 (en cero desde el 18-nov)
     // Y se liquida de un golpe (Adán, 28-oct-2026: "en noviembre ya no pagaré BBVA… voy a pagar con todos mis
     // recursos y para sobrevivir esa quincena trabajaré de Didi"): el día `bbvaLiquida` el plan le abona todo lo
     // que quede, de su dinero —la cuenta y el efectivo, no el ahorro de las quincenas—. Un saldo dicho ese día ya
@@ -456,7 +456,7 @@ window.CIFRAS = (function () {
     // 25-oct-2026: $14,500 ("mi deuda de BBVA subió a 14,500"): $5,600 más que el 19. 31-oct-2026: $2,300 ("la BBVA
     // solo queda con saldo de 2300"): la pagó con la quincena del 1 de noviembre, que le llegó antes.
     // El día del último saldo va en `PROYECTO.bbvaSaldoFecha`.
-    {id:'d001',name:'Tarjeta BBVA',                  type:'credit_card',total:39000,     balance:2300,         rate:55.7,  min:1500, day:11,start:'2024-01-22', noInterest:0},
+    {id:'d001',name:'Tarjeta BBVA',                  type:'credit_card',total:39000,     balance:8800,         rate:55.7,  min:1500, day:11,start:'2024-01-22', noInterest:0},
     // Liquidada el 13 ago 2026 — Adán pagó el saldo completo. 55.7 es un supuesto tomado de
     // la BBVA, no un dato medido de esta tarjeta.
     // 2026-09-01: VUELVE A TENER SALDO, y con él vuelve a ser deuda cara. Cuatro compras de ese
@@ -8609,6 +8609,44 @@ window.CIFRAS = (function () {
       hacer: function (f) {
         const g = (f.goals || []).find(x => x.id === 'g001');
         if (g) { g.date = '2028-09-01'; if ([398000, 406000].indexOf(+g.target) !== -1) g.target = 385000; }
+      }
+    },
+    {
+      // 2026-12-14 · "retrocedí en mis metas, ahora debo 8,800 a la tc de bbva y tengo 3,000 en la de débito, ya vendí todos
+      // mis bitcoins y de cetes tengo 4,500… me la pasé viajando en gdl… y también pasé un fin de semana extremo en cmx que
+      // gasté mucho". La BBVA, que había quedado en cero y cancelada el 18 de noviembre, vuelve a deber $8,800 (`d001`, su día
+      // en `PROYECTO.bbvaSaldoFecha`) y el plan la paga otra vez quincena a quincena (`planBbva`). La cuenta (`ac013`) queda en
+      // $3,000 con la fecha de hoy. Los CETES (`emergencyFund`, la meta ef-001) bajan a $4,500 con un retiro en `efAportes` por
+      // la diferencia. Y el Bitcoin que compró en noviembre se vendió: una venta por todo lo que quedaba, al último precio que
+      // tiene Finanzas (no dijo cuánto le dieron; ese dinero ya está en la cuenta). El efectivo no lo dijo: se queda como estaba.
+      flag: '_saldos20261214',
+      hacer: function (f) {
+        const tc = (f.debts || []).find(x => x.id === 'd001');
+        if (tc) {
+          tc.balance = 8800; tc.fecha = '2026-12-14'; tc.planAl = '2026-12-14'; delete tc.cancelada;
+          if (Array.isArray(tc.omitidos)) tc.omitidos = tc.omitidos.filter(o => o.fecha > '2026-12-14');
+        }
+        if (Array.isArray(f.transactions))
+          f.transactions = f.transactions.filter(t => !(t.origen === 'plan' && t.tarjeta && t.tarjeta.id === 'd001' && t.date > '2026-11-18' && t.date <= '2026-12-14'));
+        if (!Array.isArray(f.activos)) f.activos = [];
+        let a = f.activos.find(x => x.id === 'ac013');
+        if (!a) { a = { id: 'ac013', name: 'Cuenta BBVA', type: 'liquido', notes: '' }; f.activos.push(a); }
+        a.value = 3000; a.fecha = '2026-12-14';
+        const ef = +f.emergencyFund || 0;
+        if (ef > 4500) {
+          f.efAportes = Array.isArray(f.efAportes) ? f.efAportes : [];
+          if (!f.efAportes.some(x => x.id === 'ef_saldos20261214'))
+            f.efAportes.push({ id: 'ef_saldos20261214', date: '2026-12-14', amount: Math.round((ef - 4500) * 100) / 100, tipo: 'retiro', nota: 'Quedan $4,500 en CETES (dicho el 14-dic-2026)' });
+        }
+        f.emergencyFund = 4500;
+        (f.goals || []).forEach(function (g) { if (g.id === 'ef-001') g.current = 4500; });
+        const H = Array.isArray(f.btcHistory) ? f.btcHistory : (f.btcHistory = []);
+        const queda = Math.round(H.reduce(function (x, h) { return x + (+h.btc || 0); }, 0) * 1e8) / 1e8;
+        if (queda > 0.00001 && !H.some(x => x.id === 'btc_venta20261214')) {
+          const precio = +f.currentBtcPrice || 0, fx = +f.usdMxn || PROYECTO.usdMxn;
+          H.push({ id: 'btc_venta20261214', tipo: 'venta', date: '2026-12-14', usd: Math.round(queda * precio * 100) / 100, btcPrice: precio, btc: -queda, fx: fx,
+            notes: 'Venta de todo lo que quedaba (dicho el 14-dic-2026), al último precio que tenía Finanzas: no dijo cuánto le dieron' });
+        }
       }
     },
   ];

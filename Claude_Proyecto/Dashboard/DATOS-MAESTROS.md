@@ -167,9 +167,9 @@ desde JS. En consola, `CIFRAS.tabla()` las lista con su valor actual.
 | `{{suscripciones}}` | $1,080 | Gym + Claude Code + iCloud |
 | `{{cetesDia15}}` | $0 | El aporte a CETES del día 15. En 0: lo que se invierte va a la bolsa y a cripto (Adán, 24-nov-2026: *"el ahorro no lo pondría en cetes"*). Los CETES que ya tiene son parte de su colchón |
 | `{{ahorroDia1}}` | $2,050 | Págate primero, con depa: lo que se aparta el día 1, desde diciembre de 2026; a dónde va lo dice `planAhorro` (la quincena del 1 de noviembre pagó la BBVA) |
-| `{{ahorroDia15}}` | $6,950 | Lo mismo el día 15, con depa |
+| `{{ahorroDia15}}` | $7,850 | Lo mismo el día 15, con depa. Lleva $900 más desde el 14-dic-2026 (Adán eligió *"+$900 cada día 15"*): lo que ya cabía sin tocar su gasto, para recuperar lo de diciembre y que el BYD quede en cero dentro de la Fase 1 |
 | `{{ahorroDia1Casa}}` | $12,100 | En casa de su familia: lo que se aparta el día 1 |
-| `{{ahorroDia15Casa}}` | $8,900 | En casa: lo que va el día 15. Cada quincena se sostiene sola (Adán: *"eso debe ser cada quincena y deja dinero sobrante para la quincena"*): su sueldo menos los fijos de sus días, la comida de sus días y su parte del gasto personal —sus rutinas y el tope de lo demás (`SUPUESTOS.loDemas`, `loDemasEnCasa`) repartidos por día—, redondeado a cientos hacia abajo con el peor mes de cada etapa. Mientras la BBVA tenga saldo, los cuatro van primero a ella (`planBbva`) |
+| `{{ahorroDia15Casa}}` | $9,800 | En casa: lo que va el día 15, también con los $900 de más. Cada quincena se sostiene sola (Adán: *"eso debe ser cada quincena y deja dinero sobrante para la quincena"*): su sueldo menos los fijos de sus días, la comida de sus días y su parte del gasto personal —sus rutinas y el tope de lo demás (`SUPUESTOS.loDemas`, `loDemasEnCasa`) repartidos por día—, redondeado a cientos hacia abajo con el peor mes de cada etapa. Mientras la BBVA tenga saldo, los cuatro van primero a ella (`planBbva`) |
 | `{{especulacionMes}}` `{{especulacionBtcPct}}` | $20,000 · 10 | La pestaña *Riesgo súper alto* de Qué invertir hoy: al mes, `{{cetesDia15}}` a CETES (hoy nada), ese % a Bitcoin y todo el resto a una sola empresa a la baja que investiga Claude |
 | `{{fijosTotal}}` | $13,405 | Derivada: renta + servicios + suscripciones |
 
@@ -178,13 +178,13 @@ desde JS. En consola, `CIFRAS.tabla()` las lista con su valor actual.
 | Marcador | Valor hoy | id |
 |---|---|---|
 | `{{autoSaldo}}` `{{autoTotal}}` `{{autoPago}}` `{{autoTasa}}` `{{autoMeses}}` | $279,363 · $315,800 · $6,700 · 12.99% · 56 (calculado) — baja sola cada día 15 (`aplicarPagosFijos`); el saldo se corrige en Intereses este mes o en Deuda total con `prestamoDatos()` y manda desde ese día | `d003` |
-| `{{tcBbva}}` `{{tcBbvaMin}}` `{{tcBbvaTasa}}` | $2,300 · $1,500 · 55.7% | `d001` |
+| `{{tcBbva}}` `{{tcBbvaMin}}` `{{tcBbvaTasa}}` | $8,800 · $1,500 · 55.7% | `d001` |
 | `{{banamex}}` `{{banamexMin}}` | $0 · $810 — liquidada el 30-sep-2026 | `d002` |
 | `{{depto}}` | $0 — "por temas de mi apartamento"; pagada entera el 21-sep-2026 | `d012` |
 | `{{iphone}}` | $9,880 — baja sola cada día 1 (`aplicarPagosFijos`) | `d008` |
 | `{{appleWatch}}` `{{appleWatchCuota}}` | $0 · $854 — liquidado: la última cuota era la del 18 sep 2026 | `d004` |
 | `{{zapStylo}}` `{{zapStyloCuota}}` | $0 · $167 — "el de los zapatos", liquidado el 21-sep-2026 | `d009` |
-| `{{deudaTotal}}` `{{deudaCara}}` `{{deudaMsi}}` | $291,543 · $2,300 · $9,880 | derivadas |
+| `{{deudaTotal}}` `{{deudaCara}}` `{{deudaMsi}}` | $298,043 · $8,800 · $9,880 | derivadas |
 | `{{minimosDeuda}}` `{{margen}}` | suma de mínimos vivos · lo que sobra al mes | derivadas |
 
 **Derivadas del auto**, que antes se escribían a mano y se quedaban congeladas: `{{autoMeses}}`
@@ -193,7 +193,7 @@ porque el `remainingMonths` del seed (61) no bajaba con el saldo; queda solo com
 falta el pago. De ahí `{{autoAPagar}}` (meses × pago) y `{{autoInteres}}` (lo que cuesta en puro
 interés). El detalle de intereses del Dashboard usa la misma función para cualquier crédito a plazo.
 
-**La BBVA debe $2,300 al 31-oct-2026 y se paga quincena a quincena** desde el 5-oct, cuando debía $15,000 (Adán: *"me estás
+**La BBVA debe $8,800 al 14-dic-2026 y se paga quincena a quincena**, como desde el 5-oct, cuando debía $15,000 (Adán: *"me estás
 diciendo de pagar mi tarjeta pero ni tengo dinero, eso está mal, eso debe ser cada quincena y deja
 dinero sobrante para la quincena; actualmente debo 15,000 a bbva"*). La Banamex quedó liquidada el
 30-sep-2026. El 19-sep la venta del Bitcoin había dejado la BBVA de $39,000 en $900; el 30-sep iba
@@ -202,11 +202,16 @@ $9,900 (*"el credito de tarjeta de bbva ya bajo a 9,900"*), y el 19-oct, en $8,9
 debo 8,900"*): los abonos del 15 y de ese lunes no pasaron como decía el plan. El 25-oct subió a $14,500
 (*"mi deuda de BBVA subió a 14,500"*): $6,754 por encima de lo que el plan esperaba ese día. El 31-oct la pagó
 con la quincena del 1 de noviembre, que le llegó antes, y quedó en $2,300 (*"la BBVA solo queda con saldo de 2300… ya
-me pagaron el pago del mes y con eso pagué la tarjeta"*). Cada saldo
+me pagaron el pago del mes y con eso pagué la tarjeta"*). El 18-nov quedó en cero y se dio por cancelada, y el 14-dic
+volvió a deber $8,800 tras un viaje a Guadalajara y un fin de semana en la CDMX (*"retrocedí en mis metas, ahora debo 8,800 a
+la tc de bbva y tengo 3,000 en la de débito"*): el plan la paga otra vez, $2,308 de Didi ese lunes y $6,492 de la quincena
+del 15, y queda en cero el `{{bbvaCero}}` (15 dic 2026). Cada saldo
 nuevo que reporta es una entrada de `MIGRACIONES` (`_bbva20261005` además puso `noInterest` en 0 para que
 el 11 no pida el total; `_saldos20261019`, con la tarjeta, puso la cuenta y el efectivo y quitó los abonos
-que el plan había restado solo después del 14; la última es `_saldos20261031`, que también pone la cuenta y el
-efectivo del 31 de octubre —`_saldosFecha20261031` les corrige la fecha a un navegador que los tenía con la del 1—), el saldo en `d001` y su día en
+que el plan había restado solo después del 14; `_saldos20261031`, que también puso la cuenta y el
+efectivo del 31 de octubre —`_saldosFecha20261031` les corrige la fecha a un navegador que los tenía con la del 1—; y la última,
+`_saldos20261214`, que reabre la tarjeta —le quita `cancelada`—, pone la cuenta en $3,000, baja los CETES a $4,500 con un retiro
+en `efAportes` y registra la venta del Bitcoin que quedaba), el saldo en `d001` y su día en
 `PROYECTO.bbvaSaldoFecha`. El arranque del plan, `bbvaInicio` ($15,000) el día `bbvaFecha`, no se mueve. **No paga intereses**: cada mes cubre lo que pide el estado de cuenta para no generarlos (Adán, 6-oct-2026: *"bbva no va cobrar intereses, eso déjalo en 0"*); `PROYECTO.bbvaSinIntereses` se lo dice al plan y a `tasaQueCorre` del Dashboard, y la tasa de 55.7% se queda como la del producto. Con Banamex en $0 su mínimo de $810 sale de
 `minimosDeuda` y `margen` sube eso mismo; `deudaCara` es solo la BBVA. En `d001` `total` se queda
 en $39,000: el "pagado real" de las barras de Finanzas sale de ahí.
@@ -227,7 +232,7 @@ ningún mes; y lo que Didi apartaría los lunes que siguen, hasta `PROYECTO.bbva
 esa quincena (`lunesDidiTuyos`): esos lunes Didi no va ni a GBM ni a la tarjeta. Un saldo dicho ese día o después
 ya trae la liquidación, y lo que haya quedado lo paga la quincena siguiente. Así pasó: el 31 de octubre pagó con la
 quincena del 1 de noviembre, que le llegó antes (`PROYECTO.quincenaAdelantada`), y quedaron $2,300, que paga la del
-15; quedará en cero el `{{bbvaCero}}` (15 nov 2026) con `{{bbvaIntereses}}` ($0) de intereses. En el calendario, esa
+15, que la dejó en cero el 18 de noviembre. En el calendario, esa
 quincena lleva *Tarjeta BBVA — lo que quedó de esta quincena, pagado el 31 de octubre*: lo que le quedó después de lo
 fijo de ese día ($7,971), sin mover el plan, porque el saldo dicho ya lo trae; y no manda nada a GBM ese día (el
 envío del 1 arranca en diciembre). Todo lo de ese día lleva `pagado` —la quincena ya entró y la renta, el plan de datos,
@@ -330,37 +335,37 @@ pero el nombre de la variable se queda corto.
 
 | Marcador | Valor hoy | Origen |
 |---|---|---|
-| `{{fondoHoy}}` | $7,000 — lo que llevas del fondo de emergencia: la cuenta, el efectivo y los CETES (`fondoHoy(F)`). Contra la meta se compara siempre este | vivo |
-| `{{fondo}}` `{{fondoMeta}}` `{{fondoMeses}}` | $6,000 de $69,000 — `fondo` son solo los CETES; la meta son 3 meses (`PROYECTO.fondoMeses`, editable en Mis cifras) de lo indispensable del mes que sigue, hacia arriba a miles (`fondoMeta(ym)`): sin renta baja sola. `target` de ef-001 es su copia, la pone `fondoMetaGuardar` al cargar | vivo · derivada |
+| `{{fondoHoy}}` | $8,500 — lo que llevas del fondo de emergencia: la cuenta, el efectivo y los CETES (`fondoHoy(F)`). Contra la meta se compara siempre este | vivo |
+| `{{fondo}}` `{{fondoMeta}}` `{{fondoMeses}}` | $4,500 de $69,000 — `fondo` son solo los CETES; la meta son 3 meses (`PROYECTO.fondoMeses`, editable en Mis cifras) de lo indispensable del mes que sigue, hacia arriba a miles (`fondoMeta(ym)`): sin renta baja sola. `target` de ef-001 es su copia, la pone `fondoMetaGuardar` al cargar | vivo · derivada |
 | `{{salidaTotal}}` | $384,878 — lo que cuesta irse a Alemania, completo (`SALIDA.costos`) | derivada; se mueve con `PROYECTO.eurMxn` |
 | `{{salidaJunio}}` | $254,478 — lo que tiene que estar en la cuenta en junio de 2028: la cuenta bloqueada y la visa | derivada |
 | `{{sperrkonto}}` | $249,984 — la cuenta bloqueada, €11,904 al euro del plan | derivada |
 | `{{sperrkontoEur}}` `{{colegiaturaEur}}` `{{werkstudentEur}}` | €11,904 · €1,900 · €1,100 — en euros, como los pide Alemania: la cuenta bloqueada (`SALIDA.costos`), la colegiatura de cada semestre y lo que deja el Werkstudent al mes, neto (`SUPUESTOS.alemania`) (`fmt: 'txt'`) | constantes |
 | `{{bydRenta}}` | $7,500 — lo que deja el BYD rentado al mes, neto (`SUPUESTOS.byd.rentaNeta`) | constante |
-| `{{ahorroMesDepa}}` | $19,000 — lo que aparta en un mes con depa: lo del 1, lo del 15 y Didi | derivada (`mesTipo(false)`) |
-| `{{ahorroMesCasa}}` | $31,000 — lo mismo en casa de su familia: lo del 1, lo del 15 y Didi | derivada (`mesTipo(true)`) |
-| `{{gastoPersonalDepa}}` | $8,022 — lo que queda del sueldo con depa tras los fijos, la comida y el ahorro: su gasto personal, con sus rutinas dentro; lo que pague con tarjeta, saldado en la misma quincena | derivada |
-| `{{gastoPersonalCasa}}` | $7,255 — lo mismo en casa | derivada |
+| `{{ahorroMesDepa}}` | $19,900 — lo que aparta en un mes con depa: lo del 1, lo del 15 y Didi | derivada (`mesTipo(false)`) |
+| `{{ahorroMesCasa}}` | $31,900 — lo mismo en casa de su familia: lo del 1, lo del 15 y Didi | derivada (`mesTipo(true)`) |
+| `{{gastoPersonalDepa}}` | $7,122 — lo que queda del sueldo con depa tras los fijos, la comida y el ahorro: su gasto personal, con sus rutinas dentro; lo que pague con tarjeta, saldado en la misma quincena | derivada |
+| `{{gastoPersonalCasa}}` | $6,355 — lo mismo en casa | derivada |
 | `{{cuidadoMes}}` | $2,907 — lo que cuestan al mes sus rutinas de piel, cabello y suplementos (`RUTINA_PIEL`, `RUTINA_PELO`, `SUPLEMENTOS`); uno del cabello con `cadaMeses` se compra con esa frecuencia | derivada |
 | `{{recorteRutinas}}` | $1,028 — lo que se ahorraría al mes con todos los `recorte` de sus rutinas; $428 de eso los decide su dermatólogo | derivada (`rutinasDesglose()`) |
-| `{{colchonPlan}}` `{{colchonFecha}}` | $35,000 · 15 ene 2027 — el colchón del plan (`PROYECTO.colchon`, editable en Mis cifras): tres meses de lo indispensable ya sin renta; y el día en que se llena (`planAhorro().lleno`, `fmt: 'fecha'`) | constante · derivada |
-| `{{autoCero}}` `{{autoCeroMes}}` | 15 ago 2027 · ago 2027 — el día en que el plan deja el BYD en cero (`planAhorro().cero`) | derivada |
+| `{{colchonPlan}}` `{{colchonFecha}}` | $35,000 · 1 feb 2027 — el colchón del plan (`PROYECTO.colchon`, editable en Mis cifras): tres meses de lo indispensable ya sin renta; y el día en que se llena (`planAhorro().lleno`, `fmt: 'fecha'`) | constante · derivada |
+| `{{autoCero}}` `{{autoCeroMes}}` | 23 ago 2027 · ago 2027 — el día en que el plan deja el BYD en cero (`planAhorro().cero`) | derivada |
 | `{{autoInteres}}` `{{autoInteresPlan}}` `{{autoAhorra}}` | el interés que falta del BYD pagando solo la mensualidad, el que se paga con los abonos del plan y lo que se ahorra (`autoIntereses()`): se mueven con el saldo vivo | derivadas |
-| `{{invertirMes}}` `{{bolsaPct}}` `{{criptoPct}}` | $37,700 · 80 · 20 — lo que se invierte al mes desde que el BYD queda en cero (lo de casa y la mensualidad que ya no se paga) y su reparto: `PROYECTO.bolsaPct`, editable | derivada · constante |
-| `{{dineroSalida}}` `{{rindeSalida}}` | $448,454 · $25,322 — lo que el plan tiene al cerrar agosto de 2028, ya pagados los trámites, y lo que de eso es rendimiento (bolsa 10 % al año, cripto 20 %: `PROYECTO.bolsaAnual`, `criptoAnual`, editables) | derivada de la PROYECCION |
+| `{{invertirMes}}` `{{bolsaPct}}` `{{criptoPct}}` | $38,600 · 80 · 20 — lo que se invierte al mes desde que el BYD queda en cero (lo de casa y la mensualidad que ya no se paga) y su reparto: `PROYECTO.bolsaPct`, editable | derivada · constante |
+| `{{dineroSalida}}` `{{rindeSalida}}` | $453,098 · $25,182 — lo que el plan tiene al cerrar agosto de 2028, ya pagados los trámites, y lo que de eso es rendimiento (bolsa 10 % al año, cripto 20 %: `PROYECTO.bolsaAnual`, `criptoAnual`, editables) | derivada de la PROYECCION |
 | `{{salidaAgosto}}` | $310,884 — lo que pide la salida completa en agosto de 2028: la cuenta bloqueada, el colchón de llegada y la colegiatura del primer semestre (`cortes.salida.pide`) | derivada; se mueve con `PROYECTO.eurMxn` |
-| `{{alemaniaJunio}}` | $420,884 — lo que el plan tiene a fin de junio de 2028 | derivada de `PROYECCION.cortes` |
-| `{{bbvaCero}}` | 15 nov 2026 — el día que la BBVA queda en cero con `planBbva` (`fmt: 'fecha'`) | derivada |
+| `{{alemaniaJunio}}` | $423,666 — lo que el plan tiene a fin de junio de 2028 | derivada de `PROYECCION.cortes` |
+| `{{bbvaCero}}` | 15 dic 2026 — el día que la BBVA queda en cero con `planBbva` (`fmt: 'fecha'`) | derivada |
 | `{{bbvaIntereses}}` | $0 — lo que costaría en intereses llegar a cero; en 0 con `PROYECTO.bbvaSinIntereses` | derivada |
-| `{{bbvaRuta}}` | «el domingo 15 nov, $2,300 de la quincena»: los abonos que le quedan a la BBVA, desde hoy (`bbvaRutaTxt`, `fmt: 'txt'`) | derivada de `planBbva` |
+| `{{bbvaRuta}}` | «hoy, $2,308 de Didi y el martes 15, $6,492 de la quincena»: los abonos que le quedan a la BBVA, desde hoy (`bbvaRutaTxt`, `fmt: 'txt'`) | derivada de `planBbva` |
 | `{{junioVeredicto}}` | «faltan … para la cuenta bloqueada» o «alcanza, con … de margen» (`fmt: 'txt'`) | derivada |
 | `{{junioCorto}}` | «faltan …» o «sobran …»: lo mismo en corto, para la cifra grande de las tarjetas de las fases (`fmt: 'txt'`) | derivada |
 | `{{salidaVeredicto}}` | «faltan …» o «sobran …»: lo que pide la salida —cuenta bloqueada, colchón de llegada y la colegiatura del primer semestre— contra lo que se tiene a fin de agosto (`fmt: 'txt'`) | derivada |
 | `{{mesMillon}}` | abr 2031 — el mes en que la proyección cruza el millón (`fmt: 'mes'`) | derivada de la PROYECCION |
 | `PROYECTO.eurMxn` | 21.0 — el euro para planear; el 2-oct-2026 estaba en $20.46 | constante |
 | `PROYECTO.usdMxn` | 17.5 — el dólar para planear lo que se cobra en dólares (los proyectos de `Laptop/`) o se paga en dólares (los viajes); el 8-abr-2026 estaba en $17.76, se planea un poco abajo para no inflar lo que entra | constante |
-| `{{cetes}}` | $6,000 — el mismo número que `{{fondo}}` | derivada de `fondo` |
-| `{{maestria}}` `{{maestriaMeta}}` | $17,250 de $385,000 — el dinero es `CIFRAS.fondoMaestria()`: todo lo que tienes guardado —CETES, inversiones de Finanzas (hoy el depósito de la renta), Bitcoin, cuenta y efectivo—; la meta es lo que cuesta irse (migración `_plan2028_20261124`). Pieza por pieza es `dineroLista()` y se corrige, se quita o se añade en *Tu dinero hoy* del Fondo Maestría con `dineroPoner()` (control 66) | derivada de lo vivo |
+| `{{cetes}}` | $4,500 — el mismo número que `{{fondo}}` | derivada de `fondo` |
+| `{{maestria}}` `{{maestriaMeta}}` | $19,750 de $385,000 — el dinero es `CIFRAS.fondoMaestria()`: todo lo que tienes guardado —CETES, inversiones de Finanzas (hoy el depósito de la renta), Bitcoin, cuenta y efectivo—; la meta es lo que cuesta irse (migración `_plan2028_20261124`). Pieza por pieza es `dineroLista()` y se corrige, se quita o se añade en *Tu dinero hoy* del Fondo Maestría con `dineroPoner()` (control 66) | derivada de lo vivo |
 | `{{maestriaEscuela}}` | Esslingen — Automotive Systems M.Eng. | constante |
 | `{{maestriaInicio}}` `{{decisionMaestria}}` | 1 sep 2028 · 31 may 2028, la decisión (`PROYECTO.maestriaInicio`, `maestriaDecision`) | constantes, con `fmt: 'fecha'` |
 | `{{heliTeoria}}` `{{heliHora}}` `{{heliHoraSim}}` `{{heliTramites}}` | $36,000 · $14,800 · $7,600 · $22,050 — la licencia de piloto privado de helicóptero en Aeroanahuac, Toluca (folleto de octubre de 2025): la teoría con su inscripción, la hora de Robinson 44, la de simulador, y los trámites con el examen y el médico | constantes |
