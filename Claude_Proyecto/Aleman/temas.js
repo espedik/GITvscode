@@ -18,6 +18,7 @@
                                                       una tabla: la palabra (de) o la regla (t), para qué (d, nota), y una fila
                                                       por ejemplo; `col` nombra la primera columna (Preposición, Verbo…)
               tablas: [{ lbl, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], buscar:true, nota }],
+              memoriza: [como TEMA.memoriza], lblMemoriza, las tablas para memorizar de esa pestaña, después de los pasos
               ojo: [[mal, bien, porqué]] }],             los errores típicos, en tabla: así no · así sí · por qué
      memoriza: [{ lbl, corto, cab:[], filas:[[]] o ['— separador —'], de:[cols], colores:[], resalta:'fila'|'col', nota }],
                                                       las tablas para aprender de memoria: la «tabla maestra» de la primera
@@ -143,11 +144,12 @@
       '<h2>' + esc(P.h2 || P.t) + '</h2>' + (P.p ? '<p>' + txt(P.p) + '</p>' : '') + '</header>';
     // La primera pestaña abre con lo más importante del tema (temas-tablas.js) y su tabla maestra; después, las ideas.
     var clave = (String(T.clave || '').match(/^aleman_(\w+)_v1$/) || [])[1];
-    var primero = i === 0 ? (window.ALEMAN_IMPORTANTE && clave ? window.ALEMAN_IMPORTANTE(clave) : '') + maestraHtml() : '';
+    var primero = i === 0 ? (window.ALEMAN_IMPORTANTE && clave ? window.ALEMAN_IMPORTANTE(clave) : '') + maestraHtml(T.memoriza) : '';
     var arriba = primero + (E && P.ideas ? E.ideas(P) : '') + (E && P.visual ? E.visuales(P.visual) : '') +
       (P.pasos ? '<ol class="tm-pasos">' + P.pasos.map(function (p) { return '<li><h3>' + esc(p[0]) + '</h3><p>' + txt(p[1]) + '</p></li>'; }).join('') + '</ol>' : '') +
       (P.grupos ? '<div class="tm-grupos" style="--n:' + Math.min(4, P.grupos.length) + '">' + P.grupos.map(function (g) {
-        return '<div class="tm-grupo" style="--g:' + g.c + '"><h3>' + esc(g.t) + '</h3>' + (g.p ? '<p>' + txt(g.p) + '</p>' : '') + chips(g.chips) + '</div>'; }).join('') + '</div>' : '');
+        return '<div class="tm-grupo" style="--g:' + g.c + '"><h3>' + esc(g.t) + '</h3>' + (g.p ? '<p>' + txt(g.p) + '</p>' : '') + chips(g.chips) + '</div>'; }).join('') + '</div>' : '') +
+      (P.memoriza ? '<section class="tm-sec tm-memo"><h3 class="tm-sec-t">' + esc(P.lblMemoriza || 'Para memorizar') + ' <small>tapa las respuestas y dilas en voz alta</small></h3>' + maestraHtml(P.memoriza) + '</section>' : '');
     var fichas = (P.ficha ? '<div class="tm-fichas">' + P.ficha.map(tarjeta).join('') + '</div>' : '') + (E && P.truco ? E.trucos(P.truco) : '');
     // La prueba va antes de los errores típicos: primero intentas y después lees el porqué (si no, la respuesta estaba arriba).
     // La galería con foto va antes de su tabla: primero se juega con las fotos y la tabla queda para consultar.
@@ -208,24 +210,29 @@
     }).join('');
     return '<table class="tm-mt" onclick="TEMA_destapa(event)"><colgroup><col class="c0">' + new Array(cols).join('<col>') + '</colgroup>' + cabeza + '<tbody>' + cuerpo + '</tbody></table>';
   }
-  function maestraHtml() {
-    var M = T.memoriza || []; if (!M.length) return '';
-    return '<div class="tm-maestra"><div class="tm-maestra-cab"><div class="cs-lbl" id="tmMtLbl"></div>' +
+  /* Una tabla maestra por pestaña, además de la de la primera: con `memoriza` en la pestaña, sus tablas para memorizar
+     van justo después de los pasos —lo que se aprende de memoria, arriba; las reglas y la consulta, debajo—. Cada una
+     es independiente: sus botones, su «Tapar para repasar» y su nota. La 0 es la de `TEMA.memoriza`. */
+  var MAESTRAS = [];
+  function maestraHtml(M) {
+    M = M || []; if (!M.length) return '';
+    var n = MAESTRAS.push(M) - 1;
+    return '<div class="tm-maestra" data-m="' + n + '"><div class="tm-maestra-cab"><div class="cs-lbl tm-mt-lbl"></div>' +
       '<button type="button" class="tm-tapar" aria-pressed="false" onclick="TEMA_tapar(this)">Tapar para repasar</button></div>' +
-      '<div class="tm-maestra-sel">' + M.map(function (t, i) { return '<button type="button" data-i="' + i + '" onclick="TEMA_maestra(' + i + ')">' + esc(t.corto || t.lbl) + '</button>'; }).join('') + '</div>' +
-      '<div class="tm-wrap" id="tmMaestra"></div><div class="cs-nota" id="tmMtNota"></div></div>';
+      (M.length > 1 ? '<div class="tm-maestra-sel">' + M.map(function (t, i) { return '<button type="button" data-i="' + i + '" onclick="TEMA_maestra(' + i + ',' + n + ')">' + esc(t.corto || t.lbl) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="tm-wrap tm-mt-caja"></div><div class="cs-nota tm-mt-nota"></div></div>';
   }
-  window.TEMA_maestra = function (i) {
-    var M = T.memoriza || [], t = M[i]; if (!t) return;
-    document.querySelectorAll('.tm-maestra-sel button').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === i); });
-    var caja = document.getElementById('tmMaestra'); caja.innerHTML = mtTabla(t);
-    var tap = document.querySelector('.tm-tapar'); if (tap && tap.classList.contains('on')) caja.firstChild.classList.add('tapada');
-    document.getElementById('tmMtLbl').textContent = t.lbl + (t.resalta === 'fila' ? ' · en color, lo que cambia respecto al ' + (mtCaso((t.filas.filter(function (f) { return typeof f !== 'string'; })[0] || [])[0]) || ['primer renglón'])[0] : '');
-    var n = document.getElementById('tmMtNota'); n.innerHTML = t.nota ? txt(t.nota) : ''; n.hidden = !t.nota;
+  window.TEMA_maestra = function (i, m) {
+    m = m || 0; var M = MAESTRAS[m] || [], t = M[i], box = document.querySelector('.tm-maestra[data-m="' + m + '"]'); if (!t || !box) return;
+    box.querySelectorAll('.tm-maestra-sel button').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === i); });
+    var caja = box.querySelector('.tm-mt-caja'); caja.innerHTML = mtTabla(t);
+    var tap = box.querySelector('.tm-tapar'); if (tap && tap.classList.contains('on')) caja.firstChild.classList.add('tapada');
+    box.querySelector('.tm-mt-lbl').textContent = t.lbl + (t.resalta === 'fila' ? ' · en color, lo que cambia respecto al ' + (mtCaso((t.filas.filter(function (f) { return typeof f !== 'string'; })[0] || [])[0]) || ['primer renglón'])[0] : '');
+    var n = box.querySelector('.tm-mt-nota'); n.innerHTML = t.nota ? txt(t.nota) : ''; n.hidden = !t.nota;
   };
   window.TEMA_tapar = function (b) {
     var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Ver todo' : 'Tapar para repasar';
-    var t = document.querySelector('#tmMaestra .tm-mt'); if (!t) return;
+    var t = b.closest('.tm-maestra').querySelector('.tm-mt'); if (!t) return;
     t.classList.toggle('tapada', on); [].forEach.call(t.querySelectorAll('.ver'), function (x) { x.classList.remove('ver'); });
   };
   window.TEMA_destapa = function (e) {
@@ -350,7 +357,7 @@
   // En «Todo de golpe», un dibujo que ya salió más arriba no se repite.
   var dibujos = {};
   [].forEach.call(document.querySelectorAll('#csMain .es-vis[data-vis]'), function (f) { if (dibujos[f.dataset.vis]) f.classList.add('tm-repe'); dibujos[f.dataset.vis] = 1; });
-  if (T.memoriza && T.memoriza.length) window.TEMA_maestra(0);
+  MAESTRAS.forEach(function (M, m) { window.TEMA_maestra(0, m); });
   ver((location.hash || '').slice(1), true);
   // Un # que cambia sin recargar (un enlace dentro de la página, la barra de direcciones) también cambia la pestaña.
   window.addEventListener('hashchange', function () { ver((location.hash || '').slice(1), true); });

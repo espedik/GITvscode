@@ -11,6 +11,20 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="temas.css">
 <link rel="stylesheet" href="esencial.css">
+<style>
+/* Solo el examen: las reglas sin huecos. En la rejilla de temas.css cada fila mide lo que su tarjeta más alta, y una de
+   tres ejemplos junto a una de seis dejaba media tarjeta en blanco. El guion del pie las reparte en columnas, cada una a
+   la columna más corta y en su orden (1, 2, 3 arriba), como un mosaico. */
+.tm-rcards.mosaico{display:flex;align-items:flex-start;gap:14px}
+.tm-rcards.mosaico>.tm-rcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:14px}
+/* En el teléfono, las tablas para memorizar de cinco columnas (las de los casos, el orden del modal) partían palabras
+   («Häu-sern», «arbei-ten?»): letra un punto más chica y la columna de la izquierda más angosta. */
+@media(max-width:640px){
+  .tm-mt:has(col:nth-child(4)){font-size:11.5px}
+  .tm-mt:has(col:nth-child(5)) col.c0{width:58px}
+  .tm-mt:has(col:nth-child(5)) td{padding:7px 1px}
+}
+</style>
 </head>
 <body>
 
@@ -71,16 +85,35 @@ window.TEMA = {
         ['¿Corto con a, o, u? Umlaut', 'Casi todos los de una sílaba: **alt → älter, groß → größer, jung → jünger**. La pestaña *La gran tabla* trae todos.'],
         ['Compara con als', '**größer als**, **teurer als**. Si son iguales, **so … wie** (pestaña *als y wie*).']
       ],
+      memoriza: [
+        { lbl: 'Las siete formas de comparar', corto: 'Las 7 formas', cab: ['', 'la fórmula', 'ejemplo'], de: [1, 2], filas: [
+          ['más … que', 'Komparativ + als', 'Berlin ist größer als München.'], ['menos … que', 'weniger + adjetivo + als', 'Der Bus ist weniger bequem als der Zug.'],
+          ['tan … como', 'so + adjetivo + wie', 'Ich bin so alt wie du.'], ['no tan … como', 'nicht so + adjetivo + wie', 'Leipzig ist nicht so teuer wie München.'],
+          ['mucho más …', 'viel + Komparativ', 'Der ICE ist viel schneller.'], ['cada vez más …', 'immer + Komparativ', 'Es wird immer kälter.'],
+          ['cuanto más …, más …', 'je + Komp. …, desto + Komp.', 'Je mehr ich übe, desto besser spreche ich.']],
+          nota: 'Con **-er** siempre **als**; con el adjetivo normal, **so … wie**. Nunca *mehr groß* ni *größer wie*.' },
+        { lbl: 'Delante del sustantivo, con der · die · das', corto: 'der + comparativo', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], resalta: 'fila', filas: [
+          ['Nom', 'der größere Tisch', 'die größere Lampe', 'das größere Haus', 'die größeren Häuser'],
+          ['Akk', 'den größeren Tisch', 'die größere Lampe', 'das größere Haus', 'die größeren Häuser'],
+          ['Dat', 'dem größeren Tisch', 'der größeren Lampe', 'dem größeren Haus', 'den größeren Häusern']],
+          nota: 'Dos piezas pegadas: **größ-er** (el comparativo) + **-e / -en** (la terminación de siempre tras der). Solo cinco casillas llevan **-e**; todas las demás, **-en**.' },
+        { lbl: 'Delante del sustantivo, con ein · eine · ein', corto: 'ein + comparativo', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], resalta: 'fila', filas: [
+          ['Nom', 'ein größerer Tisch', 'eine größere Lampe', 'ein größeres Haus', 'größere Häuser'],
+          ['Akk', 'einen größeren Tisch', 'eine größere Lampe', 'ein größeres Haus', 'größere Häuser'],
+          ['Dat', 'einem größeren Tisch', 'einer größeren Lampe', 'einem größeren Haus', 'größeren Häusern']],
+          nota: 'Con ein, el adjetivo enseña el género cuando ein no lo dice: ein größer**er** Tisch (der), ein größer**es** Haus (das). El plural no tiene ein: größer**e** Häuser.' },
+        { lbl: 'Cuando la ortografía cambia', corto: 'Ortografía', cab: ['', 'Positiv', 'Komparativ', 'Superlativ'], de: [1, 2, 3], filas: [
+          '— -el: pierde la e solo en el comparativo —', ['oscuro', 'dunkel', 'dunkler', 'am dunkelsten'], ['flexible', 'flexibel', 'flexibler', 'am flexibelsten'], ['sensible', 'sensibel', 'sensibler', 'am sensibelsten'],
+          '— -er tras au, eu: pierde la e —', ['caro', 'teuer', 'teurer', 'am teuersten'], ['agrio', 'sauer', 'saurer', 'am sauersten'],
+          '— -e final: solo -r —', ['bajito (voz)', 'leise', 'leiser', 'am leisesten'], ['cansado', 'müde', 'müder', 'am müdesten'],
+          '— hoch pierde la c —', ['alto', 'hoch', 'höher', 'am höchsten'],
+          '— -er sin diptongo: se queda —', ['limpio', 'sauber', 'sauberer', 'am saubersten'], ['valiente', 'tapfer', 'tapferer', 'am tapfersten']],
+          nota: 'La e que se cae en el comparativo **vuelve** en el superlativo: dunkler → am dunk**e**lsten, teurer → am teu**e**rsten.' }
+      ],
       ficha: [
         { lbl: 'La fórmula', de: 'Berlin ist [größer als] München.', txt: 'adjetivo + **-er** + **als** + lo que comparas. Lo comparado va en el mismo caso (casi siempre Nominativ: *als ich*).' },
-        { lbl: 'Para decir cuánto más', tabla: { cab: ['', 'qué dice'], de: [0], filas: [
-          ['viel größer', 'mucho más grande'], ['noch größer', 'aún más grande'], ['etwas größer', 'algo más grande'], ['ein bisschen größer', 'un poco más grande'],
-          ['deutlich größer', 'claramente más grande'], ['immer größer', 'cada vez más grande'], ['zwei Jahre älter', 'dos años mayor'], ['weniger teuer als', 'menos caro que']] } },
-        { lbl: 'Cuando la ortografía cambia', tabla: { cab: ['La regla', 'Positiv', 'Komparativ'], de: [1, 2], filas: [
-          ['-el pierde la e', 'dunkel', 'dunkler'], ['-el pierde la e', 'flexibel', 'flexibler'], ['-el pierde la e', 'komfortabel', 'komfortabler'],
-          ['-er tras au, eu pierde la e', 'teuer', 'teurer'], ['-er tras au, eu pierde la e', 'sauer', 'saurer'], ['-e final: solo -r', 'leise', 'leiser'],
-          ['-e final: solo -r', 'müde', 'müder'], ['hoch pierde la c', 'hoch', 'höher'], ['-er sin diptongo: se queda', 'sauber', 'sauberer']] },
-          nota: 'Los terminados en **-el** y en **-euer / -auer** pierden la e solo en el comparativo; en el superlativo vuelve: *am dunkelsten, am teuersten*.' }
+        { lbl: 'Para decir cuánto más', chips: [['viel größer', 'mucho más grande'], ['noch größer', 'aún más grande'], ['etwas größer', 'algo más grande'],
+          ['ein bisschen größer', 'un poco más grande'], ['deutlich größer', 'claramente más grande'], ['zwei Jahre älter', 'dos años mayor']] }
       ],
       reglas: [
         { t: 'Más … que: adjetivo + -er + als', d: 'El comparativo va igual detrás de **sein, werden, finden** y como adverbio con cualquier verbo. Nunca cambia de forma cuando va solo.', ej: [
@@ -141,18 +174,35 @@ window.TEMA = {
         ['¿Acaba en -d, -t, -s, -ß, -sch, -z? -esten', '**alt → am ältesten, heiß → am heißesten, kurz → am kürzesten**. La excepción: **groß → am größten**.'],
         ['El mismo Umlaut que el comparativo', 'Si el comparativo lo lleva, el superlativo también: **jung → jünger → am jüngsten**.']
       ],
-      ficha: [
-        { lbl: 'Las dos formas', tabla: { cab: ['', 'detrás del verbo', 'delante del sustantivo'], de: [0, 1, 2], filas: [
-          ['schnell', 'am schnellsten', 'der schnellste Zug'], ['gut', 'am besten', 'die beste Idee'], ['teuer', 'am teuersten', 'das teuerste Hotel'],
-          ['alt', 'am ältesten', 'der älteste Bruder'], ['viel', 'am meisten', 'die meisten Leute'], ['nah', 'am nächsten', 'die nächste Haltestelle']] } },
-        { lbl: 'Cuándo -esten', tabla: { cab: ['La raíz acaba en', 'Ejemplo'], de: [1], filas: [
-          ['-d', 'gesund → am gesündesten · rund → am rundesten'], ['-t', 'alt → am ältesten · laut → am lautesten · leicht → am leichtesten'],
-          ['-s, -ß, -ss', 'heiß → am heißesten · süß → am süßesten · nass → am nassesten'], ['-sch (con acento)', 'frisch → am frischesten · hübsch → am hübschesten'],
-          ['-x, -z', 'fix → am fixesten · kurz → am kürzesten · stolz → am stolzesten'], ['vocal (opcional)', 'neu → am neuesten o am neusten · früh → am frühesten']] },
-          nota: 'Excepciones: **groß → am größten**; los acabados en **-isch** sin acento y los participios en **-end** añaden solo -sten: *am praktischsten, am typischsten, am spannendsten*.' },
-        { lbl: 'Para reforzar', chips: [['am allerbesten', 'lo mejor de todo'], ['der allergrößte', 'el más grande de todos'], ['einer der besten', 'uno de los mejores'],
-          ['eine der teuersten Städte', 'una de las ciudades más caras'], ['so schnell wie möglich', 'lo más rápido posible'], ['möglichst schnell', 'lo más rápido posible'],
-          ['am meisten', 'lo que más'], ['die meisten', 'la mayoría']] }
+      memoriza: [
+        { lbl: '¿am …-sten o der …-ste?', corto: 'am o der', cab: ['', 'detrás del verbo', 'delante del sustantivo'], de: [1, 2], filas: [
+          ['rápido', 'am schnellsten', 'der schnellste Zug'], ['bueno', 'am besten', 'die beste Idee'], ['caro', 'am teuersten', 'das teuerste Hotel'],
+          ['viejo, mayor', 'am ältesten', 'der älteste Bruder'], ['grande', 'am größten', 'die größte Stadt'], ['alto', 'am höchsten', 'der höchste Berg'],
+          ['cerca', 'am nächsten', 'die nächste Haltestelle'], ['mucho', 'am meisten', 'die meisten Leute']],
+          nota: '**am …-sten** va sola, detrás del verbo, y nunca cambia. **der/die/das …-ste** lleva sustantivo (o lo sobreentiende) y se declina.' },
+        { lbl: 'Con der · die · das', corto: 'der + superlativo', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], resalta: 'fila', filas: [
+          ['Nom', 'der beste Film', 'die beste Idee', 'das beste Buch', 'die besten Filme'],
+          ['Akk', 'den besten Film', 'die beste Idee', 'das beste Buch', 'die besten Filme'],
+          ['Dat', 'dem besten Film', 'der besten Idee', 'dem besten Buch', 'den besten Filmen']],
+          nota: 'Igual que el comparativo: **-e** en las cinco casillas de siempre, **-en** en todas las demás.' },
+        { lbl: 'Con mein · dein · unser…', corto: 'mein + superlativo', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], resalta: 'fila', filas: [
+          ['Nom', 'mein bester Freund', 'meine beste Freundin', 'mein bestes Buch', 'meine besten Freunde'],
+          ['Akk', 'meinen besten Freund', 'meine beste Freundin', 'mein bestes Buch', 'meine besten Freunde'],
+          ['Dat', 'meinem besten Freund', 'meiner besten Freundin', 'meinem besten Buch', 'meinen besten Freunden']],
+          nota: 'La tabla de ein: mein best**er** Freund (der), mein best**es** Buch (das). Las mismas terminaciones con dein, sein, ihr, unser, euer.' },
+        { lbl: '¿-sten o -esten?', corto: '-sten · -esten', cab: ['', 'adjetivo', 'Superlativ'], de: [1, 2], filas: [
+          '— -esten: la raíz acaba en -d, -t, -s, -ß, -sch, -z —',
+          ['-d', 'gesund', 'am gesündesten'], ['-t', 'alt', 'am ältesten'], ['-t', 'leicht', 'am leichtesten'], ['-s', 'leise', 'am leisesten'],
+          ['-ß', 'heiß', 'am heißesten'], ['-sch', 'frisch', 'am frischesten'], ['-z', 'kurz', 'am kürzesten'],
+          '— -sten: todos los demás —',
+          ['-l', 'schnell', 'am schnellsten'], ['-g', 'klug', 'am klügsten'], ['-er', 'teuer', 'am teuersten'], ['-isch sin acento', 'praktisch', 'am praktischsten'], ['-end', 'spannend', 'am spannendsten'],
+          ['vocal: las dos', 'neu', 'am neuesten · am neusten'],
+          '— la excepción —', ['-ß', 'groß', 'am größten']],
+          nota: 'La e se mete para poder pronunciarlo: *am ältsten* no se puede decir, *am ältesten* sí.' },
+        { lbl: 'Para reforzar el superlativo', corto: 'Reforzar', cab: ['', 'en alemán'], de: [1], filas: [
+          ['lo mejor de todo', 'am allerbesten'], ['el más grande de todos', 'der allergrößte'], ['uno de los mejores', 'einer der besten'],
+          ['una de las ciudades más caras', 'eine der teuersten Städte'], ['lo más rápido posible', 'so schnell wie möglich'], ['lo más rápido posible', 'möglichst schnell'],
+          ['lo que más', 'am meisten'], ['la mayoría', 'die meisten']] }
       ],
       reglas: [
         { t: 'am …-sten: detrás del verbo', d: 'Es la forma que va **sola**, como adverbio o tras **sein**. No lleva artículo ni cambia nunca.', ej: [
@@ -209,6 +259,25 @@ window.TEMA = {
         { t: 'Con Umlaut', c: '#b45309', p: 'Cortos con a, o, u.', chips: [['alt', 'älter'], ['groß', 'größer'], ['jung', 'jünger'], ['kalt', 'kälter'], ['kurz', 'kürzer'], ['lang', 'länger'], ['warm', 'wärmer'], ['stark', 'stärker']] },
         { t: 'Umlaut opcional', c: '#7c3aed', p: 'Valen las dos formas.', chips: [['gesund', 'gesünder · gesunder'], ['nass', 'nässer · nasser'], ['rot', 'röter · roter'], ['schmal', 'schmaler · schmäler']] },
         { t: 'Sin Umlaut: ¡ojo!', c: '#059669', p: 'Parecen, pero no.', chips: [['laut', 'lauter'], ['klar', 'klarer'], ['froh', 'froher'], ['voll', 'voller'], ['rund', 'runder'], ['bunt', 'bunter'], ['schlank', 'schlanker'], ['falsch', 'falscher']] }
+      ],
+      memoriza: [
+        { lbl: 'Los irregulares: de memoria', corto: 'Irregulares', cab: ['', 'Komparativ', 'Superlativ', 'con artículo'], de: [0, 1, 2, 3], filas: [
+          ['gut', 'besser', 'am besten', 'der beste'], ['viel', 'mehr', 'am meisten', 'die meisten'], ['gern', 'lieber', 'am liebsten', '—'],
+          ['hoch', 'höher', 'am höchsten', 'der höchste'], ['nah', 'näher', 'am nächsten', 'der nächste'], ['bald', 'eher', 'am ehesten', '—'],
+          ['wenig', 'weniger', 'am wenigsten', 'die wenigsten'], ['oft', 'öfter', 'am häufigsten', '—']],
+          nota: 'Ocho palabras, y las tres primeras salen en casi cada examen: **gut, viel, gern**.' },
+        { lbl: 'Con Umlaut: a → ä, o → ö, u → ü', corto: 'Con Umlaut', cab: ['', 'Komparativ', 'Superlativ'], de: [0, 1, 2], filas: [
+          ['alt', 'älter', 'am ältesten'], ['arm', 'ärmer', 'am ärmsten'], ['dumm', 'dümmer', 'am dümmsten'], ['groß', 'größer', 'am größten'],
+          ['hart', 'härter', 'am härtesten'], ['jung', 'jünger', 'am jüngsten'], ['kalt', 'kälter', 'am kältesten'], ['klug', 'klüger', 'am klügsten'],
+          ['krank', 'kränker', 'am kränksten'], ['kurz', 'kürzer', 'am kürzesten'], ['lang', 'länger', 'am längsten'], ['scharf', 'schärfer', 'am schärfsten'],
+          ['schwach', 'schwächer', 'am schwächsten'], ['schwarz', 'schwärzer', 'am schwärzesten'], ['stark', 'stärker', 'am stärksten'], ['warm', 'wärmer', 'am wärmsten']],
+          nota: 'Casi todos de **una sílaba**. Si el comparativo lleva Umlaut, el superlativo también.' },
+        { lbl: 'Sin Umlaut, aunque tengan a, o, u', corto: 'Sin Umlaut', cab: ['', 'Komparativ', 'Superlativ'], de: [0, 1, 2], filas: [
+          ['klar', 'klarer', 'am klarsten'], ['laut', 'lauter', 'am lautesten'], ['voll', 'voller', 'am vollsten'], ['toll', 'toller', 'am tollsten'],
+          ['rund', 'runder', 'am rundesten'], ['bunt', 'bunter', 'am buntesten'], ['schlank', 'schlanker', 'am schlanksten'], ['falsch', 'falscher', 'am falschesten'],
+          ['flach', 'flacher', 'am flachsten'], ['stolz', 'stolzer', 'am stolzesten'], ['faul', 'fauler', 'am faulsten'], ['knapp', 'knapper', 'am knappsten'],
+          ['sanft', 'sanfter', 'am sanftesten'], ['langsam', 'langsamer', 'am langsamsten']],
+          nota: 'Las trampas del examen: **laut → lauter** y **klar → klarer**, sin diéresis. Los de dos sílabas casi nunca la llevan.' }
       ],
       tablas: [
         { lbl: 'Positiv · Komparativ · Superlativ', buscar: true, cab: ['Adjetivo', 'En español', 'Komparativ', 'Superlativ', 'Con artículo'], de: [0, 2, 3, 4], filas: [
@@ -353,12 +422,24 @@ window.TEMA = {
         { t: 'als: sin comparar', c: '#7c3aed', chips: [['als Ingenieur', 'como (función)'], ['als Kind', 'de niño'], ['als ich ankam', 'cuando llegué'], ['als ob', 'como si'], ['sowohl … als auch', 'tanto … como']] },
         { t: 'wie: sin comparar', c: '#d97706', chips: [['wie ein Profi', 'como un profesional'], ['wie immer', 'como siempre'], ['wie gesagt', 'como dije'], ['Wie geht’s?', '¿cómo estás?'], ['Städte wie Berlin', 'ciudades como Berlín']] }
       ],
-      ficha: [
-        { lbl: 'La regla de oro', tabla: { cab: ['', 'el adjetivo', 'la palabra', 'ejemplo'], de: [2, 3], filas: [
-          ['Diferente', 'con -er', 'als', 'Er ist älter als ich.'], ['Igual', 'normal', 'so … wie', 'Er ist so alt wie ich.'], ['No tanto', 'normal', 'nicht so … wie', 'Er ist nicht so alt wie ich.']] } },
-        { lbl: '«Cuando»: als, wenn o wann', tabla: { cab: ['', 'cuándo se usa', 'ejemplo'], de: [0, 2], filas: [
-          ['als', 'una sola vez o una época, en el pasado', 'Als ich nach Berlin kam, war es kalt.'], ['wenn', 'cada vez (presente o pasado), o en el futuro', 'Wenn ich Zeit habe, gehe ich ins Gym.'], ['wann', 'pregunta: ¿cuándo?', 'Wann beginnt der Kurs?']] },
-          nota: 'Truco: **als** = un momento de la historia que ya pasó, una vez. Si se repetía («cada vez que»), **wenn**: *Immer wenn ich in Berlin war, …*' }
+      memoriza: [
+        { lbl: 'La regla de oro: diferente o igual', corto: 'Diferente o igual', cab: ['', 'el adjetivo', 'la palabra', 'ejemplo'], de: [2, 3], filas: [
+          ['Diferente', 'con -er', 'als', 'Er ist älter als ich.'], ['Menos', 'weniger + normal', 'als', 'Er ist weniger alt als ich.'], ['Igual', 'normal', 'so … wie', 'Er ist so alt wie ich.'],
+          ['Igual, con fuerza', 'normal', 'genauso … wie', 'Er ist genauso alt wie ich.'], ['No tanto', 'normal', 'nicht so … wie', 'Er ist nicht so alt wie ich.'],
+          ['El doble', 'normal', 'doppelt so … wie', 'Er ist doppelt so alt wie ich.'], ['Distinto', 'anders', 'als', 'Er ist anders als ich.']],
+          nota: 'Truco: **má-s** que → **al-s**. Las dos terminan en s.' },
+        { lbl: '«Cuando»: als, wenn o wann', corto: 'als · wenn · wann', cab: ['', 'la palabra', 'ejemplo'], de: [1, 2], filas: [
+          ['una vez, en el pasado', 'als', 'Als ich ankam, hat es geregnet.'], ['una época del pasado', 'als', 'Als ich ein Kind war, habe ich Fußball gespielt.'],
+          ['cada vez, en el pasado', '(immer) wenn', 'Immer wenn es regnete, blieben wir zu Hause.'], ['cada vez, en presente', 'wenn', 'Wenn ich Zeit habe, gehe ich ins Gym.'],
+          ['una vez, en el futuro', 'wenn', 'Wenn ich in Berlin bin, rufe ich dich an.'], ['si (condición)', 'wenn', 'Wenn es regnet, bleibe ich zu Hause.'],
+          ['pregunta: ¿cuándo?', 'wann', 'Wann beginnt die Prüfung?'], ['pregunta indirecta', 'wann', 'Ich weiß nicht, wann er kommt.']],
+          nota: '**als** = una sola vez y ya pasó. **wann** = solo para preguntar. Todo lo demás, **wenn**. Las tres mandan el verbo al final.' },
+        { lbl: 'Los otros trabajos de als y wie', corto: 'Sin comparar', cab: ['', 'la palabra', 'ejemplo'], de: [1, 2], filas: [
+          ['profesión, papel', 'als', 'Ich arbeite als Ingenieur.'], ['edad, etapa', 'als', 'Als Kind wollte ich Pilot werden.'],
+          ['como si', 'als ob', 'Er tut so, als ob er alles wüsste.'], ['tanto … como', 'sowohl … als auch', 'Ich spreche sowohl Spanisch als auch Englisch.'],
+          ['de qué manera', 'wie', 'Er spricht wie ein Profi.'], ['por ejemplo', 'wie', 'Städte wie Hamburg und Köln'],
+          ['¿cómo?', 'wie', 'Wie lange dauert der Kurs?'], ['como siempre', 'wie immer', 'Wie immer bin ich zu früh.']],
+          nota: '**als** + profesión va **sin artículo**: *als Ingenieur*, nunca *als ein Ingenieur*.' }
       ],
       reglas: [
         { de: 'als', t: '— más / menos … que (diferente)', d: 'Va después de **todo comparativo**: -er, mehr, weniger, lieber, besser, eher, y también de **anders**.', ej: [
@@ -433,9 +514,27 @@ window.TEMA = {
       ],
       ficha: [
         { lbl: 'La fórmula', de: 'Ich weiß, [dass] du heute [kommst].', txt: 'coma + **dass** + sujeto + lo demás + **verbo conjugado**.' },
-        { lbl: 'dass, das, ob', tabla: { cab: ['', 'qué es', 'ejemplo'], de: [0, 2], filas: [
-          ['dass', 'conjunción «que»: une frases', 'Ich weiß, dass er kommt.'], ['das', 'artículo, «eso» o relativo «que»', 'Das Auto, das ich kaufe.'], ['ob', '«si» (pregunta de sí o no)', 'Ich weiß nicht, ob er kommt.']] },
-          nota: 'Truco: si puedes cambiarlo por **dieses**, **welches** o **es**, es **das** (con una s).' }
+        { lbl: 'Con dos verbos', de: 'Ich weiß, [dass] du heute [kommen kannst].', txt: 'El conjugado es el **último**: infinitivo o participio, y detrás **el modal, haben o sein**.' }
+      ],
+      memoriza: [
+        { lbl: 'dass en cada tiempo: el verbo se va al final', corto: 'dass en cada tiempo', cab: ['', 'la frase sola', 'con dass'], de: [1, 2], filas: [
+          ['Presente', 'Er kommt heute.', 'Ich weiß, dass er heute kommt.'], ['Con modal', 'Er kann heute nicht kommen.', 'Ich weiß, dass er heute nicht kommen kann.'],
+          ['Perfekt', 'Er ist gestern gekommen.', 'Ich weiß, dass er gestern gekommen ist.'], ['Präteritum', 'Er war gestern krank.', 'Ich weiß, dass er gestern krank war.'],
+          ['Separable', 'Er ruft mich morgen an.', 'Ich weiß, dass er mich morgen anruft.'], ['Reflexivo', 'Er freut sich sehr.', 'Ich weiß, dass er sich sehr freut.'],
+          ['Negación', 'Er hat keine Zeit.', 'Ich weiß, dass er keine Zeit hat.'], ['Futur', 'Er wird morgen kommen.', 'Ich weiß, dass er morgen kommen wird.']],
+          nota: 'Con dos verbos, el **conjugado va el último**: *kommen **kann***, *gekommen **ist***. El separable se vuelve a pegar: *an**ruft***.' },
+        { lbl: 'dass y sus primos: que, si, porque', corto: 'dass · das · ob', cab: ['', 'la palabra', 'ejemplo'], de: [1, 2], filas: [
+          ['que (une dos frases)', 'dass', 'Ich weiß, dass er kommt.'], ['el, la, lo (artículo)', 'das', 'Das Auto ist neu.'], ['eso', 'das', 'Das weiß ich nicht.'],
+          ['que = el cual', 'das', 'Das Auto, das ich kaufe, ist rot.'], ['si (¿sí o no?)', 'ob', 'Ich weiß nicht, ob er kommt.'],
+          ['porque', 'weil', 'Ich lerne, weil ich eine Prüfung habe.'], ['si, cuando', 'wenn', 'Wenn du Zeit hast, ruf mich an.'], ['para que', 'damit', 'Ich erkläre es, damit du es verstehst.']],
+          nota: 'Truco: si puedes cambiarlo por **dieses**, **welches** o **es**, es **das** (con una s). Si no, **dass**.' },
+        { lbl: 'Las frases con dass que más salen', corto: 'Frases hechas', cab: ['', 'en alemán'], de: [1], filas: [
+          ['Es importante que…', 'Es ist wichtig, dass …'], ['Me alegra que…', 'Ich freue mich, dass …'], ['Qué lástima que…', 'Schade, dass …'],
+          ['Siento que… (disculpa)', 'Es tut mir leid, dass …'], ['Gracias por… (que)', 'Vielen Dank, dass …'], ['Estoy seguro de que…', 'Ich bin sicher, dass …'],
+          ['Puede ser que…', 'Es kann sein, dass …'], ['Espero que…', 'Ich hoffe, dass …'], ['Me parece bien que…', 'Ich finde es gut, dass …'],
+          ['He oído que…', 'Ich habe gehört, dass …'], ['Es posible que…', 'Es ist möglich, dass …'], ['Estoy contento de que…', 'Ich bin froh, dass …'],
+          ['Me molesta que…', 'Es ärgert mich, dass …'], ['Está claro que…', 'Es ist klar, dass …']],
+          nota: 'Tapa el alemán y dilo desde el español: son las aperturas del escrito y del oral del A2 y el B1.' }
       ],
       reglas: [
         { t: 'dass = que: el verbo conjugado al final', d: 'La frase con dass es una **subordinada**: coma antes de dass y el verbo conjugado en la **última** posición.', ej: [
@@ -560,20 +659,31 @@ window.TEMA = {
       ficha: [
         { lbl: 'La frase con modal: el paréntesis', de: 'Ich [muss] morgen um sieben Uhr [aufstehen].', txt: 'El modal en la posición 2; el infinitivo cierra la frase. Lo demás va en medio.' },
         { lbl: 'En pregunta', de: '[Kannst] du mir bitte [helfen]?', txt: 'Sí o no: el modal abre. Con palabra W, va después: *Wann **musst** du morgen **arbeiten**?*' },
-        { lbl: 'muss nicht ≠ darf nicht', tabla: { cab: ['', 'significa', 'ejemplo'], de: [0, 2], filas: [
-          ['muss nicht', 'no hace falta (si quieres, sí)', 'Du musst nicht kommen.'], ['darf nicht', 'está prohibido', 'Du darfst hier nicht rauchen.'], ['braucht nicht zu', 'no hace falta (= muss nicht)', 'Du brauchst nicht zu kommen.']] } },
         { lbl: 'mögen o möchten', tabla: { cab: ['', 'significa', 'ejemplo'], de: [0, 2], filas: [
           ['mögen', 'gustar, en general (+ sustantivo)', 'Ich mag Kaffee.'], ['möchten', 'quisiera: pedir, ofrecer', 'Ich möchte einen Kaffee, bitte.'], ['gern + verbo', 'gustar hacer algo', 'Ich trinke gern Kaffee.']] } }
       ],
+      memoriza: [
+        { lbl: 'Presente: können · müssen · dürfen', corto: 'können · müssen · dürfen', cab: ['', 'können', 'müssen', 'dürfen'], de: [1, 2, 3], filas: [
+          ['ich', 'ich kann', 'ich muss', 'ich darf'], ['du', 'du kannst', 'du musst', 'du darfst'], ['er/sie/es', 'er kann', 'er muss', 'er darf'],
+          ['wir', 'wir können', 'wir müssen', 'wir dürfen'], ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft'], ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen']],
+          nota: '**ich = er/sie/es**, sin terminación: ich kann, er kann. El singular cambia la vocal (k**a**nn, m**u**ss, d**a**rf); el plural es como el infinitivo.' },
+        { lbl: 'Presente: sollen · wollen · mögen · möchten', corto: 'sollen · wollen · mögen · möchten', cab: ['', 'sollen', 'wollen', 'mögen', 'möchten'], de: [1, 2, 3, 4], filas: [
+          ['ich', 'ich soll', 'ich will', 'ich mag', 'ich möchte'], ['du', 'du sollst', 'du willst', 'du magst', 'du möchtest'], ['er/sie/es', 'er soll', 'er will', 'er mag', 'er möchte'],
+          ['wir', 'wir sollen', 'wir wollen', 'wir mögen', 'wir möchten'], ['ihr', 'ihr sollt', 'ihr wollt', 'ihr mögt', 'ihr möchtet'], ['sie/Sie', 'sie sollen', 'sie wollen', 'sie mögen', 'sie möchten']],
+          nota: '**sollen** es el único que no cambia la vocal. **möchten** lleva -e en ich y er: ich möcht**e**, er möcht**e**.' },
+        { lbl: 'Qué significa cada uno, y negado', corto: 'Significado y negación', cab: ['', 'significa', 'negado', 'el negado dice'], de: [0, 2], filas: [
+          ['können', 'poder · saber', 'kann nicht', 'no puedo · no sé'], ['müssen', 'tener que', 'muss nicht', 'no hace falta'],
+          ['dürfen', 'tener permiso', 'darf nicht', 'está prohibido'], ['sollen', 'deber (lo dice otro)', 'soll nicht', 'me dicen que no'],
+          ['wollen', 'querer, decidido', 'will nicht', 'no quiero'], ['mögen', 'gustar', 'mag nicht · mag kein …', 'no me gusta'],
+          ['möchten', 'quisiera', 'möchte nicht', 'no quisiera'], ['brauchen', '(solo negado, con zu)', 'braucht nicht zu', 'no hace falta']],
+          nota: 'La pregunta segura del examen: **muss nicht** (no hace falta) ≠ **darf nicht** (prohibido).' },
+        { lbl: 'Dónde va cada pieza', corto: 'El orden', cab: ['', 'posición 1', 'modal', 'en medio', 'al final'], de: [1, 2, 3, 4], filas: [
+          ['Afirmación', 'Ich', 'muss', 'morgen früh', 'arbeiten.'], ['Algo delante', 'Morgen', 'muss', 'ich früh', 'arbeiten.'],
+          ['Pregunta W', 'Wann', 'musst', 'du morgen', 'arbeiten?'], ['Sí o no', '—', 'Musst', 'du morgen', 'arbeiten?'],
+          ['Separable', 'Ich', 'muss', 'morgen früh', 'aufstehen.'], ['Tras weil, dass', '…, weil ich', '—', 'morgen', 'arbeiten muss.']],
+          nota: 'El modal, **segundo**; el infinitivo, **al final** y sin zu. Tras weil o dass, el modal se va detrás del infinitivo.' }
+      ],
       tablas: [
-        { lbl: 'La conjugación completa en presente', cab: ['', 'können', 'müssen', 'dürfen', 'sollen', 'wollen', 'mögen', 'möchten'], de: [1, 2, 3, 4, 5, 6, 7], filas: [
-          ['ich', 'ich kann', 'ich muss', 'ich darf', 'ich soll', 'ich will', 'ich mag', 'ich möchte'],
-          ['du', 'du kannst', 'du musst', 'du darfst', 'du sollst', 'du willst', 'du magst', 'du möchtest'],
-          ['er/sie/es', 'er kann', 'er muss', 'er darf', 'er soll', 'er will', 'er mag', 'er möchte'],
-          ['wir', 'wir können', 'wir müssen', 'wir dürfen', 'wir sollen', 'wir wollen', 'wir mögen', 'wir möchten'],
-          ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft', 'ihr sollt', 'ihr wollt', 'ihr mögt', 'ihr möchtet'],
-          ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen', 'sie sollen', 'sie wollen', 'sie mögen', 'sie möchten']],
-          nota: 'Las cuatro reglas: **ich = er/sie/es**, sin terminación (ich kann, er kann); el singular cambia la vocal (k**a**nn, m**u**ss, d**a**rf, w**i**ll, m**a**g), menos sollen; el plural es regular; y **möchten** es regular en todo. *man* se conjuga como er: **man kann, man muss, man darf**.' },
         { lbl: 'Qué expresa cada modal', buscar: true, cab: ['Modal', 'Expresa', 'Ejemplo', 'En español'], de: [0, 2], filas: [
           '— können —',
           ['können', 'capacidad: saber hacer', 'Ich kann gut kochen.', 'Sé cocinar bien.'],
@@ -664,23 +774,31 @@ window.TEMA = {
         ['möchten no tiene pasado', 'Se usa **wollte**: *Ich wollte ins Kino gehen* (quería ir al cine).'],
         ['Konjunktiv II: Präteritum + Umlaut', 'konnte → **könnte**, musste → **müsste**, durfte → **dürfte**, mochte → **möchte**; sollte y wollte no cambian.']
       ],
+      memoriza: [
+        { lbl: 'Präteritum: können · müssen · dürfen', corto: 'Pasado 1', cab: ['', 'können', 'müssen', 'dürfen'], de: [1, 2, 3], filas: [
+          ['ich', 'ich konnte', 'ich musste', 'ich durfte'], ['du', 'du konntest', 'du musstest', 'du durftest'], ['er/sie/es', 'er konnte', 'er musste', 'er durfte'],
+          ['wir', 'wir konnten', 'wir mussten', 'wir durften'], ['ihr', 'ihr konntet', 'ihr musstet', 'ihr durftet'], ['sie/Sie', 'sie konnten', 'sie mussten', 'sie durften']],
+          nota: '**Sin Umlaut** en el pasado: k**o**nnte, m**u**sste, d**u**rfte. Terminaciones: — · -st · — · -n · -t · -n.' },
+        { lbl: 'Präteritum: sollen · wollen · mögen', corto: 'Pasado 2', cab: ['', 'sollen', 'wollen', 'mögen'], de: [1, 2, 3], filas: [
+          ['ich', 'ich sollte', 'ich wollte', 'ich mochte'], ['du', 'du solltest', 'du wolltest', 'du mochtest'], ['er/sie/es', 'er sollte', 'er wollte', 'er mochte'],
+          ['wir', 'wir sollten', 'wir wollten', 'wir mochten'], ['ihr', 'ihr solltet', 'ihr wolltet', 'ihr mochtet'], ['sie/Sie', 'sie sollten', 'sie wollten', 'sie mochten']],
+          nota: '**mögen** cambia la g por ch: mo**ch**te. **möchten** no tiene pasado: se dice **wollte**.' },
+        { lbl: 'Konjunktiv II: können · müssen · dürfen', corto: 'Konjunktiv II 1', cab: ['', 'können', 'müssen', 'dürfen'], de: [1, 2, 3], filas: [
+          ['ich', 'ich könnte', 'ich müsste', 'ich dürfte'], ['du', 'du könntest', 'du müsstest', 'du dürftest'], ['er/sie/es', 'er könnte', 'er müsste', 'er dürfte'],
+          ['wir', 'wir könnten', 'wir müssten', 'wir dürften'], ['ihr', 'ihr könntet', 'ihr müsstet', 'ihr dürftet'], ['sie/Sie', 'sie könnten', 'sie müssten', 'sie dürften']],
+          nota: 'El pasado **con Umlaut**: konnte → k**ö**nnte (podría), musste → m**ü**sste (tendría que), durfte → d**ü**rfte.' },
+        { lbl: 'Konjunktiv II: sollen · wollen · mögen', corto: 'Konjunktiv II 2', cab: ['', 'sollen', 'wollen', 'mögen'], de: [1, 2, 3], filas: [
+          ['ich', 'ich sollte', 'ich wollte', 'ich möchte'], ['du', 'du solltest', 'du wolltest', 'du möchtest'], ['er/sie/es', 'er sollte', 'er wollte', 'er möchte'],
+          ['wir', 'wir sollten', 'wir wollten', 'wir möchten'], ['ihr', 'ihr solltet', 'ihr wolltet', 'ihr möchtet'], ['sie/Sie', 'sie sollten', 'sie wollten', 'sie möchten']],
+          nota: '**sollte** y **wollte** son iguales en pasado y en Konjunktiv II: el contexto dice cuál. **möchte** es el Konjunktiv II de mögen.' },
+        { lbl: 'Pedir y aconsejar con Konjunktiv II', corto: 'Cortesía y consejo', cab: ['', 'en alemán'], de: [1], filas: [
+          ['¿Podría ayudarme?', 'Könnten Sie mir helfen?'], ['¿Me podrías ayudar?', 'Könntest du mir helfen?'], ['¿Podría preguntar algo?', 'Dürfte ich etwas fragen?'],
+          ['Deberías dormir más.', 'Du solltest mehr schlafen.'], ['Usted debería ir al médico.', 'Sie sollten zum Arzt gehen.'], ['Tendría que estudiar más.', 'Ich müsste mehr lernen.'],
+          ['Quisiera hacer una cita.', 'Ich möchte einen Termin machen.'], ['Podríamos ir al cine.', 'Wir könnten ins Kino gehen.'], ['Eso podría ser.', 'Das könnte sein.'],
+          ['Ya debería estar aquí.', 'Er müsste schon hier sein.']],
+          nota: 'En el examen oral y en el correo formal, **Könnten Sie …?** suena mucho mejor que *Können Sie …?*' }
+      ],
       tablas: [
-        { lbl: 'Präteritum: la conjugación completa', cab: ['', 'können', 'müssen', 'dürfen', 'sollen', 'wollen', 'mögen'], de: [1, 2, 3, 4, 5, 6], filas: [
-          ['ich', 'ich konnte', 'ich musste', 'ich durfte', 'ich sollte', 'ich wollte', 'ich mochte'],
-          ['du', 'du konntest', 'du musstest', 'du durftest', 'du solltest', 'du wolltest', 'du mochtest'],
-          ['er/sie/es', 'er konnte', 'er musste', 'er durfte', 'er sollte', 'er wollte', 'er mochte'],
-          ['wir', 'wir konnten', 'wir mussten', 'wir durften', 'wir sollten', 'wir wollten', 'wir mochten'],
-          ['ihr', 'ihr konntet', 'ihr musstet', 'ihr durftet', 'ihr solltet', 'ihr wolltet', 'ihr mochtet'],
-          ['sie/Sie', 'sie konnten', 'sie mussten', 'sie durften', 'sie sollten', 'sie wollten', 'sie mochten']],
-          nota: '**Sin Umlaut** en el pasado: k**o**nnte, m**u**sste, d**u**rfte, m**o**chte. Y **mögen** cambia la g por ch: mochte.' },
-        { lbl: 'Konjunktiv II: la conjugación completa', cab: ['', 'können', 'müssen', 'dürfen', 'sollen', 'wollen', 'mögen'], de: [1, 2, 3, 4, 5, 6], filas: [
-          ['ich', 'ich könnte', 'ich müsste', 'ich dürfte', 'ich sollte', 'ich wollte', 'ich möchte'],
-          ['du', 'du könntest', 'du müsstest', 'du dürftest', 'du solltest', 'du wolltest', 'du möchtest'],
-          ['er/sie/es', 'er könnte', 'er müsste', 'er dürfte', 'er sollte', 'er wollte', 'er möchte'],
-          ['wir', 'wir könnten', 'wir müssten', 'wir dürften', 'wir sollten', 'wir wollten', 'wir möchten'],
-          ['ihr', 'ihr könntet', 'ihr müsstet', 'ihr dürftet', 'ihr solltet', 'ihr wolltet', 'ihr möchtet'],
-          ['sie/Sie', 'sie könnten', 'sie müssten', 'sie dürften', 'sie sollten', 'sie wollten', 'sie möchten']],
-          nota: 'Una diéresis cambia el sentido: *ich musste* = tuve que; *ich müsste* = tendría que. **möchte** es el Konjunktiv II de mögen.' },
         { lbl: 'Los cuatro tiempos de un vistazo', cab: ['', 'Presente', 'Präteritum', 'Perfekt', 'Konjunktiv II'], de: [1, 2, 3, 4], filas: [
           ['können', 'er kann', 'er konnte', 'er hat … können · er hat gekonnt', 'er könnte'],
           ['müssen', 'er muss', 'er musste', 'er hat … müssen · er hat gemusst', 'er müsste'],
@@ -740,32 +858,31 @@ window.TEMA = {
 
   /* La tabla maestra de «Lo esencial»: lo que se aprende de memoria de los cinco temas. */
   memoriza: [
-    { lbl: 'Comparativo y superlativo: los que más salen', corto: 'Comparar', cab: ['', 'Komparativ', 'Superlativ', 'con artículo'], de: [0, 1, 2, 3], filas: [
-      ['schnell', 'schneller', 'am schnellsten', 'der schnellste'], ['alt', 'älter', 'am ältesten', 'der älteste'], ['groß', 'größer', 'am größten', 'der größte'],
-      ['jung', 'jünger', 'am jüngsten', 'der jüngste'], ['teuer', 'teurer', 'am teuersten', 'der teuerste'], ['dunkel', 'dunkler', 'am dunkelsten', 'der dunkelste'],
-      ['gut', 'besser', 'am besten', 'der beste'], ['viel', 'mehr', 'am meisten', 'die meisten'], ['gern', 'lieber', 'am liebsten', '—'],
-      ['hoch', 'höher', 'am höchsten', 'der höchste'], ['nah', 'näher', 'am nächsten', 'der nächste']],
-      nota: 'Tras **-t, -d, -s, -ß, -z**: **-esten** (am ältesten). **groß** es la excepción: am größten.' },
-    { lbl: 'als o wie', corto: 'als · wie', cab: ['', 'la palabra', 'ejemplo'], de: [1, 2], filas: [
-      ['más / menos', 'als', 'Ich bin älter als du.'], ['igual', 'so … wie', 'Ich bin so alt wie du.'], ['no tan', 'nicht so … wie', 'Ich bin nicht so alt wie du.'],
-      ['distinto', 'anders als', 'Das ist anders als hier.'], ['función', 'als', 'Ich arbeite als Ingenieur.'], ['cuando (una vez, pasado)', 'als', 'Als ich ankam, regnete es.'],
-      ['cuando (siempre, presente)', 'wenn', 'Wenn ich Zeit habe, lerne ich.'], ['manera', 'wie', 'Er spricht wie ein Profi.']] },
-    { lbl: 'dass: dónde va cada verbo', corto: 'dass', cab: ['', 'la frase con dass', 'al final'], de: [1, 2], filas: [
-      ['Presente', 'Ich weiß, dass er heute', 'kommt.'], ['Con modal', 'Ich weiß, dass er heute', 'kommen kann.'], ['Perfekt', 'Ich weiß, dass er gestern', 'gekommen ist.'],
-      ['Separable', 'Ich weiß, dass er mich morgen', 'anruft.'], ['Futuro', 'Ich weiß, dass er morgen', 'kommen wird.']],
-      nota: 'Coma antes de **dass**. Con dos verbos, el conjugado es el **último**.' },
-    { lbl: 'Los modales en presente', corto: 'Modales · presente', cab: ['', 'können', 'müssen', 'dürfen', 'sollen', 'wollen', 'möchten'], de: [1, 2, 3, 4, 5, 6], filas: [
-      ['ich', 'ich kann', 'ich muss', 'ich darf', 'ich soll', 'ich will', 'ich möchte'],
-      ['du', 'du kannst', 'du musst', 'du darfst', 'du sollst', 'du willst', 'du möchtest'],
-      ['er/sie/es', 'er kann', 'er muss', 'er darf', 'er soll', 'er will', 'er möchte'],
-      ['wir', 'wir können', 'wir müssen', 'wir dürfen', 'wir sollen', 'wir wollen', 'wir möchten'],
-      ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft', 'ihr sollt', 'ihr wollt', 'ihr möchtet'],
-      ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen', 'sie sollen', 'sie wollen', 'sie möchten']],
-      nota: '**ich = er**, sin terminación. **mögen**: ich mag, du magst, er mag, wir mögen, ihr mögt, sie mögen.' },
-    { lbl: 'Los modales en Präteritum y Konjunktiv II', corto: 'Modales · pasado', cab: ['', 'Präteritum', 'Konjunktiv II', 'qué dice'], de: [1, 2], filas: [
-      ['können', 'ich konnte', 'ich könnte', 'pude · podría'], ['müssen', 'ich musste', 'ich müsste', 'tuve que · tendría que'], ['dürfen', 'ich durfte', 'ich dürfte', 'me dejaron · podría (permiso)'],
-      ['sollen', 'ich sollte', 'ich sollte', 'tenía que · debería'], ['wollen', 'ich wollte', 'ich wollte', 'quería · querría'], ['mögen', 'ich mochte', 'ich möchte', 'me gustaba · quisiera']],
-      nota: 'Pasado **sin** Umlaut; Konjunktiv II **con** Umlaut. **möchte** en pasado → **wollte**.' }
+    { lbl: 'Comparar: trece más que salen en el examen', corto: 'Comparar', cab: ['', 'Komparativ', 'Superlativ', 'con artículo'], de: [0, 1, 2, 3], filas: [
+      ['klein', 'kleiner', 'am kleinsten', 'der kleinste'], ['kurz', 'kürzer', 'am kürzesten', 'der kürzeste'], ['lang', 'länger', 'am längsten', 'der längste'],
+      ['warm', 'wärmer', 'am wärmsten', 'der wärmste'], ['kalt', 'kälter', 'am kältesten', 'der kälteste'], ['stark', 'stärker', 'am stärksten', 'der stärkste'],
+      ['klug', 'klüger', 'am klügsten', 'der klügste'], ['laut', 'lauter', 'am lautesten', 'der lauteste'], ['billig', 'billiger', 'am billigsten', 'der billigste'],
+      ['schön', 'schöner', 'am schönsten', 'der schönste'], ['wichtig', 'wichtiger', 'am wichtigsten', 'der wichtigste'], ['einfach', 'einfacher', 'am einfachsten', 'der einfachste'],
+      ['schwer', 'schwerer', 'am schwersten', 'der schwerste']],
+      nota: 'Los once de arriba (schnell, alt, groß, gut, viel, gern…) más estos trece cubren casi todo el examen. **laut** no lleva Umlaut.' },
+    { lbl: '¿Qué palabra va? Los cinco temas en una tabla', corto: '¿Qué palabra?', cab: ['', 'la palabra', 'ejemplo'], de: [1, 2], filas: [
+      ['más … que', 'als', 'Ich bin älter als du.'], ['tan … como', 'so … wie', 'Ich bin so alt wie du.'], ['cuando (una vez, pasado)', 'als', 'Als ich ankam, regnete es.'],
+      ['cuando (cada vez, presente)', 'wenn', 'Wenn ich Zeit habe, lerne ich.'], ['¿cuándo?', 'wann', 'Wann kommst du?'], ['que (une frases)', 'dass', 'Ich hoffe, dass du kommst.'],
+      ['si (¿sí o no?)', 'ob', 'Ich weiß nicht, ob er kommt.'], ['como (profesión)', 'als', 'Ich arbeite als Ingenieur.'], ['como (manera)', 'wie', 'Er spricht wie ein Profi.'],
+      ['porque', 'weil', 'Ich lerne, weil ich eine Prüfung habe.']],
+      nota: '**als, wenn, dass, ob, weil** abren una subordinada: coma y **verbo al final**. **wann** y **wie** también, en la pregunta indirecta: *Ich weiß nicht, wann er kommt.*' },
+    { lbl: 'Los modales: qué digo para…', corto: 'Modales: qué digo', cab: ['', 'en alemán'], de: [1], filas: [
+      ['Sé nadar.', 'Ich kann schwimmen.'], ['Tengo que trabajar.', 'Ich muss arbeiten.'], ['No hace falta que vengas.', 'Du musst nicht kommen.'],
+      ['Aquí está prohibido fumar.', 'Hier darf man nicht rauchen.'], ['El médico dice que debo dormir más.', 'Der Arzt sagt, ich soll mehr schlafen.'],
+      ['Quiero vivir en Alemania.', 'Ich will in Deutschland leben.'], ['Quisiera un café, por favor.', 'Ich möchte einen Kaffee, bitte.'], ['Deberías descansar.', 'Du solltest dich ausruhen.'],
+      ['¿Podría ayudarme?', 'Könnten Sie mir helfen?'], ['Ayer tuve que trabajar.', 'Gestern musste ich arbeiten.'], ['De niño no sabía nadar.', 'Als Kind konnte ich nicht schwimmen.']],
+      nota: 'Tapa el alemán y dilo en voz alta desde el español. Las conjugaciones completas, con su sujeto, están en *Modalverben* y *Modales en pasado*.' },
+    { lbl: 'Frases para el examen: los cinco temas mezclados', corto: 'Frases del examen', cab: ['', 'en alemán'], de: [1], filas: [
+      ['Mi alemán es mejor que hace un año.', 'Mein Deutsch ist besser als vor einem Jahr.'], ['Múnich es la ciudad más cara de Alemania.', 'München ist die teuerste Stadt Deutschlands.'],
+      ['Lo que más me gusta es leer.', 'Am liebsten lese ich.'], ['Leipzig no es tan caro como Múnich.', 'Leipzig ist nicht so teuer wie München.'],
+      ['Cuanto más practico, mejor hablo.', 'Je mehr ich übe, desto besser spreche ich.'], ['Creo que hoy tengo que trabajar más tiempo.', 'Ich glaube, dass ich heute länger arbeiten muss.'],
+      ['Espero aprobar el examen.', 'Ich hoffe, dass ich die Prüfung bestehe.'], ['Cuando llegué a Alemania, hacía frío.', 'Als ich nach Deutschland kam, war es kalt.'],
+      ['Trabajo como ingeniero.', 'Ich arbeite als Ingenieur.'], ['¿Podría hablar más despacio?', 'Könnten Sie bitte langsamer sprechen?']] }
   ],
 
   /* El simulacro: [frase con ___, [opciones; la primera es la correcta], porqué, español]. Mezcla los cinco temas. */
@@ -851,7 +968,22 @@ window.TEMA = {
     ['Früher ___ ich keinen Kaffee.', ['mochte', 'mögte', 'möchtete'], 'Pasado de mögen: **mochte**.', 'Antes no me gustaba el café.'],
     ['Ich habe gestern lange arbeiten ___.', ['müssen', 'gemusst', 'musste'], 'Perfekt con otro verbo: **dos infinitivos**.', 'Ayer tuve que trabajar mucho tiempo.'],
     ['Früher ___ wir im Büro nicht essen.', ['durften', 'durftet', 'darften'], 'Pasado, wir: **durften**.', 'Antes no podíamos comer en la oficina.'],
-    ['Ich ___ eigentlich mehr lernen, aber ich bin so müde.', ['müsste', 'müsstet', 'müssten'], 'Tendría que, con ich: **ich müsste**.', 'En realidad tendría que estudiar más, pero estoy muy cansado.']
+    ['Ich ___ eigentlich mehr lernen, aber ich bin so müde.', ['müsste', 'müsstet', 'müssten'], 'Tendría que, con ich: **ich müsste**.', 'En realidad tendría que estudiar más, pero estoy muy cansado.'],
+    // Lo de las tablas para memorizar
+    ['Wir suchen einen ___ Tisch.', ['größeren', 'größeres', 'größere'], 'Akkusativ masculino con ein: **einen größeren** Tisch.', 'Buscamos una mesa más grande.'],
+    ['Mit dem ___ Auto sind wir schneller da.', ['neueren', 'neuere', 'neuerem'], 'Dativ con dem: **-en** → dem neuer**en** Auto.', 'Con el coche más nuevo llegamos más rápido.'],
+    ['Das ist ___ beste Freundin.', ['meine', 'mein', 'meinen'], 'Freundin es femenino: **meine** beste Freundin.', 'Es mi mejor amiga.'],
+    ['Ich wohne in ___ Stadt Deutschlands.', ['der schönsten', 'die schönste', 'am schönsten'], 'in (¿dónde?) + Dativ femenino: **der schönsten**.', 'Vivo en la ciudad más bonita de Alemania.'],
+    ['Das ist ___ Weg.', ['der einfachste', 'am einfachsten', 'der einfachster'], 'Delante del sustantivo: **der einfachste** Weg.', 'Es el camino más fácil.'],
+    ['Kaffee trinke ich ___ als Tee.', ['lieber', 'mehr gern', 'gerner'], 'gern → **lieber** → am liebsten.', 'Prefiero el café al té.'],
+    ['Die Miete ist ___ so hoch wie letztes Jahr.', ['doppelt', 'zweimal mehr', 'doppelter'], '**doppelt so … wie** = el doble.', 'La renta es el doble que el año pasado.'],
+    ['___ ich klein war, wohnten wir in Mexiko.', ['Als', 'Wenn', 'Wann'], 'Una época del pasado: **als**.', 'Cuando era pequeño, vivíamos en México.'],
+    ['Ich weiß nicht, ___ der Kurs beginnt.', ['wann', 'als', 'wenn'], 'Pregunta indirecta «¿cuándo?»: **wann**.', 'No sé cuándo empieza el curso.'],
+    ['Ich weiß, dass er ___.', ['sich sehr freut', 'freut sich sehr', 'sehr freut sich'], 'Reflexivo con dass: **sich** cerca del sujeto y el verbo al final.', 'Sé que se alegra mucho.'],
+    ['Es ist wichtig, dass ihr pünktlich ___.', ['seid', 'sind', 'seiet'], 'ihr → **seid**, al final.', 'Es importante que sean puntuales.'],
+    ['___ ich kurz etwas fragen?', ['Dürfte', 'Durfte', 'Darfte'], 'Pregunta muy cortés: **Dürfte ich …?** (Konjunktiv II, con Umlaut).', '¿Podría preguntar algo?'],
+    ['Ihr ___ mehr Wasser trinken.', ['solltet', 'solltest', 'sollten'], 'Consejo a ihr: **ihr solltet**.', 'Deberían tomar más agua.'],
+    ['Wir ___ gestern nicht kommen.', ['konnten', 'könnten', 'konntet'], 'Pasado con wir: **konnten**, sin Umlaut.', 'Ayer no pudimos venir.']
   ]
 };
 </script>
@@ -902,6 +1034,30 @@ TEMA.extra = {
 <script src="temas-tablas.js"></script>
 <script src="temas.js"></script>
 <script src="leccion.js"></script>
+<script>
+/* El mosaico de las reglas (ver el <style> de arriba): tantas columnas como quepan de 340 px, hasta tres; cada tarjeta, en
+   orden, a la columna que va más corta. Se rehace al cambiar de pestaña (solo se mide lo que está a la vista), en «Todo de
+   golpe» y cuando cambia el número de columnas. */
+(function () {
+  function acomodar() {
+    [].forEach.call(document.querySelectorAll('.tm-rcards'), function (box) {
+      if (!box.offsetParent) return;
+      var tarjetas = box._t || (box._t = [].slice.call(box.querySelectorAll('.tm-rc')));
+      var n = Math.max(1, Math.min(3, Math.floor((box.clientWidth + 14) / (340 + 14))));
+      if (box._n === n) return; box._n = n;
+      box.classList.toggle('mosaico', n > 1); box.innerHTML = '';
+      if (n === 1) { tarjetas.forEach(function (t) { box.appendChild(t); }); return; }
+      var cols = []; for (var i = 0; i < n; i++) { var c = document.createElement('div'); c.className = 'tm-rcol'; box.appendChild(c); cols.push(c); }
+      tarjetas.forEach(function (t) { var m = cols[0]; cols.forEach(function (c) { if (c.offsetHeight < m.offsetHeight) m = c; }); m.appendChild(t); });
+    });
+  }
+  var main = document.getElementById('csMain'), pend = 0;
+  function pronto() { if (!pend) pend = requestAnimationFrame(function () { pend = 0; acomodar(); }); }
+  if (main && window.MutationObserver) new MutationObserver(pronto).observe(main, { attributes: true, attributeFilter: ['class'], subtree: true });
+  window.addEventListener('resize', pronto); window.addEventListener('load', function () { [].forEach.call(document.querySelectorAll('.tm-rcards'), function (b) { b._n = 0; }); acomodar(); });
+  acomodar();
+})();
+</script>
 <script src="../Dashboard/prompt-pagina.js" data-pagina="aleman" data-host="nav.nav"></script>
 </body>
 </html>

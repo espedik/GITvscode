@@ -221,7 +221,8 @@ diseño de `temas.css`:
 subtabs de lo fundamental, hazlo mucho mejor con contenido variado y fácil de entender"*), de arriba abajo:
 - **Su encabezado de color** (`.tm-cab`): *Paso 3 de 11*, el título y la idea de la pestaña en una frase grande.
 - **Los pasos** para decidir, numerados en círculos de su color (`.tm-pasos`), y el mapa de grupos.
-- **La tabla maestra**, en la primera pestaña (ver abajo).
+- **La tabla maestra**, en la primera pestaña (ver abajo), y, en las pestañas que traen `memoriza`, sus propias tablas
+  para memorizar bajo *Para memorizar* (`.tm-memo`), después de los pasos y antes de las fichas.
 - **Las fichas de consulta** en dos columnas que se acomodan sin huecos (`.tm-fichas`); la que trae una tabla de tres
   columnas o más va a todo lo ancho.
 - **Las reglas, cada una en su tarjeta** (`reglasHtml()`, `.tm-rc`): su número, la regla o la palabra como título, el para
@@ -280,7 +281,9 @@ Genitiv morado y los de dos casos en ámbar— (`mtCaso`, `MT_CASO`). Con `resal
 demás renglones solo lo que cambia va en el color de su caso; sin él, el renglón con caso va entero en su color. Un renglón
 también toma color por su género (`genero: true`: der, die, das, plural) o por el caso que dice una columna
 (`colorCaso: j`: los verbos con preposición, cada preposición una por una). Lo demás va en casillas grises. **Tapar para
-repasar** (`TEMA_tapar`) cubre las respuestas con un «?» y tocar una casilla la destapa (`TEMA_destapa`).
+repasar** (`TEMA_tapar`) cubre las respuestas con un «?» y tocar una casilla la destapa (`TEMA_destapa`). Una pestaña
+puede traer las suyas en `memoriza` (hoy, las de `examen.html`): cada bloque es independiente —sus botones, su «Tapar
+para repasar», su nota— y `TEMA_maestra(i, m)` pinta la tabla `i` del bloque `m` (`MAESTRAS`; el 0 es el de `TEMA.memoriza`).
 
 Lo que trae cada tema: las preposiciones por caso, una por una, las contracciones y 21 verbos con su preposición; sein,
 haben, werden y können, los modales y 30 irregulares; der neue, ein neuer y guter Kaffee en los cuatro casos, los
@@ -338,20 +341,35 @@ muy completa de los … comunes e irregulares), als y wie, dass, y los modal ver
 pon un botón para que me des estos temas y los estudie de golpe"*. Una página de Lo fundamental —con `temas.js`, su `TEMA` y
 su «Lo esencial»— con los cinco temas, cada uno como una lección:
 
-| Pestaña | Trae |
-|---|---|
-| Lo esencial | Lo más importante (`ALEMAN_TABLAS.examen`), seis ideas, cinco dibujos, la tabla maestra (comparar, als · wie, dass, los modales en presente y en pasado), cinco trucos y nueve frases de su vida |
-| Komparativ | -er + als, el Umlaut y los que no lo llevan, la ortografía (dunkler, teurer, höher), la terminación delante del sustantivo, el caso detrás de als, immer + comparativo, je … desto, mehr y weniger |
-| Superlativ | am …-sten y der …-ste, cuándo -esten y sus excepciones (am größten, am praktischsten), con mein, einer der + plural, so … wie möglich y die meisten |
-| La gran tabla | 108 adjetivos y adverbios en seis grupos —irregulares de verdad, con Umlaut, Umlaut opcional, sin Umlaut, los que cambian la ortografía y los regulares más usados— con positivo, comparativo, superlativo y la forma con artículo, con buscador |
-| als y wie | Diferente → als, igual → so … wie, las cantidades (doppelt so … wie), el caso detrás, als y wie con frase entera, y als «como» y «cuando» frente a wenn y wann |
-| dass | La coma y el verbo al final con uno y dos verbos, los separables, verbo-coma-verbo, sin dass, dass · das · ob, sodass y ohne dass, y la tabla de 42 verbos y frases que traen dass, cada uno con su ejemplo |
-| Modalverben | Los siete conjugados con su sujeto, qué expresa cada uno (22 usos con ejemplo y buscador), muss nicht ≠ darf nicht, mögen o möchten, preguntas, separables, la subordinada, man y brauchen … zu |
-| Modales en pasado | El Präteritum y el Konjunktiv II completos, los cuatro tiempos de un vistazo, möchte → wollte, el Perfekt con dos infinitivos, pedir con cortesía (könnten), aconsejar (solltest) y suponer (muss, dürfte, könnte) |
+Cada pestaña abre con sus pasos y, enseguida, **Para memorizar**: sus tablas en casillas grandes con *Tapar para repasar*,
+las de declinar con cada caso en su color. Después van las fichas, las reglas con ejemplos, la tabla de consulta, *Ponte a
+prueba* y los errores típicos. Adán, 15-dic-2026: *"pon mucha más información y más clara y ponme más tablas para que pueda
+memorizar … y además ponle buen diseño que algunas cosas están mal ordenadas"*.
 
-En total: 180 ejemplos traducidos, 59 errores típicos y tres dibujos propios en `visuales.js` —als o wie con dos barras
-(`cmp-balanza`), dass que manda el verbo al final (`dass-final`) y un modal en cinco momentos (`modal-zeiten`)—, además de la
-escalera del comparativo, los modales y los conectores.
+| Pestaña | Para memorizar | Y además |
+|---|---|---|
+| Lo esencial | Trece comparativos más (los once primeros ya están en *Lo más importante*), ¿qué palabra va? (als, so … wie, wenn, wann, dass, ob, wie, weil), los modales desde el español y diez frases del examen | Lo más importante (`ALEMAN_TABLAS.examen`), seis ideas, cinco dibujos, cinco trucos y nueve frases de su vida |
+| Komparativ | Las siete formas de comparar; der + comparativo y ein + comparativo en Nom · Akk · Dat; la ortografía (dunkler, teurer, leiser, höher) con su superlativo | -er + als, el Umlaut, el caso detrás de als, immer + comparativo, je … desto, mehr y weniger |
+| Superlativ | am …-sten o der …-ste; der + superlativo y mein + superlativo en los tres casos; -sten o -esten; para reforzar (am allerbesten, einer der besten) | con mein, einer der + plural, so … wie möglich, die meisten, «muy» no es superlativo |
+| La gran tabla | Los ocho irregulares; 16 con Umlaut y 14 sin Umlaut, con comparativo y superlativo | 108 adjetivos y adverbios en seis grupos con positivo, comparativo, superlativo y la forma con artículo, con buscador |
+| als y wie | Diferente o igual (siete fórmulas); als, wenn o wann (ocho casos); los otros trabajos de als y wie | las cantidades, el caso detrás, als y wie con frase entera, als ob y sowohl … als auch |
+| dass | dass en ocho tiempos y formas, la frase sola junto a la de dass; dass y sus primos (das, ob, weil, wenn, damit); 14 frases hechas desde el español | La fórmula, verbo-coma-verbo, sin dass, sodass y ohne dass, y la tabla de 42 verbos y frases que traen dass |
+| Modalverben | Los siete en presente con su sujeto, en dos tablas; qué significa cada uno y negado; dónde va cada pieza | qué expresa cada modal (22 usos con buscador), mögen o möchten, preguntas, separables, la subordinada, man y brauchen … zu |
+| Modales en pasado | Präteritum y Konjunktiv II completos con su sujeto, en cuatro tablas; pedir y aconsejar con Konjunktiv II | los cuatro tiempos de un vistazo, möchte → wollte, el Perfekt con dos infinitivos y suponer (muss, dürfte, könnte) |
+
+En total: 31 tablas para memorizar con 254 renglones, 180 ejemplos traducidos, 59 errores típicos y tres dibujos propios en
+`visuales.js` —als o wie con dos barras (`cmp-balanza`), dass que manda el verbo al final (`dass-final`) y un modal en cinco
+momentos (`modal-zeiten`)—, además de la escalera del comparativo, los modales y los conectores.
+
+**El diseño propio de la página** (un `<style>` y un guion en `examen.html`):
+- **Las reglas, en mosaico**: en la rejilla de `temas.css` cada fila medía lo que su tarjeta más alta y dejaba media tarjeta
+  en blanco. El guion reparte las tarjetas en columnas de 340 px como mínimo, hasta tres, cada una a la columna más corta y
+  en su orden (1, 2, 3 arriba). Se rehace al cambiar de pestaña, en *Todo de golpe* y al cambiar el número de columnas
+  (`.tm-rcards.mosaico`, `.tm-rcol`).
+- **En el teléfono**, las tablas para memorizar de cuatro y cinco columnas van con letra un punto más chica y la columna de la
+  izquierda más angosta, para que ninguna palabra se parta: a 390 px, ninguna casilla de las 31 tablas parte una palabra.
+- Las tablas de conjugar van **con su sujeto en cada casilla** (*ich kann*, *du kannst*) y partidas en dos o tres verbos por
+  tabla: siete columnas no caben en el teléfono sin partir *du möchtest*.
 
 **Todo de golpe** (`TEMA.golpe`; `golpe()` y `TEMA_golpe()` en `temas.js`): un botón en la portada y otro al principio de las
 pestañas ponen todas las pestañas seguidas, en orden, con el simulacro al final. Las pestañas pasan a ser un índice que baja
@@ -359,10 +377,13 @@ hasta su tema, no hay «Anterior / Siguiente» y un dibujo que ya salió más ar
 vuelve a la vista por pestañas, en la que estabas leyendo. `examen.html#todo` abre así: es el destino del botón *Estudiar todo
 de golpe* del inicio. Las teclas 1 a 3 del simulacro solo responden con el simulacro a la vista.
 
-**El simulacro** es su *Practica*: 20 frases al azar de 76 que mezclan los cinco temas. Guarda la última y la mejor ronda en
-`aleman_examen_v1`, que enseñan *Tu examen* en el inicio y la pestaña *Examen* de la ventana del Dashboard. El control de
-*Alemán de hoy* del verificador avisa si la página pierde su botón o si el inicio o la ventana dejan de llevar a ella.
-Medido a 2048, 1600 y 390 px, por pestañas y todo de golpe, y dentro de la ventana: sin desplazamiento horizontal ni errores.
+**El simulacro** es su *Practica*: 20 frases al azar de 90 que mezclan los cinco temas, también lo de las tablas para memorizar
+(la declinación del comparativo y del superlativo, als · wenn · wann, dass con reflexivo, dürfte y solltet). Guarda la última
+y la mejor ronda en `aleman_examen_v1`, que enseñan *Tu examen* en el inicio y la pestaña *Examen* de la ventana del
+Dashboard. El control de *Alemán de hoy* del verificador avisa si la página pierde su botón o si el inicio o la ventana dejan
+de llevar a ella.
+Medido a 2048, 1600, 1194 y 390 px, claro y oscuro, por pestañas y todo de golpe, y dentro de la ventana: sin desplazamiento
+horizontal ni errores.
 
 ## `vocabulario.html` — donde se trabaja el vocabulario
 

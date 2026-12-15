@@ -212,7 +212,7 @@
 /* Escalera del comparativo */
 .vs-escaleras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @container (min-width:640px){.vs-escaleras{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@container (min-width:1180px){.vs-escaleras{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@container (min-width:1900px){.vs-escaleras{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .vs-esc{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:4px;padding:10px 10px 0;border-radius:14px;border:1px solid var(--border);background:rgba(0,0,0,.02);overflow:hidden}
 .vs-esc>div{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:7px 6px;border-radius:8px 8px 0 0;background:rgba(0,0,0,.05);border-top:4px solid var(--k,var(--es-nom));text-align:center}
 .vs-esc>div:nth-child(1){height:58px}.vs-esc>div:nth-child(2){height:84px}.vs-esc>div:nth-child(3){height:110px}
