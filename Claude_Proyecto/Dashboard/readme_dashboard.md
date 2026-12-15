@@ -629,6 +629,14 @@ abrir otra página) los atiende el mismo receptor. Medido: a 2048×1040 la tabla
 1600×1000, 400×776 y 1010×776; a 390, la tabla 368×338 encima de la página, 368×506 —las mismas medidas que Casos—, sin
 desplazamiento horizontal ni tablas que se salgan de su panel.
 
+**Tu examen** (Adán, 14-dic-2026: *"reúne estos temas para poder estudiar y pon un botón para que me des estos temas y
+los estudie de golpe"*): la pestaña **Examen** va en el grupo de *Hoy*, después de la lección, con su punto rojo
+(`data-alv-tab="examen"`), y abre `examen.html` de la app de Alemán en su iframe (`#alemanTemExamen`; `examen` en
+`AL_TEMAS`), como los temas a fondo: Komparativ, Superlativ, la gran tabla, als y wie, dass y los modales, con su botón
+**Todo de golpe** que los pone seguidos (ver `../Aleman/readme_aleman.md` → *`examen.html` — tu examen*). La pestaña dice tu
+mejor simulacro (`aleman_examen_v1`, en `alemanTabsTxt()`). Medido a 2048×1040: el examen mide 2030×874; a 390, 372×704;
+sin desplazamiento horizontal, por pestañas y todo de golpe.
+
 **Qué lección toca** lo dice `ALEMAN_LECCIONES.queToca()`, de `../Aleman/lecciones-datos.js`: la misma regla
 que el inicio de Alemán (ver *Lo decide Coach*). **«‹» / «Siguiente ›»** recorren el orden de Coach
 (`ALEMAN_LECCIONES.orden()`: el Kapitel en curso, luego el A2 y el A1) y la elección se queda en

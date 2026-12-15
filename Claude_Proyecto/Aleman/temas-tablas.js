@@ -1,7 +1,7 @@
 /* ══ temas-tablas.js — lo más importante de cada tema de Lo fundamental ══
 
    Adán, 3-dic-2026: "de primera instancia muéstrame lo más importante de cada tema". Lo que se sabe de memoria de cada
-   tema —Casos y los nueve de temas.js— abre su primera pestaña como «Lo más importante», en tarjetas con tablas grandes
+   tema —Casos, los nueve de temas.js y el examen— abre su primera pestaña como «Lo más importante», en tarjetas con tablas grandes
    (ALEMAN_IMPORTANTE, al pie; lo llaman temas.js y casos.html). Las páginas traen todo esto desarrollado, con ejemplos
    y práctica.
 
@@ -233,6 +233,28 @@
       { h: 'Pero, sino, sí', lista: ['**aber**: pero · **sondern**: sino, tras nicht/kein · **doch**: sí, contra una negación', '**auch**: también · **auch nicht**: tampoco · **sogar**: incluso'] },
       { h: 'El tono', lista: ['**mal**: petición amable — [Kannst du mal kommen?]', '**denn**: pregunta con interés — [Was ist denn los?]', '**doch**: anima — [Komm doch mit!]', '**ja**: obvio o sorpresa — [Das ist ja super!]'] },
       { h: 'Cuánto', lista: ['ein bisschen · ziemlich · sehr · so · **zu** (demasiado: no sirve)'] }
+    ] },
+    examen: { titulo: 'Lo que tienes que saber para el examen', bloques: [
+      { h: 'Comparar en tres escalones', ancho: true, tabla: { cab: ['', 'Positiv', 'Komparativ + als', 'Superlativ'], de: [1, 2, 3], filas: [
+        ['regular', 'schnell', 'schneller', 'am schnellsten · der schnellste'], ['con Umlaut', 'alt · groß · jung', 'älter · größer · jünger', 'am ältesten · am größten · am jüngsten'],
+        ['-el, -er', 'dunkel · teuer', 'dunkler · teurer', 'am dunkelsten · am teuersten'], ['irregular', 'gut', 'besser', 'am besten · der beste'],
+        ['irregular', 'viel', 'mehr', 'am meisten · die meisten'], ['irregular', 'gern', 'lieber', 'am liebsten'],
+        ['irregular', 'hoch', 'höher', 'am höchsten · der höchste'], ['irregular', 'nah', 'näher', 'am nächsten · der nächste']] },
+        nota: 'Tras **-t, -d, -s, -ß, -z**: **-esten** (am ältesten, am kürzesten). **groß → am größten** es la excepción. Delante del sustantivo, con su terminación: [eine größere Wohnung, der beste Döner].' },
+      { h: 'als o wie', lista: ['**Diferente** → comparativo + **als**: [größer als du]', '**Igual** → **so … wie**: [so groß wie du]', '**No tanto** → **nicht so … wie**: [nicht so groß wie du]',
+        'Detrás, el mismo caso: [als ich], no [als mich]', '**als** también es «como» (función) y «cuando» (una vez, en el pasado): [als Ingenieur] · [Als ich ankam, …]'] },
+      { h: 'dass', lista: ['**Coma** antes de dass', 'El verbo conjugado **al final**: […, dass er heute kommt.]', 'Con modal: [dass ich arbeiten muss] · Perfekt: [dass ich gearbeitet habe]',
+        'Si va primero, verbo-coma-verbo: [Dass du da bist, freut mich.]', '**dass** une frases; **das** es artículo o relativo; **ob** es «si»'] },
+      { h: 'Los modales en presente', tabla: { cab: ['', 'können', 'müssen', 'dürfen', 'wollen'], de: [1, 2, 3, 4], filas: [
+        ['ich', 'ich kann', 'ich muss', 'ich darf', 'ich will'], ['du', 'du kannst', 'du musst', 'du darfst', 'du willst'], ['er/sie/es', 'er kann', 'er muss', 'er darf', 'er will'],
+        ['wir', 'wir können', 'wir müssen', 'wir dürfen', 'wir wollen'], ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft', 'ihr wollt'], ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen', 'sie wollen']] },
+        nota: '**sollen**: ich soll, du sollst, er soll · **möchten**: ich möchte, du möchtest, er möchte · **mögen**: ich mag, du magst, er mag.' },
+      { h: 'Qué dice cada modal', lista: ['**können**: poder, saber · **dürfen**: tener permiso', '**müssen**: tener que · **sollen**: deber (lo dice otro)', '**wollen**: querer · **möchten**: quisiera · **mögen**: gustar',
+        '**muss nicht** = no hace falta · **darf nicht** = prohibido', 'El modal en la posición 2 y el infinitivo **al final**, sin zu: [Ich muss heute arbeiten.]'] },
+      { h: 'Los modales en pasado y en Konjunktiv II', tabla: { cab: ['', 'Präteritum', 'Konjunktiv II'], de: [1, 2], filas: [
+        ['können', 'ich konnte', 'ich könnte'], ['müssen', 'ich musste', 'ich müsste'], ['dürfen', 'ich durfte', 'ich dürfte'], ['sollen', 'ich sollte', 'ich sollte'],
+        ['wollen', 'ich wollte', 'ich wollte'], ['mögen · möchten', 'ich mochte · ich wollte', 'ich möchte']] },
+        nota: 'Pasado **sin** Umlaut; Konjunktiv II **con** Umlaut. [Könnten Sie …?] para pedir; [Du solltest …] para aconsejar.' }
     ] }
   };
 

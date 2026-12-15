@@ -272,8 +272,10 @@ function datos(crudo) {
     const a = antes[k], igual = a && !a.borrado && a.json === json && JSON.stringify(a.valor) === JSON.stringify(valor);
     claves[k] = { cambiado: igual ? a.cambiado : ahora, json: json, valor: valor };
   });
-  // Lo que ya no está en la PC se borra también en los demás dispositivos.
-  Object.keys(antes).forEach(k => { if (!claves[k]) claves[k] = antes[k].borrado ? antes[k] : { cambiado: ahora, borrado: true }; });
+  // Lo que ya no está en la PC se borra también en los demás dispositivos. Una clave que dejó de viajar (el código ya no la
+  // usa: dash-aleman-tabla, al quitar la tabla de un lado de la ventana) sale del archivo sin aviso de borrado: el control
+  // de datos que viajan no deja en el repositorio público ninguna clave que no sea del proyecto.
+  Object.keys(antes).forEach(k => { if (!claves[k] && viaja(k, del)) claves[k] = antes[k].borrado ? antes[k] : { cambiado: ahora, borrado: true }; });
   const ks = Object.keys(claves).sort();
   if (ks.length === Object.keys(antes).length && ks.every(k => antes[k] && antes[k].cambiado === claves[k].cambiado)) return dd('sin cambios');
   const L = [];

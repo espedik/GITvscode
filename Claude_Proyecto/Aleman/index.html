@@ -180,6 +180,20 @@ h1,h2,h3,p{margin:0}
   .ini-gram small{text-align:left}
   .ini-pie{padding:20px 16px 32px}
 }
+
+/* ── Tu examen: los cinco temas de examen.html y el botón para estudiarlos de golpe ── */
+.ini-examen{display:flex;flex-wrap:wrap;background:var(--sup);border:1px solid var(--linea);border-left:6px solid var(--rojo);border-radius:20px;overflow:hidden}
+.ini-examen>img{flex:1 1 280px;min-width:0;width:100%;min-height:240px;max-height:440px;object-fit:cover}
+.ini-examen-txt{flex:3 1 560px;min-width:0;padding:28px 34px;display:flex;flex-direction:column;gap:12px}
+.ini-examen h2{font:800 34px/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.01em}
+.ini-examen-temas{display:flex;flex-wrap:wrap;gap:8px}
+.ini-examen-temas a{flex:1 1 140px;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--linea2);border-radius:12px;background:var(--bg)}
+.ini-examen-temas a:hover{border-color:var(--rojo)}
+.ini-examen-temas b{font:700 16px/1.25 'Playfair Display',Georgia,serif}
+.ini-examen-temas small{font-size:13px;font-weight:700;color:var(--t2)}
+.ini-btn-rojo{background:var(--rojo)}
+.ini-btn-rojo:hover{background:var(--rojo-t)}
+@media (max-width:640px){ .ini-examen>img{min-height:170px;max-height:220px} .ini-examen-txt{padding:22px 20px} .ini-examen h2{font-size:26px} .ini-examen-temas a{flex-basis:140px} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .ini-barra-p i,.ini-tarjeta{transition:none} }
 </style>
 </head>
@@ -189,6 +203,7 @@ h1,h2,h3,p{margin:0}
   <a href="index.html" class="ini-marca" aria-label="Deutsch, inicio"><span class="ini-bandera" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch</a>
   <div class="ini-nav">
     <a href="#hoy" class="on">Hoy</a>
+    <a href="#examen">Examen</a>
     <a href="#k10">Kapitel 10</a>
     <a href="#a2">A2</a>
     <a href="#a1">A1</a>
@@ -200,6 +215,33 @@ h1,h2,h3,p{margin:0}
 </nav>
 
 <main class="ini">
+
+  <!-- ══ TU EXAMEN: los cinco temas en una página (examen.html) y el botón para estudiarlos de golpe ══
+       Adán, 14-dic-2026: "reúne estos temas para poder estudiar y pon un botón para que me des estos temas y los estudie
+       de golpe". Lo de abajo (tu mejor simulacro) sale de `aleman_examen_v1`, que guarda la práctica de examen.html. -->
+  <section id="examen" class="ini-examen" aria-labelledby="examenT">
+    <img src="fotos/a2-08.jpg" alt="Matrioskas de mayor a menor" title="Foto: archer10 (Dennis) · Flickr · BY-SA 2.0">
+    <div class="ini-examen-txt">
+      <p class="ini-ceja">Tu examen</p>
+      <h2 id="examenT" lang="de">Komparativ · Superlativ · als / wie · dass · Modalverben</h2>
+      <p class="ini-desc">Los cinco temas en una sola página, cada uno como lección completa: la gran tabla de adjetivos regulares e irregulares, als y wie, dass, los modales en presente, pasado y Konjunktiv II, y un simulacro que los mezcla.</p>
+      <div class="ini-examen-temas">
+        <a href="examen.html#komparativ"><b lang="de">größer als</b><small>Komparativ</small></a>
+        <a href="examen.html#superlativ"><b lang="de">am größten</b><small>Superlativ</small></a>
+        <a href="examen.html#tabla"><b lang="de">gut · besser · am besten</b><small>La gran tabla</small></a>
+        <a href="examen.html#alswie"><b lang="de">als · so … wie</b><small>als y wie</small></a>
+        <a href="examen.html#dass"><b lang="de">…, dass er kommt</b><small>dass</small></a>
+        <a href="examen.html#modal"><b lang="de">ich kann · ich muss</b><small>Modalverben</small></a>
+        <a href="examen.html#modalzeit"><b lang="de">konnte · könnte</b><small>Modales en pasado</small></a>
+      </div>
+      <p class="ini-ritmo" id="examenRitmo">Empieza por «Lo esencial» y termina con el simulacro: sacar la respuesta de memoria fija más que releer.</p>
+      <div class="ini-botones">
+        <a class="ini-btn ini-btn-rojo" href="examen.html#todo">Estudiar todo de golpe →</a>
+        <a class="ini-btn2" href="examen.html">Por temas</a>
+        <a class="ini-btn2" href="examen.html#practica">Hacer el simulacro</a>
+      </div>
+    </div>
+  </section>
 
   <!-- ══ HOY: la lección que toca y un repaso corto ══ -->
   <section id="hoy" class="ini-hoy" aria-label="Hoy">
@@ -292,6 +334,7 @@ h1,h2,h3,p{margin:0}
             <a href="pronombres.html"><span>Los pronombres, a fondo</span><small lang="de">mich · mir · mein · sich</small></a>
             <a href="numeros.html"><span>Números, hora y fechas</span><small lang="de">einundzwanzig · halb neun</small></a>
             <a href="particulas.html"><span>Las palabras pequeñas</span><small lang="de">schon · noch · erst · doch</small></a>
+            <a href="examen.html"><span>Tu examen: los cinco temas</span><small lang="de">größer als · dass · können</small></a>
             <a href="verbos.html#irregulares"><span>Verbos irregulares</span><small lang="de">fahren · fuhr · ist gefahren</small></a>
             <a href="gramatica.html#tabla-maestra"><span>Tabla maestra</span><small lang="de">der · den · dem · des</small></a>
             <a href="gramatica.html#art-indefinido"><span>Artículos y pronombres</span><small lang="de">ein · kein · ich · mich · mir</small></a>
@@ -478,6 +521,18 @@ h1,h2,h3,p{margin:0}
   var n = document.querySelectorAll('[data-leccion]').length;
   $('pieCuenta').textContent = 'Deutsch A1 y A2 · ' + n + ' lecciones' + (V ? ' · ' + nf(V.voc.length) + ' palabras' : '');
 
+
+  // ── Tu examen: tu mejor simulacro, de `aleman_examen_v1` (lo guarda la práctica de examen.html) ──
+  (function () {
+    var el = $('examenRitmo'), d = null;
+    try { d = JSON.parse(localStorage.getItem('aleman_examen_v1') || 'null'); } catch (e) { d = null; }
+    if (!el || !d || !d.rondas) return;
+    var pct = d.de ? Math.round(d.mejor / d.de * 100) : 0, f = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.fecha || '');
+    var cuando = f ? ', el ' + (+f[3]) + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][+f[2] - 1] : '';
+    el.innerHTML = 'Tu mejor simulacro: <b>' + nf(d.mejor) + ' de ' + nf(d.de) + '</b> (' + pct + ' %) · el último' + esc(cuando) + ': ' + nf(d.ultimo) + ' de ' + nf(d.de) +
+      ' · ' + nf(d.rondas) + (d.rondas === 1 ? ' ronda' : ' rondas') + (pct < 80 ? '. Repite hasta pasar del 80 %.' : '. Vas listo: repasa lo que fallaste.');
+    el.classList.toggle('alerta', pct < 80);
+  })();
   // ── La barra marca la sección que estás viendo ──────────────────────────────────────────
   if ('IntersectionObserver' in window) {
     var enlaces = [].slice.call(document.querySelectorAll('.ini-nav a[href^="#"]'));

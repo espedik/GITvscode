@@ -451,5 +451,54 @@
     }
   };
 
+  /* ── El examen: comparar, dass y los modales en el tiempo (examen.html) ── */
+  // Max y Tim como dos barras: Max en el color de su lado, Tim en gris. a y b, la altura de 0 a 1.
+  function barras(a, b) {
+    var y = function (h) { return 92 - Math.round(h * 70); };
+    return '<svg viewBox="0 0 160 112" width="100%" height="112" aria-hidden="true" style="max-width:220px;display:block;margin:2px auto 4px">' +
+      '<line x1="10" y1="92" x2="150" y2="92" style="stroke:var(--text3);stroke-width:1.5"/>' +
+      '<rect x="38" y="' + y(a) + '" width="30" height="' + (92 - y(a)) + '" rx="6" style="fill:var(--k)"/>' +
+      '<rect x="92" y="' + y(b) + '" width="30" height="' + (92 - y(b)) + '" rx="6" style="fill:var(--text3);opacity:.55"/>' +
+      '<text x="53" y="107" text-anchor="middle" style="font:700 11px Inter,sans-serif;fill:var(--text)">Max</text>' +
+      '<text x="107" y="107" text-anchor="middle" style="font:700 11px Inter,sans-serif;fill:var(--text)">Tim</text></svg>';
+  }
+  V['cmp-balanza'] = {
+    t: '¿als o wie? Mira la altura', d: 'Max y Tim, tres veces. Si son distintos, comparativo + als; si son iguales, so … wie.',
+    p: 'La regla del examen: **con -er → als** (*größer als, mehr als, lieber als*). **Sin -er → so … wie** (*so groß wie, nicht so groß wie*). Detrás, el mismo caso que lo comparado: *als **ich***, *wie **du***.',
+    html: function () {
+      function lado(c, h, s, a, b, L) {
+        return '<div class="vs-lado"' + k(c) + '><h5>' + h + '<small>' + s + '</small></h5>' + barras(a, b) + '<ul>' +
+          L.map(function (x) { return '<li><span lang="de" style="font-size:16px">' + de(x[0]) + '</span><span class="es">' + esc(x[1]) + '</span></li>'; }).join('') + '</ul></div>';
+      }
+      return '<div class="vs-dos" style="--n:3">' +
+        lado(C.akk, 'Max es más alto', 'diferente → -er + als', 1, 0.62, [['Max ist [größer als] Tim.', 'Max es más alto que Tim.'], ['Tim ist [kleiner als] Max.', 'Tim es más bajo que Max.']]) +
+        lado(C.nom, 'Son iguales', 'igual → so … wie', 0.8, 0.8, [['Max ist [so groß wie] Tim.', 'Max es tan alto como Tim.'], ['Max ist [genauso groß wie] Tim.', 'Max es igual de alto que Tim.']]) +
+        lado(C.dat, 'Max es más bajo', 'no tanto → nicht so … wie', 0.55, 0.9, [['Max ist [nicht so groß wie] Tim.', 'Max no es tan alto como Tim.'], ['Max ist [kleiner als] Tim.', 'Max es más bajo que Tim.']]) + '</div>';
+    }
+  };
+
+  V['dass-final'] = {
+    t: 'dass manda el verbo al final', d: 'La misma idea sola y detrás de «Ich weiß, dass …»: el verbo conjugado se va a la última columna.',
+    p: 'Tras **dass** (y weil, wenn, ob, als): coma, el sujeto pegado a la conjunción y el verbo **conjugado al final**. Con dos verbos, el conjugado es el último: *dass er kommen **kann***, *dass er gekommen **ist***. Si la frase con dass va primero, el otro verbo va justo después de la coma.',
+    html: function () {
+      return campos([['Frase sola', 'Er', 'kommt', 'heute zum Kurs.', ''], ['Con dass', 'k:…, dass', '', 'er heute zum Kurs', 'kommt.'],
+        ['Con modal', 'k:…, dass', '', 'er heute zum Kurs', 'kommen kann.'], ['Perfekt', 'k:…, dass', '', 'er gestern zum Kurs', 'gekommen ist.'],
+        ['Separable', 'k:…, dass', '', 'er heute', 'mitkommt.'], ['dass primero', 'k:Dass er kommt,', 'freut', 'mich.', '']],
+        ['Posición 1', 'Verbo', 'En medio', 'Final']);
+    }
+  };
+
+  V['modal-zeiten'] = {
+    t: 'Un modal en cinco momentos', d: 'müssen en presente, en pasado, en Perfekt, en Konjunktiv II y detrás de dass.',
+    p: 'Pasado **sin Umlaut** (*musste, konnte, durfte*); Konjunktiv II **con Umlaut** (*müsste, könnte, dürfte*). Una diéresis cambia «tuve que» por «tendría que». Y **möchte** no tiene pasado: *ich wollte*.',
+    html: function () {
+      return carriles([{ h: 'Presente', s: 'tengo que', c: C.nom, chips: ['ich muss', 'du musst', 'er muss'], ej: [['Ich {muss} heute lange [arbeiten].', 'Hoy tengo que trabajar mucho.']] },
+        { h: 'Präteritum', s: 'tuve que · sin Umlaut', c: C.akk, chips: ['ich musste', 'ich konnte', 'ich durfte', 'ich wollte'], ej: [['Gestern {musste} ich lange [arbeiten].', 'Ayer tuve que trabajar mucho.']] },
+        { h: 'Perfekt', s: 'dos infinitivos al final', c: C.amb, chips: ['habe … müssen', 'habe … können'], ej: [['Ich {habe} gestern lange [arbeiten müssen].', 'Ayer tuve que trabajar mucho.']] },
+        { h: 'Konjunktiv II', s: 'tendría que · con Umlaut', c: C.gen, chips: ['ich müsste', 'ich könnte', 'ich sollte'], ej: [['Ich {müsste} mehr [schlafen].', 'Tendría que dormir más.']] },
+        { h: 'Tras dass, weil…', s: 'el modal cierra la frase', c: C.dat, chips: ['…, dass ich … muss'], ej: [['Ich glaube, dass ich morgen [arbeiten] {muss}.', 'Creo que mañana tengo que trabajar.']] }]);
+    }
+  };
+
   window.ALEMAN_VISUAL = V;
 })();

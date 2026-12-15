@@ -1,12 +1,13 @@
 /* ══ temas.js — pinta un tema de gramática a fondo desde su contenido (window.TEMA) ══
 
-   Lo usan preposiciones.html, verbos.html, adjetivos.html, frase.html, preguntas.html, genero.html, pronombres.html, numeros.html y particulas.html: cada una trae su TEMA y este archivo arma el
+   Lo usan preposiciones.html, verbos.html, adjetivos.html, frase.html, preguntas.html, genero.html, pronombres.html, numeros.html, particulas.html y examen.html: cada una trae su TEMA y este archivo arma el
    encabezado, las pestañas, cada panel y la práctica, con el diseño de temas.css. Una pestaña a la vez; el ancla abre la
    suya (preposiciones.html#dativ). La práctica guarda la última y la mejor ronda en `TEMA.clave` —el Dashboard la lee
    para decirlo en su pestaña—.
 
    TEMA = {
      clave, ronda,                                   la clave de localStorage y cuántas frases por ronda
+     golpe,                                          true: el botón «Todo de golpe» pone todas las pestañas seguidas (#todo)
      hero: { k, h1, lead, frase: [alemán, español] }, h1 admite <em>; en la frase, [corchetes] = lo que se subraya
      tabs: [{ k, t, sub, c, alias:[], h2, p,         la pestaña: su clave, nombre, detalle (al pasar el cursor), color y otros nombres del ancla
               grupos: [{ t, p, c, chips: [[de, es]] }], un mapa de un vistazo
@@ -41,8 +42,9 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function marca(s) { return esc(s).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>'); }
-  // El texto en español admite negritas con **…**. Una terminación (-en, -er, -es) no se parte al final del renglón.
-  function txt(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(«/>])(-[a-zäöüß]+)/gi, '$1<span class="nw">$2</span>'); }
+  // El texto en español admite negritas con **…** y cursivas con *…* (un ejemplo en alemán dentro de la explicación), como
+  // en esencial.js. Una terminación (-en, -er, -es) no se parte al final del renglón.
+  function txt(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/(^|[\s(«/>])(-[a-zäöüß]+)/gi, '$1<span class="nw">$2</span>'); }
   function leer() { try { return JSON.parse(localStorage.getItem(T.clave) || '{}') || {}; } catch (e) { return {}; } }
   function guardar(o) { try { localStorage.setItem(T.clave, JSON.stringify(o)); } catch (e) { /* sin almacenamiento, sin récord */ } }
   function sinAcento(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss'); }
@@ -280,6 +282,7 @@
   document.addEventListener('keydown', function (e) {
     var pr = document.querySelector('.cs-panel[data-tab="practica"]');
     if (!pr || !pr.classList.contains('on') || !PR || PR.i >= PR.items.length || /input|textarea/i.test((e.target || {}).tagName || '')) return;
+    if (GOLPE) { var rp = pr.getBoundingClientRect(); if (rp.bottom < 120 || rp.top > window.innerHeight - 120) return; }   // todo seguido: solo con la práctica a la vista
     if (/^[1-9]$/.test(e.key)) responder(+e.key - 1);
     else if (e.key === 'Enter') siguiente();
   });
@@ -288,7 +291,10 @@
   var TABS = T.tabs.concat([{ k: 'practica', t: 'Practica', sub: RONDA + ' frases', c: '#1a1a1a' }]);
   function ver(k, sinAncla) {
     k = String(k || '').toLowerCase();
+    if (T.golpe && k === 'todo') { golpe(true, sinAncla); return; }
     var t = TABS.filter(function (x) { return x.k === k || (x.alias || []).indexOf(k) >= 0; })[0] || TABS[0];
+    // En «Todo de golpe», tocar una pestaña baja hasta su tema, sin salir del modo.
+    if (GOLPE) { var pg = document.querySelector('.cs-panel[data-tab="' + t.k + '"]'); if (pg) window.scrollTo(0, pg.getBoundingClientRect().top + window.scrollY - tapa() - 12); return; }
     document.querySelectorAll('.cs-panel').forEach(function (p) { p.classList.toggle('on', p.dataset.tab === t.k); });
     document.querySelectorAll('.cs-tab').forEach(function (b) { var on = b.dataset.tab === t.k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     if (t.k === 'practica' && !PR) nuevaRonda();
@@ -299,18 +305,51 @@
     window.scrollTo(0, 0);
   }
   window.TEMA_ver = ver;
+
+  /* «Todo de golpe» (Adán, 14-dic-2026: "reúne estos temas para poder estudiar y pon un botón para que me des estos temas y
+     los estudie de golpe"). Con `T.golpe`, un botón en la portada y otro al principio de las pestañas ponen todas las
+     pestañas seguidas, en su orden, con la práctica al final; las pestañas pasan a ser un índice que baja hasta su tema, y
+     el mismo botón vuelve a la vista por pestañas, en la que estabas leyendo. El ancla #todo abre la página así. */
+  var GOLPE = false;
+  // Lo que tapa la barra de pestañas fija arriba (a la izquierda, dentro de la ventana con sitio, no tapa nada).
+  function tapa() {
+    var b = document.querySelector('.cs-tabs'); if (!b) return 0;
+    var r = b.getBoundingClientRect(); return r.width < window.innerWidth / 2 ? 0 : (parseFloat(getComputedStyle(b).top) || 0) + r.height;
+  }
+  function golpe(on, sinAncla) {
+    var vuelve = null;
+    if (!on && GOLPE) { var tope = tapa() + 60; [].forEach.call(document.querySelectorAll('.cs-panel'), function (p) { if (p.getBoundingClientRect().top <= tope) vuelve = p.dataset.tab; }); }
+    GOLPE = !!on;
+    document.documentElement.classList.toggle('tm-golpe', GOLPE);
+    [].forEach.call(document.querySelectorAll('[data-golpe]'), function (b) {
+      b.classList.toggle('on', GOLPE); b.setAttribute('aria-pressed', GOLPE ? 'true' : 'false');
+      b.innerHTML = (b.classList.contains('cs-tab') ? '<i></i>' : '') + esc(GOLPE ? 'Ver por pestañas' : b.dataset.golpe);
+    });
+    if (!GOLPE) { ver(vuelve || TABS[0].k); return; }
+    [].forEach.call(document.querySelectorAll('.cs-panel'), function (p) { p.classList.add('on'); });
+    [].forEach.call(document.querySelectorAll('.cs-tab[data-tab]'), function (b) { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); });
+    T.tabs.forEach(function (t) { if (document.querySelector('.tm-prueba[data-tab="' + t.k + '"] .tm-pq:empty')) window.TEMA_prueba(t.k); });
+    if (!PR) nuevaRonda();
+    if (!sinAncla) { try { history.replaceState(null, '', '#todo'); } catch (e) { /* file:// sin historial */ } }
+    window.scrollTo(0, 0);
+  }
+  window.TEMA_golpe = function () { golpe(!GOLPE); };
   function marcarVistos() { var v = leer().vistos || []; document.querySelectorAll('.cs-tab').forEach(function (b) { b.classList.toggle('visto', v.indexOf(b.dataset.tab) >= 0); }); }
   var H = T.hero || {};
   document.getElementById('csHero').innerHTML = '<div class="cs-in"><div class="cs-k">' + esc(H.k || '') + '</div><h1>' + (H.h1 || '') + '</h1>' +
     (H.lead ? '<p class="cs-lead">' + txt(H.lead) + '</p>' : '') +
-    (H.frase ? '<div class="cs-frase" lang="de">' + marca(H.frase[0]) + ' <small lang="es">' + esc(H.frase[1]) + '</small></div>' : '') + '</div>';
-  document.getElementById('csTabs').innerHTML = TABS.map(function (t) {
+    (H.frase ? '<div class="cs-frase" lang="de">' + marca(H.frase[0]) + ' <small lang="es">' + esc(H.frase[1]) + '</small></div>' : '') +
+    (T.golpe ? '<button type="button" class="cs-golpe-hero" data-golpe="Estudiar todo de golpe →" aria-pressed="false" onclick="TEMA_golpe()">Estudiar todo de golpe →</button>' : '') + '</div>';
+  document.getElementById('csTabs').innerHTML = (T.golpe ? '<button type="button" class="cs-tab cs-golpe" data-golpe="Todo de golpe" aria-pressed="false" title="Todas las pestañas seguidas, con la práctica al final" onclick="TEMA_golpe()"><i></i>Todo de golpe</button>' : '') + TABS.map(function (t) {
     // Solo el nombre: con su detalle, once pestañas ocupaban tres filas fijas a 1600 px. El detalle va al pasar el cursor.
     return '<button type="button" class="cs-tab" role="tab" data-tab="' + t.k + '" style="--c:' + t.c + '"' + (t.sub ? ' title="' + esc(t.sub) + '"' : '') + ' onclick="TEMA_ver(\'' + t.k + '\')"><i></i>' + esc(t.t) + '</button>';
   }).join('');
   document.getElementById('csMain').innerHTML = T.tabs.map(panel).join('') +
     '<section class="cs-panel" data-tab="practica" style="--c:#1a1a1a"><div class="cs-cab"><h2>Practica</h2><p>' + RONDA + ' frases al azar de ' + T.practica.length +
     ': elige la forma correcta y lee el porqué. Cada ronda cambia.</p></div><div class="cs-pr" id="csPractica"></div></section>';
+  // En «Todo de golpe», un dibujo que ya salió más arriba no se repite.
+  var dibujos = {};
+  [].forEach.call(document.querySelectorAll('#csMain .es-vis[data-vis]'), function (f) { if (dibujos[f.dataset.vis]) f.classList.add('tm-repe'); dibujos[f.dataset.vis] = 1; });
   if (T.memoriza && T.memoriza.length) window.TEMA_maestra(0);
   ver((location.hash || '').slice(1), true);
   // Un # que cambia sin recargar (un enlace dentro de la página, la barra de direcciones) también cambia la pestaña.
@@ -325,4 +364,12 @@
   }
   if (document.readyState === 'complete') navALaVista(); else window.addEventListener('load', navALaVista);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(navALaVista);
+  // La fila de pestañas se pega justo debajo de la barra de arriba, que en el teléfono ocupa dos renglones (107 px a 390): con
+  // el 60 fijo de temas.css quedaba tapada por ella al bajar. Dentro de la ventana no hay barra y vale el 0 del CSS.
+  function pegarPestanas() {
+    var nav = document.querySelector('nav.nav'), bar = document.querySelector('.cs-tabs'); if (!nav || !bar) return;
+    bar.style.top = getComputedStyle(nav).position === 'sticky' && nav.offsetHeight ? nav.offsetHeight + 'px' : '';
+  }
+  pegarPestanas(); window.addEventListener('resize', pegarPestanas); window.addEventListener('load', pegarPestanas);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pegarPestanas);
 })();

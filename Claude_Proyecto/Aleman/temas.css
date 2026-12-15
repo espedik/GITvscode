@@ -239,6 +239,20 @@ mark{background:none;color:var(--c,var(--tm));font-weight:800;border-bottom:2px 
 .tm-pie button:hover{box-shadow:var(--shadow)}
 .cs-tab.visto::after{content:'✓';margin-left:auto;padding-left:6px;font-size:12px;font-weight:900;color:#059669}
 .cs-tab.on.visto::after{color:#fff}
+
+/* «Todo de golpe» (examen.html; Adán, 14-dic-2026: "pon un botón para que me des estos temas y los estudie de golpe"): todas
+   las pestañas seguidas, con la práctica al final. El botón va en la portada y primero en la fila de pestañas; en ese modo
+   las pestañas son un índice que baja hasta su tema, no hay «Anterior / Siguiente» y un dibujo no se repite. */
+.cs-tab.cs-golpe{--c:#CC0000;border-color:#CC0000;color:#CC0000;font-weight:800}
+.cs-tab.cs-golpe.on{background:#CC0000;color:#fff}
+.cs-golpe-hero{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 22px;border:0;border-radius:999px;background:#CC0000;color:#fff;
+  font:800 15px/1.1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(204,0,0,.22)}
+.cs-golpe-hero:hover{background:#a30000}
+.cs-golpe-hero.on{background:#fff;color:#CC0000;box-shadow:inset 0 0 0 2px #CC0000}
+html.embebida .cs-golpe-hero{margin-top:8px;padding:9px 16px;font-size:14px}
+html.tm-golpe .cs-panel{animation:none}
+html.tm-golpe .cs-panel+.cs-panel{margin-top:48px;padding-top:30px;border-top:3px solid rgba(0,0,0,.1)}
+html.tm-golpe .tm-pie,html.tm-golpe .tm-repe{display:none}
 @media(max-width:640px){
   .tm-cab{padding:14px 14px 14px 18px}
   .tm-cab h2{font-size:23px}

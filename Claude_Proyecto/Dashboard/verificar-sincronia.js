@@ -3349,9 +3349,14 @@ function promptsDeLoTocado() {
   // Lo más importante de cada tema va en su página, no en una franja a un lado de la ventana (Adán, 3-dic-2026: "esa pestaña que
   // está contraída no me gustó, quítalas de lo demás de lo fundamental").
   if (/class="alv-tab"|function alemanTemaTablaHtml\(|function alemanCasosTablaHtml\(/.test(h)) malos.push('dashboard.html volvió a poner la tabla de consulta a un lado de Casos o de los temas: va en la primera pestaña de su página (ALEMAN_IMPORTANTE)');
-  ['preposiciones', 'verbos', 'adjetivos', 'frase', 'preguntas', 'genero', 'pronombres', 'numeros', 'particulas', 'casos'].forEach(f => {
+  ['preposiciones', 'verbos', 'adjetivos', 'frase', 'preguntas', 'genero', 'pronombres', 'numeros', 'particulas', 'casos', 'examen'].forEach(f => {
     const pg = leer('Aleman/' + f + '.html'); if (pg.indexOf('<script src="temas-tablas.js"></script>') < 0) malos.push('Aleman/' + f + '.html no carga temas-tablas.js: su primera pestaña pierde «Lo más importante»');
   });
+  // Tu examen (Adán, 14-dic-2026: "pon un botón para que me des estos temas y los estudie de golpe"): examen.html conserva su
+  // «Todo de golpe», el inicio lleva a él (#todo) y la ventana del Dashboard tiene su pestaña.
+  if (!/golpe:\s*true/.test(leer('Aleman/examen.html')) || leer('Aleman/temas.js').indexOf('window.TEMA_golpe') < 0) malos.push('examen.html perdió su botón «Todo de golpe»');
+  if (leer('Aleman/index.html').indexOf('href="examen.html#todo"') < 0) malos.push('el inicio de Alemán ya no lleva a examen.html#todo («Estudiar todo de golpe»)');
+  if (h.indexOf("examen: ['alemanTemExamen', 'examen.html']") < 0 || h.indexOf('data-alv-tab="examen"') < 0) malos.push('la ventana de Alemán del Dashboard perdió la pestaña Examen');
   if (h.indexOf('function alemanPliega(') < 0 || h.indexOf("if(m.tipo === 'scroll')") < 0) malos.push('dashboard.html ya no pliega el encabezado de la lección al bajar (alemanPliega)');
   if (leer('Aleman/leccion.js').indexOf("tipo: 'scroll'") < 0) malos.push('leccion.js ya no avisa a la ventana cuánto se bajó (tipo scroll)');
   if (malos.length) { problemas.push('Alemán de hoy (lecciones, resumen, casos y vocabulario de más):\n     ' + malos.slice(0, 15).join('\n     ')); return; }

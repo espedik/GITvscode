@@ -22,8 +22,8 @@ la ventana del Dashboard*).
 | A1 | `a1-01`…`a1-15` | Base: saludos, números, artículos, hora, profesiones… |
 | A2 | `a2-01`…`a2-47` | Gramática (de los modales y el Perfekt al Konjunktiv II, el Passiv, las oraciones de relativo, los pronombres, los conectores y lassen) y los temas de vivir en Alemania: trámites, correos, teléfono, banco, entrevista, universidad, clima, la ciudad, fiestas, opinar, reclamar, la basura y las emergencias; cierra con el examen A2 (`a2-47`) |
 | Apoyo | `index.html`, `principiantes.html`, `gramatica.html`, `casos.html`, `vocabulario.html` | El inicio (ver abajo), lo básico para principiantes, la referencia transversal y los casos a fondo (ver abajo). La barra de apps del Dashboard enlaza al inicio, principiantes, la gramática y el vocabulario |
-| **Gramática a fondo** | `preposiciones.html`, `verbos.html`, `adjetivos.html`, `frase.html`, `preguntas.html`, `genero.html`, `pronombres.html`, `numeros.html`, `particulas.html`, `temas.js`, `temas.css`, `temas-tablas.js` | Un tema por página, con su contenido en `window.TEMA`; `temas.js` y `temas.css` los pintan igual, y `temas-tablas.js` trae la tabla de consulta de cada uno para la ventana del Dashboard (ver abajo) |
-| **Lo esencial** | `esencial.js`, `esencial.css`, `visuales.js` | La pestaña que abre los diez temas de Lo fundamental: las seis ideas, los dibujos, los trucos, «Dilo de tu vida» y las galerías con foto (ver *Los temas a fondo*) |
+| **Gramática a fondo** | `preposiciones.html`, `verbos.html`, `adjetivos.html`, `frase.html`, `preguntas.html`, `genero.html`, `pronombres.html`, `numeros.html`, `particulas.html`, `examen.html`, `temas.js`, `temas.css`, `temas-tablas.js` | Un tema por página, con su contenido en `window.TEMA`; `temas.js` y `temas.css` los pintan igual, y `temas-tablas.js` trae la tabla de consulta de cada uno para la ventana del Dashboard (ver abajo) |
+| **Lo esencial** | `esencial.js`, `esencial.css`, `visuales.js` | La pestaña que abre los once temas de Lo fundamental (con el examen): las seis ideas, los dibujos, los trucos, «Dilo de tu vida» y las galerías con foto (ver *Los temas a fondo*) |
 | Fotos | `fotos/` | Una por lección y por caja de consulta del inicio, con su crédito; la misma va en el encabezado de su lección |
 | Compartido | `styles.css`, `leccion.js`, `flashcards.js`, `k10.css`, `partizip.css`, `k10-interactivo.js`, `oscuro.js` | La plantilla de las lecciones (ver abajo), estilos y motores; `oscuro.js`, el modo oscuro dentro del Dashboard (lleva calculadas las capas de `styles.css`, `k10.css`, `partizip.css` y `temas.css`) |
 | **Lecciones** | `lecciones-datos.js` | El catálogo de todas: título, foto con su crédito, ejercicios del Kapitel y la regla de qué lección toca. Lo leen el inicio y Mi Día — ver abajo |
@@ -43,6 +43,10 @@ cada uno con su enlace directo. Debajo, el Kapitel 10 en el orden en que convien
 principiantes, cada tema con su enlace) y A2 y A1. Tiene su propio diseño: no carga `styles.css`,
 que sigue siendo el de las lecciones. El lienzo del rediseño está en `diseno-inicio/`: Main es lo
 implementado; B (la ruta) y C (el índice mínimo) son las alternativas.
+
+**Tu examen**, arriba de todo (`#examen`): los cinco temas de `examen.html` con la foto de las matrioskas del comparativo,
+un enlace a cada pestaña, tu mejor simulacro (de `aleman_examen_v1`; en rojo por debajo del 80 %) y el botón *Estudiar todo
+de golpe* (`examen.html#todo`). La barra lo enlaza como *Examen* y la caja de Gramática, como *Tu examen*.
 
 **Las tarjetas salen del catálogo.** Las del Kapitel 10, A2 y A1 las pinta el script desde
 `lecciones-datos.js`, el mismo que lee Mi Día: cada lección con su página, su número, su título en alemán
@@ -239,14 +243,14 @@ imágenes, etc. sería mucho mejor"*). Lo que más se usa del tema, para empezar
 - **Lo más importante** y la tabla maestra (ver abajo).
 - **Lo esencial**: seis ideas numeradas, cada una con la regla en una línea y su ejemplo traducido, con **audio** (la voz
   alemana del navegador, `ESENCIAL_oir()`; si no hay voz, el botón no aparece).
-- **Sus dibujos** (`visuales.js`, `ALEMAN_VISUAL`): 27 que enseñan una regla de un vistazo, con su título, de qué va y la
+- **Sus dibujos** (`visuales.js`, `ALEMAN_VISUAL`): 30 que enseñan una regla de un vistazo, con su título, de qué va y la
   regla al pie. La caja y la pelota de las nueve preposiciones de dos casos, wo o wohin, de dónde · dónde · adónde, la
   línea del tiempo de vor, seit, bis, für, in y ab, la flecha de los tiempos, el paréntesis del verbo, haben o sein, los
   modales, las partes de anrufen, la señal del adjetivo, las cinco -e, la escalera del comparativo, el lugar del verbo,
   los tres tipos de conector, TeKaMoLo, las tres formas de preguntar con su melodía, las terminaciones que delatan el
   género, los cinco plurales, du · ihr · Sie, el orden de dos objetos, seis relojes de la hora de la calle, um · am · im,
-  los números al revés, noch y schon con sus contrarios, de gar nicht a zu, aber · sondern · doch y una frase con tres
-  casos. Van en HTML con trazos SVG pequeños, para leerse igual a 2048 que a 390 px, con los colores de los casos y los
+  los números al revés, noch y schon con sus contrarios, de gar nicht a zu, aber · sondern · doch, una frase con tres
+  casos y, para el examen, als o wie, dass y un modal en cinco momentos. Van en HTML con trazos SVG pequeños, para leerse igual a 2048 que a 390 px, con los colores de los casos y los
   géneros; cada rejilla toma un número de columnas que divide sus tarjetas según el ancho del bloque (`@container`), sin
   tarjetas huérfanas en la última fila.
 - **La tabla maestra** (ver abajo).
@@ -260,12 +264,12 @@ ponen la foto real del vocabulario (`ALEMAN_FOTOS`, de `vocab-fotos.js`) a las p
 *¿der, die o das?* en *Las de todos los días* (44 palabras), los contrarios en *Los más usados* (39 pares) y los
 irregulares en *Los irregulares* (46 verbos). *Tapar…* las vuelve juego —el artículo, el contrario o las tres formas,
 tapados; tocar la tarjeta los destapa—. Van antes de su tabla, y una foto que sirve a varias palabras (la de los
-cubiertos) sale una sola vez. En total, en los diez temas: 60 ideas, 27 dibujos, 31 trucos y 80 frases. El control 69
+cubiertos) sale una sola vez. En total, en los once temas: 66 ideas, 30 dibujos, 36 trucos y 89 frases. El control 69
 del verificador exige que cada tema traiga sus seis ideas, un dibujo, tres trucos y ocho frases, que cada dibujo exista y
 que las páginas carguen lo suyo.
 
-Lo que ya viste lleva **✓ en el índice** (`marcarVistos()`, en `vistos` de la clave de su práctica). En total, en los nueve
-temas: 677 ejemplos y 263 errores típicos.
+Lo que ya viste lleva **✓ en el índice** (`marcarVistos()`, en `vistos` de la clave de su práctica). En total, en los diez
+temas: 857 ejemplos y 322 errores típicos.
 
 **La tabla maestra** (`TEMA.memoriza`, `maestraHtml()` y `TEMA_maestra()` de `temas.js`; Adán, 2-dic-2026: *"me gustó lo
 que hiciste en forma de tabla para memorizarlo, hazlo similar en los demás"* y, con la de der · die · das de `casos.html`,
@@ -287,8 +291,8 @@ ello; nosotros a usted), los posesivos con sus terminaciones y los reflexivos; l
 ordinales y las palabras del tiempo; y las palabras pequeñas. En el teléfono las columnas siguen parejas (`styles.css`
 vuelve bloque toda tabla ahí; esta vuelve a ser tabla), con los encabezados más chicos.
 
-**Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43, igual que la de los casos, y guarda la última y la mejor ronda en
-`aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1` y `aleman_particulas_v1`, que la pestaña del Dashboard enseña.
+**Practica** es la última pestaña de cada página: 12 frases al azar de 36 a 43 (en el examen, 20 de 76), igual que la de los casos, y guarda la última y la mejor ronda en
+`aleman_prep_v1`, `aleman_verbos_v1`, `aleman_adj_v1`, `aleman_frase_v1`, `aleman_preguntas_v1`, `aleman_genero_v1`, `aleman_pronombres_v1`, `aleman_numeros_v1`, `aleman_particulas_v1` y `aleman_examen_v1`, que la pestaña del Dashboard enseña.
 
 Un tema nuevo es una página con su `TEMA` y su `TEMA.esencial` (la forma está al principio de `temas.js`), su pestaña en la ventana de Mi Día
 (`AL_TEMAS` y `alemanTabsTxt()` del Dashboard) y su enlace en la barra de la familia. En oscuro, `temas.css` tiene su capa
@@ -310,7 +314,7 @@ wie viel Uhr, seit wann, bis wann, wie lange, wie oft, wie, wie viel, wie viele,
 por personas, cosas, lugar, tiempo, modo y cantidad, y por qué y para qué, cada grupo con su franja de color, la palabra
 grande, lo que pregunta y su ejemplo traducido; en el teléfono, cada renglón en su tarjeta. El contenido vive en
 `ALEMAN_TABLAS`, por la clave de cada tema: `casos`, `prep`, `verbos`, `adj`, `frase`, `preguntas`, `genero`, `pronombres`,
-`numeros`, `particulas` —bloques con su título y una tabla, una lista o un párrafo—. Casos: qué pregunta responde cada caso,
+`numeros`, `particulas`, `examen` —bloques con su título y una tabla, una lista o un párrafo—. Casos: qué pregunta responde cada caso,
 los artículos definido e indefinido, los pronombres, las preposiciones de cada caso, los verbos con Dativ, dos objetos y
 los trucos. Preposiciones: el caso de cada una, ¿wo?/¿wohin?, el artículo, dónde/adónde/de dónde, el
 tiempo, las contracciones y los verbos con preposición; Verbos: el presente, los tiempos, el participio, haben o sein, los
@@ -318,11 +322,47 @@ modales, los irregulares que más se usan, Konjunktiv II e imperativo; Adjetivos
 color del género, el truco, comparar y los usos especiales; La frase: el lugar del verbo, los conectores, «cuando» y «si»,
 los relativos, el orden en medio, nicht o kein, zu + infinitivo y las palabras para preguntar; Preguntas: dónde va el verbo
 en cada tipo, wer en sus cuatro casos, las palabras interrogativas, welch- declinado, con preposición, indirectas y responder;
-Género y plural, Pronombres, Números y hora y Palabras pequeñas, lo esencial de su página en bloques cortos.
+Género y plural, Pronombres, Números y hora y Palabras pequeñas, lo esencial de su página en bloques cortos; el examen,
+comparar en tres escalones con sus irregulares, als o wie, dass y los modales en presente, en pasado y en Konjunktiv II.
 Un tema nuevo llega con su entrada ahí.
 
 La barra de la familia se desliza de lado cuando no cabe (a 1194 px, con los nueve temas): `temas.js` la abre con la página
-en la que estás a la vista (`navALaVista`), al terminar de cargar.
+en la que estás a la vista (`navALaVista`), al terminar de cargar. La fila de pestañas se pega justo debajo de la barra
+(`pegarPestanas`): en el teléfono la barra ocupa dos renglones (107 px a 390) y con los 60 px fijos de `temas.css` las
+pestañas quedaban tapadas al bajar. En las explicaciones, `*…*` va en cursiva, como en `esencial.js`.
+
+## `examen.html` — tu examen
+
+Adán, 14-dic-2026: *"haré un examen de alemán y los temas son komparative, superlative (explícame el tema y hazme una tabla
+muy completa de los … comunes e irregulares), als y wie, dass, y los modal verben … reúne estos temas para poder estudiar y
+pon un botón para que me des estos temas y los estudie de golpe"*. Una página de Lo fundamental —con `temas.js`, su `TEMA` y
+su «Lo esencial»— con los cinco temas, cada uno como una lección:
+
+| Pestaña | Trae |
+|---|---|
+| Lo esencial | Lo más importante (`ALEMAN_TABLAS.examen`), seis ideas, cinco dibujos, la tabla maestra (comparar, als · wie, dass, los modales en presente y en pasado), cinco trucos y nueve frases de su vida |
+| Komparativ | -er + als, el Umlaut y los que no lo llevan, la ortografía (dunkler, teurer, höher), la terminación delante del sustantivo, el caso detrás de als, immer + comparativo, je … desto, mehr y weniger |
+| Superlativ | am …-sten y der …-ste, cuándo -esten y sus excepciones (am größten, am praktischsten), con mein, einer der + plural, so … wie möglich y die meisten |
+| La gran tabla | 108 adjetivos y adverbios en seis grupos —irregulares de verdad, con Umlaut, Umlaut opcional, sin Umlaut, los que cambian la ortografía y los regulares más usados— con positivo, comparativo, superlativo y la forma con artículo, con buscador |
+| als y wie | Diferente → als, igual → so … wie, las cantidades (doppelt so … wie), el caso detrás, als y wie con frase entera, y als «como» y «cuando» frente a wenn y wann |
+| dass | La coma y el verbo al final con uno y dos verbos, los separables, verbo-coma-verbo, sin dass, dass · das · ob, sodass y ohne dass, y la tabla de 42 verbos y frases que traen dass, cada uno con su ejemplo |
+| Modalverben | Los siete conjugados con su sujeto, qué expresa cada uno (22 usos con ejemplo y buscador), muss nicht ≠ darf nicht, mögen o möchten, preguntas, separables, la subordinada, man y brauchen … zu |
+| Modales en pasado | El Präteritum y el Konjunktiv II completos, los cuatro tiempos de un vistazo, möchte → wollte, el Perfekt con dos infinitivos, pedir con cortesía (könnten), aconsejar (solltest) y suponer (muss, dürfte, könnte) |
+
+En total: 180 ejemplos traducidos, 59 errores típicos y tres dibujos propios en `visuales.js` —als o wie con dos barras
+(`cmp-balanza`), dass que manda el verbo al final (`dass-final`) y un modal en cinco momentos (`modal-zeiten`)—, además de la
+escalera del comparativo, los modales y los conectores.
+
+**Todo de golpe** (`TEMA.golpe`; `golpe()` y `TEMA_golpe()` en `temas.js`): un botón en la portada y otro al principio de las
+pestañas ponen todas las pestañas seguidas, en orden, con el simulacro al final. Las pestañas pasan a ser un índice que baja
+hasta su tema, no hay «Anterior / Siguiente» y un dibujo que ya salió más arriba no se repite (`.tm-repe`). El mismo botón
+vuelve a la vista por pestañas, en la que estabas leyendo. `examen.html#todo` abre así: es el destino del botón *Estudiar todo
+de golpe* del inicio. Las teclas 1 a 3 del simulacro solo responden con el simulacro a la vista.
+
+**El simulacro** es su *Practica*: 20 frases al azar de 76 que mezclan los cinco temas. Guarda la última y la mejor ronda en
+`aleman_examen_v1`, que enseñan *Tu examen* en el inicio y la pestaña *Examen* de la ventana del Dashboard. El control de
+*Alemán de hoy* del verificador avisa si la página pierde su botón o si el inicio o la ventana dejan de llevar a ella.
+Medido a 2048, 1600 y 390 px, por pestañas y todo de golpe, y dentro de la ventana: sin desplazamiento horizontal ni errores.
 
 ## `vocabulario.html` — donde se trabaja el vocabulario
 

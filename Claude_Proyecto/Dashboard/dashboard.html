@@ -4067,6 +4067,11 @@ body:has(#alemanOverlay.open) .pp-btn{visibility:hidden}
 .alv-body[data-tab="preguntas"] .alv-tem[data-tem="preguntas"],.alv-body[data-tab="genero"] .alv-tem[data-tem="genero"],
 .alv-body[data-tab="pronombres"] .alv-tem[data-tem="pronombres"],.alv-body[data-tab="numeros"] .alv-tem[data-tem="numeros"],
 .alv-body[data-tab="particulas"] .alv-tem[data-tem="particulas"]{display:flex}
+/* Tu examen (Adán, 14-dic-2026: "pon un botón para que me des estos temas y los estudie de golpe"): examen.html, los cinco temas
+   en una página, con su botón «Todo de golpe»; va en el grupo de Hoy, junto a la lección, con su punto rojo. */
+.alv-body[data-tab="examen"] .alv-tem[data-tem="examen"]{display:flex}
+.alv-tabs button[data-alv-tab="examen"]{--c:#CC0000}
+.alv-tabs button[data-alv-tab="examen"]::before{content:'';align-self:center;width:8px;height:8px;border-radius:50%;background:#CC0000}
 .alv-cas{display:flex;flex-direction:row;gap:16px;padding:14px 22px 18px}
 .alv-cas>.alv-lec-marco{flex:1;min-width:0}
 /* El vocabulario: su encabezado, las tarjetas y el repaso. */
@@ -5586,6 +5591,7 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
         <span class="alv-tabs-g" role="presentation">Hoy</span>
         <button type="button" role="tab" data-alv-tab="vocab" onclick="alemanTab('vocab')">Vocabulario</button>
         <button type="button" role="tab" data-alv-tab="leccion" onclick="alemanTab('leccion')">Lección</button>
+        <button type="button" role="tab" data-alv-tab="examen" onclick="alemanTab('examen')">Examen</button>
         <span class="alv-tabs-sep" role="presentation"></span>
         <div class="alv-fund" role="presentation"><span class="alv-tabs-g" role="presentation">Lo fundamental</span>
           <button type="button" role="tab" data-alv-tab="casos" onclick="alemanTab('casos')">Casos</button>
@@ -5638,6 +5644,9 @@ button.ct-cat:hover{background:rgba(var(--ov),.07)}
       </section>
       <section class="alv-tem" data-tem="particulas" aria-label="Las palabras pequeñas">
         <div class="alv-lec-marco"><iframe id="alemanTemParticulas" title="Las palabras pequeñas, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo las palabras pequeñas…</span></div>
+      </section>
+      <section class="alv-tem" data-tem="examen" aria-label="Tu examen: Komparativ, Superlativ, als y wie, dass y Modalverben">
+        <div class="alv-lec-marco"><iframe id="alemanTemExamen" title="Tu examen, de la app de Alemán" onload="if(this.dataset.src)this.parentNode.classList.add('lista')"></iframe><span class="alv-lec-carga">Abriendo tu examen…</span></div>
       </section>
     </div>
   </div>
@@ -8873,7 +8882,7 @@ function alemanAbierta(){ const ov = document.getElementById('alemanOverlay'); r
 const AL_TEMAS = { casos: ['alemanCasos', 'casos.html'], prep: ['alemanTemPrep', 'preposiciones.html'], verbos: ['alemanTemVerbos', 'verbos.html'],
   adj: ['alemanTemAdj', 'adjetivos.html'], frase: ['alemanTemFrase', 'frase.html'], preguntas: ['alemanTemPreguntas', 'preguntas.html'],
   genero: ['alemanTemGenero', 'genero.html'], pronombres: ['alemanTemPronombres', 'pronombres.html'], numeros: ['alemanTemNumeros', 'numeros.html'],
-  particulas: ['alemanTemParticulas', 'particulas.html'] };
+  particulas: ['alemanTemParticulas', 'particulas.html'], examen: ['alemanTemExamen', 'examen.html'] };
 function alemanTab(t){
   _alTab = t === 'leccion' || AL_TEMAS[t] ? t : 'vocab';
   const tm = AL_TEMAS[_alTab];
@@ -8901,7 +8910,8 @@ function alemanTabsTxt(){
    ['adj', 'Adjetivos', 'aleman_adj_v1', 'der neue · ein neuer'], ['frase', 'La frase', 'aleman_frase_v1', 'weil · dass · deshalb'],
    ['preguntas', 'Preguntas', 'aleman_preguntas_v1', 'wer · wen · worauf · ob'], ['genero', 'Género y plural', 'aleman_genero_v1', 'der · die · das · Tische'],
    ['pronombres', 'Pronombres', 'aleman_pronombres_v1', 'mich · mir · mein · sich'], ['numeros', 'Números y hora', 'aleman_numeros_v1', 'einundzwanzig · halb neun'],
-   ['particulas', 'Palabras pequeñas', 'aleman_particulas_v1', 'schon · noch · erst · doch']].forEach(([k, n, clave, de]) => {
+   ['particulas', 'Palabras pequeñas', 'aleman_particulas_v1', 'schon · noch · erst · doch'],
+   ['examen', 'Examen', 'aleman_examen_v1', 'Komparativ · dass · Modalverben']].forEach(([k, n, clave, de]) => {
     const b = document.querySelector(`#alemanOverlay [data-alv-tab="${k}"]`), d = rawGet(clave, {}) || {};
     if(b){ b.innerHTML = `${n} <span>${d.rondas ? `tu mejor: ${+d.mejor || 0} de ${+d.de || 12}` : de}</span>`; b.title = `${n} · ${de}${d.rondas ? ` · tu mejor: ${+d.mejor || 0} de ${+d.de || 12}` : ''}`; }
   });
@@ -9048,7 +9058,7 @@ window.addEventListener('message', e => {
 // Lo que practicas en la lección se guarda en `aleman_k10_v1` (y en casos y los temas, en su clave); el encabezado y las
 // pestañas lo cuentan al momento.
 window.addEventListener('storage', e => {
-  if(alemanAbierta() && (e.key === null || /^aleman_(k10|casos|prep|verbos|adj|frase|preguntas|genero|pronombres|numeros|particulas)_v1$/.test(e.key))) alemanPintarCab();
+  if(alemanAbierta() && (e.key === null || /^aleman_(k10|casos|prep|verbos|adj|frase|preguntas|genero|pronombres|numeros|particulas|examen)_v1$/.test(e.key))) alemanPintarCab();
 });
 
 // El vocabulario: su encabezado —la foto de su tema, de qué va, cuántas y cómo estudiarlas, «Practicar», ↻—, las
