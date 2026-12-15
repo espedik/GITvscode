@@ -287,6 +287,14 @@ window.CIFRAS = (function () {
     // La quincena que le llegó antes y pagó la BBVA (Adán, 31-oct-2026: "ya me pagaron el pago del mes y con eso pagué
     // la tarjeta"): lo que le quedaba después de lo fijo de ese día ya se fue a la tarjeta el día de `bbvaLiquida`.
     quincenaAdelantada: '2026-11-01',
+    // Las quincenas que llegaron antes y ya se fueron (Adán, 14-dic-2026: "ya me depositaron y mi próximo depósito de nómina
+    // es el 30 de diciembre"): la del 15 de diciembre entró antes, el BYD ya está pagado y lo demás se fue en el viaje a
+    // Guadalajara y en la CDMX; le quedan $3,000. Ese día no se aparta nada ni va nada a la tarjeta (`quincenaGastada`), lo
+    // de ese día ya pasó (`pagado`) y el riel arranca del saldo que dijo la víspera (`ctAnclaReal`).
+    quincenasGastadas: ['2026-12-15'],
+    // Y hasta el depósito siguiente vive de esa cuenta y de Didi: los lunes de estos tramos, lo de Didi es para vivir
+    // (`didiParaVivir`, `lunesDidiTuyos`): no va a la tarjeta ni se aparta.
+    didiParaVivir: [['2026-12-14', '2026-12-29']],
     // Y no cobra intereses (Adán, 6-oct-2026: "bbva no va cobrar intereses, eso déjalo en 0, por
     // que pagaré para no pagar intereses a la tarjeta"): cada mes cubre lo que pide el estado de
     // cuenta para no generarlos. `planBbva` no les suma nada y el Dashboard no se los cuenta.
@@ -690,8 +698,8 @@ window.CIFRAS = (function () {
       {id:"s0-1",mes:"2026-08",txt:"Corrige \"Deudas\" en Finanzas.html · cero MSI nuevo. (✅ 13 ago 2026: quedó en $8,200 = auto {{autoPago}} + mínimo BBVA {{tcBbvaMin}})"},
       {id:"s0-7",mes:"2026-09",txt:"Cada peso extra, en orden fijo: fondo de emergencia y después la BBVA. Desde el 5 oct 2026 la BBVA la pagan las quincenas y lo de Didi."},
     ]},
-    {start:new Date(2026,9,1),end:new Date(2027,7,31),tag:"Fase 1",title:"El colchón y el BYD en cero",
-     meta:"Al 31 ago 2027: <b>1)</b> tu colchón de {{colchonPlan}} completo; <b>2)</b> el {{auto}} pagado: tu plan lo deja en cero el {{autoCero}}; <b>3)</b> el depa entregado a fin de enero y, desde febrero, en casa de tu familia; <b>4)</b> el ISTQB CT-GenAI aprobado; <b>5)</b> tu traslado a Alemania preguntado por escrito en {{empleador}}; <b>6)</b> tu política de inversión en una página, lista para el primer envío.",
+    {start:new Date(2026,9,1),end:new Date(2027,8,30),tag:"Fase 1",title:"El colchón y el BYD en cero",
+     meta:"Al 30 sep 2027: <b>1)</b> tu colchón de {{colchonPlan}} completo; <b>2)</b> el {{auto}} pagado: tu plan lo deja en cero el {{autoCero}}; <b>3)</b> el depa entregado a fin de enero y, desde febrero, en casa de tu familia; <b>4)</b> el ISTQB CT-GenAI aprobado; <b>5)</b> tu traslado a Alemania preguntado por escrito en {{empleador}}; <b>6)</b> tu política de inversión en una página, lista para el primer envío.",
      razones:[
       {tipo:"ruta",une:"→",t:"Tres pasos en orden, de aquí a septiembre de 2028",d:"primero, un colchón de {{colchonPlan}}; después, todo al {{auto}} hasta dejarlo en cero el {{autoCero}}; y desde ahí, todo a invertir hasta irte, con {{dineroSalida}} ya pagados los trámites.",
        hitos:[{f:"{{colchonFecha}}",t:"El colchón",v:"{{colchonPlan}}",s:"tres meses de lo indispensable, ya sin renta",foto:"fase-alcancia"},
@@ -705,7 +713,7 @@ window.CIFRAS = (function () {
       {tipo:"regla",t:"Nada se invierte antes de que el BYD quede en cero",foto:"fase-caja",d:"ni bolsa ni cripto: lo que ya tienes se queda, y lo nuevo va al carro. Tu primer envío a invertir sale con la quincena siguiente."},
      ],
      deja:"Comprar bolsa o cripto antes de que el BYD quede en cero. Compras a meses. Gastar de la quincena antes de mandar lo que toca. Pagar trámites de la salida: son de la Fase 2. Nuevos frentes de negocio: el de tu papá se queda en piloto automático con los posts y el dossier. Y el depa: a fin de enero se entrega.",
-     checkpoint:"31 ago 2027: el BYD en cero, con la carta de no adeudo en la mano, y el colchón completo. Si todavía debes, la Fase 2 sigue abonando hasta liquidarlo y después invierte; lo de Alemania se decide igual el {{decisionMaestria}}.",
+     checkpoint:"30 sep 2027: el BYD en cero, con la carta de no adeudo en la mano, y el colchón completo. Si todavía debes, la Fase 2 sigue abonando hasta liquidarlo y después invierte; lo de Alemania se decide igual el {{decisionMaestria}}.",
      // Lo que se repite cada mes de la fase, además de lo de toda la fase (`cont`): lo lee el plan de
      // cada mes (`planMes`). El día 1 y el 15 los dice el dinero del mes, con sus montos.
      mensual:[
@@ -723,7 +731,7 @@ window.CIFRAS = (function () {
       {id:"m1-7",cuando:"Cada día 15",desde:"2026-12",txt:"El BYD, a capital. Además de la mensualidad, abona lo que diga tu plan ese mes, pide que reduzca el plazo, guarda el comprobante y anótalo en Deuda total."},
      ],
      semanas:[
-      {id:"a1-1",mes:"2026-10",txt:"Deja la BBVA en cero el {{bbvaCero}}. La pagaste de un golpe con todo lo que tenías y lo que quedó lo paga la quincena siguiente —{{bbvaRuta}}—; esa quincena vives de Didi. Desde ahí, lo que pagues con ella lo pagas en la misma quincena."},
+      {id:"a1-1",mes:"2026-10",txt:"Deja la BBVA en cero. La pagaste de un golpe con todo lo que tenías y lo que quedó lo pagó la quincena del 15 de noviembre; esa quincena viviste de Didi. Desde ahí, lo que pagues con ella lo pagas en la misma quincena."},
       {id:"a1-2",mes:"2026-10",txt:"Abre tu cuenta de GBM, aparte del día a día. Ahí vas a invertir cuando el BYD quede en cero."},
       {id:"a1-18",mes:"2026-10",txt:"Decide tu palanca de ingreso este mes. Pide el aumento en {{empleador}} con números —lo que haces en Ford y el CT-GenAI que presentas en enero— o aplica a puestos que paguen más, remotos o en un Tier 1. Freelance de pruebas en lugar de horas de Didi también suma, después de revisar tu contrato."},
       {id:"a1-4",mes:"2026-10",txt:"Pide las dos cartas de recomendación. Un jefe de Bosch, Continental o ALTEN y un líder técnico o profesor: en inglés y firmadas."},
@@ -742,6 +750,9 @@ window.CIFRAS = (function () {
       {id:"a1-25",mes:"2026-12",txt:"Cierra tu negociación de ingreso antes de fin de año. El aumento por escrito o dos procesos en entrevista; si nada avanza, freelance de pruebas en lugar de horas de Didi, después de revisar tu contrato."},
       {id:"a1-26",mes:"2026-12",txt:"Avisa por escrito que entregas el depa el 31 de enero. Con la anticipación que pide tu contrato; y acuerda con tu familia el día que llegas y los {{aporteCasa}} al mes de aporte."},
       {id:"a1-9",mes:"2026-12",txt:"El aguinaldo paga el seguro del BYD el día que llega: no entra al plan."},
+      // Adán, 14-dic-2026: "retrocedí en mis metas, ahora debo 8,800 a la tc de bbva… ya me depositaron y mi próximo depósito de
+      // nómina es el 30 de diciembre".
+      {id:"a1-43",mes:"2026-12",txt:"La BBVA, otra vez a cero y sin usarla. Debes {{tcBbva}} desde el viaje a Guadalajara y la CDMX; la quincena del 15 ya se fue, así que hasta el depósito del 30 vives de tu cuenta y de Didi, y la pagas así: {{bbvaRuta}}. Lo que Didi deje de más, a la tarjeta el mismo lunes."},
       {id:"a1-27",mes:"2027-01",txt:"Con el CT-GenAI aprobado, vuelve a negociar. Ponlo en tu CV y en LinkedIn la misma semana y úsalo en la reunión o en tus solicitudes: es tu argumento nuevo para el ingreso."},
       {id:"a1-28",mes:"2027-01",txt:"Haz la lista de la mudanza la primera semana de enero. Qué llevas a casa de tu familia, dónde va cada cosa y quién te ayuda el día de la entrega."},
       {id:"a1-31",mes:"2027-01",txt:"Completa el colchón y haz tu primer abono al BYD. Tu plan llena los {{colchonPlan}} el {{colchonFecha}}; lo que sobre de esa quincena va a capital, con comprobante."},
@@ -755,20 +766,20 @@ window.CIFRAS = (function () {
       {id:"a1-37",mes:"2027-05",txt:"Publica tu repositorio de pruebas en Python, con README en inglés. Es lo que enseñas en {{empleador}}, en la entrevista de Esslingen y para el Werkstudent."},
       {id:"a1-38",mes:"2027-06",txt:"Segunda conversación con {{empleador}} sobre Alemania. Con tu repositorio y tu alemán al día: pide una meta escrita —qué certificado, qué proyecto, qué fecha— y quién la firma."},
       {id:"a1-39",mes:"2027-07",txt:"Escribe tu política de inversión en una página. Qué parte va a bolsa y qué parte a cripto, en qué, qué haces si caen 30% y que desde febrero de 2028 la cuenta bloqueada pasa a algo que no baje."},
-      {id:"a1-40",mes:"2027-07",txt:"Deja listas tus cuentas para invertir. GBM para la bolsa y donde compras cripto, con verificación en dos pasos y beneficiarios."},
-      {id:"a1-41",mes:"2027-08",txt:"Liquida el BYD el {{autoCero}}. Pide el saldo exacto de ese día, págalo y exige la carta de no adeudo, la factura y la baja del gravamen; guárdalas en la nube."},
-      {id:"a1-42",mes:"2027-08",txt:"Compara el seguro del BYD. Ya sin crédito, la póliza la eliges tú: tres cotizaciones con la misma cobertura."},
-      {id:"a1-12",mes:"2027-08",txt:"Cierra la Fase 1 por escrito. El BYD, el colchón, el ISTQB y la respuesta de {{empleador}}."},
+      {id:"a1-40",mes:"2027-08",txt:"Deja listas tus cuentas para invertir. GBM para la bolsa y donde compras cripto, con verificación en dos pasos y beneficiarios."},
+      {id:"a1-41",mes:"2027-09",txt:"Liquida el BYD el {{autoCero}}. Pide el saldo exacto de ese día, págalo y exige la carta de no adeudo, la factura y la baja del gravamen; guárdalas en la nube."},
+      {id:"a1-42",mes:"2027-09",txt:"Compara el seguro del BYD. Ya sin crédito, la póliza la eliges tú: tres cotizaciones con la misma cobertura."},
+      {id:"a1-12",mes:"2027-09",txt:"Cierra la Fase 1 por escrito. El BYD, el colchón, el ISTQB y la respuesta de {{empleador}}."},
       {id:"a1-13",cont:true,txt:"Págate primero cada quincena. Lo que apartas sale el día que entra el sueldo, antes de gastar —al colchón y, después, al BYD—; lo que queda es tu gasto personal de esa quincena, con lo que pagues con tarjeta saldado en la misma quincena, y el tablero del Plan Maestro te dice cuánto te toca por día."},
       {id:"a1-14",cont:true,txt:"Alemán sin pausa en {{escuelaAleman}}. Tienes hasta septiembre de 2028: la meta es B1, que es lo que más pesa para que {{empleador}} te mueva."},
       {id:"a1-15",cont:true,txt:"Conducta primero: cero alcohol y el celular fuera del cuarto. Llegas a Alemania con la cadena hecha, no a empezarla allá."},
       {id:"a1-17",cont:true,txt:"Cada peso extra, al BYD el mismo día. El ingreso nuevo, cada venta y lo que recortes —tus rutinas pueden dar {{recorteRutinas}} al mes—: cada abono adelanta la fecha."},
     ]},
-    {start:new Date(2027,8,1),end:new Date(2028,7,31),tag:"Fase 2",title:"Invertir, postularte y salir",
+    {start:new Date(2027,9,1),end:new Date(2028,7,31),tag:"Fase 2",title:"Invertir, postularte y salir",
      meta:"Al 31 ago 2028: <b>1)</b> {{dineroSalida}} entre tus inversiones y tu colchón, ya pagados los trámites —la salida pide {{salidaAgosto}}—; <b>2)</b> una oferta firmada de {{empleador}} en Alemania o la admisión de {{maestriaEscuela}}; <b>3)</b> tu alemán en B1, certificado; <b>4)</b> si es la maestría, la cuenta bloqueada llena ({{sperrkonto}}), la visa en el pasaporte y cuarto en Esslingen con contrato; <b>5)</b> el {{auto}}, ya tuyo, rentado con contrato, seguro para plataformas, GPS y tu papá como administrador; <b>6)</b> la salud lista: chequeo, dentista, lentes y medicamentos.",
      razones:[
-      {tipo:"ruta",une:"→",t:"Doce meses con un orden que no se salta",d:"invertir desde septiembre de 2027, postularte en noviembre, pedir el traslado en {{empleador}} en febrero, decidir el {{decisionMaestria}} y, si es la maestría, cuenta bloqueada, visa y vuelo.",
-       hitos:[{f:"Septiembre 2027",t:"Empiezas a invertir",v:"{{invertirMes}}",s:"al mes: lo de siempre y la mensualidad que ya no pagas",foto:"sk-inversion"},
+      {tipo:"ruta",une:"→",t:"Once meses con un orden que no se salta",d:"invertir desde octubre de 2027, postularte en noviembre, pedir el traslado en {{empleador}} en febrero, decidir el {{decisionMaestria}} y, si es la maestría, cuenta bloqueada, visa y vuelo.",
+       hitos:[{f:"Octubre 2027",t:"Empiezas a invertir",v:"{{invertirMes}}",s:"al mes: lo de siempre y la mensualidad que ya no pagas",foto:"sk-inversion"},
               {f:"2 nov 2027",t:"Abre la solicitud de Esslingen",s:"cierra el 31 de marzo; tú la mandas en enero",foto:"meta-esslingen"},
               {f:"{{decisionMaestria}}",t:"El día de decidir",s:"con ALTEN o a la maestría",foto:"fase-calendario"},
               {f:"Junio 2028",t:"La cuenta bloqueada y la visa",v:"{{salidaJunio}}",s:"solo si es la maestría",foto:"fase-visa"},
@@ -788,8 +799,8 @@ window.CIFRAS = (function () {
       {id:"m2-4",cuando:"El 1, el 15 y cada lunes",txt:"Invertir el mismo día según tu reparto, y registrar la compra en Total invertido."},
      ],
      semanas:[
-      {id:"a2-15",mes:"2027-09",txt:"Tu primer envío a invertir, según tu política. Compra el mismo día que entra la quincena, sin esperar a que baje."},
-      {id:"a2-16",mes:"2027-09",txt:"Pide las dos cartas de recomendación. Un jefe de Bosch, Continental o ALTEN y un líder técnico o profesor: en inglés, firmadas y con datos de contacto."},
+      {id:"a2-15",mes:"2027-10",txt:"Tu primer envío a invertir, según tu política. Compra el mismo día que entra la quincena, sin esperar a que baje."},
+      {id:"a2-16",mes:"2027-10",txt:"Pide las dos cartas de recomendación. Un jefe de Bosch, Continental o ALTEN y un líder técnico o profesor: en inglés, firmadas y con datos de contacto."},
       {id:"a2-17",mes:"2027-10",txt:"Tu alemán, a medio camino del B1. Haz un examen de muestra completo: lo que falle decide qué practicas hasta abril."},
       {id:"a2-18",mes:"2027-11",txt:"La ventana de Esslingen abre el 2 nov: crea tu cuenta en el portal y sube lo que ya tienes. CV, carta de motivación, IELTS, pasaporte, título y certificado del IPN."},
       {id:"a2-19",mes:"2027-12",txt:"Corte de diciembre. Lo invertido contra la proyección, por escrito; si vas abajo, decides qué recortas o qué ingreso sumas."},
@@ -1291,9 +1302,9 @@ window.CIFRAS = (function () {
       const toca = [];
       if (dia === diaPago && k > 0 && ciclo < min) toca.push({ de: 'minimo', m: min - ciclo });
       // La quincena que vive de Didi después de liquidarla (`bbvaDidiTuyoHasta`), lo de Didi no va a la tarjeta.
-      const vivesDeDidi = P.bbvaLiquida && hoyEs > P.bbvaLiquida && hoyEs <= P.bbvaDidiTuyoHasta;
+      const vivesDeDidi = (P.bbvaLiquida && hoyEs > P.bbvaLiquida && hoyEs <= P.bbvaDidiTuyoHasta) || didiParaVivir(hoyEs);
       if (k > 0 && d.getDay() === 1 && !vivesDeDidi) toca.push({ de: 'didi', m: didiAlAhorro(ym) * 12 / 52 });
-      if (dia === 1 || dia === 15) toca.push({ de: 'quincena', m: envioQuincena(dia, ym) });
+      if ((dia === 1 || dia === 15) && !quincenaGastada(hoyEs)) toca.push({ de: 'quincena', m: envioQuincena(dia, ym) });
       // El día que la liquida (`bbvaLiquida`), todo lo que quede, de su dinero; hoy, lo que debía antes de lo ya pagado.
       // Un saldo dicho ese día o después ya la trae.
       if (k > 0 && hoyEs === P.bbvaLiquida && !(P.bbvaSaldoFecha >= P.bbvaLiquida)) toca.push({ de: 'liquida', m: (conVivo && hoyEs === hoyK ? saldo + (pagos[hoyEs] || 0) : saldo) + acum });
@@ -1395,7 +1406,7 @@ window.CIFRAS = (function () {
         if (o.libera !== false && libera >= 1) { M.libre += libera; pon(libera, 'libre'); }
       }
       const tj = B.abonos.reduce(function (s, a) { return s + (a.fecha === kd && a.de === 'quincena' ? (a.hecho ? a.plan : a.monto) : 0); }, 0);
-      if (dia === 1 || dia === 15) pon(envioQuincena(dia, ym, ultimo) - tj - (dia === 15 ? (o.menosAhorro || 0) : 0), 'quincena');
+      if ((dia === 1 || dia === 15) && !quincenaGastada(kd)) pon(envioQuincena(dia, ym, ultimo) - tj - (dia === 15 ? (o.menosAhorro || 0) : 0), 'quincena');
       if (dia === 15 && o.extraMes && ym >= SUPUESTOS.extraDesde) pon(o.extraMes, 'extra');
       if (d.getDay() === 1) { const s = didiSemana(ym, ultimo); if (s >= 1 && lunesDidiGbm(ym).indexOf(kd) !== -1) pon(s, 'didi'); }
       if (new Date(d.getFullYear(), d.getMonth(), dia + 1).getDate() === 1) {
@@ -1483,6 +1494,8 @@ window.CIFRAS = (function () {
       // Irse un año después estira lo que dura hasta el último mes en México.
       const hasta = c.hasta === P.ultimoMesMexico ? ultimo : c.hasta;
       if (!caeEnMes({ cada: c.cada, desde: c.desde, hasta: hasta }, mes, opts.promedio)) return;
+      // La quincena que llegó antes y ya se fue (`quincenasGastadas`): lo que iba a apartar se gastó; no es ahorro de ese mes.
+      if (c.ahorro && c.quincena && !opts.promedio && quincenaGastada(mes + '-' + String(c.dia).padStart(2, '0'))) return;
       const v = opts.promedio && c.cada > 1 ? c.monto / c.cada : c.monto;
       g[c.grupo] = (g[c.grupo] || 0) + v;
       (items[c.grupo] = items[c.grupo] || []).push({ t: c.txt, v: v });
@@ -1502,7 +1515,8 @@ window.CIFRAS = (function () {
     // La BBVA con plan: lo que se lleva de cada quincena sale del ahorro de ese mes y va en su
     // propio renglón; lo que se lleva de Didi (los lunes y el mínimo del día de pago), de Didi.
     // Es el presupuesto: un abono ya hecho cuenta por lo previsto (`plan`), y uno de más no entra.
-    planBbva().abonos.forEach(function (a) {
+    // El mes tipo (`promedio`) dice lo que mandas en un mes así, con o sin tarjeta: no le resta la BBVA de ese mes.
+    if (!opts.promedio) planBbva().abonos.forEach(function (a) {
       // La liquidación sale de tu dinero —la cuenta y el efectivo—, no del presupuesto del mes; lo de Didi, de Didi.
       if (a.fecha.slice(0, 7) !== mes || a.de !== 'quincena') return;
       const m = a.hecho ? a.plan : a.monto;
@@ -8649,6 +8663,17 @@ window.CIFRAS = (function () {
         }
       }
     },
+    {
+      // 2026-12-14 · "no tengo efectivo": todo lo que tiene son los $3,000 de la cuenta, después de la quincena del 15, que ya
+      // le llegó (`PROYECTO.quincenasGastadas`). El efectivo (`ac014`) queda en $0 con la fecha de hoy.
+      flag: '_efectivo20261214',
+      hacer: function (f) {
+        if (!Array.isArray(f.activos)) f.activos = [];
+        let a = f.activos.find(x => x.id === 'ac014');
+        if (!a) { a = { id: 'ac014', name: 'Efectivo', type: 'liquido', notes: '' }; f.activos.push(a); }
+        a.value = 0; a.fecha = '2026-12-14';
+      }
+    },
   ];
 
   /* Las seis compras del 1-sep-2026, en un solo sitio: las usa la migración de arriba para el
@@ -9390,6 +9415,9 @@ window.CIFRAS = (function () {
       // pagados"): nada de ese día es un pago por venir.
       out.forEach(function (c) { c.pagado = true; });
     }
+    // La quincena que llegó antes y ya se fue (`quincenasGastadas`): lo de ese día ya pasó —la nómina entró y lo fijo se
+    // pagó—; no es un pago por venir y no se aparta nada (planBbva y caminarAhorro ya no lo cuentan).
+    if (quincenaGastada(fecha)) out.forEach(function (c) { c.pagado = true; });
     return out;
   }
 
@@ -10448,19 +10476,24 @@ window.CIFRAS = (function () {
   }
   /* Los lunes en que lo de Didi es para vivir: los de después de liquidar la BBVA (`bbvaLiquida`) hasta
      `bbvaDidiTuyoHasta`, la quincena que Adán vive de Didi porque la pagó con todo lo que tenía (28-oct-2026:
-     "para sobrevivir esa quincena trabajaré de Didi"). Esos lunes Didi no va a la tarjeta (`planBbva`) ni a GBM. */
+     "para sobrevivir esa quincena trabajaré de Didi"), y los de los tramos de `didiParaVivir` (14-dic-2026: la quincena
+     del 15 ya se había ido y el próximo depósito es el 30). Esos lunes Didi no va a la tarjeta (`planBbva`) ni a GBM. */
   function lunesDidiTuyos(ym) {
-    const P = PROYECTO;
-    if (!P.bbvaLiquida || !P.bbvaDidiTuyoHasta) return [];
-    const p = ym.split('-').map(Number), n = new Date(p[0], p[1], 0).getDate(), B = planBbva(), out = [];
+    const P = PROYECTO, p = ym.split('-').map(Number), n = new Date(p[0], p[1], 0).getDate(), B = planBbva(), out = [];
     for (let dia = 1; dia <= n; dia++) {
       const k = ym + '-' + String(dia).padStart(2, '0');
-      if (new Date(p[0], p[1] - 1, dia).getDay() !== 1 || k <= P.bbvaLiquida || k > P.bbvaDidiTuyoHasta) continue;
+      if (new Date(p[0], p[1] - 1, dia).getDay() !== 1) continue;
+      const liquidada = P.bbvaLiquida && P.bbvaDidiTuyoHasta && k > P.bbvaLiquida && k <= P.bbvaDidiTuyoHasta;
+      if (!liquidada && !didiParaVivir(k)) continue;
       if (B.abonos.some(function (a) { return a.fecha === k && a.de === 'didi'; })) continue;
       out.push(k);
     }
     return out;
   }
+  // La quincena de ese día ya llegó antes y se fue (`PROYECTO.quincenasGastadas`), y el día cae en un tramo en que lo de
+  // Didi es para vivir (`PROYECTO.didiParaVivir`). Los leen planBbva, caminarAhorro, agendaDia y el riel del Dashboard.
+  function quincenaGastada(k) { return (PROYECTO.quincenasGastadas || []).indexOf(k) !== -1; }
+  function didiParaVivir(k) { return (PROYECTO.didiParaVivir || []).some(function (r) { return k >= r[0] && k <= r[1]; }); }
   /* Lo de Didi que se aparta cada lunes de un mes: lo de su semana (`didiSemana`) en cada lunes de `lunesDidiGbm`,
      los que ya no van a la BBVA. Una sola regla para la proyección día a día y el plan de inversiones de Finanzas: la
      suma del mes es la de `desgloseMes`. */
@@ -10595,7 +10628,7 @@ window.CIFRAS = (function () {
     prestamoAbono: prestamoAbono, prestamoAbonoBorrar: prestamoAbonoBorrar, prestamoDatos: prestamoDatos,
     diasFase: diasFase, diasHasta: diasHasta,
     avanceBbva: avanceBbva, deudasConInteres: deudasConInteres, bbvaEstado: bbvaEstado, estadoDia: estadoDia, bbvaRutaTxt: bbvaRutaTxt, aplicarPagosFijos: aplicarPagosFijos, cuotas: cuotas,
-    didiGbmLunes: didiGbmLunes, didiSemana: didiSemana, lunesDidiTuyos: lunesDidiTuyos, gbmMes: gbmMes, presupuestoFijo: presupuestoFijo,
+    didiGbmLunes: didiGbmLunes, didiSemana: didiSemana, lunesDidiTuyos: lunesDidiTuyos, quincenaGastada: quincenaGastada, didiParaVivir: didiParaVivir, gbmMes: gbmMes, presupuestoFijo: presupuestoFijo,
     tarjetaDe: tarjetaDe, movimientoTarjeta: movimientoTarjeta, aplicarPlanBbva: aplicarPlanBbva, ABONO_DE: ABONO_DE,
     BTC_SEED: BTC_SEED,
     // Para que `seedData()` pueda marcarlas como aplicadas: un seed nuevo ya las incluye.

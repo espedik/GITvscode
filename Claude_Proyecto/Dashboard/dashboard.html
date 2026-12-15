@@ -10499,7 +10499,8 @@ function ctAnclaReal(YM, ini, fin){
      ese día pagado. Sin esto, el 1 de noviembre arrancaba de cero y no contaba lo que tenías. */
   const qa=window.CIFRAS&&CIFRAS.PROYECTO?CIFRAS.PROYECTO.quincenaAdelantada:'', k0=YM+'-'+String(ini).padStart(2,'0');
   let vispera='';
-  if(qa&&qa===k0){ const p=k0.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]-1);
+  // Y el de una quincena que llegó antes y ya se fue (CIFRAS.quincenaGastada; 14-dic-2026), igual: el saldo de la víspera ya la trae.
+  if((qa&&qa===k0)||(window.CIFRAS&&CIFRAS.quincenaGastada&&CIFRAS.quincenaGastada(k0))){ const p=k0.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]-1);
     vispera=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   const liq=((D.fin&&D.fin.activos)||[]).filter(a=>a.type==='liquido');
   const acts=liq.filter(function(a){
