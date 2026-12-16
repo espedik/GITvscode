@@ -291,7 +291,8 @@ la palabra en alemán y su significado debajo, en gris y chico (`glosa()` y `con
 clase `.tm-es`). Lo llevan las palabras que se aprenden sueltas y no traen ya una columna *En español*: el verbo de cada
 tabla de conjugar (los modales del examen, sein · haben · werden · wissen, machen), los adjetivos de las tablas de comparar,
 cada preposición con su caso, las de wo(r)-, los verbos con preposición, los irregulares y los pronombres de *Lo más
-importante*. Con *Tapar para repasar*, el significado de una casilla tapada también se tapa.
+importante*, y las fichas de los grupos de *La gran tabla* del examen (en cursiva, entre la palabra y sus formas). Con
+*Tapar para repasar*, el significado de una casilla tapada también se tapa.
 
 Lo que trae cada tema: las preposiciones por caso, una por una, las contracciones y 21 verbos con su preposición; sein,
 haben, werden y können, los modales y 30 irregulares; der neue, ein neuer y guter Kaffee en los cuatro casos, los

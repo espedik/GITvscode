@@ -69,7 +69,7 @@
     return '<table class="cs-t">' + (t.cab ? cabecera(t.cab, t.colores) : '') +
       '<tbody>' + t.filas.map(function (f) { return '<tr>' + celdas(f, t.de, t.colores) + '</tr>'; }).join('') + '</tbody></table>';
   }
-  function chips(L) { return '<div class="cs-chips">' + L.map(function (p) { return '<span class="cs-chip"><span lang="de">' + esc(p[0]) + '</span>' + (p[1] ? '<small>' + esc(p[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>'; }
+  function chips(L) { return '<div class="cs-chips">' + L.map(function (p) { return '<span class="cs-chip"><span lang="de">' + conEs(p[0], esc) + '</span>' + (p[1] ? '<small>' + esc(p[1]) + '</small>' : '') + '</span>'; }).join('') + '</div>'; }
   function tarjeta(c) {
     // Una tabla de tres columnas o más y más de cuatro renglones no cabe en media columna: esa tarjeta va a todo lo ancho.
     var ancha = c.tabla && c.tabla.cab && c.tabla.cab.length >= 3 && c.tabla.filas.length > 4;

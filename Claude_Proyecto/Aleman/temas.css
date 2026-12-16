@@ -266,3 +266,4 @@ html.tm-golpe .tm-pie,html.tm-golpe .tm-repe{display:none}
 .tm-es{display:block;margin-top:1px;font-size:11.5px;font-weight:500;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none;color:var(--text3);white-space:normal}
 th .tm-es{font-size:11px;font-weight:600}
 .tm-mt.tapada td[data-c]:not(.ver) .tm-es{visibility:hidden}
+.cs-chip .tm-es{font-style:italic;font-weight:600;margin:0 0 1px}
