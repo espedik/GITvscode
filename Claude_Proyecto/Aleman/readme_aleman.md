@@ -351,13 +351,13 @@ memorizar … y además ponle buen diseño que algunas cosas están mal ordenada
 | Lo esencial | Trece comparativos más (los once primeros ya están en *Lo más importante*), ¿qué palabra va? (als, so … wie, wenn, wann, dass, ob, wie, weil), los modales desde el español y diez frases del examen | Lo más importante (`ALEMAN_TABLAS.examen`), seis ideas, cinco dibujos, cinco trucos y nueve frases de su vida |
 | Komparativ | Las siete formas de comparar; der + comparativo y ein + comparativo en Nom · Akk · Dat; la ortografía (dunkler, teurer, leiser, höher) con su superlativo | -er + als, el Umlaut, el caso detrás de als, immer + comparativo, je … desto, mehr y weniger |
 | Superlativ | am …-sten o der …-ste; der + superlativo y mein + superlativo en los tres casos; -sten o -esten; para reforzar (am allerbesten, einer der besten) | con mein, einer der + plural, so … wie möglich, die meisten, «muy» no es superlativo |
-| La gran tabla | Los ocho irregulares; 16 con Umlaut y 14 sin Umlaut, con comparativo y superlativo | 108 adjetivos y adverbios en seis grupos con positivo, comparativo, superlativo y la forma con artículo, con buscador |
+| La gran tabla | **La tabla de su clase** (*Komparation des Adjektivs*, la hoja que trajo Adán) completa: 39 adjetivos con Grundform, Komparativ y Superlativ prädikativ y attributiv, en sus cuatro grupos, con la e de -esten y el Umlaut subrayados y el *Beachte* en la nota; las 17 frases de la hoja (Gleichheit, Ungleichheit, Komparativ, Superlativ) desde el español; los ocho irregulares; 16 con Umlaut y 14 sin Umlaut | 108 adjetivos y adverbios en seis grupos con positivo, comparativo, superlativo y la forma con artículo, con buscador |
 | als y wie | Diferente o igual (siete fórmulas); als, wenn o wann (ocho casos); los otros trabajos de als y wie | las cantidades, el caso detrás, als y wie con frase entera, als ob y sowohl … als auch |
 | dass | dass en ocho tiempos y formas, la frase sola junto a la de dass; dass y sus primos (das, ob, weil, wenn, damit); 14 frases hechas desde el español | La fórmula, verbo-coma-verbo, sin dass, sodass y ohne dass, y la tabla de 42 verbos y frases que traen dass |
 | Modalverben | Los siete en presente con su sujeto, en dos tablas; qué significa cada uno y negado; dónde va cada pieza | qué expresa cada modal (22 usos con buscador), mögen o möchten, preguntas, separables, la subordinada, man y brauchen … zu |
 | Modales en pasado | Präteritum y Konjunktiv II completos con su sujeto, en cuatro tablas; pedir y aconsejar con Konjunktiv II | los cuatro tiempos de un vistazo, möchte → wollte, el Perfekt con dos infinitivos y suponer (muss, dürfte, könnte) |
 
-En total: 31 tablas para memorizar con 254 renglones, 180 ejemplos traducidos, 59 errores típicos y tres dibujos propios en
+En total: 33 tablas para memorizar con 310 renglones, 180 ejemplos traducidos, 59 errores típicos y tres dibujos propios en
 `visuales.js` —als o wie con dos barras (`cmp-balanza`), dass que manda el verbo al final (`dass-final`) y un modal en cinco
 momentos (`modal-zeiten`)—, además de la escalera del comparativo, los modales y los conectores.
 
@@ -367,7 +367,7 @@ momentos (`modal-zeiten`)—, además de la escalera del comparativo, los modale
   en su orden (1, 2, 3 arriba). Se rehace al cambiar de pestaña, en *Todo de golpe* y al cambiar el número de columnas
   (`.tm-rcards.mosaico`, `.tm-rcol`).
 - **En el teléfono**, las tablas para memorizar de cuatro y cinco columnas van con letra un punto más chica y la columna de la
-  izquierda más angosta, para que ninguna palabra se parta: a 390 px, ninguna casilla de las 31 tablas parte una palabra.
+  izquierda más angosta, para que ninguna palabra se parta: a 390 px, ninguna casilla de las 33 tablas parte una palabra.
 - Las tablas de conjugar van **con su sujeto en cada casilla** (*ich kann*, *du kannst*) y partidas en dos o tres verbos por
   tabla: siete columnas no caben en el teléfono sin partir *du möchtest*.
 

@@ -21,7 +21,8 @@
    («Häu-sern», «arbei-ten?»): letra un punto más chica y la columna de la izquierda más angosta. */
 @media(max-width:640px){
   .tm-mt:has(col:nth-child(4)){font-size:11.5px}
-  .tm-mt:has(col:nth-child(5)) col.c0{width:58px}
+  .tm-mt:has(col:nth-child(4)) col.c0{width:58px}
+  .tm-mt:has(col:nth-child(4)) td{padding:7px 1px}
   .tm-mt:has(col:nth-child(5)) td{padding:7px 1px}
 }
 </style>
@@ -261,6 +262,49 @@ window.TEMA = {
         { t: 'Sin Umlaut: ¡ojo!', c: '#059669', p: 'Parecen, pero no.', chips: [['laut', 'lauter'], ['klar', 'klarer'], ['froh', 'froher'], ['voll', 'voller'], ['rund', 'runder'], ['bunt', 'bunter'], ['schlank', 'schlanker'], ['falsch', 'falscher']] }
       ],
       memoriza: [
+        { lbl: 'Komparation des Adjektivs: la tabla de tu clase, completa', corto: 'La tabla de clase', cab: ['Grundform', 'Komparativ', 'Superlativ · prädikativ', 'Superlativ · attributiv'], de: [0, 1, 2, 3], filas: [
+          '— Regulares: -er y am …-(e)sten —',
+          ['heiß', 'heißer', 'am heiß[e]sten', 'der/die/das heiß[e]ste'], ['wenig', 'weniger', 'am wenigsten', 'der/die/das wenigste'],
+          ['lieb', 'lieber', 'am liebsten', 'der/die/das liebste'], ['klein', 'kleiner', 'am kleinsten', 'der/die/das kleinste'],
+          ['schnell', 'schneller', 'am schnellsten', 'der/die/das schnellste'], ['nett', 'netter', 'am nett[e]sten', 'der/die/das nett[e]ste'],
+          ['weit', 'weiter', 'am weit[e]sten', 'der/die/das weit[e]ste'], ['bekannt', 'bekannter', 'am bekannt[e]sten', 'der/die/das bekannt[e]ste'],
+          ['breit', 'breiter', 'am breit[e]sten', 'der/die/das breit[e]ste'], ['langsam', 'langsamer', 'am langsamsten', 'der/die/das langsamste'],
+          ['dringend', 'dringender', 'am dringendsten', 'der/die/das dringendste'], ['nervös', 'nervöser', 'am nervös[e]sten', 'der/die/das nervös[e]ste'],
+          ['neidisch', 'neidischer', 'am neidischsten', 'der/die/das neidischste'], ['feucht', 'feuchter', 'am feucht[e]sten', 'der/die/das feucht[e]ste'],
+          ['spät', 'später', 'am spät[e]sten', 'der/die/das spät[e]ste'],
+          '— Con Umlaut: a, o, u → ä, ö, ü —',
+          ['alt', '[ä]lter', 'am [ä]lt[e]sten', 'der/die/das [ä]lt[e]ste'], ['arm', '[ä]rmer', 'am [ä]rmsten', 'der/die/das [ä]rmste'],
+          ['dumm', 'd[ü]mmer', 'am d[ü]mmsten', 'der/die/das d[ü]mmste'], ['groß', 'gr[ö]ßer', 'am gr[ö]ßten', 'der/die/das gr[ö]ßte'],
+          ['gesund', 'ges[ü]nder', 'am ges[ü]nd[e]sten', 'der/die/das ges[ü]nd[e]ste'], ['hübsch', 'hübscher', 'am hübsch[e]sten', 'der/die/das hübsch[e]ste'],
+          ['hoch', 'h[ö]her', 'am h[ö]chsten', 'der/die/das h[ö]chste'], ['jung', 'j[ü]nger', 'am j[ü]ngsten', 'der/die/das j[ü]ngste'],
+          ['kalt', 'k[ä]lter', 'am k[ä]lt[e]sten', 'der/die/das k[ä]lt[e]ste'], ['klug', 'kl[ü]ger', 'am kl[ü]gsten', 'der/die/das kl[ü]gste'],
+          ['kurz', 'k[ü]rzer', 'am k[ü]rz[e]sten', 'der/die/das k[ü]rz[e]ste'], ['lang', 'l[ä]nger', 'am l[ä]ngsten', 'der/die/das l[ä]ngste'],
+          ['nah', 'n[ä]her', 'am n[ä]chsten', 'der/die/das n[ä]chste'], ['stark', 'st[ä]rker', 'am st[ä]rksten', 'der/die/das st[ä]rkste'],
+          ['süß', 'süßer', 'am süß[e]sten', 'der/die/das süß[e]ste'], ['schwach', 'schw[ä]cher', 'am schw[ä]chsten', 'der/die/das schw[ä]chste'],
+          '— Unregelmäßig: irregulares —',
+          ['viel', 'mehr', 'am meisten', 'der/die/das meiste'], ['sehr', 'mehr', 'am meisten', '—'],
+          ['gern', 'lieber', 'am liebsten', 'der/die/das liebste'], ['gut', 'besser', 'am besten', 'der/die/das beste'],
+          '— -el, -er: pierden la e solo en el comparativo —',
+          ['dunkel', 'dunkler', 'am dunkelsten', 'der/die/das dunkelste'], ['teuer', 'teurer', 'am teuersten', 'der/die/das teuerste'],
+          ['sauer', 'saurer', 'am sauersten', 'der/die/das sauerste'], ['edel', 'edler', 'am edelsten', 'der/die/das edelste']],
+          nota: 'Beachte: tras **d, t, s, ß, z, sch, x** el superlativo lleva **-esten** (la e subrayada), como blind, blöd, dicht, echt, fett, glatt, laut, leicht, schlecht, spät, spitz, stolz, wild y zart. Llevan Umlaut arm, dumm, hart, klug, krank, kurz, lang, nah, scharf y warm. Excepciones: **groß → am größten**, y los acabados en **-end** o **-isch** sin acento solo -sten: *am dringendsten, am neidischsten*. **sehr** es adverbio: no tiene forma con artículo.' },
+        { lbl: 'Las frases de la hoja: igual, no tanto, más y el más', corto: 'Frases de la hoja', cab: ['', 'en alemán'], de: [1], filas: [
+          '— Gleichheit: so + adjetivo + wie (ebenso, genauso, doppelt so, dreimal so) —',
+          ['Ludwig es igual de alto que su padre.', 'Ludwig ist genauso groß wie sein Vater.'], ['La hija es igual de inteligente que su madre.', 'Die Tochter ist ebenso intelligent wie ihre Mutter.'],
+          ['Tu hermano es tres veces más trabajador que tú.', 'Dein Bruder ist dreimal so fleißig wie du.'], ['Tu padre te quiere tanto como a tu hermano.', 'Dein Vater liebt dich ebenso sehr wie deinen Bruder.'],
+          '— Ungleichheit: nicht so / kein so + adjetivo + wie —',
+          ['En Alemania no hay playas tan bonitas como en Sudamérica.', 'In Deutschland gibt es nicht so schöne Strände wie in Südamerika.'], ['Mi nuevo amigo no es tan malo como el anterior.', 'Mein neuer Freund ist nicht so gemein wie mein alter Freund.'],
+          ['Él no tiene un coche tan rápido como yo.', 'Er hat kein so schnelles Auto wie ich.'], ['Mi amigo no tiene un trabajo tan bueno como yo.', 'Mein Freund hat keine so gute Arbeit wie ich.'],
+          ['Helmut no trabaja tanto como Ute.', 'Helmut arbeitet nicht so viel wie Ute.'],
+          '— Komparativ: adjetivo + er + als · Superlativ: am …(e)sten —',
+          ['Helmut trabaja más que Ute.', 'Helmut arbeitet mehr als Ute.'], ['Thomas es el que más trabaja.', 'Thomas arbeitet am meisten.'],
+          ['La falda es más cara que la chamarra. El abrigo es el más caro.', 'Der Rock ist teurer als die Jacke. Am teuersten ist der Mantel.'],
+          ['La manzana es más jugosa que el chabacano. La naranja es la más jugosa.', 'Der Apfel ist saftiger als die Aprikose. Am saftigsten ist die Orange.'],
+          ['Soy mayor que Rita. Otto es el mayor.', 'Ich bin älter als Rita. Am ältesten ist Otto.'],
+          '— Superlativ attributiv: der/die/das …(e)ste + sustantivo —',
+          ['Berlín es la ciudad más grande de Alemania.', 'Berlin ist die größte Stadt in Deutschland.'], ['La montaña más alta de Austria es el Großglockner.', 'Der höchste Berg in Österreich ist der Großglockner.'],
+          ['Los coches más rápidos del mundo son Lamborghini, Porsche, etc.', 'Die schnellsten Autos der Welt sind Lamborghini, Porsche usw.']],
+          nota: 'Tapa el alemán y dilas desde el español. Con **kein so** el adjetivo lleva su terminación: *kein so schnell**es** Auto*, *keine so gut**e** Arbeit*.' },
         { lbl: 'Los irregulares: de memoria', corto: 'Irregulares', cab: ['', 'Komparativ', 'Superlativ', 'con artículo'], de: [0, 1, 2, 3], filas: [
           ['gut', 'besser', 'am besten', 'der beste'], ['viel', 'mehr', 'am meisten', 'die meisten'], ['gern', 'lieber', 'am liebsten', '—'],
           ['hoch', 'höher', 'am höchsten', 'der höchste'], ['nah', 'näher', 'am nächsten', 'der nächste'], ['bald', 'eher', 'am ehesten', '—'],

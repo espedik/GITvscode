@@ -1,7 +1,7 @@
 /* Las noticias de inversión de Qué invertir hoy, de Google Noticias. Las escribe el hook de pre-commit
    (Dashboard/noticias-actualizar.js): no se edita a mano. */
 window.NOTICIAS_INVERSION = {
- "generado": "2026-12-16T05:51:56.724Z",
+ "generado": "2026-12-16T20:35:30.927Z",
  "temas": [
   {
    "id": "recomendaciones",
@@ -29,6 +29,24 @@ window.NOTICIAS_INVERSION = {
   }
  ],
  "items": [
+  {
+   "t": "¿En qué invertir en Wall Street? Las acciones industriales que elige BofA para 2027",
+   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZUhaWnRvSUJPb0RFZEtzdGl2RHR2VVlneHBfWjVzN3FmX25UbkR4ejVFSFZnM0ZTMkVkRWJIRE9RSFZxQ0FZNnAyUGFPZmJsWGxqYm9xUTFYelVkZl84ZzRtUFVyM21HZy1WdXFRZ2VSRUVFTG50eGZKclBxSEpjTDk5UEZHZUh1bm5TV1pybXFjLXhKUXhFWDROUzRIQll5S29Pbm8tU01DM2JfU280VHllU241R2FuY0NNSlNqb9IB0wFBVV95cUxPZXFEaV9ycmgzQl9kakJDMHY2TTZkOV92YU9qeDJnaVY2RlNwYW1uLVhOS2ZjbGx6RXhkdXZmOENKbFR0c2tKMFhNeUh2VEV0RDRqakF1dG1xck5SVDBod1N2ZlNqQVNVNlMxZkNkS3hvVFlia1drWmlJUE4xX3dqZWV2R0paX1UyaEtWTktncDlfWmtGQnR0bW9GcXlBTUFkMTVfLTBLT3h3YVloSXlTaC1tR1pSdGtJVGZjUGVIT2lBd0hlWWlUbndzS1B6VW1sRnBB?oc=5",
+   "f": "2026-12-16T11:00:01.000Z",
+   "fuente": "Bloomberg Línea",
+   "dominio": "bloomberglinea.com",
+   "tema": "recomendaciones",
+   "rec": true
+  },
+  {
+   "t": "BCE subirá tipos al 2,75%: qué esperar y dónde invertir",
+   "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVUdTaFhWOUZyVGlDZHhhUnkxUzQtbnpnY0dfTmxVQW5sb0ppUnZLM0ExSkNSLVBfNkpWb3FFUWduWnk3d1c4NkUxZ0tjOWJzV1pKZ3J5eVZsemh5Rm5hdmlOb1hUUTdxaHFBVHVOMHhhSHZ1US1La014ZGxTaEM5RVkxdzRmaGtaMUw1Y2Q3bi1JYWFjVkNKUS13MlVnZ0lGcTdkYkRacVVkUVBS?oc=5",
+   "f": "2026-12-16T07:23:25.000Z",
+   "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+   "dominio": "mx.investing.com",
+   "tema": "recomendaciones",
+   "rec": true
+  },
   {
    "t": "¡DISPARADA! Oracle sube +11% tras reporte: ¿conviene invertir? Aquí tienes un plan",
    "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUDNDWkFDVjVKM2R6VXNmZTRnNkFEMk5lakN6c3k2Nk5xeEdZMkViaFIwSTVWU0xiUm9HTE5UVmoyUDdTTGhpMW5lVmxsMVJROXY1TFgwNFU1elRpclYxaUY5Yk5LZVQxcVE5ZThIa2xZN0RzMDBXV2NuVVZLVGVmdTItVEtSaEx3LXVhUndIcTJRNDZ3RDYzbzdRYjJ3WFNUSVUzOFpDT3E4OWRhSkpTZ09TdGgwQnd2d1hGWkFmOXg1Z3B2bDRuc3dZTQ?oc=5",
@@ -66,18 +84,9 @@ window.NOTICIAS_INVERSION = {
    "rec": true
   },
   {
-   "t": "¡SÓLO HOY! Descubre dónde invertir para ganar en el juego de la Fed",
-   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPcUg1M1FCWFpqbWRvNXRVeFNjSWxDbGs4NmtPTEJ2djBWUVlWSFg2VnFWR1AtRlYySUxyMGdDNDdacmk2M1JsMy1hYWVOanJybUZNUk8wYjg2ZnV3MmRzbllyT2I2MzJVZW41R2dYWjQxMk5BdVhseHZtdk56Mm1MaDhVRjBGMnk1aEt0QVVPNnRyQnVrRUJkbTFZYXRUMS1XbFBfb2RpajNqU0xwOXFfNE9QVkI3S1hLODRxSkFsTVdYMnN1VWtBc0l3?oc=5",
-   "f": "2026-12-09T16:44:37.000Z",
-   "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
-   "dominio": "mx.investing.com",
-   "tema": "recomendaciones",
-   "rec": true
-  },
-  {
    "t": "De la ciberseguridad al oro: dónde invertir ante la nueva amenaza de la inteligencia artificial",
    "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOSE95djloS0x3RFhhX2V3RG1NQ2lQbDlLbnh6aW5oVmQzZWRNWGJlOWc5YzZMUUtqeXZRWGlrczRMcmpnNjBTWFA5SWUxWEUzeUR2NFdPcHNoWm10ejVqSHUyZ25vUXVvRmlRS1Bxakt6aUJPY3dvVWIxclZ6MWF3UHJ5VzdtUmw1VjR0OXdEaHczeWlLM2NTaGhCMmp1RGlSenlDQzFTVHc1ZWtma3hfYXpuS21rWm5LUUpzeHRVa0x5YVRKcFJoQ2w4aTNWUDAt0gHkAUFVX3lxTE52ZFFCS2RvZFdITnE5akVZUVZBLXBKTEdwV1RfRmdCMlp6MHhhMjRoVGpjMzJoTUl5c0hySUdMRzdhc2k1R1NpaWRSOTN1alpVYWx3RkNjdnhwQ0xXd1MzX1J4RUlFelhZUDVCaTNHd25XUkk0ZFdNXy1qMXlKWGpaVWFfWE1tWTB0U0RDWGZHY3M5U0NoZEdrXzhGSW5VWk9nRjhvelo0d0VOdVdZT0FBdzZmU3I1U1VTOE1LQ0xNVkdrd19KMTkxTkU4ZFlCTmFLb0hIODdYQzU1bkNUb0RBcnRhWA?oc=5",
-   "f": "2026-12-07T13:34:55.000Z",
+   "f": "2026-12-07T08:00:00.000Z",
    "fuente": "Bloomberg Línea",
    "dominio": "bloomberglinea.com",
    "tema": "recomendaciones",
@@ -192,40 +201,67 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
-   "t": "EU sube la tasa de interés a 4.25% mientras que Banxico la recortó a 6.25 ¿Cómo afecta a la economía de México?",
-   "u": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQWxDUTZ4SUNuXzhwUXNkWUt6YjdPeWhaNEZkc3lBRGM5SDNuYXlSY2FDWVNzekNnQUlZTzlCOW1DaTVWWndvV2FleWFKdmo3UWhmUFJxa09BTy1qTi1CYWhsWFBBaHhrcEczWG1jSVQ2LWkwUlZjdjV5UFUxRE5wR1RMMy1JUGJkdld1VndLc0U1N3VXN2I0S2RJbDlldEJkd28yM0JvcTkzbWh0el82aGxDYkVEelkwejdmUUxQS2d2TTFCYVI1VnpNYTRMYzBVN3M5Slk3Q0U1Zw?oc=5",
-   "f": "2026-12-09T19:44:47.000Z",
-   "fuente": "Periódico Zócalo",
-   "dominio": "zocalo.com.mx",
+   "t": "Así están las tasas de los cetes a 365 días",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9MaENoeGFZcnN1T2FtZldJZzdoSWZyQUJfVHgzQ1NodkluNjh1UDBITXlmcEpNdllZYVhDTnZqN1BUVGcxeG9MT1VoR0pXcExDNW5jaXRHWENxS2ktNV90Z3dSNXVfWHdxUTRRV0V2SVM?oc=5",
+   "f": "2026-12-10T08:00:00.000Z",
+   "fuente": "El Financiero",
+   "dominio": "elfinanciero.com.mx",
    "tema": "cetes",
    "rec": false
   },
   {
-   "t": "Tu aguinaldo es una nueva oportunidad para construir",
-   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTHAwVXNPY20zV1g3X05mQ1JtYUtCZlFmTXZQOU90Y2N4cTF2S1FrMU5sT1ZUbjE3UzM1dHNzaXIwSk9NaHpKM0J6MTZyQzhTbk5DdkYyVDA3cjIzQnFFcks3eXZ5ZGI4QXQ1V1hIb1I5Y3oyQ3B6SEVqb3JsSHl5M055NWVCZVF6d3I2ZEQ1OTd3NS1Xd1NFcWJQeGlqQ1dYcFZYNTdsZkExYlU1TnfSAbMBQVVfeXFMT3l5Vnh2bGV3V2x6UkR3ZVQzSWZkTTZsRzhidFJrdUhPeDNQaG1aQUxRNnhpUmlUVlFISmg3Tm1USlRzb3Z5em9waEVhYmROX0N4MlFxQzhUU184SHVGZUhHOEh3UWtLSGZNVWoyUjVzRmp3YXhUWGFYZW1kallRWjc1a21OSXk0VjdsaUs5WG8wWHFCYzhYTUJkRWhHTy1mZlF0bkw4Z2JobHNqa3JvdklsTzQ?oc=5",
-   "f": "2026-12-09T16:50:00.000Z",
-   "fuente": "El Economista",
-   "dominio": "eleconomista.com.mx",
-   "tema": "cetes",
+   "t": "Anthropic negocia una financiación de 17,000 mdd para comprar chips de Nvidia",
+   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPemUwSzZtQzU1R3BDYlcxRkVXWVFjUXU1Qnh2cWRQdFByS19TTGNBelNtUkFtNTV0UHl1SlpNZHR1UUpnUmVvbUNENklWYUY2X1U3ZkxiX2l0clBQRHdSSmRrbkpwc0FWXy0yeEVJOTcwdUpXZjJ5YUJ2eE9KUzBWZElHRF9TRHRrVVVZanJxUldfU2RwMC1uZUViNzNSa1FF?oc=5",
+   "f": "2026-12-16T19:01:00.000Z",
+   "fuente": "Forbes México",
+   "dominio": "forbes.com.mx",
+   "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "Tasa de Banxico el 17 de diciembre: analistas prevén pausa en 6.25% por la inflación y el peso",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1kN1pIQS00ZVFqRm5YdVZzdW1zQmlkV0NXcVhCT2pRenJGWW9HVVB1RHhCZUlIdWJCUklVX0ZRZTRONkd2RnBMVzRfUVJWdG56QV85SlRPcWd1ZFV6U0FsaGlqenFzSGlYbjlVTWJPRDA?oc=5",
-   "f": "2026-12-09T10:56:54.000Z",
-   "fuente": "Maya Comunicación",
-   "dominio": "mayacomunicacion.com.mx",
-   "tema": "cetes",
+   "t": "WALL STREET OPERA MIXTO; TECNOLÓGICAS IMPULSAN AL NASDAQ, MIENTRAS LA BMV RETROCEDE",
+   "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMi12SlU2ZUdhTTlrUDVHWUxJcGtTWENobGlSZ3k0NUx4NC1mbWhpTXV6LW52YkpFR0E3bHpwQ0NwNjRIU3RxSTU5TkZzaHJfalpldW11bVhCRWdJd0xYc3VWaUF1UFYzamF0LXFOT2hVS2ZGQjBTcXBvclk5dmVGaHlpQl9mb0wyYS1NYVNiMFpMblNqNUpjRFk4UklDRC1ubUZzaF9temRBelVfcW52amtReXh0S0dGaHdPNVRUN3ZZaGM?oc=5",
+   "f": "2026-12-16T16:26:10.000Z",
+   "fuente": "El Heraldo de San Luis Potosí.",
+   "dominio": "elheraldoslp.com.mx",
+   "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "Bank of America nombra sus 5 mejores acciones de chips para 2027",
-   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcXVyaGRCbGJsRkZ6S0Z2ckVsRDFOMVhFQWF2NXIxLWZyRFIyV1RNZlhsV3RLQkhCTXNTYl9NZzB3aGN4VmhJOEtpbmRWLVlRZDRiZ1FkZ2ZPMy1vOVRlb0tXQWppQ0hTRFVBOTBuNGkwSEIxUS1LNlpBajdsS2xMc1UyUFB3ZHdrYllYekZwem1lV0RoakVNRm1aWFJvRGZ4M2k5cV96MVRPcF9CRjJ6Z2JDRnA4UURaTWtZUg?oc=5",
-   "f": "2026-12-14T14:17:43.000Z",
+   "t": "Wall Street arranca en ‘tono mixto’; acciones de tecnológicas suben",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdHJwX0Fqam5RYTBqdV9QR2tjbThneXNjTDVTRHkxTU83MnJzVldlNXQ1WkRfdUVNRkRiYXBQQ0dhV3NrOUh5akk2aGl5b3FON2lmbmVvN2Z5LU5icHRzSkU2cnFxYWg3c1hqalpNLURVMW5Hc2ZOd2hDYXdPZHlVR0o0NVl1Vk9rYmdsSE9PMjhWcEJWOERPZzFnRV8?oc=5",
+   "f": "2026-12-16T15:50:54.000Z",
+   "fuente": "El Financiero",
+   "dominio": "elfinanciero.com.mx",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
+   "t": "Acciones clave para esta semana en México",
+   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPLTdSSnNhdWlxNjJCWG9fM3F1c0k4M0JJRnJLemdXUHFocTdwelpxODhNdTlLUWpYaWREWVVHZUFOOXFNdk5QV2tDSGFVUXVNeUd0cnJiRWt4aGVrczJMM2FpaEdDSDdCQTk4SnNZWDRlbHpwMUtlSjZyMlJnOGxjbVFHalZrVlB3UkFPUm1B?oc=5",
+   "f": "2026-12-16T14:01:56.000Z",
    "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
    "dominio": "mx.investing.com",
    "tema": "bolsa",
-   "rec": true
+   "rec": false
+  },
+  {
+   "t": "6 acciones de software para comprar en 2027, según Mizuho",
+   "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcW15NlBENTl2bDdHbVhwcFNvbkFGQXF2RWFVdnZ6dnp3UXZEeXZ1R3VaNnNvN0xQX0QwdkdSNkVoaTktMXZMNVV6Yzkta3FmcE9yZTIyVmhtd2ZGWjJoM21Jd3k3TjB0OTF4dUhiVHZrX1phTWxRWnR5d3pUMk5uWkhOdmR5X1k5RmtqVEpjeTlvRU5iUjNTQ1c0MlZ2N3ZxRHBFU0owV1ZSOTdxZmJUa1V3?oc=5",
+   "f": "2026-12-16T11:37:22.000Z",
+   "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+   "dominio": "mx.investing.com",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
+   "t": "Atención: está cayendo el valor de los bancos",
+   "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONXd2UnlfNzJQWWVlNTZQNUg0TVlza3BnYWNnRjVOampmNmNSZGFxbVBWcnlHRnhQX3NWbDZxNy11cThPVG5SQWVESWZ2UVpzclo4dnRnczRvd2tUQnV6RXZiU3B0VFhmR0RNcUhRcGE3T29RaFNLSFFMbVZqT1BzUEtoWHpFRFd2WTFhVWQzX1RlUjQx0gGaAUFVX3lxTE8zdjVRY2VaSmtzWGY5OFg0aDhUZUtYWkkwcHVBYTRBMDRlYlhKMUM4Mjh5MHhKNUdPOVVLZTFKc05BcXVQNlRlZlAzcFFacGMxVlpnNjExcWVFbWRxRlo0UnBsUy1xZ1kwblZsMFM3VTMtdVBFczZHYU1SdHVPRWtlTFpxR2V1SG0xUjRXMHY3XzBGTmJDU0M3SVE?oc=5",
+   "f": "2026-12-16T06:28:43.000Z",
+   "fuente": "El Economista",
+   "dominio": "eleconomista.com.mx",
+   "tema": "bolsa",
+   "rec": false
   },
   {
    "t": "Peso tiene peor desempeño entre cesta de monedas por incertidumbre comercial • Mercados",
@@ -233,15 +269,6 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-12-15T22:29:00.000Z",
    "fuente": "Forbes México",
    "dominio": "forbes.com.mx",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
-   "t": "VOO está dando peores rendimientos que CETES: la verdad incómoda que nadie quiere oír",
-   "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPM3p1WlNTV1hoaHRhUWxseENHQ2RyV3BPZjdFRmRUUlZVcHBQNmJQR05taDZEWEpOVVlxUV80VFJKQllhcGJpRV9lUHNlWFBBVWU5cldQSHF5bTlrU2ljQlY3azRFaERVWjZ5eHJqMl9QWHRhakwtTVlTUjczMkQ4T194V1p6U1A4NGsxakpaY2VMUXk2Sy1qSF9JS3BDWC0zVmlaT1dnMk0xbmthR3pETmlCMmFUcFAxNDhvbS1QdkRoRWtaZVJzUnhkcTB1Q3hlbHNsQlpWckpmdjI5VEJJ?oc=5",
-   "f": "2026-12-15T22:00:08.000Z",
-   "fuente": "Luz Noticias",
-   "dominio": "luznoticias.mx",
    "tema": "bolsa",
    "rec": false
   },
@@ -282,155 +309,119 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
-   "t": "La BMV y Wall Street caen previo a la decisión de Banxico",
-   "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOTFBFZ1ZSN2RZdlE5VmR4UHhxQ21kZ2g0NG42MGdkWTRTQzJRYmJmM2tWQ0JUbWdsRGU1ZXMxcEpHdXZodmZIN3kxaEFlTTN6QnQxWGx4emstWkdkbm11M2d4ZUVORU5XcTkya20zM25TREQwRWpvczVQakxITWM0NV9scFJqRnPSAZQBQVVfeXFMT04yTHZOTXluVU5LVUNaVklQekUtUUNGNWttelc2R2l2VXB0VlhhUnVVRkZ2OGJYUS1teUNJZWJmdUoxcEIwdWREZUNjYVFkUTNJRFVuTVV6amJLYkpGQ0V2YzBNTnZmUUtMeGFPNU1Gd0daanlxVk1yTElXNFZGaFNOTVFHdHNPRHBsLWo5UDVrUFAwTw?oc=5",
-   "f": "2026-12-14T22:09:00.000Z",
-   "fuente": "Expansión",
-   "dominio": "expansion.mx",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
-   "t": "Caen acciones de INCA, firma de Carlos Slim, en su debut en la BMV; repuntan títulos de Inbursa",
-   "u": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbnNUX0hhRHh3VWtseVJzM1dGdW15S0xnRF9NX2tPemo0bDhCcC1xQUhFXzB0X1pwcTV0RkF6RGxoZDBOeG5Iak8wZGdpc1RMcUJ5cXZVZDE2VHhkN0pxbko0eDluWS1FQ2h6SHA2ZTFBanNWdjA5LVd2NEQyUS1zclQwc1h4R09Lb3fSAYoBQVVfeXFMT25zVF9IYUR4d1VrbHlSczNXRnVteUtMZ0RfTV9rT3pqNGw4QnAtcUFIRV8wdF9acHE1dEZBekRsaGQwTnhuSGpPMGRnaXNUTHFCeXF2VWQxNlR4ZDdKcW5KNHg5blktRUNoekhwNmUxQWpzVnYwOS1XdjREMlEtc3JUMHNYeEdPS293?oc=5",
-   "f": "2026-12-14T17:13:13.000Z",
-   "fuente": "Milenio",
-   "dominio": "amp.milenio.com",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
-   "t": "Bolsa mexicana negocia con pérdidas; extiende el fuerte descenso de la semana pasada",
-   "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ2duN1k0UF9iMkw3MDBWYUthbnJ0NnZMSFp5R0RKMGxJbi1ZdVJ0UVhWNi1rWWp0d0E5bDAwR0NBejRYQmYyTjVHaUJfem1maUdGQ1ptUEQ3Y1VHWGFDeDhpWXExbkJ1WF9LR3ZsanowemREODRINVhYaDlDeTZUbEZpU1BMYlZrak5iYjBZWXNzS0JoR09nRkdISDlFYi1wOFhHakxsT3o1eWJBVTcyRW15V0IwTmZ1NlFmLUloRWlQVlpNeGZrdjVmYUnSAdIBQVVfeXFMTjZEVThpZnJkT3pLX0NmLUVDbWRMMkNRb0ZpcWdCWHlWa1IzT1RhTU9TMGtIVDY0YnRJQjVYYm9fV3V5Qi0zaVhLc0NTVGNZN0huUHJCRFFPaWMzdGdvblNPa3JyalJJSGE3NGlnSDB3a2JUazR0ZFRFYmlUcmNrTjJXRVoyVktITnllWnNNb2llbTB0RDJVOWRlcEtfZERSa3p0UHc0NW5RMUpGZk5oaWx4UlpfM3lnZk5VSnF3QUFDOGNVRzBfSnVwVXpvN21MclBB?oc=5",
-   "f": "2026-12-14T16:18:33.000Z",
-   "fuente": "El Economista",
-   "dominio": "eleconomista.com.mx",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
-   "t": "Bank of America revela sus apuestas para 2027: los países y acciones que prefiere en América Latina",
-   "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSVF1OFNOM010TmlmYi1HaEFVNTl5eTRWMy1vUVVDSWNTXzhuWlFNVlJHVTNLNkl0YllyNkE2TmZ3NjBrRmg2d0VFWTBlbGptOVc0YndnRTdIWDgxTGN0WlM4a3dEWV90NXBLMk1DdHN0R3lOd0g4MGwzYjFDYVRjWkFPc0ZXNkxrX01KNXNla1FVOTB0U00xbG8yVHRnOXZJY285UzNhYlZpb1UyQzFEVlJ0amp5cTRuaUUyc1oyTk1ORGNraGJLSHJkSFpxd2s5STRIdHZR0gHqAUFVX3lxTFBGODdzdzNNNnlGX3F5TVJ3UGNvTGNRdUxwdWpfdzJPNjRhZ0ZGRmFxcHUtYVJreG1NaGUyVF9vM3FoNV80OTZTMWFKR1ZXVF9DRkNFNUlVSkF3dWNiaXZuZVpwRWVZRzkzNWN4UFJoVi1ka2RxMmFlbEMzWTBDX2hPNVQ1X2JEb2R1QTl4ZkIxMFcycnRncURGaGZzQ21lWGRqTGhDdkRaVzcwRmtWeUwyTDZzdFl0NlMxb1RrYkg4UFVxZ2paTUZ4bEhpUzBfNEpiV2RQMENBMlp2dFpvU3RaSFdGdTE4Y3RRZw?oc=5",
-   "f": "2026-12-14T15:47:12.000Z",
+   "t": "Pampa se anticipa a las privatizaciones y acuerda comprarle a AES acciones en tres centrales eléctricas",
+   "u": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOMjByY0VXS1hvdkNhb3VJWC15cm52MXFEZ0ZoVXpiS0ctU2xvRHcxMER3RTkzLTFLVGk0UmNWeTdONWJoTEJLRlZ5YWpmRlN4R0k4dVhhUDAtbnVXNlBmMjBObTdwR1pXakVIY2pTVHRLVThsVHNxZFEwM0pFQXQ3SG9vY25BUm8zdWVqejNtVWVReVBQejl1dUhkYkdNVFFMTmd0VEtxRDlCcXZiR0Y2RHdPZHk4Ui1fNVF1eTJyTXdoS1lkUzlTeGNpaGJCTkR4dFRxUFpxd1Zucy1TSEx6ZUppXzRGbmU5VldVTGRFSFjSAYQCQVVfeXFMTTZrZ0tRR25OSUFoSlZYVDlWLWMtamFXR3hYdjh4YUtCeDlGYTZZa2tXVTJKa3VYb3ZTNzE0SGJqcEpRU1lQZmNzTUlUemdKZTdSWS0zcHJQdHY2LVA5cmh1S1ZBUk5BV1JzWW1GVmlmYlI2WW1ZVXFKUzhOT2V1QlFWSXpUVXJfY2JpUjVueWdKTndGS3ZUZ3p1dGR3bjVqaHRwSkJ5dHRjMHZtbjhua2dteWpjWjVVWlpRR2l0QUg1VkJ0OU83bWZfX1BYalBzTDNycUlPYUFpaVhoa0JObG14REJmM2VJN2FIQUtVeUZhc1FqRkl6NHUxR1BDTUJZc1k0TTc?oc=5",
+   "f": "2026-12-15T09:55:00.000Z",
    "fuente": "Bloomberg Línea",
    "dominio": "bloomberglinea.com",
    "tema": "bolsa",
    "rec": false
   },
   {
-   "t": "Presentan iniciativa para frenar cobros abusivos al comprar boletos de avión; en esto consiste",
-   "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNUFIzMjVlcFZRSThvZDFaWUNMSlRBWkV3ZE05bUdLSk9QTWtabGJkSXhfVElFN1FERFlicGhFUmxyWkZaUUdvZmNfNW1iWnVaOEdxd3JESVlUaUtpRjZvLXBFOXNZUjllV2pXT3JXeU9XOWFUdkpnd2pEU0xvUGNNU3NHM2ZLMnk4V0gwaFZMUmlkdjgzN283cG5ZQ1VxeXNaMlNCaXZLanZHeGJiN1BVYi1qLUNCLUJTYlhPU2dOdDlWQ3dyUGJ2NE9BM0ExWHY4Z3ZnbE56cFJXOWh4aEp3OEV0bzRheE5J0gHuAUFVX3lxTFBpSm0yYWw2c0JLbWJwbWREYzhFeU1GV3NJLUhrMDNkUHViMEhiSXM2d2VZV2UwcERkYnFkamdSYTNIRm1EQlBMSFo5cHJTNEVwQlNxbnUtVVNTOEdDTEFscHFqVHRGV3hGaXJaZWhnWEdlS0VaZ3ZUV0xPRXpsZTVsUXkyNnhweUxEcTBldHRlQ2NFdHV1SEpLcDdRRGZuVktqalN2U1pZcG5mMTgtelVMZlV4a0dUSmFtZEhFTExDZE5pUmhXTUVnLWVMcl8yVUVmckk4MVVLeGlGM1BhN08yb0ZXb3lERjF0bXVZaEE?oc=5",
-   "f": "2026-12-13T18:03:01.000Z",
-   "fuente": "Radio Fórmula",
-   "dominio": "radioformula.com.mx",
-   "tema": "bolsa",
-   "rec": false
-  },
-  {
-   "t": "Bloomberg dice que algunos creyentes de Bitcoin de hace tiempo ya han tenido suficiente",
-   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSjNXckRISHpIR2Zldzl2Q0thbkJla2Q4cnFTOXdnQ25kYWVBaExNNFNqb09jNzI1dlZBQUFRbGVRS1hIOU8wSTRvWEZybFFySlBVZVVJdFVCNVFmV3FuX2xfV19xNmN6Tk9VVjI5bnR1b0o5SUpEMVI1aGt5cERkUVFkeHdzdjlBakx4dWo5My0tTUxnbFNQQlBNa0ozNzQ?oc=5",
-   "f": "2026-12-16T05:03:00.000Z",
-   "fuente": "Yahoo",
-   "dominio": "es.finance.yahoo.com",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "Bitcoin borra su avance semanal mientras las pérdidas de sus tenedores alcanzan un máximo de 11 años",
-   "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNemUyT1d2RkQxWW10bklhWXBFRGxETHdtNE9vaTZ2eEZjQ1VJZlJvNkdrdUZJMl9CTWRfWGt1TGF4OFcyNkFhN0J1WkZwWkFuM0I1U3I0RVVMUW84MENiTTBYWlVISXZGZzJRUDExOFJXdDBsQmNFekNQbnZDbl9ORjl3am1melZBdnJ2TUx0N3FtUTlyUFFrSm1QT2xYcHdVV21DWHBUTS1TM0FfMXE3bTJ6aGVoVzJLaHYyVGV4RlVjbnlCSWxrN2ZHc2JUbDlhZzAwN29IVFozNnFaeEhj?oc=5",
-   "f": "2026-12-16T04:39:08.000Z",
+   "t": "¿Pagar impuestos sin vender bitcoin? Así funcionará la reforma de Países Bajos",
+   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQN1c1eldnRWdGZmJVWExVbmR6Vm1DTnBTNmJhQk9aNnpBX1g4U2tPcTZuWng2aS1VYngxQi1PRG4zVERGVWxZMkI1RmFpOGxCRmtKTlJ2aTV2TnRsOTRBQWVwUXYtSGpoRW1PWTY3dGpvZEEtdk14TF83SkRadUYybjFvdWtoR25ERFlyS0sxd0w3VkhTcnY3VVNfLU9URTE4ejl6R2Y3TDNBVGpxMUt0TnBsdDlJYXc?oc=5",
+   "f": "2026-12-16T19:22:23.000Z",
    "fuente": "DiarioBitcoin",
    "dominio": "diariobitcoin.com",
    "tema": "cripto",
    "rec": false
   },
   {
-   "t": "Precio de bitcoin: cerca de 44.000 $ tras Wall Street",
-   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOUmZmUEVlQVBIWklHOXVCZ0lIWUJna05sZHpEbGFHNHR6dC1ZandtWkw0djhmSm1aNWRhcm8tckZEOXl6VHVhcGNCaGk1cjhqcW5WVHJ4eTFqZ1NITkJZRnFTWmo5bW5NMkRMN0d2SzQwbVc2b25lazhFN1drTU9RTXFRZw?oc=5",
-   "f": "2026-12-16T03:57:16.000Z",
+   "t": "Bitcoin cae más que el resto de las criptomonedas por primera vez en tres años",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQktlaVNDRWptRHJaYjh1bWwyNndwVXRzVmRObVJna29sUWFwblFmdWpab295ZUk0OHlkUHhZZXNvcVBSXzRXUWFpWlRBa1NOT0xNemRQSnpQWFV0SW8xV21hRDVOQnJSM01veGJZOGdjS2pvaDNsNzMtTjl5Q0ZGcWFpRUxNeUNLdU00Mlh4M25FVjBWZGRUdV9vLWJBRVQtcGIyUzRMNWw5QzZNZUphTHhERjZTZHRrVzU0dU45eDc?oc=5",
+   "f": "2026-12-16T18:22:25.000Z",
+   "fuente": "CoinDesk",
+   "dominio": "coindesk.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Bitcoin podría tocar fondo en 40.000 dólares, o en 30.000 en el peor escenario, según el CEO de CryptoQuant",
+   "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPT1pVYmp6U3ZLNGZkdUF0MGdhdXU3VmRaSnVGbGlRVVEyN2pKampneUlNNGMxa2VnODZWeU5raUhkUzB0aS1yTWY5RXBmZmFmaEkwMVJMXzJORkc5b0tUa0VuTW8yTExjMFFkcks4ZkIxYkhiWjRMQUp1S1NDZzdScmNFUjZlMVlaTlpFWUhCUXhfZTZGVVR3eDlB?oc=5",
+   "f": "2026-12-16T18:00:00.000Z",
+   "fuente": "CoinMarketCap",
+   "dominio": "coinmarketcap.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Repensar la cartera 60/40: ¿qué puede aportar el bitcoin?",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWEoxdWxpMWNJZl9HRmNsTjJ2QUpXQmw4UTJRNkhfSVZ1bnNiUS1kVG1NWnM2Ymc2eXZ1VGlJcGQ1Y1pnYU1ScjM1UmUzaU4wN3l2V1F5c2w2QTRhamJaUUZoZzBReWlXYm5Vc2ZveXZvRGRRNVlFTUE2Q3FLbG10VDN3bDlkdXoxRkpqOEdPZHd5MjZZa011SFhqcXdzelc4U2NYTGxR?oc=5",
+   "f": "2026-12-16T17:52:12.000Z",
+   "fuente": "Finect",
+   "dominio": "finect.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "ETF de bitcoin pierden 782 millones en 4 días; precio bajo 44 000$",
+   "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUjRZMjFTN3ppclNHSWVvWDNBcXlwcTdZSHdJWGp6bXBBaVZTUVNQQVB5Ykg5YUpxaFUwbmRUQzdfRFdaLXQ1SGJWeUU4TEtfeVpjTUdyV1B2Z2VUdXQ0d0o1cFBrVU1BZWNESGJGUFRkSWU5YjVfd3FRNkJXRlVMX0FEbHhJckNzcWVyeUFEdUs2YnlRRmtpaDhyRy16QlVFbFdESFBkcVNsaVE?oc=5",
+   "f": "2026-12-16T17:45:57.000Z",
+   "fuente": "Bitcoin News",
+   "dominio": "news.bitcoin.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Kiyosaki anuncia el mayor crash: bitcoin, a la mitad",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBQZjNnYU9kWGRsSkRIWFJSNXYwT2xJUUptd2ZFcmtxZnhDQjFzblJSMXlOWFdCdEswYTVTeHlIYTJNdXhKYWRaNkxFbGFYWjNtSjBycnM5dnItbUtxbVU0UF95bE5OQUpFckx5blpJakRrdm5hcUhv?oc=5",
+   "f": "2026-12-16T17:16:17.000Z",
    "fuente": "CryptoTicker.io",
    "dominio": "cryptoticker.io",
    "tema": "cripto",
    "rec": false
   },
   {
-   "t": "Bitcoin se mantiene por debajo de $45k ante temores por alza de tasas",
-   "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbUVSZktnVnBYdjlrQXZKZFVzOHlJMVBtZGFscGx6emdvUzh2Q3UtZDE2ZEF1ZXJ1endiM0cyRkplS2JWeDU5LW5maHNTWDRLYW5IVkJUNl80MHVKQWNjamdZX05MYzF1c1ZvaGtrNUo4emdZdnExU2xnVXZ6dzR6aGZQanlKNWpZbVQwZ0ItaE0xSXlvajczMDdDQjh4WWppMlRkdmIwc0NSeWZDVGhKQ3pzWE84WThNMGFubGNlcEYyTnBq?oc=5",
-   "f": "2026-12-16T03:37:07.000Z",
-   "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
-   "dominio": "mx.investing.com",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "El retorno de la ballena con un long de Bitcoin de 68 millones de dólares, a pesar de pérdidas de 34 millones de dólares",
-   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8tdVo0UXp5M09aSFNsNVYzMHR4UUJyVUhyU0FyTk1YamsyYWNzeFFmX0RqWHM0a19RVzAxeW1udksyLUprTzVvVXM5ZVNBY1Z2Y0ljb01BOVV6bVZpWmpHak8xQlF3QlF6Mk1abENVSk5sOHBXT283Wi13?oc=5",
-   "f": "2026-12-16T03:06:01.000Z",
-   "fuente": "BeInCrypto",
-   "dominio": "es.beincrypto.com",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a ENERGY - de Bitcoin a Energy Coin Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9kU2FjSnpIWDFGRGtydS1BeEhhdXo3VlBFV3R2ZFVzS25reEJFVVRzelpQbFVzWnB6RDdkdEFrVGhsQ204OWRWM2trNGhZOTBCTk1RY3ZaYVdOXzc2YW11NUh6SGJoMXJqWk5XcTlnUFRWUEhQ?oc=5",
-   "f": "2026-12-16T02:13:11.000Z",
+   "t": "Quantum Resistant Bitcoin (QBTC) - 0,00004156 €",
+   "u": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWVV0eXBta3pqV0pKMUlKalkwYUNNcWtmcHlBc19yZnZfaUd2R3ZmQW1Uank1OEt4UzBtcXNiRGoyQVRHTy1laVZzaTA3SEU0Ymt4NG5jbFpsVng0endKaWxQYklwVmxzQXlGLV9SeU5HMFRPb0FBZ2tHM0tOSkREVHhWTXU?oc=5",
+   "f": "2026-12-16T17:10:00.000Z",
    "fuente": "Bleap",
    "dominio": "bleap.finance",
    "tema": "cripto",
    "rec": false
   },
   {
-   "t": "1 BTC a MEMEMORY - de Bitcoin a Mememory Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1xLVpnSFJhajRLeFJlS1NZTTg4dlNyY0hWd0hzRzZRRGN2U2s5bG0yZlFHbDllZl9nSVctVE54Y2c1ZWMxUUN4b0lWVl9Fak44YXIwOEpMMDV0QzczblF6QUJhYW0?oc=5",
-   "f": "2026-12-16T01:56:06.000Z",
+   "t": "U.S. Home Price TokenHistorial de precios: Descargar USHPDatos Históricos",
+   "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5LcmZHRWRjaVZYNkxaZlNuYkRqdWFwal9wSkVDMmZlTWlqTXZMSy1wanEwQjZVamF1RkpqVTc0cm03MzJVaWJKWXptVjZGMzFMMFJ6WEFqRklGcUZSb3dDUmw0MGNXNUpjc2xlVVpJdlVLTlpNZXZ3ZnNJeUdvUQ?oc=5",
+   "f": "2026-12-16T17:08:27.000Z",
+   "fuente": "Coingecko",
+   "dominio": "coingecko.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "El bitcoin perdió la mitad de su valor en un año: por qué cae y cuánto dinero se borró en un mes",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPNjdaX0FfUEdUdndMVGFySnpVNHhDY05nQnV0RmpacThuSVRuYVRhX0kyZHA0R2o4bGJjTFlRVmdBdk5pbjNROHpvMTRHbEJQcF95TnJVclpnVlRUVG5YbHgwbVhsZEhsd09Yb0JocFJRNlVwT2NvRWxqaDZuQjJlclBfOFZnNmt1R1JQM1M3dEYxYjdidDZSNEFuLVVldlhSZk1LWG9XRlFBZw?oc=5",
+   "f": "2026-12-16T17:06:32.000Z",
+   "fuente": "Revista Mercado",
+   "dominio": "revistamercado.do",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "1 BTC a FOX - de Bitcoin a Fox in the Snow Tipo de cambio en vivo",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5WN0MxSjUxRFFlSWJyUXlYNXUza3dWa2hSU1NFcklhR3RrVVROMWtmOUdjenBlenBkUk1qTXZIVGhtS09EeFRrNlZIOVdWQ3ZwWldJTHk3a2RfamtwalZSb0xBY3BnQ1gwcjAwYzZB?oc=5",
+   "f": "2026-12-16T17:03:31.000Z",
    "fuente": "Bleap",
    "dominio": "bleap.finance",
    "tema": "cripto",
    "rec": false
   },
   {
-   "t": "1 MODU-I a BTC - de 모두아이 a Bitcoin Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9RU25kTEJVV0ZISVFYdmp4TDlCenRTX2l5dUk1c25UT1d1OHJKMVBwb2haRFNySkJpcTFrWXFQTzZ4R3czMWVmUjlyZU5sam5SaUNjby1YS0FROHRaVFdnbVF5TEI3YWRrajUyWUtmZGFHUzBn?oc=5",
-   "f": "2026-12-16T01:36:31.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
+   "t": "Bitcoin cae 4,69% y prueba el soporte diario el 16 de diciembre de 2026",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZlZiclZJcHdyOVdfbTJYSjBIZFczaVJyeVh2QjBFd3JIZU13M3hnbEhUU1RteDhFdFZDMTQ1SWNDV3lpdDB6QTF6ZDlraHdLbHFoS184S2duVWswQjNNLVVrOEdfVXg0MXBlV25DODRwMF9welltejRTemRFeXhZdU1kZGFySGFRTjkxRTZqWEVXazBaY1l0dmU3NnlkQzhEdWJobUw0cTAzdTQxRFE?oc=5",
+   "f": "2026-12-16T17:02:13.000Z",
+   "fuente": "DiarioBitcoin",
+   "dominio": "diariobitcoin.com",
    "tema": "cripto",
    "rec": false
   },
   {
-   "t": "1 BTC a GLOW - de Bitcoin a Solana Glow Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1HVHFzdVBoZTVDY3pnVXBsS3FNUGFva3l3REhKNk9tYklRTDJVYVJJSzdMNjN6TmZjN0s2Z1JKLUQ1dXJWM1N0NVpBSFg0RjFaamJCcnFEZi00N2dCQ0xNRjRXai1ORnlF?oc=5",
-   "f": "2026-12-16T01:36:31.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a PAUSEAI - de Bitcoin a PauseAI Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5EakYzb0tHTnhMOEpNRmdPWVZ5X2JUOU1mT1BGdFJzTU11N0p3RWlXRmM4VFJRVTVHZjR0OEpvR2tMNnhqbFhxSlVhMWF5RkRUTS1scEQxajRwb3A2cmZiUE1JVQ?oc=5",
-   "f": "2026-12-16T01:36:20.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a BRIEFED - de Bitcoin a Briefed Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9sdEFwOE1haHFJbUxLeGhqOG13bENYRE9DYVU3WFJKUERlS3c1dE1XaXYyMURId2ltMmFLTkcwNzgxZDJVRS1BeGxDM083OUV0el9UN044VGp5R1Zwa1UzMV9CRmJPWm9aQ0RqU3hZYlZjcnU2YUE?oc=5",
-   "f": "2026-12-16T01:34:58.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a WEB4 - de Bitcoin a Proof of Humanity Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9scmxPUHhJUzhfMnBVbTA3WWY0dGZUZXdtX0lWVmhES3Q0Q05ybExhMDFvemhxVGdBYW1wSWdLMV9jS1h0VHhmVlNwSXdQdUJmd09mNmthX0Z1UzBsSThZRGVtdFlkNDJSNlJPMTVEWkg?oc=5",
-   "f": "2026-12-16T01:34:57.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
+   "t": "El precio de Bitcoin cae un 49% en su peor cuarto trimestre registrado",
+   "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaXVjdHdmUjRzc3JCWEE5QXhnelBEX0JBNlJqQUo1WkttMXBWdDA3aEdidk5FUHhqX0dlaVFCaTYwRlZsdlBCMmoybVFzRDdsaklNUjdNME50Z2pNdDJTZG1lbGRvQzFySDJNUExMTFlod3lDOTN5NnhWdm9HOW93a2pzMV9ibmV3TzFXTTIyQQ?oc=5",
+   "f": "2026-12-16T16:45:00.000Z",
+   "fuente": "CoinMarketCap",
+   "dominio": "coinmarketcap.com",
    "tema": "cripto",
    "rec": false
   }
