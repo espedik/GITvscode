@@ -147,7 +147,7 @@ function exportar() {
   const desdeMarcas = C.fechaLocal(new Date(Date.now() - 120 * 864e5)), marcas = {};
   for (const [f, m] of Object.entries((hab && hab.marcas) || {})) if (f >= desdeMarcas && Object.keys(m).length) marcas[f] = m;
   const habitos = hab ? { exportado: global.HABITOS_SYNC.exportado, desde: hab.desde,
-    def: (hab.def || []).map(h => ({ id: h.id, n: h.nombre, ancla: h.ancla || '', hora: h.hora || '',
+    def: (hab.def || []).map(h => ({ id: h.id, n: h.nombre, ico: h.ico || '', ancla: h.ancla || '', hora: h.hora || '',
       dow: h.dow === 'todos' ? null : h.dow, meta: h.meta > 1 ? h.meta : 1, flex: !!h.flex, desde: h.desde || null })),
     marcas } : null;
 
