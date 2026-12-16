@@ -47,7 +47,7 @@ function exportar() {
   require(path.join(DIR, 'datos-maestros.js'));
   const C = global.CIFRAS;
   const opc = f => { try { require(path.join(RAIZ, f)); } catch (e) { /* sin ese archivo, sin ese dato */ } };
-  opc('Dashboard/datos-sync.js'); opc('Dashboard/finanzas-sync.js');
+  opc('Dashboard/datos-sync.js'); opc('Dashboard/finanzas-sync.js'); opc('Dashboard/habitos-sync.js');
 
   const dash = leer('Dashboard/dashboard.html');
   const GYM_DEF = evaluar(literal(dash, 'const GYM_RUTINA_DEFAULT=', '{')) || {};
@@ -141,8 +141,18 @@ function exportar() {
   const frases = FRASES.filter(f => typeof f === 'string' || !f.si || (SI[f.si] && SI[f.si]()))
     .map(f => C.texto(typeof f === 'string' ? f : f.t));
 
+  // Los hábitos como los dejó la PC (habitos-sync.js, que el hook escribe antes que esto): su lista y las marcas de los
+  // últimos 120 días, con las que el widget cuenta la racha. dow null = todos los días; meta = pasos (el agua, 3 litros).
+  const hab = global.HABITOS_SYNC && global.HABITOS_SYNC.datos;
+  const desdeMarcas = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10), marcas = {};
+  for (const [f, m] of Object.entries((hab && hab.marcas) || {})) if (f >= desdeMarcas && Object.keys(m).length) marcas[f] = m;
+  const habitos = hab ? { exportado: global.HABITOS_SYNC.exportado, desde: hab.desde,
+    def: (hab.def || []).map(h => ({ id: h.id, n: h.nombre, ancla: h.ancla || '', hora: h.hora || '',
+      dow: h.dow === 'todos' ? null : h.dow, meta: h.meta > 1 ? h.meta : 1, flex: !!h.flex, desde: h.desde || null })),
+    marcas } : null;
+
   return { v: 1, exportado: new Date().toISOString(), regla: 'frase = frases[díaDelAño % frases.length]',
-    agenda, gym, rutinas, frases };
+    agenda, gym, rutinas, habitos, frases };
 }
 
 try {

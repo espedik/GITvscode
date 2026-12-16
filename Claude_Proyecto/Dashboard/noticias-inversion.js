@@ -1,7 +1,7 @@
 /* Las noticias de inversión de Qué invertir hoy, de Google Noticias. Las escribe el hook de pre-commit
    (Dashboard/noticias-actualizar.js): no se edita a mano. */
 window.NOTICIAS_INVERSION = {
- "generado": "2026-12-16T04:10:17.382Z",
+ "generado": "2026-12-16T05:51:56.724Z",
  "temas": [
   {
    "id": "recomendaciones",
@@ -120,15 +120,6 @@ window.NOTICIAS_INVERSION = {
    "rec": true
   },
   {
-   "t": "VOO está dando peores rendimientos que CETES: la verdad incómoda que nadie quiere oír",
-   "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPM3p1WlNTV1hoaHRhUWxseENHQ2RyV3BPZjdFRmRUUlZVcHBQNmJQR05taDZEWEpOVVlxUV80VFJKQllhcGJpRV9lUHNlWFBBVWU5cldQSHF5bTlrU2ljQlY3azRFaERVWjZ5eHJqMl9QWHRhakwtTVlTUjczMkQ4T194V1p6U1A4NGsxakpaY2VMUXk2Sy1qSF9JS3BDWC0zVmlaT1dnMk0xbmthR3pETmlCMmFUcFAxNDhvbS1QdkRoRWtaZVJzUnhkcTB1Q3hlbHNsQlpWckpmdjI5VEJJ?oc=5",
-   "f": "2026-12-15T22:00:08.000Z",
-   "fuente": "Luz Noticias",
-   "dominio": "luznoticias.mx",
-   "tema": "cetes",
-   "rec": false
-  },
-  {
    "t": "Cetes: Así quedaron las tasas en la semana del 15 al 22 de diciembre de 2026",
    "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZ0hvTWwxd2c0VVRHdzk3c1lMSmJTb29meENGNWRLZm5IWVNsdXdXb0dDYmR5RDhIbVdtOXo4bThFdjVENzNPdzh2RjRPTHdZS0tBQUpCS2ZaRF91Umg5Y2tDSG5zWjlWdlVJMmRkMG40SzF2SmU1TVJIbThZZGR4RUtfTVk1bHpBWTdKMVY0WnhiUdIBlwFBVV95cUxNci1TLWI0WndMajkxVG5XNUM1TWtQRk1Mcmd1Tnl2MlRCeEcxSUhMWERBc3NVbHl1Nk1LRERxdUdld29Seng0ZTJWXzQ3SzMtdmdHNWk1WDVBbGpvQW53eFVkanRJem9KS01uNFVkdk9DQlBBOW5xR2ZXMDFpWkNZa1F4WThBQzN4MWg1M1FCTlZZYVBLbHc4?oc=5",
    "f": "2026-12-15T19:52:58.000Z",
@@ -210,6 +201,15 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
+   "t": "Tu aguinaldo es una nueva oportunidad para construir",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTHAwVXNPY20zV1g3X05mQ1JtYUtCZlFmTXZQOU90Y2N4cTF2S1FrMU5sT1ZUbjE3UzM1dHNzaXIwSk9NaHpKM0J6MTZyQzhTbk5DdkYyVDA3cjIzQnFFcks3eXZ5ZGI4QXQ1V1hIb1I5Y3oyQ3B6SEVqb3JsSHl5M055NWVCZVF6d3I2ZEQ1OTd3NS1Xd1NFcWJQeGlqQ1dYcFZYNTdsZkExYlU1TnfSAbMBQVVfeXFMT3l5Vnh2bGV3V2x6UkR3ZVQzSWZkTTZsRzhidFJrdUhPeDNQaG1aQUxRNnhpUmlUVlFISmg3Tm1USlRzb3Z5em9waEVhYmROX0N4MlFxQzhUU184SHVGZUhHOEh3UWtLSGZNVWoyUjVzRmp3YXhUWGFYZW1kallRWjc1a21OSXk0VjdsaUs5WG8wWHFCYzhYTUJkRWhHTy1mZlF0bkw4Z2JobHNqa3JvdklsTzQ?oc=5",
+   "f": "2026-12-09T16:50:00.000Z",
+   "fuente": "El Economista",
+   "dominio": "eleconomista.com.mx",
+   "tema": "cetes",
+   "rec": false
+  },
+  {
    "t": "Tasa de Banxico el 17 de diciembre: analistas prevén pausa en 6.25% por la inflación y el peso",
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1kN1pIQS00ZVFqRm5YdVZzdW1zQmlkV0NXcVhCT2pRenJGWW9HVVB1RHhCZUlIdWJCUklVX0ZRZTRONkd2RnBMVzRfUVJWdG56QV85SlRPcWd1ZFV6U0FsaGlqenFzSGlYbjlVTWJPRDA?oc=5",
    "f": "2026-12-09T10:56:54.000Z",
@@ -233,6 +233,15 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-12-15T22:29:00.000Z",
    "fuente": "Forbes México",
    "dominio": "forbes.com.mx",
+   "tema": "bolsa",
+   "rec": false
+  },
+  {
+   "t": "VOO está dando peores rendimientos que CETES: la verdad incómoda que nadie quiere oír",
+   "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPM3p1WlNTV1hoaHRhUWxseENHQ2RyV3BPZjdFRmRUUlZVcHBQNmJQR05taDZEWEpOVVlxUV80VFJKQllhcGJpRV9lUHNlWFBBVWU5cldQSHF5bTlrU2ljQlY3azRFaERVWjZ5eHJqMl9QWHRhakwtTVlTUjczMkQ4T194V1p6U1A4NGsxakpaY2VMUXk2Sy1qSF9JS3BDWC0zVmlaT1dnMk0xbmthR3pETmlCMmFUcFAxNDhvbS1QdkRoRWtaZVJzUnhkcTB1Q3hlbHNsQlpWckpmdjI5VEJJ?oc=5",
+   "f": "2026-12-15T22:00:08.000Z",
+   "fuente": "Luz Noticias",
+   "dominio": "luznoticias.mx",
    "tema": "bolsa",
    "rec": false
   },
@@ -318,12 +327,21 @@ window.NOTICIAS_INVERSION = {
    "rec": false
   },
   {
-   "t": "Wall Street busca nuevas ganancias con derivados cripto vinculados a acciones, petróleo y oro",
-   "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQmZWOGdGVzVSX2g2QnFQZ01aWnFiNUhFekpfSG5sOENaNjZwM0Fwa3VkWmhtWFNvcWVIalZuZjhTdFNRMlExYlBwTFJ6QkY4N0JKNm8wMFA3dUdxZXZ5MThwRjZfeTRja0xTNTN3ZFZlVFlKWC1XRUloek1nQ2N0TnlaODJVX3pUdlFySmNDaFRTZUhHY2tubXNYaFpUbmg3dUZBVnA2VGhlTHJlMng4aVFBcEpjMHFXR1ZTYXV1VlZuNW0xbzRzTWVjRdIB3wFBVV95cUxORW9VTTd4a3dyamkxX2FuWjd1UlFJcnRVaHpPOFMwdTMwT2M0eTNieHV3N0JXOHFZdE9NT28xYno4aldUek9hZUpiNFZFemo4dkNjTHpYV1I3X24yX251NzBhU1B5WDdnMVNfOGlzTzBWWFIxb05maVRpZW9NRW1tQUNLbEV1d1VIZGtzOXIyQXR3TXMwNVk2UWhvaGRZS0pJVkE1QXRGOERWRzNpQmFwUFZIdGxFYmZyZVlCVjFJZXp2ZHNvZ3dBMlBQM0g1OU4zTGRoRU4wWXhhTDdUamxz?oc=5",
-   "f": "2026-12-12T01:16:23.000Z",
-   "fuente": "Bloomberg Línea",
-   "dominio": "bloomberglinea.com",
-   "tema": "bolsa",
+   "t": "Bloomberg dice que algunos creyentes de Bitcoin de hace tiempo ya han tenido suficiente",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSjNXckRISHpIR2Zldzl2Q0thbkJla2Q4cnFTOXdnQ25kYWVBaExNNFNqb09jNzI1dlZBQUFRbGVRS1hIOU8wSTRvWEZybFFySlBVZVVJdFVCNVFmV3FuX2xfV19xNmN6Tk9VVjI5bnR1b0o5SUpEMVI1aGt5cERkUVFkeHdzdjlBakx4dWo5My0tTUxnbFNQQlBNa0ozNzQ?oc=5",
+   "f": "2026-12-16T05:03:00.000Z",
+   "fuente": "Yahoo",
+   "dominio": "es.finance.yahoo.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "Bitcoin borra su avance semanal mientras las pérdidas de sus tenedores alcanzan un máximo de 11 años",
+   "u": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNemUyT1d2RkQxWW10bklhWXBFRGxETHdtNE9vaTZ2eEZjQ1VJZlJvNkdrdUZJMl9CTWRfWGt1TGF4OFcyNkFhN0J1WkZwWkFuM0I1U3I0RVVMUW84MENiTTBYWlVISXZGZzJRUDExOFJXdDBsQmNFekNQbnZDbl9ORjl3am1melZBdnJ2TUx0N3FtUTlyUFFrSm1QT2xYcHdVV21DWHBUTS1TM0FfMXE3bTJ6aGVoVzJLaHYyVGV4RlVjbnlCSWxrN2ZHc2JUbDlhZzAwN29IVFozNnFaeEhj?oc=5",
+   "f": "2026-12-16T04:39:08.000Z",
+   "fuente": "DiarioBitcoin",
+   "dominio": "diariobitcoin.com",
+   "tema": "cripto",
    "rec": false
   },
   {
@@ -341,6 +359,42 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-12-16T03:37:07.000Z",
    "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
    "dominio": "mx.investing.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "El retorno de la ballena con un long de Bitcoin de 68 millones de dólares, a pesar de pérdidas de 34 millones de dólares",
+   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8tdVo0UXp5M09aSFNsNVYzMHR4UUJyVUhyU0FyTk1YamsyYWNzeFFmX0RqWHM0a19RVzAxeW1udksyLUprTzVvVXM5ZVNBY1Z2Y0ljb01BOVV6bVZpWmpHak8xQlF3QlF6Mk1abENVSk5sOHBXT283Wi13?oc=5",
+   "f": "2026-12-16T03:06:01.000Z",
+   "fuente": "BeInCrypto",
+   "dominio": "es.beincrypto.com",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "1 BTC a ENERGY - de Bitcoin a Energy Coin Tipo de cambio en vivo",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9kU2FjSnpIWDFGRGtydS1BeEhhdXo3VlBFV3R2ZFVzS25reEJFVVRzelpQbFVzWnB6RDdkdEFrVGhsQ204OWRWM2trNGhZOTBCTk1RY3ZaYVdOXzc2YW11NUh6SGJoMXJqWk5XcTlnUFRWUEhQ?oc=5",
+   "f": "2026-12-16T02:13:11.000Z",
+   "fuente": "Bleap",
+   "dominio": "bleap.finance",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "1 BTC a MEMEMORY - de Bitcoin a Mememory Tipo de cambio en vivo",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1xLVpnSFJhajRLeFJlS1NZTTg4dlNyY0hWd0hzRzZRRGN2U2s5bG0yZlFHbDllZl9nSVctVE54Y2c1ZWMxUUN4b0lWVl9Fak44YXIwOEpMMDV0QzczblF6QUJhYW0?oc=5",
+   "f": "2026-12-16T01:56:06.000Z",
+   "fuente": "Bleap",
+   "dominio": "bleap.finance",
+   "tema": "cripto",
+   "rec": false
+  },
+  {
+   "t": "1 MODU-I a BTC - de 모두아이 a Bitcoin Tipo de cambio en vivo",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9RU25kTEJVV0ZISVFYdmp4TDlCenRTX2l5dUk1c25UT1d1OHJKMVBwb2haRFNySkJpcTFrWXFQTzZ4R3czMWVmUjlyZU5sam5SaUNjby1YS0FROHRaVFdnbVF5TEI3YWRrajUyWUtmZGFHUzBn?oc=5",
+   "f": "2026-12-16T01:36:31.000Z",
+   "fuente": "Bleap",
+   "dominio": "bleap.finance",
    "tema": "cripto",
    "rec": false
   },
@@ -377,60 +431,6 @@ window.NOTICIAS_INVERSION = {
    "f": "2026-12-16T01:34:57.000Z",
    "fuente": "Bleap",
    "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a RILEY - de Bitcoin a Riley Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1MTFdkcjhtTkgxb2N1YkdWRTBheEl5NUd1S285eTN0bTRFZUVBbXY0TTdaVjZ0eTJjcEl1Y0RCQzBDTWYwM0R0LUV4Y2VEWlVFU3hnN3l2MFBlR0QySTZWNnBqNHZ1bGZrT3lKX0RBZ3o2M3M?oc=5",
-   "f": "2026-12-16T01:33:29.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a LAST - de Bitcoin a lastcountry Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBEdWNITVhmcjF4cW5fMFJ6RGFDVzgwSkZJNHg5MG1Cb0xRS1FFMGxGMUxYX2NROUNENmhGUWM4MlZ6dTk2SEpFTmlvNk15d1hzQmMwVlAxQm5rZ20xajJqR1l5WGl3RWMy?oc=5",
-   "f": "2026-12-16T01:32:47.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a FINU - de Bitcoin a Frog Inu Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9OY2s2b1JKQ3FKZkpuTVU5LXpoM3hlcUtBVGxQRlo0ajd5RS1jbHo0WjRGUjRfaThzMHV2aU05ME8wSVhZdXZIb0VDYUdVRGVkQ0dYaGt0RjVkb1VqbHdkSmhhS1BZS1Zhd19B?oc=5",
-   "f": "2026-12-16T01:31:18.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "1 BTC a TESSERA - de Bitcoin a Tessera Tipo de cambio en vivo",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA2MGRuNmxmbXN2OHVXTjVFcFBQY3JNUUZuYUxQOGZORnRVYndONm9nbk5VUWFUOXRGRkFnMGVBTFI4Sjgxa21vT2VVdmkxVTFfT0NWRnl1LXZfY2YwWlZDamI5WQ?oc=5",
-   "f": "2026-12-16T01:27:17.000Z",
-   "fuente": "Bleap",
-   "dominio": "bleap.finance",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "Los ETF de Bitcoin mantienen 50 mil millones de dólares en entradas netas a pesar de una caída del 65%",
-   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORURLX093WEhiZFRVTVVHalE3eDgxalJwWW41V3dIZHYzQk4xdUhHNmpXNEdNZEJfUVlfbTVrM3JwUnk0TWM2b0gxaHZyMG9ZNmJrMk9JWDVaeWRyTmtjVkJWMGc2OUhZV3dZV2lETjRTR0pMbmpJUEFGenFHeG9ieFJFSXVsSTBLY3JxOVo4X2k?oc=5",
-   "f": "2026-12-16T01:13:00.000Z",
-   "fuente": "BeInCrypto",
-   "dominio": "es.beincrypto.com",
-   "tema": "cripto",
-   "rec": false
-  },
-  {
-   "t": "El bitcoin pierde la mitad de su valor en 2026",
-   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMktmcVM0cUQwUElQbjZHYjVsV1dmc0ZOUG5RVThYZlllQkNZT3JHV00tWGtGbjRZQllIMjZSTUpqMk03VjEwaEhpbGZnUVZQeDhQMzhnbEJlWWNNMXBnOWJsc2ppUFR0cEFadlFKSTVkbDc2RjBBOUt4bnl5S01ubWJLZzBjMWJOQXRoME5ndHB1aXZJVmE3dWR4TEbSAZwBQVVfeXFMTUgzc3hVS3FEY09EbF9SWFY3MDFDT3NSWkR1Q0hrcHFwRnh0cnZtcTVUYjFXOGJ6TGktYmloeXI3MXhKQWpkb3ZvRjlKcjhNV3dvd3h1c1hYTWhnRmpya1k0MHRsWDl1MGtQSVE4YnRHRTZDR0p6eGNQbFFNTmw3SVZBTkMzd095MENIcjBlTmRaeEVKUW9HTnhweGJH?oc=5",
-   "f": "2026-12-16T00:35:21.000Z",
-   "fuente": "Expansión",
-   "dominio": "expansion.com",
    "tema": "cripto",
    "rec": false
   }

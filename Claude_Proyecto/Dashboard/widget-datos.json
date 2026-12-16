@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-16T04:44:51.620Z",
+ "exportado": "2026-12-16T05:49:18.900Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -2647,6 +2647,674 @@
     ]
    }
   ]
+ },
+ "habitos": {
+  "exportado": "2026-11-24T05:10:45.097Z",
+  "desde": "2026-09-11",
+  "def": [
+   {
+    "id": "gym",
+    "n": "Gimnasio",
+    "ancla": "Tras el CENLEX · el sábado a las 07:35",
+    "hora": "18:35",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "meta": 1,
+    "flex": false,
+    "desde": null
+   },
+   {
+    "id": "ale",
+    "n": "Clase de alemán",
+    "ancla": "CENLEX · ESCA Santo Tomás, hasta las 18:00",
+    "hora": "17:00",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "meta": 1,
+    "flex": false,
+    "desde": null
+   },
+   {
+    "id": "leer",
+    "n": "Leer 10 páginas",
+    "ancla": "En el cierre del día",
+    "hora": "22:20",
+    "dow": null,
+    "meta": 1,
+    "flex": false,
+    "desde": null
+   },
+   {
+    "id": "agua",
+    "n": "Agua · 3 litros",
+    "ancla": "Botella llena al salir",
+    "hora": "",
+    "dow": null,
+    "meta": 3,
+    "flex": false,
+    "desde": null
+   },
+   {
+    "id": "sueno",
+    "n": "Dormir 7 h",
+    "ancla": "Luz fuera a las 23:40",
+    "hora": "23:40",
+    "dow": null,
+    "meta": 1,
+    "flex": false,
+    "desde": "2026-09-11"
+   },
+   {
+    "id": "piel",
+    "n": "Rutina de la noche",
+    "ancla": "Piel, minoxidil y suplementos",
+    "hora": "23:05",
+    "dow": null,
+    "meta": 1,
+    "flex": false,
+    "desde": "2026-09-11"
+   },
+   {
+    "id": "app",
+    "n": "Construir esta app",
+    "ancla": "10 min antes de arrancar · y de 22:35 a 23:05 lun, mié y vie",
+    "hora": "06:43",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "meta": 1,
+    "flex": true,
+    "desde": "2026-09-12"
+   },
+   {
+    "id": "fase0",
+    "n": "Plan Maestro · 30 min",
+    "ancla": "La tarea de la fase que te toca",
+    "hora": "21:20",
+    "dow": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "meta": 1,
+    "flex": true,
+    "desde": "2026-09-12"
+   },
+   {
+    "id": "linkedin",
+    "n": "Posts del negocio de tu papá",
+    "ancla": "Al llegar a ALTEN, antes del correo · 20 min",
+    "hora": "08:30",
+    "dow": [
+     1,
+     3,
+     5
+    ],
+    "meta": 1,
+    "flex": true,
+    "desde": "2026-09-21"
+   },
+   {
+    "id": "alcohol",
+    "n": "Cero alcohol",
+    "ancla": "Todo el día · si se antoja, agua mineral o té",
+    "hora": "",
+    "dow": null,
+    "meta": 1,
+    "flex": false,
+    "desde": "2026-10-01"
+   }
+  ],
+  "marcas": {
+   "2026-09-11": {
+    "app": 1,
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "fase0": 1
+   },
+   "2026-09-12": {
+    "app": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-13": {
+    "app": 1,
+    "piel": 1,
+    "agua": 3,
+    "sueno": 1
+   },
+   "2026-09-14": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-15": {
+    "ale": 1,
+    "app": 1,
+    "gym": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-16": {
+    "app": 1
+   },
+   "2026-09-17": {
+    "ale": 1,
+    "app": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-18": {
+    "app": 1,
+    "ale": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-19": {
+    "app": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1
+   },
+   "2026-09-20": {
+    "app": 1,
+    "fase0": 1,
+    "piel": 1,
+    "agua": 3
+   },
+   "2026-09-21": {
+    "app": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1
+   },
+   "2026-09-24": {
+    "gym": 1,
+    "app": 1,
+    "piel": 1
+   },
+   "2026-09-25": {
+    "gym": 1,
+    "app": 1,
+    "piel": 1
+   },
+   "2026-09-28": {
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-29": {
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-09-30": {
+    "app": 1,
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-10-01": {
+    "app": 1,
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "gym": 1
+   },
+   "2026-10-02": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-03": {
+    "app": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "agua": 3
+   },
+   "2026-10-05": {
+    "app": 1,
+    "ale": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-06": {
+    "app": 1,
+    "agua": 3,
+    "sueno": 1,
+    "alcohol": 1,
+    "fase0": 1,
+    "ale": 1
+   },
+   "2026-10-07": {
+    "app": 1,
+    "agua": 3,
+    "sueno": 1,
+    "alcohol": 1,
+    "fase0": 1,
+    "ale": 1
+   },
+   "2026-10-08": {
+    "app": 1,
+    "agua": 3,
+    "sueno": 1,
+    "alcohol": 1,
+    "fase0": 1,
+    "gym": 1,
+    "ale": 1
+   },
+   "2026-10-09": {
+    "app": 1,
+    "agua": 3,
+    "sueno": 1,
+    "alcohol": 1,
+    "fase0": 1,
+    "ale": 1,
+    "piel": 1
+   },
+   "2026-10-10": {
+    "gym": 1,
+    "piel": 1,
+    "sueno": 1,
+    "alcohol": 1,
+    "agua": 3
+   },
+   "2026-10-11": {
+    "alcohol": 1,
+    "sueno": 1,
+    "piel": 1,
+    "agua": 3,
+    "fase0": 1,
+    "app": 1
+   },
+   "2026-10-12": {
+    "ale": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1,
+    "app": 1
+   },
+   "2026-10-13": {
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1,
+    "app": 1
+   },
+   "2026-10-14": {
+    "app": 1,
+    "ale": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-15": {
+    "app": 1,
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-16": {
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-17": {
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-18": {
+    "app": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-19": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-20": {
+    "app": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-21": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-22": {
+    "app": 1,
+    "alcohol": 1,
+    "ale": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "fase0": 1
+   },
+   "2026-10-23": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-10-24": {
+    "alcohol": 1,
+    "agua": 3,
+    "sueno": 1
+   },
+   "2026-10-25": {
+    "app": 1,
+    "alcohol": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "fase0": 1
+   },
+   "2026-10-26": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-27": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-28": {
+    "app": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-29": {
+    "app": 1,
+    "ale": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-30": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-10-31": {
+    "app": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-11-01": {
+    "app": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-02": {
+    "app": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "ale": 1,
+    "alcohol": 1
+   },
+   "2026-11-03": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-04": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "leer": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-11-05": {
+    "ale": 1,
+    "fase0": 1,
+    "leer": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-06": {
+    "ale": 1,
+    "fase0": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-11-08": {
+    "alcohol": 1,
+    "agua": 3,
+    "sueno": 1,
+    "app": 1
+   },
+   "2026-11-09": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "leer": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-10": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-11": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-12": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-13": {
+    "app": 1,
+    "ale": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-14": {
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-15": {
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-16": {
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-17": {
+    "app": 1,
+    "ale": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-18": {
+    "app": 1,
+    "alcohol": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-11-19": {
+    "ale": 1,
+    "app": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 2,
+    "alcohol": 1
+   },
+   "2026-11-20": {
+    "alcohol": 1
+   },
+   "2026-11-21": {
+    "gym": 1
+   },
+   "2026-11-22": {
+    "alcohol": 1,
+    "sueno": 1,
+    "agua": 3
+   },
+   "2026-11-23": {
+    "alcohol": 1,
+    "app": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3
+   }
+  }
  },
  "frases": [
   "Las ganas no son un requisito. Preséntate igual, sientas lo que sientas.",
