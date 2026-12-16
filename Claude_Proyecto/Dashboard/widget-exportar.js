@@ -144,7 +144,7 @@ function exportar() {
   // Los hábitos como los dejó la PC (habitos-sync.js, que el hook escribe antes que esto): su lista y las marcas de los
   // últimos 120 días, con las que el widget cuenta la racha. dow null = todos los días; meta = pasos (el agua, 3 litros).
   const hab = global.HABITOS_SYNC && global.HABITOS_SYNC.datos;
-  const desdeMarcas = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10), marcas = {};
+  const desdeMarcas = C.fechaLocal(new Date(Date.now() - 120 * 864e5)), marcas = {};
   for (const [f, m] of Object.entries((hab && hab.marcas) || {})) if (f >= desdeMarcas && Object.keys(m).length) marcas[f] = m;
   const habitos = hab ? { exportado: global.HABITOS_SYNC.exportado, desde: hab.desde,
     def: (hab.def || []).map(h => ({ id: h.id, n: h.nombre, ancla: h.ancla || '', hora: h.hora || '',
