@@ -72,6 +72,9 @@ function exportar() {
   const custom = (gymPC && gymPC.ejerciciosCustom) || [];
   const nombreEj = id => ((DB.find(x => x.id === id) || custom.find(x => x && x.id === id) || {}).nombre) || id;
 
+  // La miniatura de cada ejercicio (widget-miniaturas.py), servida desde main como el resto de este archivo.
+  const fotoEj = id => fs.existsSync(path.join(RAIZ, 'CuidadoPersonal/fotos-ejercicios/mini', id + '.jpg'))
+    ? 'https://raw.githubusercontent.com/espedik/GITvscode/main/Claude_Proyecto/CuidadoPersonal/fotos-ejercicios/mini/' + id + '.jpg' : null;
   const gym = {};
   for (let d = 0; d < 7; d++) {
     const r = rutinaGym[d]; if (!r) continue;
@@ -80,7 +83,7 @@ function exportar() {
       tipo: r.tipo || '',
       ej: (r.ejercicios || []).map(e => {
         const ini = PESO_INI[e.id] || {}, kg = ultimoKg(e.id);
-        return { n: nombreEj(e.id), s: e.series, r: e.reps, u: e.unidad || '',
+        return { id: e.id, n: nombreEj(e.id), s: e.series, r: e.reps, u: e.unidad || '', foto: fotoEj(e.id),
           kg: kg != null ? kg : (typeof ini.pesoIni === 'number' ? ini.pesoIni : null),
           lado: !!ini.porLado, corporal: ini.pesoIni === 'corporal', registrado: kg != null };
       }),

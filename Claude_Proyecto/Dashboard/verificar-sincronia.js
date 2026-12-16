@@ -3842,7 +3842,10 @@ function promptsDeLoTocado() {
       if (!fs.existsSync(path.join(dir, x[0] + '.webp'))) malos.push('falta fotos-ejercicios/' + x[0] + '.webp');
       if (!x[2] || !x[3] || /\b(NC|ND)\b/.test(x[3])) malos.push('la foto de ' + id + ' no trae su fuente o tiene una licencia que no deja usarla (' + x[3] + ')');
     });
-    const sobran = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => !usados[f]) : [];
+    const sobran = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f !== 'mini' && !usados[f]) : [];
+    // mini/: las miniaturas del widget Entrenas hoy (widget-miniaturas.py), una por ejercicio de EJ_DB y ninguna suelta.
+    const mini = path.join(dir, 'mini');
+    if (fs.existsSync(mini)) fs.readdirSync(mini).forEach(f => { if (!/^e\d+\.jpg$/.test(f) || !DB.some(e => e.id + '.jpg' === f)) malos.push('fotos-ejercicios/mini/' + f + ' no es la miniatura de un ejercicio de EJ_DB'); });
     if (sobran.length) malos.push('fotos-ejercicios/ tiene fotos que nadie usa: ' + sobran.join(', '));
   }
   if ((datos.match(/const EJ_SUBIR\s*=/g) || []).length !== 1 || /const\s+EJ_SUBIR\s*=/.test(sinComentarios(ejer))) malos.push('EJ_SUBIR debe vivir una sola vez, en ejercicios-datos.js');

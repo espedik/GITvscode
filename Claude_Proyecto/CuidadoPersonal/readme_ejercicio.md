@@ -63,6 +63,8 @@ para ganar músculo según el `tipo`—, **`EJ_SUBIR`** —cuándo subir de peso
 real del ejercicio en `fotos-ejercicios/`, WebP de hasta 2000 px —profesionales y nítidas también en pantallas de doble densidad—, con su crédito; 37 de los 62, solo donde la foto muestra el ejercicio
 de verdad—. Lo vigila el control 67.
 
+**`fotos-ejercicios/mini/`** guarda una miniatura JPG de 360×240 por ejercicio para el widget *Entrenas hoy* del iPhone, que carga hasta 8 imágenes por vista y no puede con las de 2000 px. La saca `Dashboard/widget-miniaturas.py` de la foto de `EJ_FOTOS` o, si no hay, del diagrama `img` de Commons en su tamaño de 500 px; se corre a mano cuando entra un ejercicio o una foto (`python Dashboard/widget-miniaturas.py`, necesita Pillow). Hay 52 de 62: Commons rechazó algunos diagramas por exceso de pedidos y esos ejercicios enseñan el icono de la pesa en el widget.
+
 ## La rutina por defecto
 
 A la medida de las tres metas de Adán (2026-10-10: *"miércoles de natación ya no existe, redefine mi
