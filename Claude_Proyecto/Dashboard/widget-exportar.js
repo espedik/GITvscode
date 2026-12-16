@@ -53,6 +53,9 @@ function exportar() {
   const GYM_DEF = evaluar(literal(dash, 'const GYM_RUTINA_DEFAULT=', '{')) || {};
   const PESO_INI = evaluar(literal(dash, 'const EJ_PESO_INI=', '{')) || {};
   const FRASES = evaluar(literal(dash, 'const FRASES_MOTIVACION=', '[')) || [];
+  // Las categorías de la agenda con su nombre y su color (CAT_META), para que el widget pinte cada bloque como Mi Día.
+  const CAT = evaluar(literal(dash, 'const CAT_META=', '{')) || {};
+  const cats = {}; for (const [k, v] of Object.entries(CAT)) cats[k] = { label: v.label, c: v.c };
 
   // Lo que la PC guarda del gym (mirutina_v1): su rutina, si la editó, y las sesiones con su peso.
   const sync = global.DATOS_SYNC && global.DATOS_SYNC.claves && global.DATOS_SYNC.claves.mirutina_v1;
@@ -152,7 +155,7 @@ function exportar() {
     marcas } : null;
 
   return { v: 1, exportado: new Date().toISOString(), regla: 'frase = frases[díaDelAño % frases.length]',
-    agenda, gym, rutinas, habitos, frases };
+    agenda, cats, gym, rutinas, habitos, frases };
 }
 
 try {

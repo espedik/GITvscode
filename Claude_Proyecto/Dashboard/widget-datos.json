@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-16T06:03:13.782Z",
+ "exportado": "2026-12-16T06:11:32.273Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -1151,6 +1151,36 @@
     "pasos": 0
    }
   ]
+ },
+ "cats": {
+  "salud": {
+   "label": "Salud",
+   "c": "#ff5c5c"
+  },
+  "descanso": {
+   "label": "Descanso",
+   "c": "#9a9db3"
+  },
+  "admin": {
+   "label": "Admin",
+   "c": "#3b82f6"
+  },
+  "aprender": {
+   "label": "Aprender",
+   "c": "#00e87a"
+  },
+  "profundo": {
+   "label": "Profundo",
+   "c": "#ffd93d"
+  },
+  "creativo": {
+   "label": "Creativo",
+   "c": "#b06eff"
+  },
+  "trabajo": {
+   "label": "Trabajo",
+   "c": "#00e0c0"
+  }
  },
  "gym": {
   "0": {
