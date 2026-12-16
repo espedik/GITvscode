@@ -97,7 +97,7 @@ window.TEMA = {
           ['Nom', 'der größere Tisch', 'die größere Lampe', 'das größere Haus', 'die größeren Häuser'],
           ['Akk', 'den größeren Tisch', 'die größere Lampe', 'das größere Haus', 'die größeren Häuser'],
           ['Dat', 'dem größeren Tisch', 'der größeren Lampe', 'dem größeren Haus', 'den größeren Häusern']],
-          nota: 'Dos piezas pegadas: **größ-er** (el comparativo) + **-e / -en** (la terminación de siempre tras der). Solo cinco casillas llevan **-e**; todas las demás, **-en**.' },
+          nota: 'Dos piezas pegadas: **größ-er** (el comparativo) + **-e / -en** (la terminación de siempre tras der). Solo cinco casillas llevan **-e**; todas las demás, **-en**. *Tisch* = mesa, *Lampe* = lámpara, *Haus* = casa (*Häuser*, casas).' },
         { lbl: 'Delante del sustantivo, con ein · eine · ein', corto: 'ein + comparativo', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], resalta: 'fila', filas: [
           ['Nom', 'ein größerer Tisch', 'eine größere Lampe', 'ein größeres Haus', 'größere Häuser'],
           ['Akk', 'einen größeren Tisch', 'eine größere Lampe', 'ein größeres Haus', 'größere Häuser'],
@@ -185,20 +185,20 @@ window.TEMA = {
           ['Nom', 'der beste Film', 'die beste Idee', 'das beste Buch', 'die besten Filme'],
           ['Akk', 'den besten Film', 'die beste Idee', 'das beste Buch', 'die besten Filme'],
           ['Dat', 'dem besten Film', 'der besten Idee', 'dem besten Buch', 'den besten Filmen']],
-          nota: 'Igual que el comparativo: **-e** en las cinco casillas de siempre, **-en** en todas las demás.' },
+          nota: 'Igual que el comparativo: **-e** en las cinco casillas de siempre, **-en** en todas las demás. *Film* = película, *Idee* = idea, *Buch* = libro.' },
         { lbl: 'Con mein · dein · unser…', corto: 'mein + superlativo', cab: ['', 'masculino', 'femenino', 'neutro', 'plural'], de: [1, 2, 3, 4], resalta: 'fila', filas: [
           ['Nom', 'mein bester Freund', 'meine beste Freundin', 'mein bestes Buch', 'meine besten Freunde'],
           ['Akk', 'meinen besten Freund', 'meine beste Freundin', 'mein bestes Buch', 'meine besten Freunde'],
           ['Dat', 'meinem besten Freund', 'meiner besten Freundin', 'meinem besten Buch', 'meinen besten Freunden']],
-          nota: 'La tabla de ein: mein best**er** Freund (der), mein best**es** Buch (das). Las mismas terminaciones con dein, sein, ihr, unser, euer.' },
+          nota: 'La tabla de ein: mein best**er** Freund (der), mein best**es** Buch (das). Las mismas terminaciones con dein, sein, ihr, unser, euer. *Freund* = amigo, *Freundin* = amiga, *Buch* = libro.' },
         { lbl: '¿-sten o -esten?', corto: '-sten · -esten', cab: ['', 'adjetivo', 'Superlativ'], de: [1, 2], filas: [
           '— -esten: la raíz acaba en -d, -t, -s, -ß, -sch, -z —',
-          ['-d', 'gesund', 'am gesündesten'], ['-t', 'alt', 'am ältesten'], ['-t', 'leicht', 'am leichtesten'], ['-s', 'leise', 'am leisesten'],
-          ['-ß', 'heiß', 'am heißesten'], ['-sch', 'frisch', 'am frischesten'], ['-z', 'kurz', 'am kürzesten'],
+          ['-d', 'gesund|sano', 'am gesündesten'], ['-t', 'alt|viejo, mayor', 'am ältesten'], ['-t', 'leicht|ligero, fácil', 'am leichtesten'], ['-s', 'leise|bajito, en voz baja', 'am leisesten'],
+          ['-ß', 'heiß|caliente', 'am heißesten'], ['-sch', 'frisch|fresco', 'am frischesten'], ['-z', 'kurz|corto', 'am kürzesten'],
           '— -sten: todos los demás —',
-          ['-l', 'schnell', 'am schnellsten'], ['-g', 'klug', 'am klügsten'], ['-er', 'teuer', 'am teuersten'], ['-isch sin acento', 'praktisch', 'am praktischsten'], ['-end', 'spannend', 'am spannendsten'],
-          ['vocal: las dos', 'neu', 'am neuesten · am neusten'],
-          '— la excepción —', ['-ß', 'groß', 'am größten']],
+          ['-l', 'schnell|rápido', 'am schnellsten'], ['-g', 'klug|listo', 'am klügsten'], ['-er', 'teuer|caro', 'am teuersten'], ['-isch sin acento', 'praktisch|práctico', 'am praktischsten'], ['-end', 'spannend|emocionante', 'am spannendsten'],
+          ['vocal: las dos', 'neu|nuevo', 'am neuesten · am neusten'],
+          '— la excepción —', ['-ß', 'groß|grande, alto', 'am größten']],
           nota: 'La e se mete para poder pronunciarlo: *am ältsten* no se puede decir, *am ältesten* sí.' },
         { lbl: 'Para reforzar el superlativo', corto: 'Reforzar', cab: ['', 'en alemán'], de: [1], filas: [
           ['lo mejor de todo', 'am allerbesten'], ['el más grande de todos', 'der allergrößte'], ['uno de los mejores', 'einer der besten'],
@@ -262,31 +262,31 @@ window.TEMA = {
         { t: 'Sin Umlaut: ¡ojo!', c: '#059669', p: 'Parecen, pero no.', chips: [['laut', 'lauter'], ['klar', 'klarer'], ['froh', 'froher'], ['voll', 'voller'], ['rund', 'runder'], ['bunt', 'bunter'], ['schlank', 'schlanker'], ['falsch', 'falscher']] }
       ],
       memoriza: [
-        { lbl: 'Komparation des Adjektivs: la tabla de tu clase, completa', corto: 'La tabla de clase', cab: ['Grundform', 'Komparativ', 'Superlativ · prädikativ', 'Superlativ · attributiv'], de: [0, 1, 2, 3], filas: [
+        { lbl: 'Komparation des Adjektivs: la tabla de tu clase, completa', corto: 'La tabla de clase', cab: ['Grund­form', 'Komparativ', 'Superlativ · prädikativ', 'Superlativ · attributiv'], de: [0, 1, 2, 3], filas: [
           '— Regulares: -er y am …-(e)sten —',
-          ['heiß', 'heißer', 'am heiß[e]sten', 'der/die/das heiß[e]ste'], ['wenig', 'weniger', 'am wenigsten', 'der/die/das wenigste'],
-          ['lieb', 'lieber', 'am liebsten', 'der/die/das liebste'], ['klein', 'kleiner', 'am kleinsten', 'der/die/das kleinste'],
-          ['schnell', 'schneller', 'am schnellsten', 'der/die/das schnellste'], ['nett', 'netter', 'am nett[e]sten', 'der/die/das nett[e]ste'],
-          ['weit', 'weiter', 'am weit[e]sten', 'der/die/das weit[e]ste'], ['bekannt', 'bekannter', 'am bekannt[e]sten', 'der/die/das bekannt[e]ste'],
-          ['breit', 'breiter', 'am breit[e]sten', 'der/die/das breit[e]ste'], ['langsam', 'langsamer', 'am langsamsten', 'der/die/das langsamste'],
-          ['dringend', 'dringender', 'am dringendsten', 'der/die/das dringendste'], ['nervös', 'nervöser', 'am nervös[e]sten', 'der/die/das nervös[e]ste'],
-          ['neidisch', 'neidischer', 'am neidischsten', 'der/die/das neidischste'], ['feucht', 'feuchter', 'am feucht[e]sten', 'der/die/das feucht[e]ste'],
-          ['spät', 'später', 'am spät[e]sten', 'der/die/das spät[e]ste'],
+          ['heiß|caliente', 'heißer', 'am heiß[e]sten', 'der/die/das heiß[e]ste'], ['wenig|poco', 'weniger', 'am wenigsten', 'der/die/das wenigste'],
+          ['lieb|querido, amable', 'lieber', 'am liebsten', 'der/die/das liebste'], ['klein|pequeño', 'kleiner', 'am kleinsten', 'der/die/das kleinste'],
+          ['schnell|rápido', 'schneller', 'am schnellsten', 'der/die/das schnellste'], ['nett|amable', 'netter', 'am nett[e]sten', 'der/die/das nett[e]ste'],
+          ['weit|lejos, amplio', 'weiter', 'am weit[e]sten', 'der/die/das weit[e]ste'], ['bekannt|conocido', 'bekannter', 'am bekannt[e]sten', 'der/die/das bekannt[e]ste'],
+          ['breit|ancho', 'breiter', 'am breit[e]sten', 'der/die/das breit[e]ste'], ['langsam|lento', 'langsamer', 'am langsamsten', 'der/die/das langsamste'],
+          ['dringend|urgente', 'dringender', 'am dringendsten', 'der/die/das dringendste'], ['nervös|nervioso', 'nervöser', 'am nervös[e]sten', 'der/die/das nervös[e]ste'],
+          ['neidisch|envidioso', 'neidischer', 'am neidischsten', 'der/die/das neidischste'], ['feucht|húmedo', 'feuchter', 'am feucht[e]sten', 'der/die/das feucht[e]ste'],
+          ['spät|tarde', 'später', 'am spät[e]sten', 'der/die/das spät[e]ste'],
           '— Con Umlaut: a, o, u → ä, ö, ü —',
-          ['alt', '[ä]lter', 'am [ä]lt[e]sten', 'der/die/das [ä]lt[e]ste'], ['arm', '[ä]rmer', 'am [ä]rmsten', 'der/die/das [ä]rmste'],
-          ['dumm', 'd[ü]mmer', 'am d[ü]mmsten', 'der/die/das d[ü]mmste'], ['groß', 'gr[ö]ßer', 'am gr[ö]ßten', 'der/die/das gr[ö]ßte'],
-          ['gesund', 'ges[ü]nder', 'am ges[ü]nd[e]sten', 'der/die/das ges[ü]nd[e]ste'], ['hübsch', 'hübscher', 'am hübsch[e]sten', 'der/die/das hübsch[e]ste'],
-          ['hoch', 'h[ö]her', 'am h[ö]chsten', 'der/die/das h[ö]chste'], ['jung', 'j[ü]nger', 'am j[ü]ngsten', 'der/die/das j[ü]ngste'],
-          ['kalt', 'k[ä]lter', 'am k[ä]lt[e]sten', 'der/die/das k[ä]lt[e]ste'], ['klug', 'kl[ü]ger', 'am kl[ü]gsten', 'der/die/das kl[ü]gste'],
-          ['kurz', 'k[ü]rzer', 'am k[ü]rz[e]sten', 'der/die/das k[ü]rz[e]ste'], ['lang', 'l[ä]nger', 'am l[ä]ngsten', 'der/die/das l[ä]ngste'],
-          ['nah', 'n[ä]her', 'am n[ä]chsten', 'der/die/das n[ä]chste'], ['stark', 'st[ä]rker', 'am st[ä]rksten', 'der/die/das st[ä]rkste'],
-          ['süß', 'süßer', 'am süß[e]sten', 'der/die/das süß[e]ste'], ['schwach', 'schw[ä]cher', 'am schw[ä]chsten', 'der/die/das schw[ä]chste'],
+          ['alt|viejo, mayor', '[ä]lter', 'am [ä]lt[e]sten', 'der/die/das [ä]lt[e]ste'], ['arm|pobre', '[ä]rmer', 'am [ä]rmsten', 'der/die/das [ä]rmste'],
+          ['dumm|tonto', 'd[ü]mmer', 'am d[ü]mmsten', 'der/die/das d[ü]mmste'], ['groß|grande, alto', 'gr[ö]ßer', 'am gr[ö]ßten', 'der/die/das gr[ö]ßte'],
+          ['gesund|sano', 'ges[ü]nder', 'am ges[ü]nd[e]sten', 'der/die/das ges[ü]nd[e]ste'], ['hübsch|guapo, bonito', 'hübscher', 'am hübsch[e]sten', 'der/die/das hübsch[e]ste'],
+          ['hoch|alto', 'h[ö]her', 'am h[ö]chsten', 'der/die/das h[ö]chste'], ['jung|joven', 'j[ü]nger', 'am j[ü]ngsten', 'der/die/das j[ü]ngste'],
+          ['kalt|frío', 'k[ä]lter', 'am k[ä]lt[e]sten', 'der/die/das k[ä]lt[e]ste'], ['klug|listo', 'kl[ü]ger', 'am kl[ü]gsten', 'der/die/das kl[ü]gste'],
+          ['kurz|corto', 'k[ü]rzer', 'am k[ü]rz[e]sten', 'der/die/das k[ü]rz[e]ste'], ['lang|largo', 'l[ä]nger', 'am l[ä]ngsten', 'der/die/das l[ä]ngste'],
+          ['nah|cerca', 'n[ä]her', 'am n[ä]chsten', 'der/die/das n[ä]chste'], ['stark|fuerte', 'st[ä]rker', 'am st[ä]rksten', 'der/die/das st[ä]rkste'],
+          ['süß|dulce', 'süßer', 'am süß[e]sten', 'der/die/das süß[e]ste'], ['schwach|débil', 'schw[ä]cher', 'am schw[ä]chsten', 'der/die/das schw[ä]chste'],
           '— Unregelmäßig: irregulares —',
-          ['viel', 'mehr', 'am meisten', 'der/die/das meiste'], ['sehr', 'mehr', 'am meisten', '—'],
-          ['gern', 'lieber', 'am liebsten', 'der/die/das liebste'], ['gut', 'besser', 'am besten', 'der/die/das beste'],
+          ['viel|mucho', 'mehr', 'am meisten', 'der/die/das meiste'], ['sehr|muy, mucho', 'mehr', 'am meisten', '—'],
+          ['gern|con gusto', 'lieber', 'am liebsten', 'der/die/das liebste'], ['gut|bueno, bien', 'besser', 'am besten', 'der/die/das beste'],
           '— -el, -er: pierden la e solo en el comparativo —',
-          ['dunkel', 'dunkler', 'am dunkelsten', 'der/die/das dunkelste'], ['teuer', 'teurer', 'am teuersten', 'der/die/das teuerste'],
-          ['sauer', 'saurer', 'am sauersten', 'der/die/das sauerste'], ['edel', 'edler', 'am edelsten', 'der/die/das edelste']],
+          ['dunkel|oscuro', 'dunkler', 'am dunkelsten', 'der/die/das dunkelste'], ['teuer|caro', 'teurer', 'am teuersten', 'der/die/das teuerste'],
+          ['sauer|agrio; enojado', 'saurer', 'am sauersten', 'der/die/das sauerste'], ['edel|noble, fino', 'edler', 'am edelsten', 'der/die/das edelste']],
           nota: 'Beachte: tras **d, t, s, ß, z, sch, x** el superlativo lleva **-esten** (la e subrayada), como blind, blöd, dicht, echt, fett, glatt, laut, leicht, schlecht, spät, spitz, stolz, wild y zart. Llevan Umlaut arm, dumm, hart, klug, krank, kurz, lang, nah, scharf y warm. Excepciones: **groß → am größten**, y los acabados en **-end** o **-isch** sin acento solo -sten: *am dringendsten, am neidischsten*. **sehr** es adverbio: no tiene forma con artículo.' },
         { lbl: 'Las frases de la hoja: igual, no tanto, más y el más', corto: 'Frases de la hoja', cab: ['', 'en alemán'], de: [1], filas: [
           '— Gleichheit: so + adjetivo + wie (ebenso, genauso, doppelt so, dreimal so) —',
@@ -306,21 +306,21 @@ window.TEMA = {
           ['Los coches más rápidos del mundo son Lamborghini, Porsche, etc.', 'Die schnellsten Autos der Welt sind Lamborghini, Porsche usw.']],
           nota: 'Tapa el alemán y dilas desde el español. Con **kein so** el adjetivo lleva su terminación: *kein so schnell**es** Auto*, *keine so gut**e** Arbeit*.' },
         { lbl: 'Los irregulares: de memoria', corto: 'Irregulares', cab: ['', 'Komparativ', 'Superlativ', 'con artículo'], de: [0, 1, 2, 3], filas: [
-          ['gut', 'besser', 'am besten', 'der beste'], ['viel', 'mehr', 'am meisten', 'die meisten'], ['gern', 'lieber', 'am liebsten', '—'],
-          ['hoch', 'höher', 'am höchsten', 'der höchste'], ['nah', 'näher', 'am nächsten', 'der nächste'], ['bald', 'eher', 'am ehesten', '—'],
-          ['wenig', 'weniger', 'am wenigsten', 'die wenigsten'], ['oft', 'öfter', 'am häufigsten', '—']],
+          ['gut|bueno, bien', 'besser', 'am besten', 'der beste'], ['viel|mucho', 'mehr', 'am meisten', 'die meisten'], ['gern|con gusto', 'lieber', 'am liebsten', '—'],
+          ['hoch|alto', 'höher', 'am höchsten', 'der höchste'], ['nah|cerca', 'näher', 'am nächsten', 'der nächste'], ['bald|pronto', 'eher', 'am ehesten', '—'],
+          ['wenig|poco', 'weniger', 'am wenigsten', 'die wenigsten'], ['oft|a menudo', 'öfter', 'am häufigsten', '—']],
           nota: 'Ocho palabras, y las tres primeras salen en casi cada examen: **gut, viel, gern**.' },
         { lbl: 'Con Umlaut: a → ä, o → ö, u → ü', corto: 'Con Umlaut', cab: ['', 'Komparativ', 'Superlativ'], de: [0, 1, 2], filas: [
-          ['alt', 'älter', 'am ältesten'], ['arm', 'ärmer', 'am ärmsten'], ['dumm', 'dümmer', 'am dümmsten'], ['groß', 'größer', 'am größten'],
-          ['hart', 'härter', 'am härtesten'], ['jung', 'jünger', 'am jüngsten'], ['kalt', 'kälter', 'am kältesten'], ['klug', 'klüger', 'am klügsten'],
-          ['krank', 'kränker', 'am kränksten'], ['kurz', 'kürzer', 'am kürzesten'], ['lang', 'länger', 'am längsten'], ['scharf', 'schärfer', 'am schärfsten'],
-          ['schwach', 'schwächer', 'am schwächsten'], ['schwarz', 'schwärzer', 'am schwärzesten'], ['stark', 'stärker', 'am stärksten'], ['warm', 'wärmer', 'am wärmsten']],
+          ['alt|viejo, mayor', 'älter', 'am ältesten'], ['arm|pobre', 'ärmer', 'am ärmsten'], ['dumm|tonto', 'dümmer', 'am dümmsten'], ['groß|grande, alto', 'größer', 'am größten'],
+          ['hart|duro', 'härter', 'am härtesten'], ['jung|joven', 'jünger', 'am jüngsten'], ['kalt|frío', 'kälter', 'am kältesten'], ['klug|listo', 'klüger', 'am klügsten'],
+          ['krank|enfermo', 'kränker', 'am kränksten'], ['kurz|corto', 'kürzer', 'am kürzesten'], ['lang|largo', 'länger', 'am längsten'], ['scharf|picante, afilado', 'schärfer', 'am schärfsten'],
+          ['schwach|débil', 'schwächer', 'am schwächsten'], ['schwarz|negro', 'schwärzer', 'am schwärzesten'], ['stark|fuerte', 'stärker', 'am stärksten'], ['warm|cálido', 'wärmer', 'am wärmsten']],
           nota: 'Casi todos de **una sílaba**. Si el comparativo lleva Umlaut, el superlativo también.' },
         { lbl: 'Sin Umlaut, aunque tengan a, o, u', corto: 'Sin Umlaut', cab: ['', 'Komparativ', 'Superlativ'], de: [0, 1, 2], filas: [
-          ['klar', 'klarer', 'am klarsten'], ['laut', 'lauter', 'am lautesten'], ['voll', 'voller', 'am vollsten'], ['toll', 'toller', 'am tollsten'],
-          ['rund', 'runder', 'am rundesten'], ['bunt', 'bunter', 'am buntesten'], ['schlank', 'schlanker', 'am schlanksten'], ['falsch', 'falscher', 'am falschesten'],
-          ['flach', 'flacher', 'am flachsten'], ['stolz', 'stolzer', 'am stolzesten'], ['faul', 'fauler', 'am faulsten'], ['knapp', 'knapper', 'am knappsten'],
-          ['sanft', 'sanfter', 'am sanftesten'], ['langsam', 'langsamer', 'am langsamsten']],
+          ['klar|claro', 'klarer', 'am klarsten'], ['laut|ruidoso, fuerte', 'lauter', 'am lautesten'], ['voll|lleno', 'voller', 'am vollsten'], ['toll|genial', 'toller', 'am tollsten'],
+          ['rund|redondo', 'runder', 'am rundesten'], ['bunt|de colores', 'bunter', 'am buntesten'], ['schlank|delgado', 'schlanker', 'am schlanksten'], ['falsch|falso, incorrecto', 'falscher', 'am falschesten'],
+          ['flach|plano', 'flacher', 'am flachsten'], ['stolz|orgulloso', 'stolzer', 'am stolzesten'], ['faul|flojo', 'fauler', 'am faulsten'], ['knapp|justo, escaso', 'knapper', 'am knappsten'],
+          ['sanft|suave', 'sanfter', 'am sanftesten'], ['langsam|lento', 'langsamer', 'am langsamsten']],
           nota: 'Las trampas del examen: **laut → lauter** y **klar → klarer**, sin diéresis. Los de dos sílabas casi nunca la llevan.' }
       ],
       tablas: [
@@ -707,11 +707,11 @@ window.TEMA = {
           ['mögen', 'gustar, en general (+ sustantivo)', 'Ich mag Kaffee.'], ['möchten', 'quisiera: pedir, ofrecer', 'Ich möchte einen Kaffee, bitte.'], ['gern + verbo', 'gustar hacer algo', 'Ich trinke gern Kaffee.']] } }
       ],
       memoriza: [
-        { lbl: 'Presente: können · müssen · dürfen', corto: 'können · müssen · dürfen', cab: ['', 'können', 'müssen', 'dürfen'], de: [1, 2, 3], filas: [
+        { lbl: 'Presente: können · müssen · dürfen', corto: 'können · müssen · dürfen', cab: ['', 'können|poder, saber', 'müssen|tener que', 'dürfen|tener permiso'], de: [1, 2, 3], filas: [
           ['ich', 'ich kann', 'ich muss', 'ich darf'], ['du', 'du kannst', 'du musst', 'du darfst'], ['er/sie/es', 'er kann', 'er muss', 'er darf'],
           ['wir', 'wir können', 'wir müssen', 'wir dürfen'], ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft'], ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen']],
           nota: '**ich = er/sie/es**, sin terminación: ich kann, er kann. El singular cambia la vocal (k**a**nn, m**u**ss, d**a**rf); el plural es como el infinitivo.' },
-        { lbl: 'Presente: sollen · wollen · mögen · möchten', corto: 'sollen · wollen · mögen · möchten', cab: ['', 'sollen', 'wollen', 'mögen', 'möchten'], de: [1, 2, 3, 4], filas: [
+        { lbl: 'Presente: sollen · wollen · mögen · möchten', corto: 'sollen · wollen · mögen · möchten', cab: ['', 'sollen|deber', 'wollen|querer', 'mögen|gustar', 'möchten|quisiera'], de: [1, 2, 3, 4], filas: [
           ['ich', 'ich soll', 'ich will', 'ich mag', 'ich möchte'], ['du', 'du sollst', 'du willst', 'du magst', 'du möchtest'], ['er/sie/es', 'er soll', 'er will', 'er mag', 'er möchte'],
           ['wir', 'wir sollen', 'wir wollen', 'wir mögen', 'wir möchten'], ['ihr', 'ihr sollt', 'ihr wollt', 'ihr mögt', 'ihr möchtet'], ['sie/Sie', 'sie sollen', 'sie wollen', 'sie mögen', 'sie möchten']],
           nota: '**sollen** es el único que no cambia la vocal. **möchten** lleva -e en ich y er: ich möcht**e**, er möcht**e**.' },
@@ -722,9 +722,9 @@ window.TEMA = {
           ['möchten', 'quisiera', 'möchte nicht', 'no quisiera'], ['brauchen', '(solo negado, con zu)', 'braucht nicht zu', 'no hace falta']],
           nota: 'La pregunta segura del examen: **muss nicht** (no hace falta) ≠ **darf nicht** (prohibido).' },
         { lbl: 'Dónde va cada pieza', corto: 'El orden', cab: ['', 'posición 1', 'modal', 'en medio', 'al final'], de: [1, 2, 3, 4], filas: [
-          ['Afirmación', 'Ich', 'muss', 'morgen früh', 'arbeiten.'], ['Algo delante', 'Morgen', 'muss', 'ich früh', 'arbeiten.'],
+          ['Afir­mación', 'Ich', 'muss', 'morgen früh', 'arbeiten.'], ['Algo delante', 'Morgen', 'muss', 'ich früh', 'arbeiten.'],
           ['Pregunta W', 'Wann', 'musst', 'du morgen', 'arbeiten?'], ['Sí o no', '—', 'Musst', 'du morgen', 'arbeiten?'],
-          ['Separable', 'Ich', 'muss', 'morgen früh', 'aufstehen.'], ['Tras weil, dass', '…, weil ich', '—', 'morgen', 'arbeiten muss.']],
+          ['Sepa­rable', 'Ich', 'muss', 'morgen früh', 'aufstehen.'], ['Tras weil, dass', '…, weil ich', '—', 'morgen', 'arbeiten muss.']],
           nota: 'El modal, **segundo**; el infinitivo, **al final** y sin zu. Tras weil o dass, el modal se va detrás del infinitivo.' }
       ],
       tablas: [
@@ -819,19 +819,19 @@ window.TEMA = {
         ['Konjunktiv II: Präteritum + Umlaut', 'konnte → **könnte**, musste → **müsste**, durfte → **dürfte**, mochte → **möchte**; sollte y wollte no cambian.']
       ],
       memoriza: [
-        { lbl: 'Präteritum: können · müssen · dürfen', corto: 'Pasado 1', cab: ['', 'können', 'müssen', 'dürfen'], de: [1, 2, 3], filas: [
+        { lbl: 'Präteritum: können · müssen · dürfen', corto: 'Pasado 1', cab: ['', 'können|poder, saber', 'müssen|tener que', 'dürfen|tener permiso'], de: [1, 2, 3], filas: [
           ['ich', 'ich konnte', 'ich musste', 'ich durfte'], ['du', 'du konntest', 'du musstest', 'du durftest'], ['er/sie/es', 'er konnte', 'er musste', 'er durfte'],
           ['wir', 'wir konnten', 'wir mussten', 'wir durften'], ['ihr', 'ihr konntet', 'ihr musstet', 'ihr durftet'], ['sie/Sie', 'sie konnten', 'sie mussten', 'sie durften']],
           nota: '**Sin Umlaut** en el pasado: k**o**nnte, m**u**sste, d**u**rfte. Terminaciones: — · -st · — · -n · -t · -n.' },
-        { lbl: 'Präteritum: sollen · wollen · mögen', corto: 'Pasado 2', cab: ['', 'sollen', 'wollen', 'mögen'], de: [1, 2, 3], filas: [
+        { lbl: 'Präteritum: sollen · wollen · mögen', corto: 'Pasado 2', cab: ['', 'sollen|deber', 'wollen|querer', 'mögen|gustar'], de: [1, 2, 3], filas: [
           ['ich', 'ich sollte', 'ich wollte', 'ich mochte'], ['du', 'du solltest', 'du wolltest', 'du mochtest'], ['er/sie/es', 'er sollte', 'er wollte', 'er mochte'],
           ['wir', 'wir sollten', 'wir wollten', 'wir mochten'], ['ihr', 'ihr solltet', 'ihr wolltet', 'ihr mochtet'], ['sie/Sie', 'sie sollten', 'sie wollten', 'sie mochten']],
           nota: '**mögen** cambia la g por ch: mo**ch**te. **möchten** no tiene pasado: se dice **wollte**.' },
-        { lbl: 'Konjunktiv II: können · müssen · dürfen', corto: 'Konjunktiv II 1', cab: ['', 'können', 'müssen', 'dürfen'], de: [1, 2, 3], filas: [
+        { lbl: 'Konjunktiv II: können · müssen · dürfen', corto: 'Konjunktiv II 1', cab: ['', 'können|poder, saber', 'müssen|tener que', 'dürfen|tener permiso'], de: [1, 2, 3], filas: [
           ['ich', 'ich könnte', 'ich müsste', 'ich dürfte'], ['du', 'du könntest', 'du müsstest', 'du dürftest'], ['er/sie/es', 'er könnte', 'er müsste', 'er dürfte'],
           ['wir', 'wir könnten', 'wir müssten', 'wir dürften'], ['ihr', 'ihr könntet', 'ihr müsstet', 'ihr dürftet'], ['sie/Sie', 'sie könnten', 'sie müssten', 'sie dürften']],
           nota: 'El pasado **con Umlaut**: konnte → k**ö**nnte (podría), musste → m**ü**sste (tendría que), durfte → d**ü**rfte.' },
-        { lbl: 'Konjunktiv II: sollen · wollen · mögen', corto: 'Konjunktiv II 2', cab: ['', 'sollen', 'wollen', 'mögen'], de: [1, 2, 3], filas: [
+        { lbl: 'Konjunktiv II: sollen · wollen · mögen', corto: 'Konjunktiv II 2', cab: ['', 'sollen|deber', 'wollen|querer', 'mögen|gustar'], de: [1, 2, 3], filas: [
           ['ich', 'ich sollte', 'ich wollte', 'ich möchte'], ['du', 'du solltest', 'du wolltest', 'du möchtest'], ['er/sie/es', 'er sollte', 'er wollte', 'er möchte'],
           ['wir', 'wir sollten', 'wir wollten', 'wir möchten'], ['ihr', 'ihr solltet', 'ihr wolltet', 'ihr möchtet'], ['sie/Sie', 'sie sollten', 'sie wollten', 'sie möchten']],
           nota: '**sollte** y **wollte** son iguales en pasado y en Konjunktiv II: el contexto dice cuál. **möchte** es el Konjunktiv II de mögen.' },
@@ -844,12 +844,12 @@ window.TEMA = {
       ],
       tablas: [
         { lbl: 'Los cuatro tiempos de un vistazo', cab: ['', 'Presente', 'Präteritum', 'Perfekt', 'Konjunktiv II'], de: [1, 2, 3, 4], filas: [
-          ['können', 'er kann', 'er konnte', 'er hat … können · er hat gekonnt', 'er könnte'],
-          ['müssen', 'er muss', 'er musste', 'er hat … müssen · er hat gemusst', 'er müsste'],
-          ['dürfen', 'er darf', 'er durfte', 'er hat … dürfen · er hat gedurft', 'er dürfte'],
-          ['sollen', 'er soll', 'er sollte', 'er hat … sollen · er hat gesollt', 'er sollte'],
-          ['wollen', 'er will', 'er wollte', 'er hat … wollen · er hat gewollt', 'er wollte'],
-          ['mögen', 'er mag', 'er mochte', 'er hat gemocht', 'er möchte']],
+          ['können|poder, saber', 'er kann', 'er konnte', 'er hat … können · er hat gekonnt', 'er könnte'],
+          ['müssen|tener que', 'er muss', 'er musste', 'er hat … müssen · er hat gemusst', 'er müsste'],
+          ['dürfen|tener permiso', 'er darf', 'er durfte', 'er hat … dürfen · er hat gedurft', 'er dürfte'],
+          ['sollen|deber', 'er soll', 'er sollte', 'er hat … sollen · er hat gesollt', 'er sollte'],
+          ['wollen|querer', 'er will', 'er wollte', 'er hat … wollen · er hat gewollt', 'er wollte'],
+          ['mögen|gustar', 'er mag', 'er mochte', 'er hat gemocht', 'er möchte']],
           nota: 'Perfekt: con otro verbo, **dos infinitivos** (*er hat arbeiten müssen*); solo, el participio (*er hat das nicht gewollt*). Todos con **haben**.' }
       ],
       reglas: [
@@ -903,11 +903,11 @@ window.TEMA = {
   /* La tabla maestra de «Lo esencial»: lo que se aprende de memoria de los cinco temas. */
   memoriza: [
     { lbl: 'Comparar: trece más que salen en el examen', corto: 'Comparar', cab: ['', 'Komparativ', 'Superlativ', 'con artículo'], de: [0, 1, 2, 3], filas: [
-      ['klein', 'kleiner', 'am kleinsten', 'der kleinste'], ['kurz', 'kürzer', 'am kürzesten', 'der kürzeste'], ['lang', 'länger', 'am längsten', 'der längste'],
-      ['warm', 'wärmer', 'am wärmsten', 'der wärmste'], ['kalt', 'kälter', 'am kältesten', 'der kälteste'], ['stark', 'stärker', 'am stärksten', 'der stärkste'],
-      ['klug', 'klüger', 'am klügsten', 'der klügste'], ['laut', 'lauter', 'am lautesten', 'der lauteste'], ['billig', 'billiger', 'am billigsten', 'der billigste'],
-      ['schön', 'schöner', 'am schönsten', 'der schönste'], ['wichtig', 'wichtiger', 'am wichtigsten', 'der wichtigste'], ['einfach', 'einfacher', 'am einfachsten', 'der einfachste'],
-      ['schwer', 'schwerer', 'am schwersten', 'der schwerste']],
+      ['klein|pequeño', 'kleiner', 'am kleinsten', 'der kleinste'], ['kurz|corto', 'kürzer', 'am kürzesten', 'der kürzeste'], ['lang|largo', 'länger', 'am längsten', 'der längste'],
+      ['warm|cálido', 'wärmer', 'am wärmsten', 'der wärmste'], ['kalt|frío', 'kälter', 'am kältesten', 'der kälteste'], ['stark|fuerte', 'stärker', 'am stärksten', 'der stärkste'],
+      ['klug|listo', 'klüger', 'am klügsten', 'der klügste'], ['laut|ruidoso, fuerte', 'lauter', 'am lautesten', 'der lauteste'], ['billig|barato', 'billiger', 'am billigsten', 'der billigste'],
+      ['schön|bonito', 'schöner', 'am schönsten', 'der schönste'], ['wichtig|importante', 'wichtiger', 'am wichtigsten', 'der wichtigste'], ['einfach|fácil, sencillo', 'einfacher', 'am einfachsten', 'der einfachste'],
+      ['schwer|difícil, pesado', 'schwerer', 'am schwersten', 'der schwerste']],
       nota: 'Los once de arriba (schnell, alt, groß, gut, viel, gern…) más estos trece cubren casi todo el examen. **laut** no lleva Umlaut.' },
     { lbl: '¿Qué palabra va? Los cinco temas en una tabla', corto: '¿Qué palabra?', cab: ['', 'la palabra', 'ejemplo'], de: [1, 2], filas: [
       ['más … que', 'als', 'Ich bin älter als du.'], ['tan … como', 'so … wie', 'Ich bin so alt wie du.'], ['cuando (una vez, pasado)', 'als', 'Als ich ankam, regnete es.'],

@@ -42,10 +42,10 @@
         ['A partir de · hasta', 'ab Montag · bis Freitag']] } },
       { h: 'Contracciones', p: '[am · ans · beim · im · ins · vom · zum · zur] — an dem, an das, bei dem, in dem, in das, von dem, zu dem, zu der.' },
       { h: 'Verbos con preposición', tabla: { cab: ['Verbo', '+ caso', 'Ejemplo'], de: [0, 2], filas: [
-        ['warten auf', 'A', 'auf den Bus'], ['denken an', 'A', 'an meine Familie'], ['sich freuen auf', 'A', 'auf den Urlaub (viene)'],
-        ['sich freuen über', 'A', 'über das Geschenk (ya está)'], ['sich interessieren für', 'A', 'für Autos'], ['sprechen über', 'A', 'über das Projekt'],
-        ['sprechen mit', 'D', 'mit dem Chef'], ['Angst haben vor', 'D', 'vor der Prüfung'], ['fragen nach', 'D', 'nach dem Weg'],
-        ['teilnehmen an', 'D', 'an dem Kurs'], ['abhängen von', 'D', 'vom Wetter'], ['sich kümmern um', 'A', 'um die Kinder']] } },
+        ['warten auf|esperar (a)', 'A', 'auf den Bus'], ['denken an|pensar en', 'A', 'an meine Familie'], ['sich freuen auf|tener ganas de (lo que viene)', 'A', 'auf den Urlaub (viene)'],
+        ['sich freuen über|alegrarse de (lo que ya está)', 'A', 'über das Geschenk (ya está)'], ['sich interessieren für|interesarse por', 'A', 'für Autos'], ['sprechen über|hablar de', 'A', 'über das Projekt'],
+        ['sprechen mit|hablar con', 'D', 'mit dem Chef'], ['Angst haben vor|tener miedo de', 'D', 'vor der Prüfung'], ['fragen nach|preguntar por', 'D', 'nach dem Weg'],
+        ['teilnehmen an|participar en', 'D', 'an dem Kurs'], ['abhängen von|depender de', 'D', 'vom Wetter'], ['sich kümmern um|ocuparse de, cuidar', 'A', 'um die Kinder']] } },
       { h: 'Trucos', lista: [
         'Akkusativ: **DOGFUB** — durch, ohne, gegen, für, um, bis.',
         '**nach** solo sin artículo: [nach Mexiko], pero [in die Schweiz].',
@@ -54,7 +54,7 @@
     ] },
 
     verbos: { titulo: 'La tabla de los verbos', bloques: [
-      { h: 'El presente', tabla: { cab: ['', 'machen', 'sein', 'haben', 'werden'], de: [1, 2, 3, 4], filas: [
+      { h: 'El presente', tabla: { cab: ['', 'machen|hacer', 'sein|ser, estar', 'haben|tener', 'werden|volverse, llegar a ser'], de: [1, 2, 3, 4], filas: [
         ['ich', 'ich mach**e**', 'ich bin', 'ich habe', 'ich werde'], ['du', 'du mach**st**', 'du bist', 'du hast', 'du wirst'], ['er/sie/es', 'er mach**t**', 'er ist', 'er hat', 'er wird'],
         ['wir', 'wir mach**en**', 'wir sind', 'wir haben', 'wir werden'], ['ihr', 'ihr mach**t**', 'ihr seid', 'ihr habt', 'ihr werdet'], ['sie/Sie', 'sie mach**en**', 'sie sind', 'sie haben', 'sie werden']] } },
       { h: 'Los tiempos', tabla: { cab: ['Tiempo', 'Cómo se forma', 'Ejemplo'], de: [2], filas: [
@@ -71,11 +71,11 @@
         ['können', 'ich kann', 'du kannst', 'wir können', 'poder, saber'], ['müssen', 'ich muss', 'du musst', 'wir müssen', 'tener que'], ['dürfen', 'ich darf', 'du darfst', 'wir dürfen', 'tener permiso'],
         ['sollen', 'ich soll', 'du sollst', 'wir sollen', 'deber (otro lo dice)'], ['wollen', 'ich will', 'du willst', 'wir wollen', 'querer'], ['möchten', 'ich möchte', 'du möchtest', 'wir möchten', 'quisiera']] } },
       { h: 'Irregulares que más se usan', tabla: { cab: ['Infinitivo', 'Präteritum', 'Perfekt'], de: [0, 1, 2], filas: [
-        ['sein', 'er war', 'er ist gewesen'], ['haben', 'er hatte', 'er hat gehabt'], ['werden', 'er wurde', 'er ist geworden'], ['gehen', 'er ging', 'er ist gegangen'],
-        ['kommen', 'er kam', 'er ist gekommen'], ['fahren', 'er fuhr', 'er ist gefahren'], ['bleiben', 'er blieb', 'er ist geblieben'], ['sehen', 'er sah', 'er hat gesehen'],
-        ['geben', 'er gab', 'er hat gegeben'], ['nehmen', 'er nahm', 'er hat genommen'], ['sprechen', 'er sprach', 'er hat gesprochen'], ['finden', 'er fand', 'er hat gefunden'],
-        ['schreiben', 'er schrieb', 'er hat geschrieben'], ['wissen', 'er wusste', 'er hat gewusst'], ['denken', 'er dachte', 'er hat gedacht'], ['bringen', 'er brachte', 'er hat gebracht']] } },
-      { h: 'Konjunktiv II', tabla: { cab: ['', 'sein', 'haben', 'können', 'werden'], de: [1, 2, 3, 4], filas: [
+        ['sein|ser, estar', 'er war', 'er ist gewesen'], ['haben|tener', 'er hatte', 'er hat gehabt'], ['werden|volverse, llegar a ser', 'er wurde', 'er ist geworden'], ['gehen|ir (a pie)', 'er ging', 'er ist gegangen'],
+        ['kommen|venir', 'er kam', 'er ist gekommen'], ['fahren|ir (en vehículo), manejar', 'er fuhr', 'er ist gefahren'], ['bleiben|quedarse', 'er blieb', 'er ist geblieben'], ['sehen|ver', 'er sah', 'er hat gesehen'],
+        ['geben|dar', 'er gab', 'er hat gegeben'], ['nehmen|tomar', 'er nahm', 'er hat genommen'], ['sprechen|hablar', 'er sprach', 'er hat gesprochen'], ['finden|encontrar', 'er fand', 'er hat gefunden'],
+        ['schreiben|escribir', 'er schrieb', 'er hat geschrieben'], ['wissen|saber (un dato)', 'er wusste', 'er hat gewusst'], ['denken|pensar', 'er dachte', 'er hat gedacht'], ['bringen|traer', 'er brachte', 'er hat gebracht']] } },
+      { h: 'Konjunktiv II', tabla: { cab: ['', 'sein|ser, estar', 'haben|tener', 'können|poder, saber', 'werden|volverse, llegar a ser'], de: [1, 2, 3, 4], filas: [
         ['ich / er', 'ich wäre', 'ich hätte', 'ich könnte', 'ich würde'], ['du', 'du wärst', 'du hättest', 'du könntest', 'du würdest'], ['wir / sie', 'wir wären', 'wir hätten', 'wir könnten', 'wir würden']] } },
       { h: 'Imperativo', tabla: { cab: ['', 'du', 'ihr', 'Sie'], de: [1, 2, 3], filas: [
         ['kommen', 'Komm!', 'Kommt!', 'Kommen Sie!'], ['nehmen', 'Nimm!', 'Nehmt!', 'Nehmen Sie!'], ['fahren', 'Fahr!', 'Fahrt!', 'Fahren Sie!'], ['sein', 'Sei!', 'Seid!', 'Seien Sie!']] } },
@@ -100,8 +100,8 @@
         'Si **ein** no lleva terminación, la pone el adjetivo: [ein neuer Chef, ein neues Auto].',
         'Sin artículo, la del artículo: der → **-er**, das → **-es**, dem → **-em**.'] },
       { h: 'Comparar', tabla: { cab: ['', 'más', 'el más'], de: [0, 1, 2], filas: [
-        ['schnell', 'schneller', 'am schnellsten'], ['alt', 'älter', 'am ältesten'], ['groß', 'größer', 'am größten'], ['teuer', 'teurer', 'am teuersten'],
-        ['gut', 'besser', 'am besten'], ['viel', 'mehr', 'am meisten'], ['gern', 'lieber', 'am liebsten'], ['hoch', 'höher', 'am höchsten']] } },
+        ['schnell|rápido', 'schneller', 'am schnellsten'], ['alt|viejo, mayor', 'älter', 'am ältesten'], ['groß|grande, alto', 'größer', 'am größten'], ['teuer|caro', 'teurer', 'am teuersten'],
+        ['gut|bueno, bien', 'besser', 'am besten'], ['viel|mucho', 'mehr', 'am meisten'], ['gern|con gusto', 'lieber', 'am liebsten'], ['hoch|alto', 'höher', 'am höchsten']] } },
       { h: 'Más … que, igual de … que', lista: ['Más que: **-er + als** — [Er ist älter als ich.]', 'Igual de: **so … wie** — [Er ist so alt wie ich.]',
         'Cuanto más, más: [je mehr, desto besser].'] },
       { h: 'Usos especiales', lista: [
@@ -148,7 +148,7 @@
         ['Nom.', 'der', 'die', 'das', 'die'], ['Akk.', '**den**', 'die', 'das', 'die'], ['Dat.', '**dem**', '**der**', '**dem**', '**den** +n'], ['Gen.', 'des +s', 'der', 'des +s', 'der']] } },
       { h: 'Artículo indefinido y kein', tabla: { cab: ['', 'masc.', 'fem.', 'neutro', 'plural'], de: [1, 2, 3, 4], colores: GEN, filas: [
         ['Nom.', 'ein', 'eine', 'ein', 'keine'], ['Akk.', '**einen**', 'eine', 'ein', 'keine'], ['Dat.', '**einem**', '**einer**', '**einem**', '**keinen** +n'], ['Gen.', 'eines +s', 'einer', 'eines +s', 'keiner']] } },
-      { h: 'Pronombres', ancho: true, tabla: { cab: ['', 'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'sie · Sie'], de: [1, 2, 3, 4, 5, 6, 7, 8], filaColor: [AKK, DAT], filas: [
+      { h: 'Pronombres', ancho: true, tabla: { cab: ['', 'ich|yo', 'du|tú', 'er|él', 'sie|ella', 'es|ello', 'wir|nosotros', 'ihr|ustedes', 'sie · Sie|ellos · usted'], de: [1, 2, 3, 4, 5, 6, 7, 8], filaColor: [AKK, DAT], filas: [
         ['Akk.', 'mich', 'dich', 'ihn', 'sie', 'es', 'uns', 'euch', 'sie · Sie'], ['Dat.', 'mir', 'dir', 'ihm', 'ihr', 'ihm', 'uns', 'euch', 'ihnen · Ihnen']] } },
       { h: 'Preposiciones', ancho: true, tabla: { cab: ['Caso', 'Preposiciones', 'Ejemplo'], de: [1, 2], filaColor: [AKK, DAT, WEC, GENI], filas: [
         ['Akkusativ', 'durch, für, gegen, ohne, um, bis', 'für meinen Bruder'], ['Dativ', 'aus, bei, mit, nach, seit, von, zu, gegenüber', 'mit dem Auto'],
@@ -236,24 +236,24 @@
     ] },
     examen: { titulo: 'Lo que tienes que saber para el examen', bloques: [
       { h: 'Comparar en tres escalones', ancho: true, tabla: { cab: ['', 'Positiv', 'Komparativ + als', 'Superlativ'], de: [1, 2, 3], filas: [
-        ['regular', 'schnell', 'schneller', 'am schnellsten · der schnellste'], ['con Umlaut', 'alt · groß · jung', 'älter · größer · jünger', 'am ältesten · am größten · am jüngsten'],
-        ['-el, -er', 'dunkel · teuer', 'dunkler · teurer', 'am dunkelsten · am teuersten'], ['irregular', 'gut', 'besser', 'am besten · der beste'],
-        ['irregular', 'viel', 'mehr', 'am meisten · die meisten'], ['irregular', 'gern', 'lieber', 'am liebsten'],
-        ['irregular', 'hoch', 'höher', 'am höchsten · der höchste'], ['irregular', 'nah', 'näher', 'am nächsten · der nächste']] },
+        ['regular', 'schnell|rápido', 'schneller', 'am schnellsten · der schnellste'], ['con Umlaut', 'alt · groß · jung|viejo · grande · joven', 'älter · größer · jünger', 'am ältesten · am größten · am jüngsten'],
+        ['-el, -er', 'dunkel · teuer|oscuro · caro', 'dunkler · teurer', 'am dunkelsten · am teuersten'], ['irregular', 'gut|bueno', 'besser', 'am besten · der beste'],
+        ['irregular', 'viel|mucho', 'mehr', 'am meisten · die meisten'], ['irregular', 'gern|con gusto', 'lieber', 'am liebsten'],
+        ['irregular', 'hoch|alto', 'höher', 'am höchsten · der höchste'], ['irregular', 'nah|cerca', 'näher', 'am nächsten · der nächste']] },
         nota: 'Tras **-t, -d, -s, -ß, -z**: **-esten** (am ältesten, am kürzesten). **groß → am größten** es la excepción. Delante del sustantivo, con su terminación: [eine größere Wohnung, der beste Döner].' },
       { h: 'als o wie', lista: ['**Diferente** → comparativo + **als**: [größer als du]', '**Igual** → **so … wie**: [so groß wie du]', '**No tanto** → **nicht so … wie**: [nicht so groß wie du]',
         'Detrás, el mismo caso: [als ich], no [als mich]', '**als** también es «como» (función) y «cuando» (una vez, en el pasado): [als Ingenieur] · [Als ich ankam, …]'] },
       { h: 'dass', lista: ['**Coma** antes de dass', 'El verbo conjugado **al final**: […, dass er heute kommt.]', 'Con modal: [dass ich arbeiten muss] · Perfekt: [dass ich gearbeitet habe]',
         'Si va primero, verbo-coma-verbo: [Dass du da bist, freut mich.]', '**dass** une frases; **das** es artículo o relativo; **ob** es «si»'] },
-      { h: 'Los modales en presente', tabla: { cab: ['', 'können', 'müssen', 'dürfen', 'wollen'], de: [1, 2, 3, 4], filas: [
+      { h: 'Los modales en presente', tabla: { cab: ['', 'können|poder, saber', 'müssen|tener que', 'dürfen|tener permiso', 'wollen|querer'], de: [1, 2, 3, 4], filas: [
         ['ich', 'ich kann', 'ich muss', 'ich darf', 'ich will'], ['du', 'du kannst', 'du musst', 'du darfst', 'du willst'], ['er/sie/es', 'er kann', 'er muss', 'er darf', 'er will'],
         ['wir', 'wir können', 'wir müssen', 'wir dürfen', 'wir wollen'], ['ihr', 'ihr könnt', 'ihr müsst', 'ihr dürft', 'ihr wollt'], ['sie/Sie', 'sie können', 'sie müssen', 'sie dürfen', 'sie wollen']] },
         nota: '**sollen**: ich soll, du sollst, er soll · **möchten**: ich möchte, du möchtest, er möchte · **mögen**: ich mag, du magst, er mag.' },
       { h: 'Qué dice cada modal', lista: ['**können**: poder, saber · **dürfen**: tener permiso', '**müssen**: tener que · **sollen**: deber (lo dice otro)', '**wollen**: querer · **möchten**: quisiera · **mögen**: gustar',
         '**muss nicht** = no hace falta · **darf nicht** = prohibido', 'El modal en la posición 2 y el infinitivo **al final**, sin zu: [Ich muss heute arbeiten.]'] },
       { h: 'Los modales en pasado y en Konjunktiv II', tabla: { cab: ['', 'Präteritum', 'Konjunktiv II'], de: [1, 2], filas: [
-        ['können', 'ich konnte', 'ich könnte'], ['müssen', 'ich musste', 'ich müsste'], ['dürfen', 'ich durfte', 'ich dürfte'], ['sollen', 'ich sollte', 'ich sollte'],
-        ['wollen', 'ich wollte', 'ich wollte'], ['mögen · möchten', 'ich mochte · ich wollte', 'ich möchte']] },
+        ['können|poder, saber', 'ich konnte', 'ich könnte'], ['müssen|tener que', 'ich musste', 'ich müsste'], ['dürfen|tener permiso', 'ich durfte', 'ich dürfte'], ['sollen|deber', 'ich sollte', 'ich sollte'],
+        ['wollen|querer', 'ich wollte', 'ich wollte'], ['mögen · möchten|gustar · quisiera', 'ich mochte · ich wollte', 'ich möchte']] },
         nota: 'Pasado **sin** Umlaut; Konjunktiv II **con** Umlaut. [Könnten Sie …?] para pedir; [Du solltest …] para aconsejar.' }
     ] }
   };
@@ -266,12 +266,14 @@
   function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function neg(x) { return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
   function txt(x) { return neg(x).replace(/\[([^\]]+)\]/g, '<i lang="de">$1</i>'); }
+  // «alemán|español» en una casilla o un encabezado: la palabra y, debajo, su significado (como en temas.js).
+  function conEs(x, pinta) { var s = String(x == null ? '' : x), i = s.indexOf('|'); return i < 0 ? pinta(x) : pinta(s.slice(0, i).trim()) + '<small class="tm-es" lang="es">' + esc(s.slice(i + 1).trim()) + '</small>'; }
   function tabla(t) {
-    return '<div class="mi-wrap"><table class="mi-t">' + (t.cab ? '<thead><tr>' + t.cab.map(function (c, j) { return '<th' + (t.colores && t.colores[j] ? ' style="color:' + t.colores[j] + '"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead>' : '') +
+    return '<div class="mi-wrap"><table class="mi-t">' + (t.cab ? '<thead><tr>' + t.cab.map(function (c, j) { return '<th' + (t.colores && t.colores[j] ? ' style="color:' + t.colores[j] + '"' : '') + '>' + conEs(c, esc) + '</th>'; }).join('') + '</tr></thead>' : '') +
       '<tbody>' + t.filas.map(function (f, i) {
         return '<tr' + (t.filaColor && t.filaColor[i] ? ' style="--f:' + t.filaColor[i] + '"' : '') + '>' + f.map(function (x, j) {
           var c = t.colores && t.colores[j];
-          return (j ? '<td' : '<th scope="row"') + ((t.de || []).indexOf(j) >= 0 ? ' lang="de" class="de"' : '') + (c ? ' style="color:' + c + '"' : '') + '>' + neg(x) + (j ? '</td>' : '</th>');
+          return (j ? '<td' : '<th scope="row"') + ((t.de || []).indexOf(j) >= 0 ? ' lang="de" class="de"' : '') + (c ? ' style="color:' + c + '"' : '') + '>' + conEs(x, neg) + (j ? '</td>' : '</th>');
         }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }

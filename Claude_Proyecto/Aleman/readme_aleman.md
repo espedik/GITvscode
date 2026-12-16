@@ -285,6 +285,14 @@ repasar** (`TEMA_tapar`) cubre las respuestas con un «?» y tocar una casilla l
 puede traer las suyas en `memoriza` (hoy, las de `examen.html`): cada bloque es independiente —sus botones, su «Tapar
 para repasar», su nota— y `TEMA_maestra(i, m)` pinta la tabla `i` del bloque `m` (`MAESTRAS`; el 0 es el de `TEMA.memoriza`).
 
+**El significado en español** (Adán, 16-dic-2026: *"en las tablas también dame el significado en español … del verbo
+simple … en todas"*): una casilla o un encabezado escrito `alemán|español` —`heiß|caliente`, `können|poder, saber`— sale con
+la palabra en alemán y su significado debajo, en gris y chico (`glosa()` y `conEs()` en `temas.js` y en `temas-tablas.js`,
+clase `.tm-es`). Lo llevan las palabras que se aprenden sueltas y no traen ya una columna *En español*: el verbo de cada
+tabla de conjugar (los modales del examen, sein · haben · werden · wissen, machen), los adjetivos de las tablas de comparar,
+cada preposición con su caso, las de wo(r)-, los verbos con preposición, los irregulares y los pronombres de *Lo más
+importante*. Con *Tapar para repasar*, el significado de una casilla tapada también se tapa.
+
 Lo que trae cada tema: las preposiciones por caso, una por una, las contracciones y 21 verbos con su preposición; sein,
 haben, werden y können, los modales y 30 irregulares; der neue, ein neuer y guter Kaffee en los cuatro casos, los
 comparativos y 20 contrarios; el lugar del verbo, los conectores, los relativos en los cuatro casos y TeKaMoLo; wer, was y

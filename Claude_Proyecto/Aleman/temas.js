@@ -30,7 +30,8 @@
                                                       la pestaña «Lo esencial», la primera (esencial.js la pinta)
      extra: { clave de pestaña: { visual, truco, galeria, tuyas } }   lo de esencial.js que va en otras pestañas
    }
-   En cualquier texto en alemán, lo que va entre [corchetes] sale subrayado en el color de su pestaña. */
+   En cualquier texto en alemán, lo que va entre [corchetes] sale subrayado en el color de su pestaña. En las tablas, una
+   casilla o un encabezado «alemán|español» ('heiß|caliente', 'können|poder, saber') lleva su significado debajo, en chico. */
 (function () {
   'use strict';
   var T = window.TEMA; if (!T) return;
@@ -48,6 +49,11 @@
   function txt(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/(^|[\s(«/>])(-[a-zäöüß]+)/gi, '$1<span class="nw">$2</span>'); }
   function leer() { try { return JSON.parse(localStorage.getItem(T.clave) || '{}') || {}; } catch (e) { return {}; } }
   function guardar(o) { try { localStorage.setItem(T.clave, JSON.stringify(o)); } catch (e) { /* sin almacenamiento, sin récord */ } }
+  /* El significado en español (Adán, 16-dic-2026: "en las tablas también dame el significado en español … del verbo
+     simple … en todas"): una casilla o un encabezado escrito «alemán|español» —'heiß|caliente', 'können|poder, saber'—
+     sale con la palabra en alemán y su significado debajo, en gris y chico. */
+  function glosa(x) { var s = String(x == null ? '' : x), i = s.indexOf('|'); return i < 0 ? null : [s.slice(0, i).trim(), s.slice(i + 1).trim()]; }
+  function conEs(x, pinta) { var g = glosa(x); return g ? pinta(g[0]) + '<small class="tm-es" lang="es">' + esc(g[1]) + '</small>' : pinta(x); }
   function sinAcento(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss'); }
 
   /* ── Las piezas de un panel ── */
@@ -55,10 +61,10 @@
   function celdas(f, de, col) {
     return f.map(function (x, j) {
       var d = de && de.indexOf(j) >= 0, c = col && col[j];
-      return '<td' + (d ? ' class="de" lang="de"' : '') + (c ? ' style="--c:' + c + '"' : '') + '>' + (d ? marca(x) : txt(x)) + '</td>';
+      return '<td' + (d ? ' class="de" lang="de"' : '') + (c ? ' style="--c:' + c + '"' : '') + '>' + conEs(x, d ? marca : txt) + '</td>';
     }).join('');
   }
-  function cabecera(cab, col) { return '<thead><tr>' + cab.map(function (c, j) { return '<th' + (col && col[j] ? ' style="color:' + col[j] + '"' : '') + '>' + esc(c) + '</th>'; }).join('') + '</tr></thead>'; }
+  function cabecera(cab, col) { return '<thead><tr>' + cab.map(function (c, j) { return '<th' + (col && col[j] ? ' style="color:' + col[j] + '"' : '') + '>' + conEs(c, esc) + '</th>'; }).join('') + '</tr></thead>'; }
   function tablaChica(t) {
     return '<table class="cs-t">' + (t.cab ? cabecera(t.cab, t.colores) : '') +
       '<tbody>' + t.filas.map(function (f) { return '<tr>' + celdas(f, t.de, t.colores) + '</tr>'; }).join('') + '</tbody></table>';
@@ -195,12 +201,12 @@
   }
   function mtTabla(t) {
     var cols = t.cab.length, filas = t.filas.filter(function (f) { return typeof f !== 'string'; }), base = filas[0] || [];
-    var cabeza = '<thead><tr>' + t.cab.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>';
+    var cabeza = '<thead><tr>' + t.cab.map(function (c) { return '<th>' + conEs(c, esc) + '</th>'; }).join('') + '</tr></thead>';
     var cuerpo = t.filas.map(function (f) {
       if (typeof f === 'string') return '<tr class="sep"><td colspan="' + cols + '">' + esc(f.replace(/^—\s*|\s*—$/g, '')) + '</td></tr>';
       var R = mtFila(t, f), col = R && R[2];
       return '<tr>' + f.map(function (x, j) {
-        var d = t.de && t.de.indexOf(j) >= 0, v = d ? '<span lang="de">' + marca(x) + '</span>' : txt(x);
+        var d = t.de && t.de.indexOf(j) >= 0, v = conEs(x, function (y) { return d ? '<span lang="de">' + marca(y) + '</span>' : txt(y); });
         if (j === 0) return '<td class="mt-k"' + (col ? ' style="color:' + col + '"' : '') + '>' + (R && R[1] !== undefined && mtCaso(f[0]) || (R && t.genero) ? '<b>' + esc(R[0]) + '</b><small>' + esc(R[1]) + '</small>' : v) + '</td>';
         // Con `resalta: 'fila'`, en color solo lo que cambia respecto al primer renglón (como el Nominativ de los casos);
         // si no, el renglón con color va entero en su color.
