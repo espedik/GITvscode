@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-16T05:56:39.657Z",
+ "exportado": "2026-12-16T06:03:13.782Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -2656,6 +2656,7 @@
     "id": "gym",
     "n": "Gimnasio",
     "ico": "pesa",
+    "color": "#ff8a3d",
     "ancla": "Tras el CENLEX · el sábado a las 07:35",
     "hora": "18:35",
     "dow": [
@@ -2674,6 +2675,7 @@
     "id": "ale",
     "n": "Clase de alemán",
     "ico": "habla",
+    "color": "#ffd93d",
     "ancla": "CENLEX · ESCA Santo Tomás, hasta las 18:00",
     "hora": "17:00",
     "dow": [
@@ -2691,6 +2693,7 @@
     "id": "leer",
     "n": "Leer 10 páginas",
     "ico": "libro",
+    "color": "#b06eff",
     "ancla": "En el cierre del día",
     "hora": "22:20",
     "dow": null,
@@ -2702,6 +2705,7 @@
     "id": "agua",
     "n": "Agua · 3 litros",
     "ico": "gota",
+    "color": "#00b8d9",
     "ancla": "Botella llena al salir",
     "hora": "",
     "dow": null,
@@ -2713,6 +2717,7 @@
     "id": "sueno",
     "n": "Dormir 7 h",
     "ico": "luna",
+    "color": "#818cf8",
     "ancla": "Luz fuera a las 23:40",
     "hora": "23:40",
     "dow": null,
@@ -2724,6 +2729,7 @@
     "id": "piel",
     "n": "Rutina de la noche",
     "ico": "chispa",
+    "color": "#fb7185",
     "ancla": "Piel, minoxidil y suplementos",
     "hora": "23:05",
     "dow": null,
@@ -2735,6 +2741,7 @@
     "id": "app",
     "n": "Construir esta app",
     "ico": "codigo",
+    "color": "#22d3ee",
     "ancla": "10 min antes de arrancar · y de 22:35 a 23:05 lun, mié y vie",
     "hora": "06:43",
     "dow": [
@@ -2752,6 +2759,7 @@
     "id": "fase0",
     "n": "Plan Maestro · 30 min",
     "ico": "diana",
+    "color": "#8b5cf6",
     "ancla": "La tarea de la fase que te toca",
     "hora": "21:20",
     "dow": [
@@ -2769,6 +2777,7 @@
     "id": "linkedin",
     "n": "Posts del negocio de tu papá",
     "ico": "pluma",
+    "color": "#4ade80",
     "ancla": "Al llegar a ALTEN, antes del correo · 20 min",
     "hora": "08:30",
     "dow": [
@@ -2784,6 +2793,7 @@
     "id": "alcohol",
     "n": "Cero alcohol",
     "ico": "loto",
+    "color": "#4ade80",
     "ancla": "Todo el día · si se antoja, agua mineral o té",
     "hora": "",
     "dow": null,
