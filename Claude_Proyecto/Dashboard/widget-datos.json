@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-16T06:11:32.273Z",
+ "exportado": "2026-12-16T06:19:03.431Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -1190,6 +1190,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 30,
      "u": "min",
@@ -1208,6 +1209,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 17,
      "u": "min",
@@ -1220,6 +1222,7 @@
     {
      "id": "e010",
      "n": "Jalón al Pecho",
+     "m": "Espalda",
      "s": 4,
      "r": 10,
      "u": "",
@@ -1232,6 +1235,7 @@
     {
      "id": "e013",
      "n": "Remo en Polea Baja",
+     "m": "Espalda",
      "s": 3,
      "r": 10,
      "u": "",
@@ -1244,6 +1248,7 @@
     {
      "id": "e021",
      "n": "Curl con Barra",
+     "m": "Bíceps",
      "s": 4,
      "r": 8,
      "u": "",
@@ -1256,6 +1261,7 @@
     {
      "id": "e023",
      "n": "Curl Martillo",
+     "m": "Bíceps",
      "s": 3,
      "r": 12,
      "u": "",
@@ -1268,6 +1274,7 @@
     {
      "id": "e019",
      "n": "Pájaros (Rear Delt)",
+     "m": "Hombros",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1280,6 +1287,7 @@
     {
      "id": "e046",
      "n": "Crunch Abdominal",
+     "m": "Core",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1298,6 +1306,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 17,
      "u": "min",
@@ -1310,6 +1319,7 @@
     {
      "id": "e040",
      "n": "Hack Squat",
+     "m": "Piernas",
      "s": 4,
      "r": 10,
      "u": "",
@@ -1322,6 +1332,7 @@
     {
      "id": "e033",
      "n": "Prensa de Piernas",
+     "m": "Piernas",
      "s": 3,
      "r": 12,
      "u": "",
@@ -1334,6 +1345,7 @@
     {
      "id": "e035",
      "n": "Curl de Femoral Tumbado",
+     "m": "Piernas",
      "s": 3,
      "r": 12,
      "u": "",
@@ -1346,6 +1358,7 @@
     {
      "id": "e034",
      "n": "Extensión de Cuádriceps",
+     "m": "Piernas",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1358,6 +1371,7 @@
     {
      "id": "e039",
      "n": "Elevación de Pantorrilla",
+     "m": "Piernas",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1376,6 +1390,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 17,
      "u": "min",
@@ -1388,6 +1403,7 @@
     {
      "id": "e053",
      "n": "Bicicleta Estática",
+     "m": "Cardio",
      "s": 8,
      "r": 1,
      "u": "min",
@@ -1400,6 +1416,7 @@
     {
      "id": "e056",
      "n": "Battle Ropes",
+     "m": "Cardio",
      "s": 5,
      "r": 30,
      "u": "seg",
@@ -1412,6 +1429,7 @@
     {
      "id": "e054",
      "n": "Elíptica",
+     "m": "Cardio",
      "s": 1,
      "r": 12,
      "u": "min",
@@ -1424,6 +1442,7 @@
     {
      "id": "e050",
      "n": "Dead Bug",
+     "m": "Core",
      "s": 3,
      "r": 10,
      "u": "",
@@ -1436,6 +1455,7 @@
     {
      "id": "e045",
      "n": "Plancha",
+     "m": "Core",
      "s": 3,
      "r": 45,
      "u": "seg",
@@ -1454,6 +1474,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 17,
      "u": "min",
@@ -1466,6 +1487,7 @@
     {
      "id": "e005",
      "n": "Fondos (Dips)",
+     "m": "Pecho",
      "s": 4,
      "r": 8,
      "u": "",
@@ -1478,6 +1500,7 @@
     {
      "id": "e016",
      "n": "Press con Mancuernas (Hombros)",
+     "m": "Hombros",
      "s": 3,
      "r": 10,
      "u": "",
@@ -1490,6 +1513,7 @@
     {
      "id": "e017",
      "n": "Elevaciones Laterales",
+     "m": "Hombros",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1502,6 +1526,7 @@
     {
      "id": "e028",
      "n": "Extensión en Polea (Pushdown)",
+     "m": "Tríceps",
      "s": 4,
      "r": 12,
      "u": "",
@@ -1514,6 +1539,7 @@
     {
      "id": "e031",
      "n": "Extensión sobre Cabeza",
+     "m": "Tríceps",
      "s": 3,
      "r": 12,
      "u": "",
@@ -1532,6 +1558,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 17,
      "u": "min",
@@ -1544,6 +1571,7 @@
     {
      "id": "e052",
      "n": "Correr",
+     "m": "Cardio",
      "s": 1,
      "r": 30,
      "u": "min",
@@ -1556,6 +1584,7 @@
     {
      "id": "e047",
      "n": "Elevación de Piernas",
+     "m": "Core",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1568,6 +1597,7 @@
     {
      "id": "e046",
      "n": "Crunch Abdominal",
+     "m": "Core",
      "s": 3,
      "r": 20,
      "u": "",
@@ -1580,6 +1610,7 @@
     {
      "id": "e045",
      "n": "Plancha",
+     "m": "Core",
      "s": 3,
      "r": 45,
      "u": "seg",
@@ -1598,6 +1629,7 @@
     {
      "id": "e051",
      "n": "Caminata en Cinta",
+     "m": "Cardio",
      "s": 1,
      "r": 17,
      "u": "min",
@@ -1610,6 +1642,7 @@
     {
      "id": "e001",
      "n": "Press de Banca",
+     "m": "Pecho",
      "s": 4,
      "r": 8,
      "u": "",
@@ -1622,6 +1655,7 @@
     {
      "id": "e026",
      "n": "Curl Scott (Predicador)",
+     "m": "Bíceps",
      "s": 3,
      "r": 10,
      "u": "",
@@ -1634,6 +1668,7 @@
     {
      "id": "e030",
      "n": "Patada de Tríceps",
+     "m": "Tríceps",
      "s": 3,
      "r": 12,
      "u": "",
@@ -1646,6 +1681,7 @@
     {
      "id": "e022",
      "n": "Curl con Mancuerna",
+     "m": "Bíceps",
      "s": 3,
      "r": 12,
      "u": "",
@@ -1658,6 +1694,7 @@
     {
      "id": "e029",
      "n": "Fondos en Banco",
+     "m": "Tríceps",
      "s": 3,
      "r": 15,
      "u": "",
@@ -1670,6 +1707,7 @@
     {
      "id": "e054",
      "n": "Elíptica",
+     "m": "Cardio",
      "s": 1,
      "r": 15,
      "u": "min",
@@ -1681,6 +1719,17 @@
     }
    ]
   }
+ },
+ "musculos": {
+  "Pecho": "#ff6b35",
+  "Espalda": "#3b82f6",
+  "Hombros": "#ffd93d",
+  "Bíceps": "#b06eff",
+  "Tríceps": "#00d4ff",
+  "Piernas": "#00e87a",
+  "Glúteos": "#ec4899",
+  "Core": "#f97316",
+  "Cardio": "#64748b"
  },
  "rutinas": {
   "0": [

@@ -73,7 +73,10 @@ function exportar() {
   };
   const DB = evaluar(literal(leer('CuidadoPersonal/ejercicios-datos.js'), 'const EJ_DB =', '[')) || [];
   const custom = (gymPC && gymPC.ejerciciosCustom) || [];
-  const nombreEj = id => ((DB.find(x => x.id === id) || custom.find(x => x && x.id === id) || {}).nombre) || id;
+  const fichaEj = id => DB.find(x => x.id === id) || custom.find(x => x && x.id === id) || {};
+  const nombreEj = id => fichaEj(id).nombre || id;
+  // El color de cada grupo muscular, el mismo que pinta la página Ejercicio (MUSCULO_COL).
+  const musculos = evaluar(literal(leer('CuidadoPersonal/ejercicio.html'), 'const MUSCULO_COL =', '{')) || {};
 
   // La miniatura de cada ejercicio (widget-miniaturas.py), servida desde main como el resto de este archivo.
   const fotoEj = id => fs.existsSync(path.join(RAIZ, 'CuidadoPersonal/fotos-ejercicios/mini', id + '.jpg'))
@@ -86,7 +89,7 @@ function exportar() {
       tipo: r.tipo || '',
       ej: (r.ejercicios || []).map(e => {
         const ini = PESO_INI[e.id] || {}, kg = ultimoKg(e.id);
-        return { id: e.id, n: nombreEj(e.id), s: e.series, r: e.reps, u: e.unidad || '', foto: fotoEj(e.id),
+        return { id: e.id, n: nombreEj(e.id), m: fichaEj(e.id).musculo || '', s: e.series, r: e.reps, u: e.unidad || '', foto: fotoEj(e.id),
           kg: kg != null ? kg : (typeof ini.pesoIni === 'number' ? ini.pesoIni : null),
           lado: !!ini.porLado, corporal: ini.pesoIni === 'corporal', registrado: kg != null };
       }),
@@ -155,7 +158,7 @@ function exportar() {
     marcas } : null;
 
   return { v: 1, exportado: new Date().toISOString(), regla: 'frase = frases[díaDelAño % frases.length]',
-    agenda, cats, gym, rutinas, habitos, frases };
+    agenda, cats, gym, musculos, rutinas, habitos, frases };
 }
 
 try {
