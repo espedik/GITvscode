@@ -110,6 +110,27 @@ function exportar() {
     });
   }
 
+  // Las rutinas con pasos (mañana, noche, cierre del día): cada paso con su sección y lo que dice antes del guion largo,
+  // que es el producto o la acción; el cómo queda en Mi Día. Los ids son los del maestro, para palomearlos en el widget.
+  const rutinas = {};
+  for (let d = 0; d < 7; d++) {
+    rutinas[d] = RT.filter(t => t.dias.includes(d) && (t.subtareas || []).length >= 3).sort((a, b) => a.hora.localeCompare(b.hora)).map(t => {
+      let sec = '';
+      return { id: t.id, h: t.hora, t: sinEmoji(C.texto(t.corto || t.txt)), pasos: t.subtareas.map(x => {
+        if (x.sec) sec = x.sec;
+        const txt = C.texto(x.txt).replace(/<[^>]*>/g, '').trim(), aviso = /^⚠️/.test(txt);
+        let t2 = sinEmoji(txt.split(' — ')[0]), m = '';
+        const dos = t2.indexOf(': ');   // "Champú: Pilexil…" → el producto, y lo de antes de los dos puntos en gris (como rpMeta)
+        if (dos > 0 && dos < 40) { m = t2.slice(0, dos); t2 = t2.slice(dos + 2); }
+        t2 = t2.split('. ')[0].replace(/[.:]$/, '');
+        // El widget da 2 líneas por paso en medium: lo de entre paréntesis sobra, y lo largo se corta en su coma.
+        if (t2.length > 40) t2 = t2.replace(/ \([^)]*\)/g, '');
+        if (t2.length > 52) { let c = t2.lastIndexOf(', ', 52); if (c < 20) c = t2.lastIndexOf(' en ', 52); if (c < 20) c = t2.lastIndexOf(' ', 48); t2 = t2.slice(0, c); }
+        return { id: x.id, sec, t: t2, m, aviso };
+      }) };
+    });
+  }
+
   // Las frases que hoy entran al sorteo de fraseDelDia(), con sus marcadores ya resueltos.
   const deudas = ((global.FINANZAS_SYNC && global.FINANZAS_SYNC.datos) || {}).debts || [];
   const SI = {
@@ -121,7 +142,7 @@ function exportar() {
     .map(f => C.texto(typeof f === 'string' ? f : f.t));
 
   return { v: 1, exportado: new Date().toISOString(), regla: 'frase = frases[díaDelAño % frases.length]',
-    agenda, gym, frases };
+    agenda, gym, rutinas, frases };
 }
 
 try {

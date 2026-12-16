@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-16T04:32:18.877Z",
+ "exportado": "2026-12-16T04:44:51.620Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -1651,6 +1651,1002 @@
     }
    ]
   }
+ },
+ "rutinas": {
+  "0": [
+   {
+    "id": "do-am",
+    "h": "08:35",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "do045a",
+      "sec": "Ducha y cabello",
+      "t": "solo agua tibia",
+      "m": "Hoy no lleva champú",
+      "aviso": false
+     },
+     {
+      "id": "do045c",
+      "sec": "Ducha y cabello",
+      "t": "Antes de dormir, funda de almohada de satín",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "do02",
+      "sec": "Piel y minoxidil",
+      "t": "Skincare AM",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "do02b",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "doSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "doSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "doSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "do09",
+    "h": "21:45",
+    "t": "Diario de la semana",
+    "pasos": [
+     {
+      "id": "do09a",
+      "sec": "",
+      "t": "Qué avanzó esta semana en el Plan Maestro",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "do09b",
+      "sec": "",
+      "t": "Qué NO avanzó y por qué",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "do09c",
+      "sec": "",
+      "t": "1 ajuste concreto para la semana que entra",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "do-pm",
+    "h": "22:05",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "do10",
+      "sec": "Piel y minoxidil",
+      "t": "Skincare PM",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "do10b",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "doSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ],
+  "1": [
+   {
+    "id": "wd-am-lav",
+    "h": "06:53",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "wd02a",
+      "sec": "Ducha y cabello",
+      "t": "Pilexil Anticaída 300 ml",
+      "m": "Champú",
+      "aviso": false
+     },
+     {
+      "id": "wd02d",
+      "sec": "Ducha y cabello",
+      "t": "Deja secar al aire",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd02e",
+      "sec": "Ducha y cabello",
+      "t": "Si HOY hay caspa o descamación",
+      "m": "",
+      "aviso": true
+     },
+     {
+      "id": "wd03a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador suave",
+      "aviso": false
+     },
+     {
+      "id": "wd03b",
+      "sec": "Piel y minoxidil",
+      "t": "The Ordinary Niacinamida 10% + Zinc 1%",
+      "m": "Sérum de niacinamida 10%",
+      "aviso": false
+     },
+     {
+      "id": "wd04",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd04av",
+      "sec": "Piel y minoxidil",
+      "t": "Avodart (dutasterida 0,5 mg)",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-cierre",
+    "h": "22:20",
+    "t": "Cierre del día",
+    "pasos": [
+     {
+      "id": "wd-lect",
+      "sec": "Lectura",
+      "t": "10 minutos de lectura",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16a",
+      "sec": "Diario del día",
+      "t": "Escribe 3 cosas que sí lograste hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16b",
+      "sec": "Diario del día",
+      "t": "1 cosa que salió mal o que aprendiste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16c",
+      "sec": "Diario del día",
+      "t": "1 gasto que pudiste evitar hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19a",
+      "sec": "Plan de mañana",
+      "t": "Elige 1 sola tarea que, si mañana solo lograras esa",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19b",
+      "sec": "Plan de mañana",
+      "t": "Anota 4 tareas más chicas para mañana",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "23:05",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "id": "wd-am-co",
+    "h": "06:53",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "wd02ca",
+      "sec": "Ducha y cabello",
+      "t": "solo agua tibia",
+      "m": "Hoy no lleva champú",
+      "aviso": false
+     },
+     {
+      "id": "wd03a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador suave",
+      "aviso": false
+     },
+     {
+      "id": "wd03b",
+      "sec": "Piel y minoxidil",
+      "t": "The Ordinary Niacinamida 10% + Zinc 1%",
+      "m": "Sérum de niacinamida 10%",
+      "aviso": false
+     },
+     {
+      "id": "wd04",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-cierre",
+    "h": "22:20",
+    "t": "Cierre del día",
+    "pasos": [
+     {
+      "id": "wd-lect",
+      "sec": "Lectura",
+      "t": "10 minutos de lectura",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16a",
+      "sec": "Diario del día",
+      "t": "Escribe 3 cosas que sí lograste hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16b",
+      "sec": "Diario del día",
+      "t": "1 cosa que salió mal o que aprendiste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16c",
+      "sec": "Diario del día",
+      "t": "1 gasto que pudiste evitar hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19a",
+      "sec": "Plan de mañana",
+      "t": "Elige 1 sola tarea que, si mañana solo lograras esa",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19b",
+      "sec": "Plan de mañana",
+      "t": "Anota 4 tareas más chicas para mañana",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "23:05",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "id": "wd-am-co-35",
+    "h": "06:53",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "wd02ca",
+      "sec": "Ducha y cabello",
+      "t": "solo agua tibia",
+      "m": "Hoy no lleva champú",
+      "aviso": false
+     },
+     {
+      "id": "wd03a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador suave",
+      "aviso": false
+     },
+     {
+      "id": "wd03b",
+      "sec": "Piel y minoxidil",
+      "t": "The Ordinary Niacinamida 10% + Zinc 1%",
+      "m": "Sérum de niacinamida 10%",
+      "aviso": false
+     },
+     {
+      "id": "wd04",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd04av",
+      "sec": "Piel y minoxidil",
+      "t": "Avodart (dutasterida 0,5 mg)",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-cierre",
+    "h": "22:20",
+    "t": "Cierre del día",
+    "pasos": [
+     {
+      "id": "wd-lect",
+      "sec": "Lectura",
+      "t": "10 minutos de lectura",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16a",
+      "sec": "Diario del día",
+      "t": "Escribe 3 cosas que sí lograste hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16b",
+      "sec": "Diario del día",
+      "t": "1 cosa que salió mal o que aprendiste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16c",
+      "sec": "Diario del día",
+      "t": "1 gasto que pudiste evitar hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19a",
+      "sec": "Plan de mañana",
+      "t": "Elige 1 sola tarea que, si mañana solo lograras esa",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19b",
+      "sec": "Plan de mañana",
+      "t": "Anota 4 tareas más chicas para mañana",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "23:05",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "id": "wd-am-lav-4",
+    "h": "06:53",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "wd02a",
+      "sec": "Ducha y cabello",
+      "t": "Pilexil Anticaída 300 ml",
+      "m": "Champú",
+      "aviso": false
+     },
+     {
+      "id": "wd02d",
+      "sec": "Ducha y cabello",
+      "t": "Deja secar al aire",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd02e",
+      "sec": "Ducha y cabello",
+      "t": "Si HOY hay caspa o descamación",
+      "m": "",
+      "aviso": true
+     },
+     {
+      "id": "wd03a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador suave",
+      "aviso": false
+     },
+     {
+      "id": "wd03b",
+      "sec": "Piel y minoxidil",
+      "t": "The Ordinary Niacinamida 10% + Zinc 1%",
+      "m": "Sérum de niacinamida 10%",
+      "aviso": false
+     },
+     {
+      "id": "wd04",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-cierre",
+    "h": "22:20",
+    "t": "Cierre del día",
+    "pasos": [
+     {
+      "id": "wd-lect",
+      "sec": "Lectura",
+      "t": "10 minutos de lectura",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16a",
+      "sec": "Diario del día",
+      "t": "Escribe 3 cosas que sí lograste hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16b",
+      "sec": "Diario del día",
+      "t": "1 cosa que salió mal o que aprendiste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16c",
+      "sec": "Diario del día",
+      "t": "1 gasto que pudiste evitar hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19a",
+      "sec": "Plan de mañana",
+      "t": "Elige 1 sola tarea que, si mañana solo lograras esa",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19b",
+      "sec": "Plan de mañana",
+      "t": "Anota 4 tareas más chicas para mañana",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "23:05",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "id": "wd-am-co-35",
+    "h": "06:53",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "wd02ca",
+      "sec": "Ducha y cabello",
+      "t": "solo agua tibia",
+      "m": "Hoy no lleva champú",
+      "aviso": false
+     },
+     {
+      "id": "wd03a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador suave",
+      "aviso": false
+     },
+     {
+      "id": "wd03b",
+      "sec": "Piel y minoxidil",
+      "t": "The Ordinary Niacinamida 10% + Zinc 1%",
+      "m": "Sérum de niacinamida 10%",
+      "aviso": false
+     },
+     {
+      "id": "wd04",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd04av",
+      "sec": "Piel y minoxidil",
+      "t": "Avodart (dutasterida 0,5 mg)",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-cierre",
+    "h": "22:20",
+    "t": "Cierre del día",
+    "pasos": [
+     {
+      "id": "wd-lect",
+      "sec": "Lectura",
+      "t": "10 minutos de lectura",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16a",
+      "sec": "Diario del día",
+      "t": "Escribe 3 cosas que sí lograste hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16b",
+      "sec": "Diario del día",
+      "t": "1 cosa que salió mal o que aprendiste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd16c",
+      "sec": "Diario del día",
+      "t": "1 gasto que pudiste evitar hoy",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19a",
+      "sec": "Plan de mañana",
+      "t": "Elige 1 sola tarea que, si mañana solo lograras esa",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wd19b",
+      "sec": "Plan de mañana",
+      "t": "Anota 4 tareas más chicas para mañana",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "23:05",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "id": "sa-am",
+    "h": "09:05",
+    "t": "Rutina de la mañana",
+    "pasos": [
+     {
+      "id": "sa05a",
+      "sec": "Ducha y cabello",
+      "t": "CeraVe Champú Hidratante sin sulfatos",
+      "m": "Champú",
+      "aviso": false
+     },
+     {
+      "id": "sa05e",
+      "sec": "Ducha y cabello",
+      "t": "si ves pelos abiertos en forma de Y, ya toca corte",
+      "m": "Revisa las puntas",
+      "aviso": false
+     },
+     {
+      "id": "sa02",
+      "sec": "Piel y minoxidil",
+      "t": "Skincare AM",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "sa02b",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "saSupAm1",
+      "sec": "Suplementos",
+      "t": "Vitamina D3",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "saSupAm2",
+      "sec": "Suplementos",
+      "t": "Multivitamínico",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "saSupAm3",
+      "sec": "Suplementos",
+      "t": "Omega 3",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "sa-pm",
+    "h": "22:20",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "sa13",
+      "sec": "Piel y minoxidil",
+      "t": "Skincare PM",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "sa13b",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "saSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   }
+  ]
  },
  "frases": [
   "Las ganas no son un requisito. Preséntate igual, sientas lo que sientas.",
