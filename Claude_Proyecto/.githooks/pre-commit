@@ -16,5 +16,7 @@ if command -v node >/dev/null 2>&1; then
   node "$raiz/Claude_Proyecto/Dashboard/version-escribir.js" --add || true
   # Y las noticias de inversión de Google Noticias para Qué invertir hoy, si las que hay tienen más de una hora.
   node "$raiz/Claude_Proyecto/Dashboard/noticias-actualizar.js" --add || true
+  # Y la agenda, el gym y las frases de Mi Día para los widgets del iPhone (widget-datos.json).
+  node "$raiz/Claude_Proyecto/Dashboard/widget-exportar.js" --add || true
 fi
 exit 0

@@ -1,0 +1,1667 @@
+{
+ "v": 1,
+ "exportado": "2026-12-16T04:03:59.253Z",
+ "regla": "frase = frases[díaDelAño % frases.length]",
+ "agenda": {
+  "0": [
+   {
+    "h": "07:30",
+    "f": "07:48",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:48",
+    "f": "08:05",
+    "t": "Desayuno",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "08:05",
+    "f": "08:35",
+    "t": "Descanso activo",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "08:35",
+    "f": "09:15",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 7
+   },
+   {
+    "h": "09:15",
+    "f": "14:00",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "14:00",
+    "f": "14:40",
+    "t": "Almuerzo",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "14:40",
+    "f": "21:00",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:00",
+    "f": "21:20",
+    "t": "Cena ligera",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:20",
+    "f": "21:35",
+    "t": "Finanzas",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:35",
+    "f": "21:45",
+    "t": "Revisar Plan Maestro",
+    "cat": "profundo",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:45",
+    "f": "22:05",
+    "t": "Diario de la semana",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "22:05",
+    "f": "22:20",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "22:45",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ],
+  "1": [
+   {
+    "h": "06:40",
+    "f": "06:43",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:43",
+    "f": "06:53",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:53",
+    "f": "07:33",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 10
+   },
+   {
+    "h": "07:33",
+    "f": "07:40",
+    "t": "Vestirte",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:40",
+    "f": "08:30",
+    "t": "Didi rumbo a ALTEN",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "08:30",
+    "f": "13:00",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "09:00",
+    "f": "09:20",
+    "t": "Mandar tu ahorro",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:00",
+    "f": "13:40",
+    "t": "Comprar comida",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:40",
+    "f": "16:40",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "16:40",
+    "f": "17:00",
+    "t": "Al CENLEX",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "17:00",
+    "f": "18:00",
+    "t": "Clase de alemán",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:00",
+    "f": "18:35",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:35",
+    "f": "20:05",
+    "t": "Espalda + Bíceps",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "20:05",
+    "f": "20:20",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
+   },
+   {
+    "h": "20:20",
+    "f": "21:20",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:20",
+    "f": "21:50",
+    "t": "Plan Maestro",
+    "cat": "profundo",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:50",
+    "f": "22:20",
+    "t": "Cena y comida de mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 2
+   },
+   {
+    "h": "22:20",
+    "f": "22:35",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "22:35",
+    "f": "23:05",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "23:05",
+    "f": "23:20",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 5
+   },
+   {
+    "h": "23:40",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ],
+  "2": [
+   {
+    "h": "06:40",
+    "f": "06:43",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:43",
+    "f": "06:53",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:53",
+    "f": "07:33",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 7
+   },
+   {
+    "h": "07:33",
+    "f": "07:40",
+    "t": "Vestirte",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:40",
+    "f": "08:30",
+    "t": "Didi rumbo a ALTEN",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "08:30",
+    "f": "13:00",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:00",
+    "f": "13:40",
+    "t": "Comprar comida",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:40",
+    "f": "16:40",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "16:40",
+    "f": "17:00",
+    "t": "Al CENLEX",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "17:00",
+    "f": "18:00",
+    "t": "Clase de alemán",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:00",
+    "f": "18:35",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:35",
+    "f": "20:05",
+    "t": "Piernas",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "20:05",
+    "f": "20:20",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
+   },
+   {
+    "h": "20:20",
+    "f": "21:20",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:20",
+    "f": "21:50",
+    "t": "Plan Maestro",
+    "cat": "profundo",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:50",
+    "f": "22:20",
+    "t": "Cena y comida de mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 2
+   },
+   {
+    "h": "22:20",
+    "f": "22:35",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "22:35",
+    "f": "23:05",
+    "t": "Negociar tu ingreso",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "23:05",
+    "f": "23:20",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 5
+   },
+   {
+    "h": "23:40",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ],
+  "3": [
+   {
+    "h": "06:40",
+    "f": "06:43",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:43",
+    "f": "06:53",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:53",
+    "f": "07:33",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 8
+   },
+   {
+    "h": "07:33",
+    "f": "07:40",
+    "t": "Vestirte",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:40",
+    "f": "08:30",
+    "t": "Didi rumbo a ALTEN",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "08:30",
+    "f": "13:00",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:00",
+    "f": "13:40",
+    "t": "Comprar comida",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:40",
+    "f": "16:40",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "16:40",
+    "f": "17:00",
+    "t": "Al CENLEX",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "17:00",
+    "f": "18:00",
+    "t": "Clase de alemán",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:00",
+    "f": "18:35",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:35",
+    "f": "20:05",
+    "t": "Condición",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "20:05",
+    "f": "20:20",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
+   },
+   {
+    "h": "20:20",
+    "f": "21:20",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:20",
+    "f": "21:50",
+    "t": "Plan Maestro",
+    "cat": "profundo",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:50",
+    "f": "22:20",
+    "t": "Cena y comida de mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 2
+   },
+   {
+    "h": "22:20",
+    "f": "22:35",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "22:35",
+    "f": "23:05",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "23:05",
+    "f": "23:20",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 5
+   },
+   {
+    "h": "23:40",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ],
+  "4": [
+   {
+    "h": "06:40",
+    "f": "06:43",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:43",
+    "f": "06:53",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:53",
+    "f": "07:33",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 9
+   },
+   {
+    "h": "07:33",
+    "f": "07:40",
+    "t": "Vestirte",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:40",
+    "f": "08:30",
+    "t": "Didi rumbo a ALTEN",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "08:30",
+    "f": "13:00",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:00",
+    "f": "13:40",
+    "t": "Comprar comida",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:40",
+    "f": "16:40",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "16:40",
+    "f": "17:00",
+    "t": "Al CENLEX",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "17:00",
+    "f": "18:00",
+    "t": "Clase de alemán",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:00",
+    "f": "18:35",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:35",
+    "f": "20:05",
+    "t": "Pecho + Hombro + Tríceps",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "20:05",
+    "f": "20:20",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
+   },
+   {
+    "h": "20:20",
+    "f": "21:20",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:20",
+    "f": "21:50",
+    "t": "Plan Maestro",
+    "cat": "profundo",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:50",
+    "f": "22:20",
+    "t": "Cena y comida de mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 2
+   },
+   {
+    "h": "22:20",
+    "f": "22:35",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "22:35",
+    "f": "23:05",
+    "t": "Finanzas",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "23:05",
+    "f": "23:20",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 5
+   },
+   {
+    "h": "23:40",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ],
+  "5": [
+   {
+    "h": "06:40",
+    "f": "06:43",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:43",
+    "f": "06:53",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "06:53",
+    "f": "07:33",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 8
+   },
+   {
+    "h": "07:33",
+    "f": "07:40",
+    "t": "Vestirte",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:40",
+    "f": "08:30",
+    "t": "Didi rumbo a ALTEN",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "08:30",
+    "f": "13:00",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:00",
+    "f": "13:40",
+    "t": "Comprar comida",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "13:40",
+    "f": "16:40",
+    "t": "ALTEN",
+    "cat": "trabajo",
+    "fijo": true,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "16:40",
+    "f": "17:00",
+    "t": "Al CENLEX",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "17:00",
+    "f": "18:00",
+    "t": "Clase de alemán",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:00",
+    "f": "18:35",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "18:35",
+    "f": "20:05",
+    "t": "Cardio largo + Core",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "20:05",
+    "f": "20:20",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
+   },
+   {
+    "h": "20:20",
+    "f": "21:20",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:20",
+    "f": "21:50",
+    "t": "Plan Maestro",
+    "cat": "profundo",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "21:50",
+    "f": "22:20",
+    "t": "Cena y comida de mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 2
+   },
+   {
+    "h": "22:20",
+    "f": "22:35",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "22:35",
+    "f": "23:05",
+    "t": "Construir esta app",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "23:05",
+    "f": "23:20",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 5
+   },
+   {
+    "h": "23:40",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ],
+  "6": [
+   {
+    "h": "07:00",
+    "f": "07:18",
+    "t": "Despertar",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:18",
+    "f": "07:35",
+    "t": "Desayuno",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "07:35",
+    "f": "09:05",
+    "t": "Brazos + Pecho",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "09:05",
+    "f": "09:45",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 7
+   },
+   {
+    "h": "09:45",
+    "f": "14:00",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "14:00",
+    "f": "14:40",
+    "t": "Almuerzo",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "14:40",
+    "f": "15:30",
+    "t": "Revisión semanal",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "15:30",
+    "f": "17:00",
+    "t": "Tiempo libre",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "17:00",
+    "f": "22:00",
+    "t": "Didi",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "22:00",
+    "f": "22:20",
+    "t": "Cena",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "22:20",
+    "f": "22:35",
+    "t": "Rutina de la noche",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "23:00",
+    "f": null,
+    "t": "Dormir",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   }
+  ]
+ },
+ "gym": {
+  "0": {
+   "nombre": "Descanso activo",
+   "tipo": "descanso",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 30,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    }
+   ]
+  },
+  "1": {
+   "nombre": "Espalda + Bíceps",
+   "tipo": "halar",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 17,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Jalón al Pecho",
+     "s": 4,
+     "r": 10,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Remo en Polea Baja",
+     "s": 3,
+     "r": 10,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Curl con Barra",
+     "s": 4,
+     "r": 8,
+     "u": "",
+     "kg": 18,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Curl Martillo",
+     "s": 3,
+     "r": 12,
+     "u": "",
+     "kg": 8,
+     "lado": true,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Pájaros (Rear Delt)",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": 4,
+     "lado": true,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Crunch Abdominal",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    }
+   ]
+  },
+  "2": {
+   "nombre": "Piernas",
+   "tipo": "piernas",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 17,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Hack Squat",
+     "s": 4,
+     "r": 10,
+     "u": "",
+     "kg": 50,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Prensa de Piernas",
+     "s": 3,
+     "r": 12,
+     "u": "",
+     "kg": 80,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Curl de Femoral Tumbado",
+     "s": 3,
+     "r": 12,
+     "u": "",
+     "kg": 20,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Extensión de Cuádriceps",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": 25,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Elevación de Pantorrilla",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": 30,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    }
+   ]
+  },
+  "3": {
+   "nombre": "Condición — Intervalos",
+   "tipo": "cardio",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 17,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Bicicleta Estática",
+     "s": 8,
+     "r": 1,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Battle Ropes",
+     "s": 5,
+     "r": 30,
+     "u": "seg",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Elíptica",
+     "s": 1,
+     "r": 12,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Dead Bug",
+     "s": 3,
+     "r": 10,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    },
+    {
+     "n": "Plancha",
+     "s": 3,
+     "r": 45,
+     "u": "seg",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    }
+   ]
+  },
+  "4": {
+   "nombre": "Pecho + Hombro + Tríceps",
+   "tipo": "empuje",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 17,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Fondos (Dips)",
+     "s": 4,
+     "r": 8,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    },
+    {
+     "n": "Press con Mancuernas (Hombros)",
+     "s": 3,
+     "r": 10,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Elevaciones Laterales",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": 5,
+     "lado": true,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Extensión en Polea (Pushdown)",
+     "s": 4,
+     "r": 12,
+     "u": "",
+     "kg": 22.5,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Extensión sobre Cabeza",
+     "s": 3,
+     "r": 12,
+     "u": "",
+     "kg": 10,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    }
+   ]
+  },
+  "5": {
+   "nombre": "Cardio largo + Core",
+   "tipo": "core",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 17,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Correr",
+     "s": 1,
+     "r": 30,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Elevación de Piernas",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    },
+    {
+     "n": "Crunch Abdominal",
+     "s": 3,
+     "r": 20,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    },
+    {
+     "n": "Plancha",
+     "s": 3,
+     "r": 45,
+     "u": "seg",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    }
+   ]
+  },
+  "6": {
+   "nombre": "Brazos + Pecho",
+   "tipo": "brazos",
+   "ej": [
+    {
+     "n": "Caminata en Cinta",
+     "s": 1,
+     "r": 17,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Press de Banca",
+     "s": 4,
+     "r": 8,
+     "u": "",
+     "kg": 40,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Curl Scott (Predicador)",
+     "s": 3,
+     "r": 10,
+     "u": "",
+     "kg": 15,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Patada de Tríceps",
+     "s": 3,
+     "r": 12,
+     "u": "",
+     "kg": 6,
+     "lado": true,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Curl con Mancuerna",
+     "s": 3,
+     "r": 12,
+     "u": "",
+     "kg": 8,
+     "lado": true,
+     "corporal": false,
+     "registrado": false
+    },
+    {
+     "n": "Fondos en Banco",
+     "s": 3,
+     "r": 15,
+     "u": "",
+     "kg": null,
+     "lado": false,
+     "corporal": true,
+     "registrado": false
+    },
+    {
+     "n": "Elíptica",
+     "s": 1,
+     "r": 15,
+     "u": "min",
+     "kg": null,
+     "lado": false,
+     "corporal": false,
+     "registrado": false
+    }
+   ]
+  }
+ },
+ "frases": [
+  "Las ganas no son un requisito. Preséntate igual, sientas lo que sientas.",
+  "La disciplina no negocia con tu estado de ánimo. Hoy toca, así que hoy se hace.",
+  "Cada bloque que te saltas es una prueba de que tu palabra no vale lo que dices. Cúmplela hoy.",
+  "Un día flojo se perdona. Dos seguidos ya es un patrón — no dejes que llegue ahí.",
+  "Si te aburre, vas por buen camino: lo aburrido y repetido es lo único que de verdad construye algo grande.",
+  "Deja de buscar el cambio enorme. Exígete hacer bien, sin atajos, lo de siempre.",
+  "Cada promesa que te haces y no cumples te enseña a no creerte. Rompe ese patrón hoy.",
+  "No mires el día de hoy buscando resultados. Exígete el mes completo y ahí sí vas a ver si valió la pena.",
+  "Deja de compararte con nadie más. Tu único rival real es el Adán que ayer sí se saltó algo.",
+  "No esperes las ganas — empieza sin ellas. Si esperas sentirte listo, nunca vas a empezar.",
+  "La excusa de \"hacerlo bien\" es la forma más cómoda de no hacerlo. Hazlo mal, pero hazlo ya.",
+  "No te has ganado todavía soñar en grande si sigues fallando en lo pequeño de hoy.",
+  "La motivación te va a fallar la mayoría de los días. Exígete el hábito, no la motivación.",
+  "Un entrenamiento no cambia nada. Exígete las semanas completas, sin negociar ninguna.",
+  "Cualquiera entrena descansado. La serie que de verdad cuenta es la que haces cansado, después de un día completo — no la canceles.",
+  "Deja de buscarte en el espejo todos los días. Lo único que necesitas hoy es entrenar, otra vez.",
+  "Si esta semana levantaste lo mismo que la pasada, no avanzaste. Exígete un poco más de peso, siempre.",
+  "Ocho horas sentado en ALTEN y otras dos al volante: si el gym de hoy se cae, la espalda es la que te cobra la factura a los 40. No la debas.",
+  "El cuerpo no perdona entrenamientos saltados. El que necesitas para pelear en Tailandia se gana hoy o no se gana.",
+  "Un día bien comido no compensa nada. Exígete semanas completas, sin una sola excepción.",
+  "Cada vaso de agua que no tomas, cada serie que recortas, no se nota hoy — se nota en un año, y para entonces ya es tarde para reclamarte.",
+  "Quítate la idea de que dormir menos es aguantar más. Sin tus horas completas, todo lo demás que haces rinde menos.",
+  "Saltarte los intervalos del miércoles no es \"solo un cardio menos\": es la condición que te va a faltar en el último kilómetro.",
+  "Cancelar por cansancio es la salida fácil. El entrenamiento que de verdad te define es el que haces cansado, no el que te saltas por estarlo.",
+  "No busques el mes perfecto de gym. Exígete algo más simple y no negociable: nunca dos entrenamientos seguidos fallados.",
+  "Cada quincena que la BBVA no baja es una quincena más con $8,800 encima. Quincena a quincena, hasta dejarla en cero el 15 ene 2027.",
+  "El fondo de emergencia no se toca por antojo: los — de tus CETES son para un imprevisto de verdad, no para un fin de semana.",
+  "Si este mes debes lo mismo o más que el pasado, no hay excusa que valga — exígete que la deuda cara baje, siempre.",
+  "El Cupra Formentor es de la Fase 4 y de contado: ni meses sin intereses ni crédito. Hasta entonces, ni lo cotices.",
+  "Lo que aparta Didi sale el mismo lunes a su destino. Si se queda en la cuenta, te lo gastas entre semana sin darte cuenta. No le des esa oportunidad.",
+  "Los números rojos de hoy no son la excusa — son la exigencia. Lo que hagas la próxima semana con ellos es lo único que importa.",
+  "Ganar más es la palanca de esta fase, pero no tapa una fuga: cierra primero el gasto que se va sin que lo decidas.",
+  "El primer millón líquido no perdona decisiones chiquitas mal tomadas. Cada una cuenta, y no puedes fallar la mayoría.",
+  "Cada peso de más que le mandas al BYD, a capital, deja de pagar 12.99% al año. Antojo o fecha: hoy eliges cuál.",
+  "Dejar para mañana lo que apartaste de Didi no es cautela, es evasión. El lunes en la mañana, a su destino, y ya.",
+  "Prometerte ahorrar mañana es la excusa más vieja del libro. Revisa tus gastos con honestidad hoy, no mañana.",
+  "Cada MSI que aceptas por comodidad hoy es una deuda que te vas a exigir pagar después. No la crees.",
+  "Cada gasto innecesario de hoy es dinero que le quitas al millón. Piénsalo antes de sacar la tarjeta.",
+  "Deja de esperar la versión perfecta — esa nunca sale. Publica la imperfecta hoy, sin más pretextos.",
+  "\"Algún día pido el aumento\" no cuenta como avance. Tu caso con logros y números se escribe el martes: si no está escrito, no existe.",
+  "Si te da pena facturar por Didi, supéralo. Te hace alguien que genera ingresos en vez de esperar que se los den.",
+  "Pensar en la carta de motivación no cuenta. Escribe hoy el primer párrafo: el borrador malo es el que se corrige.",
+  "Deja de esperar tener todo resuelto para avanzar — esa es la excusa perfecta para no dar el siguiente paso. Date el paso, hoy.",
+  "Nada de lo que empiezas a medias suma. Ni la solicitud, ni el ISTQB, ni nada — termínalo completo o no cuenta.",
+  "Estar cansado después de Didi no es excusa para no construir. Es tu plan real, hasta que ya no lo necesites — no antes.",
+  "Postergar un mensaje \"porque hoy te enfocas en la fase\" también es una decisión — exígete que sea la correcta, no la cómoda.",
+  "Compararte con la quincena 50 de alguien más solo te da excusa para rendirte en tu quincena 1. No lo hagas.",
+  "Pedir las dos cartas de recomendación \"cuando tengas tiempo\" nunca va a pasar. Escribe hoy el correo: es el primer ladrillo de la solicitud.",
+  "Buscar la idea perfecta es una forma elegante de no empezar. Prueba la que ya tienes, hoy, aunque sea pequeña.",
+  "Un plan perfecto sin probar no vale nada. Publica hoy el post del negocio de tu papá: un mensaje de un cliente real vale más que diez ideas.",
+  "Ya sabes encontrar el error antes de que truene — te lo enseñaron Bosch y Continental. Exígete usar esa misma disciplina con cada gasto, antes de que truene tu quincena.",
+  "El régimen fiscal ya está resuelto, así que ya no es pretexto: si tu palanca de ingreso es freelance, facturas desde el primer cobro.",
+  "Saltarte el bloque de Negociar tu ingreso es dejarle el aumento a la suerte: tu caso se arma con logros y números, no con ganas.",
+  "Le exiges rigor a un sistema en el trabajo y se lo perdonas todo a tus propios hábitos. Cámbialo — revísate con la misma exigencia.",
+  "Ya sabes desarmar, entender y volver a armar un sistema completo. No tienes excusa para no hacerle lo mismo a tu vida financiera.",
+  "Si le dedicas horas a encontrar un bug pero ni cinco minutos a encontrar el hábito que te frena, estás mal priorizado. Corrígelo.",
+  "No dejes que ser bueno en tu trabajo actual sea tu techo. Úsalo como base para exigir algo mejor, no como excusa para quedarte cómodo.",
+  "Saltarte la sesión de alemán de hoy \"porque total es solo una\" es exactamente cómo nunca se aprende un idioma. No te la saltes.",
+  "Si esperas a tener la entrevista programada para practicar, ya llegaste tarde. Practica hoy, sin que nadie te la pida.",
+  "Cada vez que abres el celular en vez de leer tus 30 minutos, le restas enfoque profundo a la maestría que te quieres ganar.",
+  "Deja de pensar en el B2. Exígete la sesión de hoy, la de mañana y la de pasado — el nivel es consecuencia, no meta diaria.",
+  "Si no puedes ni con cinco minutos de lectura o alemán hoy, la semana se te está yendo en automático. No lo permitas.",
+  "Cada sesión de alemán que te saltas es una puerta que se cierra un poco más para trabajar afuera. Ábrela hoy, no la cierres.",
+  "Nadie te está pidiendo alemán perfecto. Te estás pidiendo tú mejorar un poco cada día — no lo bajes.",
+  "Tu papá construyó Aeroresinas con sus manos. Piloto automático no es abandono: los posts de la semana salen completos.",
+  "No tienes excusa para no sentarte a escuchar a tu papá solo porque no estás listo para comprometerte a algo grande. Siéntate igual.",
+  "Un post de Aeroresinas que no sale es un cliente que no se entera de que existen. Veinte minutos al llegar a ALTEN, y fuera.",
+  "Dejar de avanzar porque \"no tienes toda la solución del negocio de tu papá\" es la excusa fácil. Exígete solo el siguiente paso, hoy.",
+  "Seguir scrolleando en vez de apagar la pantalla a tiempo es robarle una hora de sueño a la versión de ti que mañana sí necesita rendir. No lo hagas.",
+  "Saltarte los 10 minutos de meditación \"porque ya es tarde\" es exactamente lo que hace que el resto del día se empiece a caer. No te la saltes.",
+  "Si no duermes bien hoy, mañana no vas a tener la energía para exigirte la rutina completa. Duerme como si mañana dependiera de eso, porque depende.",
+  "Una mala noche se perdona. Que se repita toda la semana no — corta el patrón antes de que te cueste el plan completo.",
+  "El día de tu examen de vuelo solo cobra lo que ya estudiaste. Los quince minutos de hoy son los que ese día no vas a poder recuperar.",
+  "Un cohete se prueba mil veces en tierra antes de despegar una. Tu rutina de hoy es una de esas pruebas.",
+  "El Cupra y el depa tienen su fase, y ninguno se adelanta a la maestría. No negocies el orden, ni una sola vez.",
+  "Nadie compite afuera del país sin antes sudar un martes cualquiera aquí. Exígete ese kilómetro hoy, no cuando \"sí cuente\".",
+  "El depa no se compra con ganas ni con un buen mes. Se compra con años de decisiones aburridas que no vas a dejar de tomar.",
+  "Pelear en Tailandia o pilotear un helicóptero no se acerca solo porque lo desees. Se acerca con lo que hagas hoy — sin eso, sigue igual de lejos.",
+  "Un viaje grande se paga negándote hoy los gastos que no importan. Si no puedes con eso, tampoco vas a poder con el viaje.",
+  "Tu yo de dentro de 4 años no va a agradecerte las excusas de hoy. Decide algo que sí valga la pena agradecer.",
+  "Nunca vas a tener tiempo de sobra. O le exiges espacio a esto porque de verdad te importa, o admite que no tanto.",
+  "Fracasar no es lo que debería darte miedo. Quedarte exactamente igual sí. Cada tarea de hoy que te saltas es un voto a favor de eso.",
+  "Avanzar seis días sin revisar nada no es disciplina, es evitar lo incómodo. Exígete la revisión del sábado, honesta y sin excusas.",
+  "No existe una versión de ti que llegó a la meta sin pasar por exactamente lo de hoy. Deja de buscar el atajo que no existe.",
+  "Lo que decidiste hace un año ya te delató en quién eres hoy. Lo que decidas hoy te va a delatar en un año — decide con eso en mente.",
+  "No saber todo el camino no es excusa para no dar el paso de hoy. Exígete avanzar con lo que ya sabes, no con lo que te falta."
+ ]
+}

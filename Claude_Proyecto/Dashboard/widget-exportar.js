@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════
+   MI DÍA PARA LOS WIDGETS DEL IPHONE — lo corre el hook de pre-commit
+   ═══════════════════════════════════════════════════════════════════════════════════════════════
+   Adán, 16-dic-2026: "de mi Dashboard créame diferentes widgets para mi iPhone a partir de todos los
+   datos de la página principal".
+
+   Un widget no puede abrir dashboard.html ni evaluar datos-maestros.js: solo lee JSON por https. Este
+   script toma lo que pinta Mi Día de sus fuentes de siempre —la agenda de RUTINA_TASKS (maestro), la
+   rutina del gym (la de la PC en datos-sync.js, o GYM_RUTINA_DEFAULT), los nombres de EJ_DB, el peso
+   de la última sesión o EJ_PESO_INI, y las frases del día ya resueltas con sus marcadores— y escribe
+   `Dashboard/widget-datos.json`, que los widgets leen de raw.githubusercontent.com. No se copia ningún
+   dato a mano: si cambias el maestro, el próximo commit cambia los widgets.
+
+     node Dashboard/widget-exportar.js          # escribe widget-datos.json
+     node Dashboard/widget-exportar.js --add    # y lo agrega al commit (así lo llama el hook)
+     node Dashboard/widget-exportar.js --comprobar   # sale con 1 si widget-datos.json ya no sigue al maestro
+   Nunca detiene un commit: si algo falla, lo dice en una línea.
+   ═══════════════════════════════════════════════════════════════════════════════════════════════ */
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
+
+const DIR = __dirname, RAIZ = path.resolve(DIR, '..');
+const SALIDA = path.join(DIR, 'widget-datos.json');
+const leer = rel => fs.readFileSync(path.join(RAIZ, rel), 'utf8');
+const BS = String.fromCharCode(92);
+
+// El mismo recorte de literales que usa verificar-sincronia.js.
+function literal(txt, decl, abre) {
+  abre = abre || '[';
+  const i = txt.indexOf(decl); if (i < 0) return null;
+  const j = txt.indexOf(abre, i); if (j < 0) return null;
+  const cierra = abre === '[' ? ']' : '}';
+  let d = 0, k = j, instr = null;
+  while (k < txt.length) {
+    const c = txt[k];
+    if (instr) { if (c === BS) { k += 2; continue; } if (c === instr) instr = null; }
+    else if (c === '"' || c === "'" || c === '`') instr = c;
+    else if (c === abre) d++;
+    else if (c === cierra) { if (--d === 0) return txt.slice(j, k + 1); }
+    k++;
+  }
+  return null;
+}
+const evaluar = src => { try { return eval('(' + src + ')'); } catch (e) { return null; } };
+
+function exportar() {
+  global.window = global;
+  require(path.join(DIR, 'datos-maestros.js'));
+  const C = global.CIFRAS;
+  const opc = f => { try { require(path.join(RAIZ, f)); } catch (e) { /* sin ese archivo, sin ese dato */ } };
+  opc('Dashboard/datos-sync.js'); opc('Dashboard/finanzas-sync.js');
+
+  const dash = leer('Dashboard/dashboard.html');
+  const GYM_DEF = evaluar(literal(dash, 'const GYM_RUTINA_DEFAULT=', '{')) || {};
+  const PESO_INI = evaluar(literal(dash, 'const EJ_PESO_INI=', '{')) || {};
+  const FRASES = evaluar(literal(dash, 'const FRASES_MOTIVACION=', '[')) || [];
+
+  // Lo que la PC guarda del gym (mirutina_v1): su rutina, si la editó, y las sesiones con su peso.
+  const sync = global.DATOS_SYNC && global.DATOS_SYNC.claves && global.DATOS_SYNC.claves.mirutina_v1;
+  let gymPC = sync && sync.valor; if (typeof gymPC === 'string') gymPC = evaluar(gymPC);
+  const rutinaGym = (gymPC && gymPC.rutina && Object.keys(gymPC.rutina).length) ? gymPC.rutina : GYM_DEF;
+  let ses = (gymPC && gymPC.sesiones) || [];
+  if (!Array.isArray(ses)) ses = Object.keys(ses).map(f => Object.assign({ fecha: f }, ses[f]));
+  ses = ses.slice().sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+  const ultimoKg = id => {
+    for (const s of ses) {
+      const k = ((s.series || {})[id] || []).filter(x => x && x.kg).map(x => +x.kg);
+      if (k.length) return Math.max.apply(null, k);
+    }
+    return null;
+  };
+  const DB = evaluar(literal(leer('CuidadoPersonal/ejercicios-datos.js'), 'const EJ_DB =', '[')) || [];
+  const custom = (gymPC && gymPC.ejerciciosCustom) || [];
+  const nombreEj = id => ((DB.find(x => x.id === id) || custom.find(x => x && x.id === id) || {}).nombre) || id;
+
+  const gym = {};
+  for (let d = 0; d < 7; d++) {
+    const r = rutinaGym[d]; if (!r) continue;
+    gym[d] = {
+      nombre: r.tipo === 'descanso' ? 'Descanso activo' : String(r.nombre || ''),
+      tipo: r.tipo || '',
+      ej: (r.ejercicios || []).map(e => {
+        const ini = PESO_INI[e.id] || {}, kg = ultimoKg(e.id);
+        return { n: nombreEj(e.id), s: e.series, r: e.reps, u: e.unidad || '',
+          kg: kg != null ? kg : (typeof ini.pesoIni === 'number' ? ini.pesoIni : null),
+          lado: !!ini.porLado, corporal: ini.pesoIni === 'corporal', registrado: kg != null };
+      }),
+    };
+  }
+
+  // La agenda: el mismo título corto y el mismo fin que pinta Mi Día (tituloCorto, finDeBloque).
+  const RT = C.rutina('');
+  const sinEmoji = s => String(s).replace(/<[^>]*>/g, '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+  const horaMas = (h, m) => { const [a, b] = h.split(':').map(Number), t = a * 60 + b + m;
+    return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+  const agenda = {};
+  for (let d = 0; d < 7; d++) {
+    const dia = RT.filter(t => t.dias.includes(d)).sort((a, b) => a.hora.localeCompare(b.hora));
+    agenda[d] = dia.map((t, i) => {
+      let titulo = t.corto || t.txt;
+      if (t.gym) { const r = rutinaGym[d];
+        if (r && r.tipo === 'descanso') titulo = 'Descanso activo';
+        else if (r && r.nombre) titulo = String(r.nombre).split(' — ')[0]; }
+      const sig = dia[i + 1];
+      return { h: t.hora, f: t.dur ? horaMas(t.hora, t.dur) : (sig ? sig.hora : null),
+        t: sinEmoji(C.texto(titulo)), cat: t.cat, fijo: !!t.fijo, gym: !!t.gym,
+        pasos: (t.subtareas || []).length };
+    });
+  }
+
+  // Las frases que hoy entran al sorteo de fraseDelDia(), con sus marcadores ya resueltos.
+  const deudas = ((global.FINANZAS_SYNC && global.FINANZAS_SYNC.datos) || {}).debts || [];
+  const SI = {
+    byd: () => { const d = deudas.find(x => x.id === 'd003'); return !!d && +d.balance > 0; },
+    bbva: () => (+C.n('tcBbva') || 0) > 0,
+    deudaCara: () => (+C.n('deudaCara') || 0) > 0,
+  };
+  const frases = FRASES.filter(f => typeof f === 'string' || !f.si || (SI[f.si] && SI[f.si]()))
+    .map(f => C.texto(typeof f === 'string' ? f : f.t));
+
+  return { v: 1, exportado: new Date().toISOString(), regla: 'frase = frases[díaDelAño % frases.length]',
+    agenda, gym, frases };
+}
+
+try {
+  const datos = exportar();
+  const nuevo = JSON.stringify(datos, null, 1);
+  const quitaFecha = s => s.replace(/"exportado": "[^"]*"/, '');
+  const viejo = fs.existsSync(SALIDA) ? fs.readFileSync(SALIDA, 'utf8') : '';
+  const igual = quitaFecha(viejo).trim() === quitaFecha(nuevo).trim();
+  // --comprobar (control 70 del verificador): no escribe nada, solo dice si el archivo sigue al maestro.
+  if (process.argv.indexOf('--comprobar') !== -1) { console.log(igual ? 'al día' : 'desactualizado'); process.exit(igual ? 0 : 1); }
+  if (!igual) fs.writeFileSync(SALIDA, nuevo + '\n');
+  if (process.argv.indexOf('--add') !== -1) spawnSync('git', ['add', SALIDA], { stdio: 'ignore' });
+  const n = Object.values(datos.agenda).reduce((a, d) => a + d.length, 0);
+  console.log('widgets · ' + n + ' bloques, ' + Object.keys(datos.gym).length + ' días de gym, ' + datos.frases.length + ' frases');
+} catch (e) {
+  console.log('widgets · no se pudo escribir widget-datos.json: ' + e.message);
+}
+process.exit(0);

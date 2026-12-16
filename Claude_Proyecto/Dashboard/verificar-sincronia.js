@@ -3941,6 +3941,15 @@ function promptsDeLoTocado() {
   ok.push('Fondo de emergencia: la meta y los días que cubre salen de lo indispensable del plan, con una sola cuenta');
 })();
 
+/* ── 70. Los widgets del iPhone leen lo mismo que Mi Día ───────────────────────────────────────────────────────────────
+   widget-datos.json es una copia derivada (agenda, gym, frases): widget-exportar.js la regenera en cada commit. Si el
+   maestro cambió y el archivo no, los widgets enseñan un día viejo. */
+(function () {
+  const r = require('child_process').spawnSync(process.execPath, [path.join(RAIZ, 'Dashboard/widget-exportar.js'), '--comprobar'], { encoding: 'utf8' });
+  if (r.status !== 0) { problemas.push('Widgets del iPhone: widget-datos.json no sigue al maestro — node Dashboard/widget-exportar.js'); return; }
+  ok.push('Widgets del iPhone: widget-datos.json sigue a la agenda, el gym y las frases de Mi Día');
+})();
+
 // ── Salida ──
 if (process.argv.indexOf('--hook') !== -1) {
   const partes = [];
