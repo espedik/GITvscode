@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-16T06:19:03.431Z",
+ "exportado": "2026-12-25T22:39:46.650Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -2728,7 +2728,7 @@
   ]
  },
  "habitos": {
-  "exportado": "2026-11-24T05:10:45.097Z",
+  "exportado": "2026-12-15T05:27:11.728Z",
   "desde": "2026-09-11",
   "def": [
    {
@@ -3412,6 +3412,34 @@
     "piel": 1,
     "sueno": 1,
     "agua": 3
+   },
+   "2026-11-24": {
+    "app": 1,
+    "ale": 1,
+    "gym": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
+   },
+   "2026-11-25": {
+    "app": 1,
+    "ale": 1,
+    "alcohol": 1,
+    "sueno": 1,
+    "piel": 1,
+    "agua": 3,
+    "fase0": 1
+   },
+   "2026-12-14": {
+    "app": 1,
+    "ale": 1,
+    "fase0": 1,
+    "piel": 1,
+    "sueno": 1,
+    "agua": 3,
+    "alcohol": 1
    }
   }
  },
