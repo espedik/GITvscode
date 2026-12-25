@@ -229,7 +229,7 @@ Estructura vigente, sin las horas exactas (esas están en el maestro, que es don
 de Didi, y en la práctica estaba vacío. El plan tiene un solo frente de negocio —el de su papá, en
 piloto automático— y **Didi sigue hasta la salida** (la mitad el último mes): es parte del ahorro. Si
 la palanca de ingreso de la Fase 1 es freelance, se cambian horas de Didi por horas facturables. El
-bloque del martes (`k2`) es para negociar ese ingreso: su caso con números y su guion.
+bloque del sábado (`k2`) es para negociar ese ingreso: su caso con números y su guion.
 
 ---
 

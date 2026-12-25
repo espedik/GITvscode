@@ -1003,7 +1003,7 @@ function renderRutinaMuscular(){
   const suma=idx=>PLAN_ITEMS[idx].reduce((a,x)=>({cal:a.cal+x.cal,prot:a.prot+x.prot,carbs:a.carbs+x.carbs,gra:a.gra+x.gra}),{cal:0,prot:0,carbs:0,gra:0});
   const meals=[
     {idx:0,ico:'🌅',name:'Desayuno',time:'7:00 – 8:00 am',...suma(0),col:'#ffd93d'},
-    {idx:1,ico:'☀️',name:'Comida',time:horaDe('wd12b','13:00')+' · descanso de ALTEN',...suma(1),col:'#ff8a3d'},
+    {idx:1,ico:'☀️',name:'Comida',time:horaDe('wd12b','14:00')+' · en casa, entre semana',...suma(1),col:'#ff8a3d'},
     {idx:2,ico:'🌙',name:'Cena',time:horaDe('wd14','21:15')+' · entre semana',...suma(2),col:'#3b82f6'}
   ];
   const PS=(window.CIFRAS&&CIFRAS.PESO)||{};

@@ -149,13 +149,13 @@ estado de sesión, no un dato. Si abres las tres, cada una se reparte el alto y 
 dentro, así que la agenda **nunca crece más allá del panel**.
 
 Dentro, una fila por bloque de `RUTINA_TASKS`: **la hora de inicio y la de fin** al margen
-(`06:40 – 06:43`), color de categoría en el punto, **el título corto** y la duración (Adán:
+(`06:00 – 06:05`), color de categoría en el punto, **el título corto** y la duración (Adán:
 *"simplifica todos los títulos de mañana, tarde y noche y pon claramente la hora de inicio y fin de
 cada actividad"*). El título es el `corto` del maestro (`tituloCorto`; los de ejercicio, el nombre
 de la rutina real hasta el guion); el completo va en el `title` de la fila y en el AHORA. El fin
 sale de `finDeBloque`: su `dur`, o el bloque que sigue **en el día**, no en la franja; el último (dormir) termina
 cuando arranca el día siguiente. **Cada bloque va en la franja donde pasa la mayor parte de su tiempo**
-(`agFranjaBloque`; Adán: *"el bloque del día va más en la noche"*): el ejercicio de 18:35 a 20:05 sale en la Noche
+(`agFranjaBloque`; Adán: *"el bloque del día va más en la noche"*): Didi de 18:00 a 21:45 sale en la Noche
 aunque empiece antes de las 19:00, y dormir, que cruza la medianoche, en la franja de su hora. **El bloque en curso va en verde con los minutos que le quedan**, los hechos apagados y
 tachados. La pinta `pintarAgendaDia()` desde `renderDia()` con `finDeBloque`, `rtDur`,
 `leafItems`, `tituloBloque` y `tituloCorto`.
@@ -1821,8 +1821,8 @@ no me ayudan a nada, no me das la suficiente información para ejecutar estos pl
 prompt de Mis Metas: resultado medible + fecha + sistema, y un siguiente paso con fecha. Por meta:
 `meta` (el resultado), `fecha`, `sistema` (cuándo y qué, en bloques que ya tiene la rutina —sus horas
 salen de `{{horaGym}}` y `{{horaPlanMaestro}}`, y una entrada con `bloque`, `dias` y `min` se enseña también en el
-AHORA de ese bloque—: gym 18:35, *Negociar tu ingreso* el martes 22:35, el Plan Maestro 21:20, el descanso de ALTEN
-de las 13:00, la revisión del sábado 14:40; nunca el domingo, que es de Didi, ni la última hora
+AHORA de ese bloque—: gym 15:00, *Negociar tu ingreso* el sábado 12:00, el Plan Maestro 22:00, la comida
+de las 14:00, la revisión del sábado 14:50; nunca el domingo, que es de Didi, ni la última hora
 de la noche, que es del sueño), `pasos` con fecha, `vas`
 (cómo sabes que vas bien) y `si` (qué haces si te atrasas). Las fechas no se copian: `{tarea}` toma
 fecha y texto de `PHASES` (y se palomea en la MISMA casilla del Plan Maestro, `coach_checks_v1`,
@@ -2480,15 +2480,15 @@ semilla anterior; unos días puestos a mano no se tocan) y el **control 35** com
 los de la rutina, para que el próximo cambio de rutina no vuelva a dejar un día sin marcar.
 
 **La noche está ordenada para dormir 7 h** (Adán, 13-oct-2026: *"corrige el tiempo de sueño"*):
-Construir esta app de `{{horaApp}}` a `{{horaRutinaNoche}}` —la última pantalla del día; lunes, miércoles y
-viernes, porque martes y jueves ese hueco es de *Negociar tu ingreso* y de *Finanzas*—, la rutina de la noche en 15
-minutos y *Dormir 7 h* con *Luz fuera a las 23:40*; los 20 minutos entre las dos son los que pide el minoxidil para
-secar antes de acostarte. Los
+el Plan Maestro, la rutina de la noche en 15 minutos a las `{{horaRutinaNoche}}`, el cierre del día —sus 15 minutos de
+lectura y diario son los que pide el minoxidil para secar antes de acostarte— y *Dormir 7 h* con *Luz fuera a las
+23:00*. *Construir esta app* va 10 minutos al despertar y media hora el sábado a las `{{horaApp}}`: desde la rutina sin
+ALTEN (25-dic-2026), entre semana mandan la búsqueda de trabajo y el estudio para entrevistas. Los
 pasos de esos hábitos citan los marcadores del maestro; el nombre, el anclaje y la hora van escritos
 porque Adán los puede editar, y el **control 31** comprueba que la semilla diga lo mismo que la rutina.
 Cada migración mueve la hora, el anclaje y los pasos de los que siguen como los dejó una semilla anterior
 (`HORAS_PREVIAS`, `PREVIO` y `PASOS_PREVIOS`, que guarda una versión de los pasos o varias); los que Adán editó, no. La cuadrícula desplaza por
-dentro cuando no caben los diez y su borde de abajo se desvanece mientras haya más (`marcarDesborde()`).
+dentro cuando no caben los doce y su borde de abajo se desvanece mientras haya más (`marcarDesborde()`).
 
 **`flex:true`**: toca ciertos días pero **se puede marcar cualquier día** (Construir esta app y el
 Plan Maestro son de lunes a viernes y a veces se hacen en fin de semana). Un día que no toca sin marcar

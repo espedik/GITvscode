@@ -2399,8 +2399,9 @@ function promptsDeLoTocado() {
     if (s.nombre.indexOf(C.v('horasSueno')) === -1) malos.push('     habitos.js: el hábito se llama «' + s.nombre + '» y la rutina da ' + C.v('horasSueno'));
     if (s.ancla.indexOf(dormir) === -1 && s.ancla.indexOf('{{horaDormir}}') === -1) malos.push('     habitos.js: el anclaje «' + s.ancla + '» no dice la hora de dormir de la rutina (' + dormir + ')');
   }
-  if (a && (a.ancla.indexOf(app) === -1 || a.ancla.indexOf(noche) === -1))
-    malos.push('     habitos.js: «Construir esta app» dice «' + a.ancla + '» y la rutina le da de ' + app + ' a ' + noche);
+  // La app va el sábado desde la rutina sin ALTEN (25-dic-2026): su anclaje tiene que decir la hora de su bloque.
+  if (a && a.ancla.indexOf(app) === -1)
+    malos.push('     habitos.js: «Construir esta app» dice «' + a.ancla + '» y la rutina le da su bloque a las ' + app);
   if (p && p.hora !== noche) malos.push('     habitos.js: «Rutina de la noche» va a las ' + p.hora + ' y en la rutina a las ' + noche);
   // Lo que se vigila es AFIRMAR cuánto duerme («5h40–6h40 de sueño», «duermes entre…»), no una meta
   // como «7 horas de sueño la mayoría de las noches» ni el tiempo de una carrera.

@@ -522,17 +522,20 @@ el corto del nombre de la rutina real (`tituloCorto` en el Dashboard).
 **La noche de lunes a viernes sí tiene marcadores**, porque la citan Coach, Cuidado Personal, los
 hábitos y las fichas del Dashboard. Salen de los bloques de `RUTINA_TASKS` por su id, así que
 mover un bloque los mueve a todos. La noche está ordenada para dormir 7 h (Adán, 13-oct-2026:
-*"corrige el tiempo de sueño"*): la app es la última pantalla y lo que sigue va sin celular. Los de la tarde, el
-gimnasio y el Plan Maestro, los citan Mis Metas y Coach.
+*"corrige el tiempo de sueño"*): la rutina de la noche va sin celular y el cierre del día, después, da tiempo a que seque
+el minoxidil. Desde el 25-dic-2026 la rutina no tiene ALTEN (Adán: *"me acaban de despedir y ahora tengo que trabajar de
+Didi y buscar trabajo"*): Didi en las dos horas pico, la búsqueda de trabajo y el estudio para entrevistas en horario de
+oficina, el gimnasio a las 15:00 y *Construir esta app* el sábado. Los de la tarde, el gimnasio y el Plan Maestro, los
+citan Mis Metas y Coach.
 
 | Marcador | Valor hoy | Bloque |
 |---|---|---|
-| `{{horaDespertar}}` | 06:40 | `wd01` |
-| `{{horaGym}}` | 18:35 — el ejercicio, hora y media, de lunes a viernes | `e1` |
-| `{{horaPlanMaestro}}` | 21:20 — media hora en la tarea de la fase | `wd11` |
-| `{{horaApp}}` | 22:35 — Construir esta app, media hora | `wd-app-pm` |
-| `{{horaRutinaNoche}}` | 23:05 — piel, minoxidil y suplementos, 15 min sin pantalla | `wd-pm` |
-| `{{horaDormir}}` | 23:40 — luz fuera | `wd21` |
+| `{{horaDespertar}}` | 06:00 | `wd01` |
+| `{{horaGym}}` | 15:00 — el ejercicio, hora y media, de lunes a viernes, después de comer | `e1` |
+| `{{horaPlanMaestro}}` | 22:00 — media hora: lo que dejó Didi, las solicitudes y la tarea de la fase | `wd11` |
+| `{{horaApp}}` | 15:30 — Construir esta app, media hora el sábado | `wd-app-pm` |
+| `{{horaRutinaNoche}}` | 22:30 — piel, minoxidil y suplementos, 15 min sin pantalla | `wd-pm` |
+| `{{horaDormir}}` | 23:00 — luz fuera | `wd21` |
 | `{{horasSueno}}` | 7 h — de `wd21` a `wd01` | derivada |
 
 El hábito «Dormir 7 h» (`habitos.js`) lleva su hora y su nombre escritos —son datos que Adán puede

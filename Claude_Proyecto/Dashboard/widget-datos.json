@@ -1,6 +1,6 @@
 {
  "v": 1,
- "exportado": "2026-12-25T22:39:46.650Z",
+ "exportado": "2026-12-25T23:00:37.193Z",
  "regla": "frase = frases[díaDelAño % frases.length]",
  "agenda": {
   "0": [
@@ -124,8 +124,8 @@
   ],
   "1": [
    {
-    "h": "06:40",
-    "f": "06:43",
+    "h": "06:00",
+    "f": "06:05",
     "t": "Despertar",
     "cat": "salud",
     "fijo": false,
@@ -133,8 +133,8 @@
     "pasos": 0
    },
    {
-    "h": "06:43",
-    "f": "06:53",
+    "h": "06:05",
+    "f": "06:15",
     "t": "Construir esta app",
     "cat": "aprender",
     "fijo": false,
@@ -142,17 +142,8 @@
     "pasos": 0
    },
    {
-    "h": "06:53",
-    "f": "07:33",
-    "t": "Rutina de la mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 10
-   },
-   {
-    "h": "07:33",
-    "f": "07:40",
+    "h": "06:15",
+    "f": "06:25",
     "t": "Vestirte",
     "cat": "descanso",
     "fijo": false,
@@ -160,49 +151,85 @@
     "pasos": 0
    },
    {
-    "h": "07:40",
-    "f": "08:30",
-    "t": "Didi rumbo a ALTEN",
+    "h": "06:25",
+    "f": "09:30",
+    "t": "Didi · pico de la mañana",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "08:30",
-    "f": "13:00",
-    "t": "ALTEN",
-    "cat": "trabajo",
-    "fijo": true,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "09:00",
-    "f": "09:20",
-    "t": "Mandar tu ahorro",
-    "cat": "admin",
+    "h": "09:30",
+    "f": "10:00",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
     "fijo": false,
     "gym": false,
-    "pasos": 0
+    "pasos": 10
    },
    {
-    "h": "13:00",
-    "f": "13:40",
-    "t": "Comprar comida",
+    "h": "10:00",
+    "f": "10:15",
+    "t": "Desayuno",
     "cat": "salud",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "13:40",
-    "f": "16:40",
-    "t": "ALTEN",
+    "h": "10:15",
+    "f": "12:00",
+    "t": "Búsqueda de trabajo",
     "cat": "trabajo",
-    "fijo": true,
+    "fijo": false,
+    "gym": false,
+    "pasos": 4
+   },
+   {
+    "h": "12:00",
+    "f": "14:00",
+    "t": "Estudio para entrevistas",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "14:00",
+    "f": "14:45",
+    "t": "Comida en casa",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
     "pasos": 0
+   },
+   {
+    "h": "14:45",
+    "f": "15:00",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "15:00",
+    "f": "16:30",
+    "t": "Espalda + Bíceps",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "16:30",
+    "f": "16:40",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
    },
    {
     "h": "16:40",
@@ -224,43 +251,25 @@
    },
    {
     "h": "18:00",
-    "f": "18:35",
-    "t": "Al gimnasio",
+    "f": "21:45",
+    "t": "Didi · pico de la tarde",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "18:35",
-    "f": "20:05",
-    "t": "Espalda + Bíceps",
-    "cat": "salud",
-    "fijo": false,
-    "gym": true,
-    "pasos": 0
-   },
-   {
-    "h": "20:05",
-    "f": "20:20",
-    "t": "Cambiarte",
+    "h": "21:45",
+    "f": "22:00",
+    "t": "Cena",
     "cat": "salud",
     "fijo": false,
     "gym": false,
-    "pasos": 1
+    "pasos": 2
    },
    {
-    "h": "20:20",
-    "f": "21:20",
-    "t": "Didi",
-    "cat": "admin",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "21:20",
-    "f": "21:50",
+    "h": "22:00",
+    "f": "22:30",
     "t": "Plan Maestro",
     "cat": "profundo",
     "fijo": false,
@@ -268,35 +277,8 @@
     "pasos": 0
    },
    {
-    "h": "21:50",
-    "f": "22:20",
-    "t": "Cena y comida de mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 2
-   },
-   {
-    "h": "22:20",
-    "f": "22:35",
-    "t": "Cierre del día",
-    "cat": "descanso",
-    "fijo": false,
-    "gym": false,
-    "pasos": 6
-   },
-   {
-    "h": "22:35",
-    "f": "23:05",
-    "t": "Construir esta app",
-    "cat": "aprender",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "23:05",
-    "f": "23:20",
+    "h": "22:30",
+    "f": "22:45",
     "t": "Rutina de la noche",
     "cat": "salud",
     "fijo": false,
@@ -304,7 +286,16 @@
     "pasos": 5
    },
    {
-    "h": "23:40",
+    "h": "22:45",
+    "f": "23:00",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "23:00",
     "f": null,
     "t": "Dormir",
     "cat": "salud",
@@ -315,8 +306,8 @@
   ],
   "2": [
    {
-    "h": "06:40",
-    "f": "06:43",
+    "h": "06:00",
+    "f": "06:05",
     "t": "Despertar",
     "cat": "salud",
     "fijo": false,
@@ -324,8 +315,8 @@
     "pasos": 0
    },
    {
-    "h": "06:43",
-    "f": "06:53",
+    "h": "06:05",
+    "f": "06:15",
     "t": "Construir esta app",
     "cat": "aprender",
     "fijo": false,
@@ -333,17 +324,8 @@
     "pasos": 0
    },
    {
-    "h": "06:53",
-    "f": "07:33",
-    "t": "Rutina de la mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 7
-   },
-   {
-    "h": "07:33",
-    "f": "07:40",
+    "h": "06:15",
+    "f": "06:25",
     "t": "Vestirte",
     "cat": "descanso",
     "fijo": false,
@@ -351,40 +333,85 @@
     "pasos": 0
    },
    {
-    "h": "07:40",
-    "f": "08:30",
-    "t": "Didi rumbo a ALTEN",
+    "h": "06:25",
+    "f": "09:30",
+    "t": "Didi · pico de la mañana",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "08:30",
-    "f": "13:00",
-    "t": "ALTEN",
-    "cat": "trabajo",
-    "fijo": true,
+    "h": "09:30",
+    "f": "10:00",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
-    "pasos": 0
+    "pasos": 7
    },
    {
-    "h": "13:00",
-    "f": "13:40",
-    "t": "Comprar comida",
+    "h": "10:00",
+    "f": "10:15",
+    "t": "Desayuno",
     "cat": "salud",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "13:40",
-    "f": "16:40",
-    "t": "ALTEN",
+    "h": "10:15",
+    "f": "12:00",
+    "t": "Búsqueda de trabajo",
     "cat": "trabajo",
-    "fijo": true,
+    "fijo": false,
+    "gym": false,
+    "pasos": 4
+   },
+   {
+    "h": "12:00",
+    "f": "14:00",
+    "t": "Estudio para entrevistas",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "14:00",
+    "f": "14:45",
+    "t": "Comida en casa",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
     "pasos": 0
+   },
+   {
+    "h": "14:45",
+    "f": "15:00",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "15:00",
+    "f": "16:30",
+    "t": "Piernas",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "16:30",
+    "f": "16:40",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
    },
    {
     "h": "16:40",
@@ -406,43 +433,25 @@
    },
    {
     "h": "18:00",
-    "f": "18:35",
-    "t": "Al gimnasio",
+    "f": "21:45",
+    "t": "Didi · pico de la tarde",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "18:35",
-    "f": "20:05",
-    "t": "Piernas",
-    "cat": "salud",
-    "fijo": false,
-    "gym": true,
-    "pasos": 0
-   },
-   {
-    "h": "20:05",
-    "f": "20:20",
-    "t": "Cambiarte",
+    "h": "21:45",
+    "f": "22:00",
+    "t": "Cena",
     "cat": "salud",
     "fijo": false,
     "gym": false,
-    "pasos": 1
+    "pasos": 2
    },
    {
-    "h": "20:20",
-    "f": "21:20",
-    "t": "Didi",
-    "cat": "admin",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "21:20",
-    "f": "21:50",
+    "h": "22:00",
+    "f": "22:30",
     "t": "Plan Maestro",
     "cat": "profundo",
     "fijo": false,
@@ -450,35 +459,8 @@
     "pasos": 0
    },
    {
-    "h": "21:50",
-    "f": "22:20",
-    "t": "Cena y comida de mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 2
-   },
-   {
-    "h": "22:20",
-    "f": "22:35",
-    "t": "Cierre del día",
-    "cat": "descanso",
-    "fijo": false,
-    "gym": false,
-    "pasos": 6
-   },
-   {
-    "h": "22:35",
-    "f": "23:05",
-    "t": "Negociar tu ingreso",
-    "cat": "aprender",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "23:05",
-    "f": "23:20",
+    "h": "22:30",
+    "f": "22:45",
     "t": "Rutina de la noche",
     "cat": "salud",
     "fijo": false,
@@ -486,7 +468,16 @@
     "pasos": 5
    },
    {
-    "h": "23:40",
+    "h": "22:45",
+    "f": "23:00",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "23:00",
     "f": null,
     "t": "Dormir",
     "cat": "salud",
@@ -497,8 +488,8 @@
   ],
   "3": [
    {
-    "h": "06:40",
-    "f": "06:43",
+    "h": "06:00",
+    "f": "06:05",
     "t": "Despertar",
     "cat": "salud",
     "fijo": false,
@@ -506,8 +497,8 @@
     "pasos": 0
    },
    {
-    "h": "06:43",
-    "f": "06:53",
+    "h": "06:05",
+    "f": "06:15",
     "t": "Construir esta app",
     "cat": "aprender",
     "fijo": false,
@@ -515,17 +506,8 @@
     "pasos": 0
    },
    {
-    "h": "06:53",
-    "f": "07:33",
-    "t": "Rutina de la mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 8
-   },
-   {
-    "h": "07:33",
-    "f": "07:40",
+    "h": "06:15",
+    "f": "06:25",
     "t": "Vestirte",
     "cat": "descanso",
     "fijo": false,
@@ -533,40 +515,85 @@
     "pasos": 0
    },
    {
-    "h": "07:40",
-    "f": "08:30",
-    "t": "Didi rumbo a ALTEN",
+    "h": "06:25",
+    "f": "09:30",
+    "t": "Didi · pico de la mañana",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "08:30",
-    "f": "13:00",
-    "t": "ALTEN",
-    "cat": "trabajo",
-    "fijo": true,
+    "h": "09:30",
+    "f": "10:00",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
-    "pasos": 0
+    "pasos": 8
    },
    {
-    "h": "13:00",
-    "f": "13:40",
-    "t": "Comprar comida",
+    "h": "10:00",
+    "f": "10:15",
+    "t": "Desayuno",
     "cat": "salud",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "13:40",
-    "f": "16:40",
-    "t": "ALTEN",
+    "h": "10:15",
+    "f": "12:00",
+    "t": "Búsqueda de trabajo",
     "cat": "trabajo",
-    "fijo": true,
+    "fijo": false,
+    "gym": false,
+    "pasos": 4
+   },
+   {
+    "h": "12:00",
+    "f": "14:00",
+    "t": "Estudio para entrevistas",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "14:00",
+    "f": "14:45",
+    "t": "Comida en casa",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
     "pasos": 0
+   },
+   {
+    "h": "14:45",
+    "f": "15:00",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "15:00",
+    "f": "16:30",
+    "t": "Condición",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "16:30",
+    "f": "16:40",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
    },
    {
     "h": "16:40",
@@ -588,43 +615,25 @@
    },
    {
     "h": "18:00",
-    "f": "18:35",
-    "t": "Al gimnasio",
+    "f": "21:45",
+    "t": "Didi · pico de la tarde",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "18:35",
-    "f": "20:05",
-    "t": "Condición",
-    "cat": "salud",
-    "fijo": false,
-    "gym": true,
-    "pasos": 0
-   },
-   {
-    "h": "20:05",
-    "f": "20:20",
-    "t": "Cambiarte",
+    "h": "21:45",
+    "f": "22:00",
+    "t": "Cena",
     "cat": "salud",
     "fijo": false,
     "gym": false,
-    "pasos": 1
+    "pasos": 2
    },
    {
-    "h": "20:20",
-    "f": "21:20",
-    "t": "Didi",
-    "cat": "admin",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "21:20",
-    "f": "21:50",
+    "h": "22:00",
+    "f": "22:30",
     "t": "Plan Maestro",
     "cat": "profundo",
     "fijo": false,
@@ -632,35 +641,8 @@
     "pasos": 0
    },
    {
-    "h": "21:50",
-    "f": "22:20",
-    "t": "Cena y comida de mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 2
-   },
-   {
-    "h": "22:20",
-    "f": "22:35",
-    "t": "Cierre del día",
-    "cat": "descanso",
-    "fijo": false,
-    "gym": false,
-    "pasos": 6
-   },
-   {
-    "h": "22:35",
-    "f": "23:05",
-    "t": "Construir esta app",
-    "cat": "aprender",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "23:05",
-    "f": "23:20",
+    "h": "22:30",
+    "f": "22:45",
     "t": "Rutina de la noche",
     "cat": "salud",
     "fijo": false,
@@ -668,7 +650,16 @@
     "pasos": 5
    },
    {
-    "h": "23:40",
+    "h": "22:45",
+    "f": "23:00",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "23:00",
     "f": null,
     "t": "Dormir",
     "cat": "salud",
@@ -679,8 +670,8 @@
   ],
   "4": [
    {
-    "h": "06:40",
-    "f": "06:43",
+    "h": "06:00",
+    "f": "06:05",
     "t": "Despertar",
     "cat": "salud",
     "fijo": false,
@@ -688,8 +679,8 @@
     "pasos": 0
    },
    {
-    "h": "06:43",
-    "f": "06:53",
+    "h": "06:05",
+    "f": "06:15",
     "t": "Construir esta app",
     "cat": "aprender",
     "fijo": false,
@@ -697,17 +688,8 @@
     "pasos": 0
    },
    {
-    "h": "06:53",
-    "f": "07:33",
-    "t": "Rutina de la mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 9
-   },
-   {
-    "h": "07:33",
-    "f": "07:40",
+    "h": "06:15",
+    "f": "06:25",
     "t": "Vestirte",
     "cat": "descanso",
     "fijo": false,
@@ -715,40 +697,85 @@
     "pasos": 0
    },
    {
-    "h": "07:40",
-    "f": "08:30",
-    "t": "Didi rumbo a ALTEN",
+    "h": "06:25",
+    "f": "09:30",
+    "t": "Didi · pico de la mañana",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "08:30",
-    "f": "13:00",
-    "t": "ALTEN",
-    "cat": "trabajo",
-    "fijo": true,
+    "h": "09:30",
+    "f": "10:00",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
-    "pasos": 0
+    "pasos": 9
    },
    {
-    "h": "13:00",
-    "f": "13:40",
-    "t": "Comprar comida",
+    "h": "10:00",
+    "f": "10:15",
+    "t": "Desayuno",
     "cat": "salud",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "13:40",
-    "f": "16:40",
-    "t": "ALTEN",
+    "h": "10:15",
+    "f": "12:00",
+    "t": "Búsqueda de trabajo",
     "cat": "trabajo",
-    "fijo": true,
+    "fijo": false,
+    "gym": false,
+    "pasos": 4
+   },
+   {
+    "h": "12:00",
+    "f": "14:00",
+    "t": "Estudio para entrevistas",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "14:00",
+    "f": "14:45",
+    "t": "Comida en casa",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
     "pasos": 0
+   },
+   {
+    "h": "14:45",
+    "f": "15:00",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "15:00",
+    "f": "16:30",
+    "t": "Pecho + Hombro + Tríceps",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "16:30",
+    "f": "16:40",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
    },
    {
     "h": "16:40",
@@ -770,43 +797,25 @@
    },
    {
     "h": "18:00",
-    "f": "18:35",
-    "t": "Al gimnasio",
+    "f": "21:45",
+    "t": "Didi · pico de la tarde",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "18:35",
-    "f": "20:05",
-    "t": "Pecho + Hombro + Tríceps",
-    "cat": "salud",
-    "fijo": false,
-    "gym": true,
-    "pasos": 0
-   },
-   {
-    "h": "20:05",
-    "f": "20:20",
-    "t": "Cambiarte",
+    "h": "21:45",
+    "f": "22:00",
+    "t": "Cena",
     "cat": "salud",
     "fijo": false,
     "gym": false,
-    "pasos": 1
+    "pasos": 2
    },
    {
-    "h": "20:20",
-    "f": "21:20",
-    "t": "Didi",
-    "cat": "admin",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "21:20",
-    "f": "21:50",
+    "h": "22:00",
+    "f": "22:30",
     "t": "Plan Maestro",
     "cat": "profundo",
     "fijo": false,
@@ -814,35 +823,8 @@
     "pasos": 0
    },
    {
-    "h": "21:50",
-    "f": "22:20",
-    "t": "Cena y comida de mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 2
-   },
-   {
-    "h": "22:20",
-    "f": "22:35",
-    "t": "Cierre del día",
-    "cat": "descanso",
-    "fijo": false,
-    "gym": false,
-    "pasos": 6
-   },
-   {
-    "h": "22:35",
-    "f": "23:05",
-    "t": "Finanzas",
-    "cat": "aprender",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "23:05",
-    "f": "23:20",
+    "h": "22:30",
+    "f": "22:45",
     "t": "Rutina de la noche",
     "cat": "salud",
     "fijo": false,
@@ -850,7 +832,16 @@
     "pasos": 5
    },
    {
-    "h": "23:40",
+    "h": "22:45",
+    "f": "23:00",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "23:00",
     "f": null,
     "t": "Dormir",
     "cat": "salud",
@@ -861,8 +852,8 @@
   ],
   "5": [
    {
-    "h": "06:40",
-    "f": "06:43",
+    "h": "06:00",
+    "f": "06:05",
     "t": "Despertar",
     "cat": "salud",
     "fijo": false,
@@ -870,8 +861,8 @@
     "pasos": 0
    },
    {
-    "h": "06:43",
-    "f": "06:53",
+    "h": "06:05",
+    "f": "06:15",
     "t": "Construir esta app",
     "cat": "aprender",
     "fijo": false,
@@ -879,17 +870,8 @@
     "pasos": 0
    },
    {
-    "h": "06:53",
-    "f": "07:33",
-    "t": "Rutina de la mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 8
-   },
-   {
-    "h": "07:33",
-    "f": "07:40",
+    "h": "06:15",
+    "f": "06:25",
     "t": "Vestirte",
     "cat": "descanso",
     "fijo": false,
@@ -897,40 +879,85 @@
     "pasos": 0
    },
    {
-    "h": "07:40",
-    "f": "08:30",
-    "t": "Didi rumbo a ALTEN",
+    "h": "06:25",
+    "f": "09:30",
+    "t": "Didi · pico de la mañana",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "08:30",
-    "f": "13:00",
-    "t": "ALTEN",
-    "cat": "trabajo",
-    "fijo": true,
+    "h": "09:30",
+    "f": "10:00",
+    "t": "Rutina de la mañana",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
-    "pasos": 0
+    "pasos": 8
    },
    {
-    "h": "13:00",
-    "f": "13:40",
-    "t": "Comprar comida",
+    "h": "10:00",
+    "f": "10:15",
+    "t": "Desayuno",
     "cat": "salud",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "13:40",
-    "f": "16:40",
-    "t": "ALTEN",
+    "h": "10:15",
+    "f": "12:00",
+    "t": "Búsqueda de trabajo",
     "cat": "trabajo",
-    "fijo": true,
+    "fijo": false,
+    "gym": false,
+    "pasos": 4
+   },
+   {
+    "h": "12:00",
+    "f": "14:00",
+    "t": "Estudio para entrevistas",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "14:00",
+    "f": "14:45",
+    "t": "Comida en casa",
+    "cat": "salud",
+    "fijo": false,
     "gym": false,
     "pasos": 0
+   },
+   {
+    "h": "14:45",
+    "f": "15:00",
+    "t": "Al gimnasio",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "15:00",
+    "f": "16:30",
+    "t": "Cardio largo + Core",
+    "cat": "salud",
+    "fijo": false,
+    "gym": true,
+    "pasos": 0
+   },
+   {
+    "h": "16:30",
+    "f": "16:40",
+    "t": "Cambiarte",
+    "cat": "salud",
+    "fijo": false,
+    "gym": false,
+    "pasos": 1
    },
    {
     "h": "16:40",
@@ -952,43 +979,25 @@
    },
    {
     "h": "18:00",
-    "f": "18:35",
-    "t": "Al gimnasio",
+    "f": "21:45",
+    "t": "Didi · pico de la tarde",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "18:35",
-    "f": "20:05",
-    "t": "Cardio largo + Core",
-    "cat": "salud",
-    "fijo": false,
-    "gym": true,
-    "pasos": 0
-   },
-   {
-    "h": "20:05",
-    "f": "20:20",
-    "t": "Cambiarte",
+    "h": "21:45",
+    "f": "22:00",
+    "t": "Cena",
     "cat": "salud",
     "fijo": false,
     "gym": false,
-    "pasos": 1
+    "pasos": 2
    },
    {
-    "h": "20:20",
-    "f": "21:20",
-    "t": "Didi",
-    "cat": "admin",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "21:20",
-    "f": "21:50",
+    "h": "22:00",
+    "f": "22:30",
     "t": "Plan Maestro",
     "cat": "profundo",
     "fijo": false,
@@ -996,35 +1005,8 @@
     "pasos": 0
    },
    {
-    "h": "21:50",
-    "f": "22:20",
-    "t": "Cena y comida de mañana",
-    "cat": "salud",
-    "fijo": false,
-    "gym": false,
-    "pasos": 2
-   },
-   {
-    "h": "22:20",
-    "f": "22:35",
-    "t": "Cierre del día",
-    "cat": "descanso",
-    "fijo": false,
-    "gym": false,
-    "pasos": 6
-   },
-   {
-    "h": "22:35",
-    "f": "23:05",
-    "t": "Construir esta app",
-    "cat": "aprender",
-    "fijo": false,
-    "gym": false,
-    "pasos": 0
-   },
-   {
-    "h": "23:05",
-    "f": "23:20",
+    "h": "22:30",
+    "f": "22:45",
     "t": "Rutina de la noche",
     "cat": "salud",
     "fijo": false,
@@ -1032,7 +1014,16 @@
     "pasos": 5
    },
    {
-    "h": "23:40",
+    "h": "22:45",
+    "f": "23:00",
+    "t": "Cierre del día",
+    "cat": "descanso",
+    "fijo": false,
+    "gym": false,
+    "pasos": 6
+   },
+   {
+    "h": "23:00",
     "f": null,
     "t": "Dormir",
     "cat": "salud",
@@ -1043,8 +1034,8 @@
   ],
   "6": [
    {
-    "h": "07:00",
-    "f": "07:18",
+    "h": "08:00",
+    "f": "08:15",
     "t": "Despertar",
     "cat": "salud",
     "fijo": false,
@@ -1052,8 +1043,8 @@
     "pasos": 0
    },
    {
-    "h": "07:18",
-    "f": "07:35",
+    "h": "08:15",
+    "f": "08:30",
     "t": "Desayuno",
     "cat": "salud",
     "fijo": false,
@@ -1061,8 +1052,8 @@
     "pasos": 0
    },
    {
-    "h": "07:35",
-    "f": "09:05",
+    "h": "08:30",
+    "f": "10:00",
     "t": "Brazos + Pecho",
     "cat": "salud",
     "fijo": false,
@@ -1070,8 +1061,8 @@
     "pasos": 0
    },
    {
-    "h": "09:05",
-    "f": "09:45",
+    "h": "10:00",
+    "f": "10:30",
     "t": "Rutina de la mañana",
     "cat": "salud",
     "fijo": false,
@@ -1079,10 +1070,28 @@
     "pasos": 7
    },
    {
-    "h": "09:45",
+    "h": "10:30",
+    "f": "12:00",
+    "t": "Simulacro de entrevista",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 3
+   },
+   {
+    "h": "12:00",
+    "f": "12:30",
+    "t": "Negociar tu ingreso",
+    "cat": "aprender",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "12:30",
     "f": "14:00",
-    "t": "Didi",
-    "cat": "admin",
+    "t": "Tiempo libre",
+    "cat": "descanso",
     "fijo": false,
     "gym": false,
     "pasos": 0
@@ -1098,6 +1107,15 @@
    },
    {
     "h": "14:40",
+    "f": "14:50",
+    "t": "Apartar tus fijos",
+    "cat": "admin",
+    "fijo": false,
+    "gym": false,
+    "pasos": 0
+   },
+   {
+    "h": "14:50",
     "f": "15:30",
     "t": "Revisión semanal",
     "cat": "admin",
@@ -1107,25 +1125,25 @@
    },
    {
     "h": "15:30",
-    "f": "17:00",
-    "t": "Tiempo libre",
-    "cat": "descanso",
+    "f": "16:00",
+    "t": "Construir esta app",
+    "cat": "aprender",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
     "h": "17:00",
-    "f": "22:00",
-    "t": "Didi",
+    "f": "23:00",
+    "t": "Didi · la noche del sábado",
     "cat": "admin",
     "fijo": false,
     "gym": false,
     "pasos": 0
    },
    {
-    "h": "22:00",
-    "f": "22:20",
+    "h": "23:00",
+    "f": "23:20",
     "t": "Cena",
     "cat": "salud",
     "fijo": false,
@@ -1133,8 +1151,8 @@
     "pasos": 0
    },
    {
-    "h": "22:20",
-    "f": "22:35",
+    "h": "23:20",
+    "f": "23:35",
     "t": "Rutina de la noche",
     "cat": "salud",
     "fijo": false,
@@ -1142,7 +1160,7 @@
     "pasos": 3
    },
    {
-    "h": "23:00",
+    "h": "23:40",
     "f": null,
     "t": "Dormir",
     "cat": "salud",
@@ -1849,7 +1867,7 @@
   "1": [
    {
     "id": "wd-am-lav",
-    "h": "06:53",
+    "h": "09:30",
     "t": "Rutina de la mañana",
     "pasos": [
      {
@@ -1925,8 +1943,113 @@
     ]
    },
    {
+    "id": "wd07",
+    "h": "10:15",
+    "t": "Búsqueda de trabajo",
+    "pasos": [
+     {
+      "id": "bt1",
+      "sec": "",
+      "t": "software automotriz, en México o remoto",
+      "m": "5 solicitudes nuevas",
+      "aviso": false
+     },
+     {
+      "id": "bt2",
+      "sec": "",
+      "t": "2 mensajes a ingenieros o reclutadores de las",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt3",
+      "sec": "",
+      "t": "Contesta y da seguimiento a lo que ya mandaste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt4",
+      "sec": "",
+      "t": "la meta es 25 solicitudes y 2 entrevistas por semana",
+      "m": "Anota cada solicitud y cada entrevista",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd12c",
+    "h": "12:00",
+    "t": "Estudio para entrevistas",
+    "pasos": [
+     {
+      "id": "en1",
+      "sec": "",
+      "t": "el siguiente tema de «Tu preparación, hoy»",
+      "m": "60 min",
+      "aviso": false
+     },
+     {
+      "id": "en2",
+      "sec": "",
+      "t": "un problema de código en Python",
+      "m": "45 min",
+      "aviso": false
+     },
+     {
+      "id": "en3",
+      "sec": "",
+      "t": "una historia de un logro tuyo en ALTEN: la situación",
+      "m": "15 min",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "22:30",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
     "id": "wd-cierre",
-    "h": "22:20",
+    "h": "22:45",
     "t": "Cierre del día",
     "pasos": [
      {
@@ -1968,48 +2091,6 @@
       "id": "wd19b",
       "sec": "Plan de mañana",
       "t": "Anota 4 tareas más chicas para mañana",
-      "m": "",
-      "aviso": false
-     }
-    ]
-   },
-   {
-    "id": "wd-pm",
-    "h": "23:05",
-    "t": "Rutina de la noche",
-    "pasos": [
-     {
-      "id": "wd17a",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Limpiador Espumoso (verde)",
-      "m": "Limpiador",
-      "aviso": false
-     },
-     {
-      "id": "wd17b",
-      "sec": "Piel y minoxidil",
-      "t": "Differin Adapaleno 0.1% Gel",
-      "m": "Retinoide, con la cara bien seca",
-      "aviso": false
-     },
-     {
-      "id": "wd17c",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Loción Hidratante Facial PM",
-      "m": "Hidratante, encima y sin esperar",
-      "aviso": false
-     },
-     {
-      "id": "wd18",
-      "sec": "Piel y minoxidil",
-      "t": "Minoxidil 5% NR-11 5 atomizaciones",
-      "m": "",
-      "aviso": false
-     },
-     {
-      "id": "wdSupPm2",
-      "sec": "Suplementos",
-      "t": "Proteína Whey",
       "m": "",
       "aviso": false
      }
@@ -2019,7 +2100,7 @@
   "2": [
    {
     "id": "wd-am-co",
-    "h": "06:53",
+    "h": "09:30",
     "t": "Rutina de la mañana",
     "pasos": [
      {
@@ -2074,8 +2155,113 @@
     ]
    },
    {
+    "id": "wd07",
+    "h": "10:15",
+    "t": "Búsqueda de trabajo",
+    "pasos": [
+     {
+      "id": "bt1",
+      "sec": "",
+      "t": "software automotriz, en México o remoto",
+      "m": "5 solicitudes nuevas",
+      "aviso": false
+     },
+     {
+      "id": "bt2",
+      "sec": "",
+      "t": "2 mensajes a ingenieros o reclutadores de las",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt3",
+      "sec": "",
+      "t": "Contesta y da seguimiento a lo que ya mandaste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt4",
+      "sec": "",
+      "t": "la meta es 25 solicitudes y 2 entrevistas por semana",
+      "m": "Anota cada solicitud y cada entrevista",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd12c",
+    "h": "12:00",
+    "t": "Estudio para entrevistas",
+    "pasos": [
+     {
+      "id": "en1",
+      "sec": "",
+      "t": "el siguiente tema de «Tu preparación, hoy»",
+      "m": "60 min",
+      "aviso": false
+     },
+     {
+      "id": "en2",
+      "sec": "",
+      "t": "un problema de código en Python",
+      "m": "45 min",
+      "aviso": false
+     },
+     {
+      "id": "en3",
+      "sec": "",
+      "t": "una historia de un logro tuyo en ALTEN: la situación",
+      "m": "15 min",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "22:30",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
     "id": "wd-cierre",
-    "h": "22:20",
+    "h": "22:45",
     "t": "Cierre del día",
     "pasos": [
      {
@@ -2121,54 +2307,12 @@
       "aviso": false
      }
     ]
-   },
-   {
-    "id": "wd-pm",
-    "h": "23:05",
-    "t": "Rutina de la noche",
-    "pasos": [
-     {
-      "id": "wd17a",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Limpiador Espumoso (verde)",
-      "m": "Limpiador",
-      "aviso": false
-     },
-     {
-      "id": "wd17b",
-      "sec": "Piel y minoxidil",
-      "t": "Differin Adapaleno 0.1% Gel",
-      "m": "Retinoide, con la cara bien seca",
-      "aviso": false
-     },
-     {
-      "id": "wd17c",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Loción Hidratante Facial PM",
-      "m": "Hidratante, encima y sin esperar",
-      "aviso": false
-     },
-     {
-      "id": "wd18",
-      "sec": "Piel y minoxidil",
-      "t": "Minoxidil 5% NR-11 5 atomizaciones",
-      "m": "",
-      "aviso": false
-     },
-     {
-      "id": "wdSupPm2",
-      "sec": "Suplementos",
-      "t": "Proteína Whey",
-      "m": "",
-      "aviso": false
-     }
-    ]
    }
   ],
   "3": [
    {
     "id": "wd-am-co-35",
-    "h": "06:53",
+    "h": "09:30",
     "t": "Rutina de la mañana",
     "pasos": [
      {
@@ -2230,8 +2374,113 @@
     ]
    },
    {
+    "id": "wd07",
+    "h": "10:15",
+    "t": "Búsqueda de trabajo",
+    "pasos": [
+     {
+      "id": "bt1",
+      "sec": "",
+      "t": "software automotriz, en México o remoto",
+      "m": "5 solicitudes nuevas",
+      "aviso": false
+     },
+     {
+      "id": "bt2",
+      "sec": "",
+      "t": "2 mensajes a ingenieros o reclutadores de las",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt3",
+      "sec": "",
+      "t": "Contesta y da seguimiento a lo que ya mandaste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt4",
+      "sec": "",
+      "t": "la meta es 25 solicitudes y 2 entrevistas por semana",
+      "m": "Anota cada solicitud y cada entrevista",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd12c",
+    "h": "12:00",
+    "t": "Estudio para entrevistas",
+    "pasos": [
+     {
+      "id": "en1",
+      "sec": "",
+      "t": "el siguiente tema de «Tu preparación, hoy»",
+      "m": "60 min",
+      "aviso": false
+     },
+     {
+      "id": "en2",
+      "sec": "",
+      "t": "un problema de código en Python",
+      "m": "45 min",
+      "aviso": false
+     },
+     {
+      "id": "en3",
+      "sec": "",
+      "t": "una historia de un logro tuyo en ALTEN: la situación",
+      "m": "15 min",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "22:30",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
     "id": "wd-cierre",
-    "h": "22:20",
+    "h": "22:45",
     "t": "Cierre del día",
     "pasos": [
      {
@@ -2277,54 +2526,12 @@
       "aviso": false
      }
     ]
-   },
-   {
-    "id": "wd-pm",
-    "h": "23:05",
-    "t": "Rutina de la noche",
-    "pasos": [
-     {
-      "id": "wd17a",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Limpiador Espumoso (verde)",
-      "m": "Limpiador",
-      "aviso": false
-     },
-     {
-      "id": "wd17b",
-      "sec": "Piel y minoxidil",
-      "t": "Differin Adapaleno 0.1% Gel",
-      "m": "Retinoide, con la cara bien seca",
-      "aviso": false
-     },
-     {
-      "id": "wd17c",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Loción Hidratante Facial PM",
-      "m": "Hidratante, encima y sin esperar",
-      "aviso": false
-     },
-     {
-      "id": "wd18",
-      "sec": "Piel y minoxidil",
-      "t": "Minoxidil 5% NR-11 5 atomizaciones",
-      "m": "",
-      "aviso": false
-     },
-     {
-      "id": "wdSupPm2",
-      "sec": "Suplementos",
-      "t": "Proteína Whey",
-      "m": "",
-      "aviso": false
-     }
-    ]
    }
   ],
   "4": [
    {
     "id": "wd-am-lav-4",
-    "h": "06:53",
+    "h": "09:30",
     "t": "Rutina de la mañana",
     "pasos": [
      {
@@ -2393,8 +2600,113 @@
     ]
    },
    {
+    "id": "wd07",
+    "h": "10:15",
+    "t": "Búsqueda de trabajo",
+    "pasos": [
+     {
+      "id": "bt1",
+      "sec": "",
+      "t": "software automotriz, en México o remoto",
+      "m": "5 solicitudes nuevas",
+      "aviso": false
+     },
+     {
+      "id": "bt2",
+      "sec": "",
+      "t": "2 mensajes a ingenieros o reclutadores de las",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt3",
+      "sec": "",
+      "t": "Contesta y da seguimiento a lo que ya mandaste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt4",
+      "sec": "",
+      "t": "la meta es 25 solicitudes y 2 entrevistas por semana",
+      "m": "Anota cada solicitud y cada entrevista",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd12c",
+    "h": "12:00",
+    "t": "Estudio para entrevistas",
+    "pasos": [
+     {
+      "id": "en1",
+      "sec": "",
+      "t": "el siguiente tema de «Tu preparación, hoy»",
+      "m": "60 min",
+      "aviso": false
+     },
+     {
+      "id": "en2",
+      "sec": "",
+      "t": "un problema de código en Python",
+      "m": "45 min",
+      "aviso": false
+     },
+     {
+      "id": "en3",
+      "sec": "",
+      "t": "una historia de un logro tuyo en ALTEN: la situación",
+      "m": "15 min",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "22:30",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
     "id": "wd-cierre",
-    "h": "22:20",
+    "h": "22:45",
     "t": "Cierre del día",
     "pasos": [
      {
@@ -2440,54 +2752,12 @@
       "aviso": false
      }
     ]
-   },
-   {
-    "id": "wd-pm",
-    "h": "23:05",
-    "t": "Rutina de la noche",
-    "pasos": [
-     {
-      "id": "wd17a",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Limpiador Espumoso (verde)",
-      "m": "Limpiador",
-      "aviso": false
-     },
-     {
-      "id": "wd17b",
-      "sec": "Piel y minoxidil",
-      "t": "Differin Adapaleno 0.1% Gel",
-      "m": "Retinoide, con la cara bien seca",
-      "aviso": false
-     },
-     {
-      "id": "wd17c",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Loción Hidratante Facial PM",
-      "m": "Hidratante, encima y sin esperar",
-      "aviso": false
-     },
-     {
-      "id": "wd18",
-      "sec": "Piel y minoxidil",
-      "t": "Minoxidil 5% NR-11 5 atomizaciones",
-      "m": "",
-      "aviso": false
-     },
-     {
-      "id": "wdSupPm2",
-      "sec": "Suplementos",
-      "t": "Proteína Whey",
-      "m": "",
-      "aviso": false
-     }
-    ]
    }
   ],
   "5": [
    {
     "id": "wd-am-co-35",
-    "h": "06:53",
+    "h": "09:30",
     "t": "Rutina de la mañana",
     "pasos": [
      {
@@ -2549,8 +2819,113 @@
     ]
    },
    {
+    "id": "wd07",
+    "h": "10:15",
+    "t": "Búsqueda de trabajo",
+    "pasos": [
+     {
+      "id": "bt1",
+      "sec": "",
+      "t": "software automotriz, en México o remoto",
+      "m": "5 solicitudes nuevas",
+      "aviso": false
+     },
+     {
+      "id": "bt2",
+      "sec": "",
+      "t": "2 mensajes a ingenieros o reclutadores de las",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt3",
+      "sec": "",
+      "t": "Contesta y da seguimiento a lo que ya mandaste",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "bt4",
+      "sec": "",
+      "t": "la meta es 25 solicitudes y 2 entrevistas por semana",
+      "m": "Anota cada solicitud y cada entrevista",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd12c",
+    "h": "12:00",
+    "t": "Estudio para entrevistas",
+    "pasos": [
+     {
+      "id": "en1",
+      "sec": "",
+      "t": "el siguiente tema de «Tu preparación, hoy»",
+      "m": "60 min",
+      "aviso": false
+     },
+     {
+      "id": "en2",
+      "sec": "",
+      "t": "un problema de código en Python",
+      "m": "45 min",
+      "aviso": false
+     },
+     {
+      "id": "en3",
+      "sec": "",
+      "t": "una historia de un logro tuyo en ALTEN: la situación",
+      "m": "15 min",
+      "aviso": false
+     }
+    ]
+   },
+   {
+    "id": "wd-pm",
+    "h": "22:30",
+    "t": "Rutina de la noche",
+    "pasos": [
+     {
+      "id": "wd17a",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Limpiador Espumoso (verde)",
+      "m": "Limpiador",
+      "aviso": false
+     },
+     {
+      "id": "wd17b",
+      "sec": "Piel y minoxidil",
+      "t": "Differin Adapaleno 0.1% Gel",
+      "m": "Retinoide, con la cara bien seca",
+      "aviso": false
+     },
+     {
+      "id": "wd17c",
+      "sec": "Piel y minoxidil",
+      "t": "CeraVe Loción Hidratante Facial PM",
+      "m": "Hidratante, encima y sin esperar",
+      "aviso": false
+     },
+     {
+      "id": "wd18",
+      "sec": "Piel y minoxidil",
+      "t": "Minoxidil 5% NR-11 5 atomizaciones",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "wdSupPm2",
+      "sec": "Suplementos",
+      "t": "Proteína Whey",
+      "m": "",
+      "aviso": false
+     }
+    ]
+   },
+   {
     "id": "wd-cierre",
-    "h": "22:20",
+    "h": "22:45",
     "t": "Cierre del día",
     "pasos": [
      {
@@ -2596,54 +2971,12 @@
       "aviso": false
      }
     ]
-   },
-   {
-    "id": "wd-pm",
-    "h": "23:05",
-    "t": "Rutina de la noche",
-    "pasos": [
-     {
-      "id": "wd17a",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Limpiador Espumoso (verde)",
-      "m": "Limpiador",
-      "aviso": false
-     },
-     {
-      "id": "wd17b",
-      "sec": "Piel y minoxidil",
-      "t": "Differin Adapaleno 0.1% Gel",
-      "m": "Retinoide, con la cara bien seca",
-      "aviso": false
-     },
-     {
-      "id": "wd17c",
-      "sec": "Piel y minoxidil",
-      "t": "CeraVe Loción Hidratante Facial PM",
-      "m": "Hidratante, encima y sin esperar",
-      "aviso": false
-     },
-     {
-      "id": "wd18",
-      "sec": "Piel y minoxidil",
-      "t": "Minoxidil 5% NR-11 5 atomizaciones",
-      "m": "",
-      "aviso": false
-     },
-     {
-      "id": "wdSupPm2",
-      "sec": "Suplementos",
-      "t": "Proteína Whey",
-      "m": "",
-      "aviso": false
-     }
-    ]
    }
   ],
   "6": [
    {
     "id": "sa-am",
-    "h": "09:05",
+    "h": "10:00",
     "t": "Rutina de la mañana",
     "pasos": [
      {
@@ -2698,8 +3031,36 @@
     ]
    },
    {
+    "id": "sa-sim",
+    "h": "10:30",
+    "t": "Simulacro de entrevista",
+    "pasos": [
+     {
+      "id": "sim1",
+      "sec": "",
+      "t": "45 min de entrevista técnica",
+      "m": "",
+      "aviso": false
+     },
+     {
+      "id": "sim2",
+      "sec": "",
+      "t": "«háblame de ti», «¿por qué saliste de ALTEN?» y",
+      "m": "20 min de conducta",
+      "aviso": false
+     },
+     {
+      "id": "sim3",
+      "sec": "",
+      "t": "lo que no salió, al plan de estudio de la semana",
+      "m": "25 min",
+      "aviso": false
+     }
+    ]
+   },
+   {
     "id": "sa-pm",
-    "h": "22:20",
+    "h": "23:20",
     "t": "Rutina de la noche",
     "pasos": [
      {

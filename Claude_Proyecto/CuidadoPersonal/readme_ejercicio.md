@@ -70,7 +70,7 @@ de verdad—. Lo vigila el control 67.
 A la medida de las tres metas de Adán (2026-10-10: *"miércoles de natación ya no existe, redefine mi
 rutina sabiendo lo que quiero lograr: mejor condición física, bajar grasa en panza, aumentar masa
 muscular en brazos"*). `S.rutina` indexado por día (0 = domingo). El bloque es de hora y media entre semana (de
-18:35 a 20:05, tras el CENLEX, y sin ducha: te cambias en 15 minutos) y el sábado (de 07:35 a 09:05); cada día llena
+15:00 a 16:30, después de comer y antes del CENLEX) y el sábado (de 08:30 a 10:00); cada día llena
 de 48 a 62 minutos según la estimación de la propia app (`ejMinSerie`).
 
 **La base de cada día** (Adán, 27-oct-2026: *"en caminadora siempre de inicio en todos los días"*, y el abdomen al

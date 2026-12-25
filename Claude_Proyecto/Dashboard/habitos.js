@@ -86,18 +86,23 @@
   const SEMILLA = [
     /* `flex:true`: toca de lunes a viernes, pero se puede marcar cualquier día.
        Adán rompe la rutina a veces y lo hace en fin de semana; ese extra suma. */
-    { id:'app',    nombre:'Construir esta app',     ancla:'10 min antes de arrancar · y de 22:35 a 23:05 lun, mié y vie', hora:'06:43', color:'#22d3ee', ico:'codigo', dow:[1,2,3,4,5], flex:true,
+    { id:'app',    nombre:'Construir esta app',     ancla:'10 min antes de arrancar · y el sábado de 15:30 a 16:00', hora:'06:05', color:'#22d3ee', ico:'codigo', dow:[1,2,3,4,5], flex:true,
       pasos:[
-        'Por la mañana, 10 min: abre el proyecto y anota UNA mejora concreta para hoy.',
-        'De {{horaApp}} a {{horaRutinaNoche}}: constrúyela, pruébala en el navegador y súbela a GitHub. Es la última pantalla del día.',
-        'Si no cabe en 30 min, pártela. Lo que suba hoy tiene que funcionar; lo demás espera a mañana, no al sueño.'
+        'Por la mañana, 10 min: abre el proyecto y anota UNA mejora concreta.',
+        'El sábado, de {{horaApp}} a las 16:00: constrúyela, pruébala en el navegador y súbela a GitHub.',
+        'Si no cabe en media hora, pártela: entre semana mandan la búsqueda de trabajo y el estudio para entrevistas.'
       ] },
+    /* La búsqueda de trabajo y el estudio para entrevistas (Adán, 25-dic-2026: "arma un plan para rehacer mi rutina y poder
+       encontrar trabajo, estudiar para entrevistas y trabajar de Didi"). Van en horario de oficina, entre los dos bloques de
+       Didi; la ficha enseña los pasos de su bloque de la rutina (`rutina`). */
+    { id:'busqueda', nombre:'5 solicitudes de trabajo', ancla:'Después del desayuno · en horario de oficina', hora:'10:15', color:'#00e0c0', ico:'diana', dow:[1,2,3,4,5], flex:true, rutina:'wd07' },
+    { id:'entrev', nombre:'Estudio para entrevistas · 2 h', ancla:'Después de la búsqueda · un tema, un problema y una historia', hora:'12:00', color:'#3b82f6', ico:'chip', dow:[1,2,3,4,5], flex:true, rutina:'wd12c' },
     /* Sustituyó al CT-GenAI en el mismo hueco (Adán, 21-sep-2026: "quita lo de genAI y en su lugar pon hacer post en
        LinkedIn de Aeroresinas"), y desde el 21-oct-2026 son las dos empresas de su papá, en LinkedIn y en Facebook: "no
        dejes de lado lo de publicar en LinkedIn o FB acerca de la empresa de mi papá de reparar helicópteros y vender
        helicópteros a escala… si llega un cliente, nos ahorraremos mucho tiempo y ganaremos mucho dinero". Los posts salen
        listos de la app Posts; el plan de cada fase lo pide (`m1-4`). Lunes, miércoles y viernes, con `flex`. */
-    { id:'linkedin', nombre:'Posts del negocio de tu papá', ancla:'Al llegar a ALTEN, antes del correo · 20 min', hora:'08:30', color:'#4ade80', ico:'pluma', dow:[1,3,5], flex:true,
+    { id:'linkedin', nombre:'Posts del negocio de tu papá', ancla:'Al cerrar la búsqueda de trabajo · 20 min', hora:'11:40', color:'#4ade80', ico:'pluma', dow:[1,3,5], flex:true,
       pasos:[
         'Abre Posts: trae listo el post de hoy de Aeroresinas —reparación de helicópteros— y el de Heliescala —helicópteros a escala—.',
         'Publica los dos en LinkedIn —en la página de cada empresa, y compártelos desde el perfil de tu papá— y su versión corta en Facebook.',
@@ -106,18 +111,18 @@
       ] },
     { id:'ale',    nombre:'Clase de alemán',        ancla:'CENLEX · ESCA Santo Tomás, hasta las 18:00',  hora:'17:00', color:'#ffd93d', ico:'habla',  dow:[1,2,3,4,5],
       pasos:[
-        'Sales de ALTEN a las 16:40 y manejas unos 20 min al CENLEX.',
+        'Del gimnasio sales a las 16:40 y manejas unos 20 min al CENLEX.',
         'Clase de 17:00 a 18:00 · vas por el Kapitel {{kapitelAleman}}.',
         'Lleva anotadas las 3 palabras que no te salieron en la clase anterior.',
-        'A las 18:00, del CENLEX al gimnasio: unos 35 min.'
+        'A las 18:00, del CENLEX directo a Didi: es la hora pico de la tarde.'
       ] },
     /* `gym:true`: la ficha lee el día de GYM_RUTINA_DEFAULT que toca hoy (nombre y
        foco) en vez de copiarlo aquí. El detalle de cada ejercicio vive en Ejercicio. Toca los días
        con sesión de esa rutina —de lunes a sábado; el domingo es descanso—: el control 35 del
        verificador los compara. */
-    { id:'gym',    nombre:'Gimnasio',               ancla:'Tras el CENLEX · el sábado a las 07:35',      hora:'18:35', color:'#ff8a3d', ico:'pesa',   dow:[1,2,3,4,5,6], gym:true,
+    { id:'gym',    nombre:'Gimnasio',               ancla:'Después de comer · el sábado a las 08:30',   hora:'15:00', color:'#ff8a3d', ico:'pesa',   dow:[1,2,3,4,5,6], gym:true,
       pasos:['Series, reps y peso de cada ejercicio: en Ejercicio, en la barra de arriba.'] },
-    { id:'fase0',  nombre:'Plan Maestro · 30 min',  ancla:'La tarea de la fase que te toca',          hora:'21:20', color:'#8b5cf6', ico:'diana',  dow:[1,2,3,4,5], flex:true,
+    { id:'fase0',  nombre:'Plan Maestro · 30 min',  ancla:'La tarea de la fase que te toca',          hora:'22:00', color:'#8b5cf6', ico:'diana',  dow:[1,2,3,4,5], flex:true,
       pasos:[
         'Media hora en la tarea de la fase que te toca: la que el tablero del Plan Maestro marca con «Te toca» y Mi Día enseña al abrir el bloque.',
         'Lunes, miércoles y jueves, los primeros 15 minutos son del CT-GenAI: un objetivo del syllabus.',
@@ -126,10 +131,10 @@
       ] },
     /* `rutina` + `sec`: la ficha enseña las subtareas de ese bloque de RUTINA_TASKS,
        solo la sección indicada. Aquí, la lectura del cierre del día. */
-    { id:'leer',   nombre:'Leer 10 páginas',        ancla:'En el cierre del día',                        hora:'22:20', color:'#b06eff', ico:'libro',  dow:'todos', rutina:'wd-cierre', sec:'Lectura',
+    { id:'leer',   nombre:'Leer 10 páginas',        ancla:'En el cierre del día',                        hora:'22:45', color:'#b06eff', ico:'libro',  dow:'todos', rutina:'wd-cierre', sec:'Lectura',
       pasos:['10 páginas, unos 10 minutos: es la lectura del cierre del día, que dura 15.'] },
-    { id:'piel',   nombre:'Rutina de la noche',     ancla:'Piel, minoxidil y suplementos',               hora:'23:05', color:'#fb7185', ico:'chispa', dow:'todos', rutina:'wd-pm' },
-    { id:'sueno',  nombre:'Dormir 7 h',             ancla:'Luz fuera a las 23:40',                       hora:'23:40', color:'#818cf8', ico:'luna',   dow:'todos',
+    { id:'piel',   nombre:'Rutina de la noche',     ancla:'Piel, minoxidil y suplementos',               hora:'22:30', color:'#fb7185', ico:'chispa', dow:'todos', rutina:'wd-pm' },
+    { id:'sueno',  nombre:'Dormir 7 h',             ancla:'Luz fuera a las 23:00',                       hora:'23:00', color:'#818cf8', ico:'luna',   dow:'todos',
       pasos:[
         'Pantallas fuera a las {{horaRutinaNoche}}: la rutina de la noche va sin celular, y lo que queda hasta la luz fuera es para que se seque el minoxidil.',
         'Luz fuera a las {{horaDormir}}: son {{horasSueno}} hasta las {{horaDespertar}}, justo el mínimo. Cada media hora que te pases se nota al día siguiente.',
@@ -140,8 +145,8 @@
     { id:'agua',   nombre:'Agua · 3 litros',        ancla:'Botella llena al salir',                      hora:'',      color:'#00b8d9', ico:'gota',   dow:'todos', meta:3,
       pasos:[
         'Litro 1: la botella llena al salir de casa, terminada antes de comer.',
-        'Litro 2: en ALTEN por la tarde, antes de salir al CENLEX.',
-        'Litro 3: entre el gimnasio y la cena.',
+        'Litro 2: después de comer, antes del gimnasio.',
+        'Litro 3: en Didi por la tarde, con la botella en el auto.',
         'Marca un litro cada vez que termines la botella: tres toques y el día está.'
       ] },
     /* «Cero alcohol»: la cadena que no se rompe. Sostiene la meta de conducta del plan común (cero alcohol); su
@@ -159,7 +164,7 @@
      La regla de todas: lo que Adán editó a mano manda. Un hábito se considera
      "suyo" si su nombre o su anclaje no son los que le puso la semilla anterior
      — entonces se le añade solo lo nuevo (la hora) y no se le toca nada más. */
-  const MIG = 14;
+  const MIG = 15;
   const RETIRADOS = { 2: ['azucar', 'gasto'], 3: ['pasos'], 4: ['snooze', 'diario'], 5: ['nata'], 7: ['genai', 'medi'] };
   /* Los días que traía la semilla anterior. La migración 11 le devuelve el miércoles al Gimnasio:
      era natación, y desde el 10-oct-2026 son intervalos en el gym (Adán, 15-oct-2026: "aparece que no
@@ -168,7 +173,7 @@
   const DOW_PREVIOS = { gym: [[1, 2, 4, 5, 6]] };
   /* Lo que decía la semilla anterior de cada hábito, para saber si Adán lo tocó */
   const PREVIO = {
-    gym:   [['Gimnasio', '19:00 · después de comer'], ['Gimnasio', 'Tras el CENLEX · el sábado a las 07:35']],
+    gym:   [['Gimnasio', '19:00 · después de comer'], ['Gimnasio', 'Tras el CENLEX · el sábado a las 07:35']],  /* migración 15: sin ALTEN, a las 15:00 */
     nata:  [['Natación', 'Miércoles, 20:00'], ['Natación', 'Alberca del Fitsi Buenavista']],
     app:   [['Construir esta app', '10 min antes de arrancar · y de 23:30 a 00:00'], ['Construir esta app', '10 min antes de arrancar · y de 22:30 a 23:00'],
             ['Construir esta app', '10 min antes de arrancar · y de 22:35 a 23:05 lun, mié y vie']],
@@ -176,7 +181,7 @@
             ['Plan Maestro · 1h15', 'La tarea de la fase que toca esta semana'], ['Plan Maestro · 1 h', 'La tarea de la fase que te toca'],
             ['Plan Maestro · 30 min', 'La tarea de la fase que te toca']],
     ale:   [['Alemán · 15 min', 'Antes del café'], ['Clase de alemán', 'CENLEX · ESCA Santo Tomás, hasta las 18:00']],
-    linkedin: [['Post de Aeroresinas en LinkedIn', 'Al llegar a ALTEN, antes del correo · 20 min']],
+    linkedin: [['Post de Aeroresinas en LinkedIn', 'Al llegar a ALTEN, antes del correo · 20 min'], ['Posts del negocio de tu papá', 'Al llegar a ALTEN, antes del correo · 20 min']],
     leer:  [['Leer 10 páginas', 'Al acostarme'], ['Leer 10 páginas', 'En el cierre del día']],
     sueno: [['Dormir 7 h', 'Luz fuera a las 23:40'], ['Dormir 7 h', 'Apagar pantallas al cerrar la app']],
     agua:  [['Agua · 3 litros', 'Botella llena al salir'], ['3 litros de agua', 'Botella llena al salir']],
@@ -207,12 +212,25 @@
     ale:   [['Sales de ALTEN a las 16:40 y manejas unos 20 min al CENLEX.',
              'Clase de 17:00 a 18:00 · vas por el Kapitel {{kapitelAleman}}.',
              'Lleva anotadas las 3 palabras que no te salieron en la clase anterior.',
-             'A las 18:00, del CENLEX al gimnasio: unos 15 min.']],
+             'A las 18:00, del CENLEX al gimnasio: unos 15 min.'],
+            /* Migración 15 (2026-12-25): sin ALTEN, del gimnasio al CENLEX y de ahí a Didi. */
+            ['Sales de ALTEN a las 16:40 y manejas unos 20 min al CENLEX.',
+             'Clase de 17:00 a 18:00 · vas por el Kapitel {{kapitelAleman}}.',
+             'Lleva anotadas las 3 palabras que no te salieron en la clase anterior.',
+             'A las 18:00, del CENLEX al gimnasio: unos 35 min.']],
     leer:  [['10 páginas es el mínimo para marcarlo; el bloque completo son 30 min.']],
     /* Migración 10 (2026-10-13): la noche se reordenó para dormir 7 h. */
-    app:   ['Por la mañana, 10 min: abre el proyecto y anota UNA mejora concreta para hoy.',
-            'De 23:30 a 00:00: constrúyela, pruébala en el navegador y súbela a GitHub.',
-            'Si no cabe en 30 min, pártela. Lo que suba hoy tiene que funcionar.'],
+    app:   [['Por la mañana, 10 min: abre el proyecto y anota UNA mejora concreta para hoy.',
+             'De 23:30 a 00:00: constrúyela, pruébala en el navegador y súbela a GitHub.',
+             'Si no cabe en 30 min, pártela. Lo que suba hoy tiene que funcionar.'],
+            /* Migración 15 (2026-12-25): la app pasa al sábado. */
+            ['Por la mañana, 10 min: abre el proyecto y anota UNA mejora concreta para hoy.',
+             'De {{horaApp}} a {{horaRutinaNoche}}: constrúyela, pruébala en el navegador y súbela a GitHub. Es la última pantalla del día.',
+             'Si no cabe en 30 min, pártela. Lo que suba hoy tiene que funcionar; lo demás espera a mañana, no al sueño.']],
+    agua:  [['Litro 1: la botella llena al salir de casa, terminada antes de comer.',
+             'Litro 2: en ALTEN por la tarde, antes de salir al CENLEX.',
+             'Litro 3: entre el gimnasio y la cena.',
+             'Marca un litro cada vez que termines la botella: tres toques y el día está.']],
     sueno: [['Apaga pantallas en cuanto cierres la app: entre 00:00 y 01:00.',
              'Son 5h40 a 6h40 de sueño hasta las 06:40. Cada media hora que te pases se nota al día siguiente.',
              'Celular fuera del cuarto: es lo que hace que despertar sin snooze funcione.'],
@@ -226,7 +244,8 @@
     return !p ? [] : Array.isArray(p[0]) ? p : [p];
   };
   /* La hora que traía la semilla anterior: si sigue en esa, toma la nueva; si Adán la movió, manda la suya. */
-  const HORAS_PREVIAS = { sueno: ['23:59'], piel: ['22:30', '23:00'], gym: ['18:15'], fase0: ['20:00', '20:50'], leer: ['21:45'] };
+  const HORAS_PREVIAS = { sueno: ['23:59', '23:40'], piel: ['22:30', '23:00', '23:05'], gym: ['18:15', '18:35'], fase0: ['20:00', '20:50', '21:20'], leer: ['21:45', '22:20'],
+    app: ['06:43'], linkedin: ['08:30'] };   /* las de la migración 15: la rutina sin ALTEN */
   const intacto = function (h) {
     const p = PREVIO[h.id];
     if (!p) return false;
